@@ -56,7 +56,7 @@ function plSetSheet(){const P=pl();S.sheet={k:"plset"};
     <p class="empty-hint">Rutiny (tréning, jedlo, ranný štart) si nastavíš v Živote. Tie s časom sa do dňa vkladajú samy.</p>
     <div class="row end"><button class="btn primary" data-a="psSave">Hotovo</button></div>`)}
 async function psSave(){if(!needDb())return;const s=toMin($("#psStart")?.value),e=toMin($("#psEnd")?.value);const p={...pl()};if(s!=null)p.start=s;if(e!=null&&e>p.start+60)p.end=e;p.gap=+$("#psGap").value||0;
-  S.planner=p;softRender();try{await S.db.doc("meta/planner").set(p)}catch(x){toast("Rámec sa nepodarilo uložiť.")}}
+  const had=S.plannerX;S.planner={...(S.planner||{}),...p};softRender();try{const d=S.db.doc("meta/planner");if(had)await d.update(p);else await d.set(p)}catch(x){toast("Rámec sa nepodarilo uložiť.")}}
 async function sheetAutoSave(){const k=S.sheet&&S.sheet.k;if(k==="task")taskSheetSave();else if(k==="block"&&S.sheet.id)await bsSave();else if(k==="area"&&S.sheet.id)await arSave();else if(k==="rout"&&S.sheet.id)await rtSave()}
 
 /* dragging a block up and down the day (mouse anywhere on it, finger on the grip) */

@@ -42,9 +42,10 @@ function toggleDone(id){const t=S.tasks.get(id);if(!t)return;const done=!t.done;
   if(done){const d=today();const m=tasks().filter(x=>x.day===d&&x.slot==="must");if(m.length===MAX_MUST&&m.every(x=>x.done))toast("Dnešné 3 sú hotové. Všetko ďalšie je bonus.")}}
 async function removeTask(id){if(!needDb())return;S.tasks.delete(id);softRender();try{await S.db.doc("tasks/"+id).delete()}catch(e){toast("Nepodarilo sa zmazať.")}}
 async function addInbox(text){text=String(text||"").trim();if(!text||!needDb())return;
-  try{await S.db.doc("inbox/"+rid("in")).set({text,created:now()});toast("Odložené do inboxu. Môžeš pokračovať.")}catch(e){toast("Nepodarilo sa uložiť.")}}
-async function delInbox(id){try{await S.db.doc("inbox/"+id).delete()}catch(e){toast("Nepodarilo sa zmazať.")}}
-async function setMeta(p){if(!needDb())return;S.meta={...S.meta,...p};softRender();try{await S.db.doc("meta/state").set(S.meta)}catch(e){console.warn(e)}}
+  try{await S.db.doc("inbox/"+rid("in")).set({text,created:now(),kind:"text",status:"new"});toast("Odložené do inboxu. Môžeš pokračovať.")}catch(e){toast("Nepodarilo sa uložiť.")}}
+/* a capture is never deleted: it is marked and keeps links to what was made from it */
+async function doneInbox(id,status,results,via){const p={status,results:results||[],processedAt:now()};if(via)p.via=via;S.inbox=S.inbox.filter(n=>n.id!==id);softRender();try{await S.db.doc("inbox/"+id).update(p)}catch(e){toast("Nepodarilo sa uložiť.")}}
+async function setMeta(p){if(!needDb())return;S.meta={...S.meta,...p};softRender();try{const d=S.db.doc("meta/state");if(S.metaX)await d.update(p);else await d.set(S.meta)}catch(e){console.warn(e)}}
 function setMode(id,mode,wake){
   const b=S.items.get(id);if(!b)return false;
   if(mode==="focus"&&b.mode!=="focus"&&focusBiz().length>=MAX_FOCUS){toast(`Vo fokuse môžu byť najviac ${MAX_FOCUS}. Najprv jeden presuň do „Udržiavam“.`);return false}

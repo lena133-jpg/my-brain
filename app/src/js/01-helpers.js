@@ -5,7 +5,7 @@ function rel(iso){if(!iso)return"";const d=(Date.now()-new Date(iso).getTime())/
   if(d<30){const w=Math.floor(d/7);return"pred "+w+(w===1?" týždňom":" týždňami")}
   const m=Math.floor(d/30);return"pred "+m+(m===1?" mesiacom":" mesiacmi")}
 function fmtDate(iso){try{return new Date(iso).toLocaleDateString("sk-SK",{day:"numeric",month:"short",year:"numeric"})}catch(e){return iso}}
-function rid(p){return p+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function rid(p){return p+"-"+Date.now().toString(36)+(Math.random().toString(36)+"000000").slice(2,8)}
 function slug(t){return (String(t||"x").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,32)||"item")+"-"+Math.random().toString(36).slice(2,6)}
 const items=()=>[...S.items.values()];
 const tasks=()=>[...S.tasks.values()];
