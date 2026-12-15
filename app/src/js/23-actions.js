@@ -1,0 +1,61 @@
+/* ---------- actions ---------- */
+const A={
+  palette:()=>openPalette(),closePalette,closeDrawer,closeSheet:()=>{sheetAutoSave().then(closeSheet)},
+  open:d=>{if(S.sheet)closeSheet();openDrawer(d.id)},go:d=>{location.hash="#"+d.id},sub:d=>{S.sub=d.id;renderBiz()},
+  fbiz:d=>{S.filter.biz=d.id;renderBiz()},ffrozen:()=>{S.filter.frozen=!S.filter.frozen;renderBiz()},
+  newBiz:()=>createItem({type:"business",title:"Nový business",status:"exploring"}).then(id=>id&&openDrawer(id)),
+  newChild:d=>createItem({type:"project",title:"Nový projekt",status:"exploring",parent:d.id}).then(id=>id&&openDrawer(id)),
+  tDone:d=>{toggleDone(d.id);refreshDrawer()},tEdit:d=>taskSheet(d.id),tToday:d=>{toToday(d.id);refreshDrawer()},
+  tDrop:d=>patchTask(d.id,{day:null,slot:null}),tWeek:d=>patchTask(d.id,{week:thisWeek()}),tUnweek:d=>patchTask(d.id,{week:null}),
+  addToday:()=>addFrom($("#addToday")),addThought:()=>addFrom($("#addThought")),
+  planDay,planNo:()=>{S.plan=null;softRender()},planYes:()=>{for(const p of S.plan?.picks||[])if(S.tasks.has(p.id))toToday(p.id);S.plan=null;softRender()},
+  weekDone:()=>{setMeta({lastReview:today()});toast("Týždeň naplánovaný. Teraz už len Dnes.")},
+  triage:triageStart,
+  triPick:d=>{const T=S.sheet;T.pick[T.list[T.i]].mode=d.id;if(d.id!=="frozen")T.pick[T.list[T.i]].wake=null;triageRender()},
+  triWake:d=>{const T=S.sheet;T.pick[T.list[T.i]].wake=+d.id?addMonths(+d.id):null;triageRender()},
+  triNext:()=>{S.sheet.i++;S.sheet.drop=new Set();triageRender()},triBack:()=>{S.sheet.i=Math.max(0,Math.min(S.sheet.i,S.sheet.list.length)-1);triageRender()},
+  triKeep:d=>{const T=S.sheet;T.drop=T.drop||new Set();T.drop.has(d.id)?T.drop.delete(d.id):T.drop.add(d.id);triageRender()},triApply:triageApply,
+  tsSave:()=>{taskSheetSave();closeSheet();refreshDrawer()},tsToday:()=>{taskSheetSave();toToday(S.sheet.id);closeSheet()},tsLater:()=>{taskSheetSave();patchTask(S.sheet.id,{day:null,slot:null});closeSheet()},
+  tsWeek:()=>{taskSheetSave();patchTask(S.sheet.id,{week:thisWeek()});closeSheet()},tsUnweek:()=>{taskSheetSave();patchTask(S.sheet.id,{week:null});closeSheet()},
+  tsDel:()=>{const id=S.sheet.id;closeSheet();removeTask(id).then(refreshDrawer)},
+  stuck:d=>stuck(d.id),
+  stuckFirst:async()=>{const T=S.sheet;const t=S.tasks.get(T.id);if(!T.r||!t)return;closeSheet();if(await createTask(T.r.first,{item:t.item,toToday:true}))toast("Prvý krok je na dnes.")},
+  stuckAll:async()=>{const T=S.sheet;const t=S.tasks.get(T.id);if(!T.r||!t)return;closeSheet();await createTask(T.r.first,{item:t.item,toToday:true});for(const s of T.r.steps)await createTask(s,{item:t.item});toast("Kroky pridané. Prvý je na dnes.")},
+  dumpRun:runDump,dumpInbox:async()=>{const v=$("#dumpText").value.trim();if(!v)return;await addInbox(v);$("#dumpText").value=""},
+  propNo:()=>{proposal=null;renderProposal()},propYes:applyProposal,
+  inTask:async d=>{const n=S.inbox.find(x=>x.id===d.id);if(n&&await createTask(n.text.split("\n")[0])){delInbox(n.id);toast("Presunuté medzi úlohy")}},
+  inIdea:async d=>{const n=S.inbox.find(x=>x.id===d.id);if(n&&await createItem({type:"idea",title:n.text.split("\n")[0].slice(0,100),summary:n.text.includes("\n")||n.text.length>100?n.text:""})){delInbox(n.id);toast("Uložené ako nápad")}},
+  inDump:d=>{const n=S.inbox.find(x=>x.id===d.id);if(n){const ta=$("#dumpText");ta.value=(ta.value?ta.value+"\n\n":"")+n.text;delInbox(n.id);ta.focus()}},
+  inDel:d=>delInbox(d.id),ask:d=>ask(d.id),
+  palAct:d=>palAct(d.id),palOpen:d=>{closePalette();openDrawer(d.id)},
+  dMode:d=>{const id=S.openId;if(setMode(id,d.id,d.id==="frozen"?addMonths(3):null))openDrawer(id)},
+  dDel:()=>{const id=S.openId,it=S.items.get(id);$("#dDelWrap").innerHTML=`<div class="confirm"><span>Naozaj zmazať „${esc(it.title)}“?</span><button class="btn small" data-a="dDelNo" type="button">Nechať</button><button class="btn small primary" data-a="dDelYes" type="button">Zmazať</button></div>`},
+  dDelNo:()=>openDrawer(S.openId),dDelYes:()=>removeItem(S.openId),
+  plAdd:d=>plAdd(d.id),plEst:d=>plEst(d.id),plAuto,plUndo,plShift,plKeep:()=>{S.lastAuto=null;softRender()},plAll:d=>{S.trayAll=d.id;softRender()},plSet:plSetSheet,psSave:async()=>{await psSave();closeSheet()},
+  plDay:d=>{S.pday=d.id==="0"?today():d.id==="t"?addDay(today(),1):addDay(pday(),+d.id);S.trayAll=null;softRender()},
+  plDone:d=>plDone(d.id),plMore:d=>{const b=S.blocks.get(d.id);if(b)patchBlock(d.id,{dur:b.dur+15})},
+  plStart:async d=>{const id=await realBlock(d.id),b=id&&S.blocks.get(id);if(b)patchBlock(id,{start:Math.floor(nowMin()/5)*5,fixed:false})},
+  plEdit:async d=>{if(Date.now()-PD_AT<350)return;const id=await realBlock(d.id);if(id)blockSheet(id)},
+  plNew:(d,t,e)=>{if(Date.now()-PD_AT<350||e.target.closest(".pb"))return;const r=t.getBoundingClientRect();blockSheet(null,{title:"",day:pday(),start:Math.max(0,Math.min(1410,Math.floor((+t.dataset.lo+(e.clientY-r.top)/PXM)/15)*15)),dur:30,kind:"work",fixed:false})},
+  plOpenWait:d=>{const go=()=>waitSheet(d.id);if(S.sheet)sheetAutoSave().then(()=>{closeSheet();go()});else go()},
+  bsDur:d=>{bsRead();S.sheet.d.dur=+d.id;blockSheetDraw()},bsKind:d=>{bsRead();S.sheet.d.role=d.id;blockSheetDraw()},bsFixed:()=>{bsRead();S.sheet.d.fixed=!S.sheet.d.fixed;blockSheetDraw()},
+  bsSave:async()=>{bsRead();if(!S.sheet.id&&!S.sheet.d.title){toast("Napíš, čo to je.");return}await bsSave();closeSheet()},
+  bsDone:async()=>{const id=S.sheet.id;await bsSave();closeSheet();plDone(id)},bsTomorrow:async()=>{const id=S.sheet.id;await bsSave();closeSheet();const b=S.blocks.get(id);if(b){const t2=addDay(today(),1);patchBlock(id,{day:t2,start:b.fixed?b.start:(freeAt(t2,b.dur)??pl().start)});toast("Presunuté na zajtra.")}},
+  bsDel:()=>{const id=S.sheet.id;closeSheet();delBlock(id)},
+  lfToday:d=>{patchTask(d.id,{day:today(),slot:"bonus"});toast("Je v dnešnom zásobníku. V Dni si ju zaradíš do bloku.")},
+  arNew:()=>areaSheet(null),arEdit:d=>areaSheet(d.id),arHue:d=>{arRead();S.sheet.d.hue=+d.id;areaSheetDraw()},
+  arSave:async()=>{arRead();if(!S.sheet.d.title){toast("Oblasť potrebuje názov.");return}await arSave();closeSheet()},
+  arDel:()=>{const id=S.sheet.id;if(tasks().some(t=>t.area===id&&!t.done)||[...S.routines.values()].some(r=>r.area===id)){toast("V oblasti sú ešte veci alebo rutiny. Najprv ich presuň alebo zmaž.");return}closeSheet();dropDoc("areas",S.areas,id)},
+  rtNew:d=>{if(!S.areas.size){toast("Najprv pridaj oblasť.");return}routSheet(null,d.id)},rtEdit:d=>routSheet(d.id),
+  rtDay:d=>{rtRead();const a=S.sheet.d.days,i=a.indexOf(+d.id);i<0?a.push(+d.id):a.splice(i,1);routSheetDraw()},rtDur:d=>{rtRead();S.sheet.d.dur=+d.id;routSheetDraw()},
+  rtKind:d=>{rtRead();S.sheet.d.kind=d.id;routSheetDraw()},rtOff:()=>{rtRead();S.sheet.d.off=!S.sheet.d.off;routSheetDraw()},
+  rtSave:async()=>{rtRead();if(!S.sheet.d.title){toast("Rutina potrebuje názov.");return}await rtSave();closeSheet()},rtDel:()=>{const id=S.sheet.id;closeSheet();dropDoc("routines",S.routines,id)},
+};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t)return;const fn=A[t.dataset.a];if(fn)fn(t.dataset,t,e)});
+$("#palInput").addEventListener("input",()=>{palSel=0;palRender()});
+$("#palInput").addEventListener("keydown",e=>{const bs=$("#palRes").querySelectorAll("button"),n=bs.length;
+  if(e.key==="ArrowDown"){e.preventDefault();palSel=(palSel+1)%Math.max(1,n);palRender()}
+  else if(e.key==="ArrowUp"){e.preventDefault();palSel=(palSel-1+n)%Math.max(1,n);palRender()}
+  else if(e.key==="Enter"){e.preventDefault();if(bs[palSel])bs[palSel].click()}});
+$("#askForm").addEventListener("submit",e=>{e.preventDefault();const v=$("#askInput").value;$("#askInput").value="";ask(v)});
+$("#askInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#askForm").requestSubmit()}});

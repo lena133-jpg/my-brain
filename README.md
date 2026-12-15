@@ -7,10 +7,12 @@ Domov pre kód a technickú konfiguráciu osobného operačného systému My Bra
 | Priečinok | Obsah |
 | --- | --- |
 | `app/published/` | Presné kópie publikovanej appky, jedna na verziu. Slúžia ako východisko a na návrat späť. |
+| `app/src/` | Zdroj appky rozdelený na súbory: hlavička, štýly, kostra stránky, skript po oblastiach. |
+| `tools/` | Zostavenie stránky zo zdroja a kontrola zhody s publikovanou verziou. |
 | `schema/` | Schéma jadra: zbierky, polia, väzby a pravidlá. |
 | `docs/` | Postupy: export a obnova dát, publikovanie appky. |
 
-Neskôr pribudne `app/src/` (zdroj appky rozdelený na súbory), `capabilities/` (schopnosti motora) a `tests/`.
+Neskôr pribudne `capabilities/` (schopnosti motora) a `tests/`.
 
 ## Čo sem nepatrí
 
@@ -20,6 +22,6 @@ Neskôr pribudne `app/src/` (zdroj appky rozdelený na súbory), `capabilities/`
 
 ## Stav
 
-Fáza 1 (jadro), rozpracovaná. Appka sa zatiaľ publikuje v podobe z `app/published/`; z tohto repozitára sa do nej ešte nič nenasadilo.
+Fáza 1 (jadro), rozpracovaná. Zdroj v `app/src/` sa zostaví do stránky zhodnej s publikovanou verziou. Z tohto repozitára sa do appky ešte nič nenasadilo.
 
 Plán a rozhodnutia sú v dokumente My Brain: Product Blueprint.

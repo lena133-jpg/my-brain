@@ -1,0 +1,22 @@
+/* navigation rail: part of the environment */
+.dock{position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:30;display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 0 calc(14px + env(safe-area-inset-bottom,0px));padding-left:env(safe-area-inset-left,0px)}
+.dock .logo{width:30px;height:30px;border-radius:50%;margin-bottom:22px;background:radial-gradient(circle at 30% 26%,#fff 0,#F0BFD8 30%,#A594FF 62%,#6C8CF5 100%);box-shadow:0 0 22px rgba(165,148,255,.55)}
+.dock a,.dock button.nb{position:relative;z-index:1;width:56px;min-height:52px;border:0;background:transparent;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:.02em;transition:color .25s}
+.dock a:hover,.dock button.nb:hover{color:var(--ink)}
+.dock a[aria-current="page"]{color:var(--inkc)}
+.dock .ind{position:absolute;left:0;top:0;width:56px;height:52px;border-radius:14px;background:#F4F2FB;transform:translate(var(--ix,10px),var(--iy,70px));transition:transform .55s var(--spring),width .4s var(--ease),height .4s var(--ease);box-shadow:0 0 24px rgba(165,148,255,.35)}
+.dock .sp{flex:1}
+.dock .cnt{position:absolute;right:8px;top:5px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--rose);color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center}
+main.wrap{margin-left:var(--rail);padding:0 max(28px,env(safe-area-inset-right,0px)) 80px 36px;max-width:1500px}
+section.view{display:none}section.view.on{display:block}
+section.view.enter .stagger>*,section.view.enter>.head,section.view.enter>.reveal{animation:rise .8s var(--ease) both}
+section.view.enter .stagger>*:nth-child(2){animation-delay:.07s}section.view.enter .stagger>*:nth-child(3){animation-delay:.14s}section.view.enter .stagger>*:nth-child(4){animation-delay:.21s}section.view.enter .stagger>*:nth-child(n+5){animation-delay:.28s}
+section.view.enter>.reveal{animation-delay:.12s}section.view.enter>.reveal~.reveal{animation-delay:.2s}
+section.view.enter .stage{animation:stagein 1s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes stagein{from{opacity:0;transform:scale(.975) translateX(24px)}to{opacity:1;transform:none}}
+.head{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;padding:44px 0 26px}
+.head h2{font-family:var(--f-serif);font-weight:400;font-size:clamp(40px,5.2vw,76px);line-height:.98;letter-spacing:-.02em;margin-top:10px}
+.head p{margin-top:14px;color:var(--muted);max-width:56ch;font-size:15px}
+.state{padding:120px 20px;text-align:center;color:var(--muted)}.state h2{color:var(--ink);font-family:var(--f-serif);font-size:34px;margin:14px 0 6px}
+

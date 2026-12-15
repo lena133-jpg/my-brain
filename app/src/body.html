@@ -1,0 +1,96 @@
+<div class="ambient" aria-hidden="true"></div>
+<nav class="dock ink" id="dock" aria-label="Navigácia">
+  <span class="logo" aria-hidden="true"></span>
+  <span class="ind" id="dockInd" aria-hidden="true"></span>
+  <a href="#den" data-view="den" data-tip="Dnes (1)"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="M9 5.2V9l2.6 1.8"/></svg><span class="l">Dnes</span></a>
+  <a href="#vsetko" data-view="vsetko" data-tip="Všetko (2)"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1.6"/><rect x="10" y="2.5" width="5.5" height="5.5" rx="1.6"/><rect x="2.5" y="10" width="5.5" height="5.5" rx="1.6"/><rect x="10" y="10" width="5.5" height="5.5" rx="1.6"/></svg><span class="l">Všetko</span></a>
+  <a href="#inbox" data-view="inbox" data-tip="Inbox (3)"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 10.5 4.6 4a1.5 1.5 0 0 1 1.4-1h6a1.5 1.5 0 0 1 1.4 1l2.1 6.5v3A1.5 1.5 0 0 1 14 15H4a1.5 1.5 0 0 1-1.5-1.5Z"/><path d="M2.5 10.5h3.6l1 1.8h3.8l1-1.8h3.6"/></svg><span class="l">Inbox</span><span class="cnt" id="inboxCount" hidden></span></a>
+  <span class="sp"></span>
+  <button class="nb" data-a="palette" type="button" aria-label="Príkazy a hľadanie" data-tip="Príkazy a hľadanie (⌘K)"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="m12 12 3.5 3.5"/></svg><span class="l">⌘K</span></button>
+  <button class="nb" data-a="keys" type="button" aria-label="Klávesové skratky" data-tip="Skratky (?)"><svg class="i" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="4.5" width="14" height="9" rx="2.5"/><path d="M5 7.5h.01M8 7.5h.01M11 7.5h.01M13 7.5h.01M5.5 10.5h7"/></svg></button>
+</nav>
+
+<main class="wrap">
+  <div id="boot" class="state"><span class="spinner"></span><h2>Prebúdzam tvoj mozog…</h2><p>Dnešok, businessy a úlohy sa objavia o chvíľu.</p></div>
+
+  <section class="view" id="v-dnes" aria-label="Mozog">
+    <div class="home" id="home">
+      <div class="h-text stagger"><div class="greet" id="hGreet"></div><div id="hNow"></div><div id="hTri"></div><div id="hWait" hidden></div><div id="hDash" hidden></div><div class="quick" id="hQuick"></div><div id="hMore"></div></div>
+      <div class="stage ink" id="stage">
+        <div class="aura" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+        <canvas id="brainCv" aria-label="Tvoj mozog. Potiahnutím ho otočíš, uzly sú tvoje businessy, projekty a úlohy."></canvas>
+        <svg id="ecoLines" aria-hidden="true"></svg><div id="eco"></div><div id="tip" role="status"></div>
+        <div class="st-top" id="stTop"></div>
+        <div class="hud" id="hPanel" hidden></div>
+        <div class="st-bottom" id="stBottom"></div>
+      </div>
+    </div>
+  </section>
+  <section class="view" id="v-den" aria-label="Dnes"></section>
+  <section class="view" id="v-vsetko" aria-label="Všetko"></section>
+  <section class="view" id="v-tyzden" aria-label="Týždeň"></section>
+  <section class="view" id="v-biznisy" aria-label="Businessy"></section>
+  <section class="view" id="v-projekty" aria-label="Projekty"></section>
+  <section class="view" id="v-ulohy" aria-label="Úlohy"></section>
+  <section class="view" id="v-zivot" aria-label="Život"></section>
+  <section class="view" id="v-inbox" aria-label="Inbox">
+    <div class="two">
+      <div class="card-b dump">
+        <span class="eyebrow">Brain dump</span>
+        <h2>Vysyp, čo máš v hlave</h2>
+        <p>Píš alebo diktuj chaoticky. Claude to roztriedi na úlohy, nápady a projekty a priradí ich k businessom. Nič sa neuloží, kým to nepotvrdíš.</p>
+        <textarea class="big" id="dumpText" placeholder="Napr.: Musím dokončiť listingy na Etsy, pre Melune dofotiť produkty, napadol mi e-book o Bali…"></textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn mic" id="dumpMic" type="button" hidden aria-pressed="false">Diktovať</button>
+          <button class="btn ghost" data-a="dumpInbox" type="button">Len odložiť do inboxu</button>
+          <span class="grow"></span>
+          <button class="btn primary" id="dumpRun" data-a="dumpRun" type="button">Roztriediť s Claude</button>
+        </div>
+        <div id="proposal"></div>
+      </div>
+      <div class="stack">
+        <div class="card-b"><h3>Inbox <span class="mono muted" id="inboxN"></span></h3>
+          <p class="empty-hint" id="inboxEmpty">Inbox je prázdny. Čo si odložíš cez ⌘K, pristane tu a nebude ťa rušiť pri práci.</p>
+          <ul class="inbox-list" id="inboxList"></ul></div>
+        <div class="card-b"><h3>Banka nápadov <span class="mono muted" id="ideaN"></span></h3>
+          <p class="empty-hint" style="margin-bottom:10px">Nápady tu čakajú. Nie sú to úlohy a nič od teba nechcú.</p>
+          <div class="idea-grid" id="ideaGrid"></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="view" id="v-spytaj" aria-label="Spýtaj sa">
+    <div class="ask narrow">
+      <span class="eyebrow">Spýtaj sa mozgu</span>
+      <h2>Claude vidí tvoje businessy aj úlohy</h2>
+      <p>Pýtaj sa, keď nevieš, čo skôr, alebo keď sa potrebuješ rozhodnúť.</p>
+      <div class="suggest" id="suggest"></div>
+      <div class="chat" id="chat"></div>
+      <form class="ask-form" id="askForm">
+        <textarea id="askInput" rows="1" placeholder="Čo mám pustiť, aby som stíhala?"></textarea>
+        <button class="btn mic" id="askMic" type="button" hidden aria-pressed="false">Diktovať</button>
+        <button class="btn primary" type="submit">Spýtať sa</button>
+      </form>
+      <p class="muted" id="askOff" hidden style="margin-top:10px">Táto funkcia funguje, keď je stránka otvorená v Claude a povolíš jej pýtať sa Clauda.</p>
+    </div>
+  </section>
+</main>
+
+<div class="scrim" id="scrim" hidden data-a="closeDrawer"></div>
+<aside class="drawer" id="drawer" hidden aria-label="Detail"></aside>
+<div class="zen ink" id="zen" hidden role="dialog" aria-modal="true" aria-label="Len jedna vec"></div>
+<div class="scrim" id="sheetScrim" hidden style="z-index:51" data-a="closeSheet"></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true"></div>
+<div class="scrim" id="palScrim" hidden style="z-index:52" data-a="closePalette"></div>
+<div class="palette ink" id="palette" hidden role="dialog" aria-label="Príkazy, hľadanie a odkladanie">
+  <div class="pal-in">
+    <svg class="i" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="m12 12 3.5 3.5"/></svg>
+    <input id="palInput" type="text" autocomplete="off" placeholder="Hľadaj, prejdi niekam alebo napíš myšlienku…">
+    <button class="btn small mic" id="palMic" type="button" hidden aria-pressed="false">Diktovať</button>
+  </div>
+  <div class="pal-res" id="palRes"></div>
+  <div class="pal-foot"><span>↑↓ výber</span><span>↵ potvrdiť</span><span>Esc zavrieť</span></div>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+<div id="tt" role="tooltip"></div>
+<div id="hc" class="ink" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"></div>

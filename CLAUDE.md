@@ -15,6 +15,8 @@ This repository is the single home of the My Brain app code, the core data schem
 ## Layout
 
 - `app/published/<name>.<version id>.html`: exact snapshots of published versions. Never edit a snapshot.
+- `app/src/`: the app's source, cut into files; `manifest.json` gives the order. The script is one closure split across `js/` files, so they only work concatenated in that order.
+- `tools/build.py`, `tools/check.sh`: build `dist/my-brain.html` and compare it byte for byte with the newest snapshot. Run `tools/check.sh` before every publish.
 - `schema/`: core schema (collections, fields, invariants, known issues of the current app).
 - `docs/`: procedures.
 

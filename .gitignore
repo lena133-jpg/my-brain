@@ -4,3 +4,4 @@ exports/
 !.env.example
 .DS_Store
 node_modules/
+dist/

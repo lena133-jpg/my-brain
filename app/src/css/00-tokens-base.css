@@ -1,0 +1,44 @@
+/* Layout: Pearl & Ink. Two materials: a quiet pearl paper where words live in an editorial column, and a deep ink stage where the crystalline brain and its ecosystem live. An ink rail on the left edge is the navigation. Colour appears only where it carries data (business hues, the iris accent). Cards are the exception: most structure is type, hairlines and position. Single look by choice. */
+:root{
+  --paper:#F4F3F0; --paper-2:#EBEAE6; --sheet:#FFFFFF; --inkc:#12111C; --inkc-2:#1B1929; --inkc-3:#262338;
+  --ink:#12111C; --muted:#5D5A6E; --faint:#8F8CA1; --line:rgba(18,17,28,.11); --wash:rgba(18,17,28,.045);
+  --btn-bg:#12111C; --btn-fg:#FFFFFF;
+  --accent:#5B3FE4; --accent-soft:rgba(91,63,228,.10); --rose:#D95C9C;
+  --iris:linear-gradient(100deg,#8C7BFF 0,#E58CC3 52%,#8FC5FF 100%);
+  --ok:#11875F; --warn:#9A5F0A; --ice:#3A76AC; --danger:#B83227;
+  --st-spark:#8F8CA1; --st-exploring:#9A5F0A; --st-building:#3D5FD9; --st-live:#11875F; --st-paused:#77748A; --st-archived:#A5A2B6;
+  --solid:var(--sheet); --surface:var(--sheet); --surface-2:var(--wash); --glass:var(--sheet); --glass-2:var(--sheet); --edge:var(--line); --bg:var(--paper);
+  --sh-1:0 1px 2px rgba(18,17,28,.05); --sh-2:0 1px 2px rgba(18,17,28,.05),0 18px 40px -22px rgba(18,17,28,.35); --sh-3:0 40px 100px -30px rgba(10,8,30,.6),0 4px 14px rgba(10,8,30,.1);
+  --r-s:10px; --r-m:14px; --r-l:22px;
+  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.3,1.35,.4,1);
+  --hs:72%; --hl:58%;
+  --f-ui:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  --rail:76px;
+  color-scheme:light;
+}
+.ink{--ink:#F4F2FB; --muted:#ABA7C6; --faint:#77739A; --line:rgba(255,255,255,.13); --wash:rgba(255,255,255,.07); --sheet:#1B1929; --btn-bg:#F4F2FB; --btn-fg:#12111C; --accent:#A594FF; --accent-soft:rgba(165,148,255,.16); --ok:#5BD3A6; --warn:#E6B45C; --ice:#8DBBE4; --hl:68%;
+  --st-spark:#9D99BC; --st-exploring:#E6B45C; --st-building:#8FA8FF; --st-live:#5BD3A6; --st-paused:#9D99BC; --st-archived:#6C6890;
+  background:var(--inkc);color:var(--ink);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{font-weight:500;letter-spacing:-.03em;text-wrap:balance}
+.serif,em.s{font-family:var(--f-serif);font-weight:400;letter-spacing:-.015em}
+em.s{font-style:italic}
+.muted{color:var(--muted)}.mono{font-variant-numeric:tabular-nums}
+.eyebrow,.lbl2,.field label{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row.end{justify-content:flex-end}.grow{flex:1;min-width:0}
+.hue{--hc:hsl(var(--h,255) var(--hs) var(--hl))}
+.empty-hint{color:var(--muted);font-size:13px}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+hr.rule{border:0;border-top:1px solid var(--line);margin:0}
+
+/* environment: one soft light from the upper left, nothing else */
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 55% at 12% -8%,#FFFFFF 0,rgba(255,255,255,0) 70%),radial-gradient(40% 40% at 0 100%,rgba(140,123,255,.07),rgba(140,123,255,0) 70%),var(--paper)}
+
