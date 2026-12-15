@@ -23,3 +23,7 @@ Databáza appky nemá programové rozhranie mimo Clauda. Export aj obnovu preto 
 | 2026-12-15 | Ukážková kópia | Export 105 záznamov zo 4 zbierok (`items`, `tasks`, `inbox`, `meta`). 5 záznamov obnovených do skúšobnej zbierky, prečítaných späť a zhodných s exportom; skúšobná zbierka zmazaná. |
 
 Neoverené: export živej appky ako pravidelný beh, obnova celej zbierky, zbierky s viac ako 1000 záznamami.
+
+## Kam idú exporty
+
+Rozhodnutie majiteľky z 15. 12. 2026: exporty sa ukladajú do jej iCloud Drive, do priečinka `Zaloha My Brain/<dátum>/`, vedľa zálohy projektov. Export preto beží cez Mac, nie z cloudu. Do tohto repozitára sa exporty neukladajú.
