@@ -1,0 +1,146 @@
+{
+  "schema": "my-brain-core",
+  "version": 1,
+  "status": "draft, awaiting owner approval",
+  "date": "2026-12-15",
+  "conventions": {
+    "ids": "<prefix>-<base36 time><6 random base36 chars>; existing ids stay valid. Engine-created documents use the same generator.",
+    "time": "ISO 8601 strings in UTC for created/updated/at; days as YYYY-MM-DD; clock times as minutes since local midnight.",
+    "common": {"created": "ISO, required on new docs", "updated": "ISO, set on every write", "by": "me | assistant | <capability id> | <integration id>"},
+    "writes": "Field-level update with the last read version (if_version). Whole-document set only when creating. Never set meta documents whole.",
+    "delete": "No hard delete by the system: status archived / discarded. Hard delete is an explicit owner action.",
+    "additive": "v1 only adds collections and optional fields. No existing field is renamed, retyped or removed."
+  },
+  "collections": {
+    "items": {
+      "state": "existing",
+      "id": "slug(title)+4 random",
+      "fields": {
+        "title": "string<=120, required",
+        "type": "business|project|idea|goal, required",
+        "status": "spark|exploring|building|live|paused|archived",
+        "mode": "focus|maintain|frozen (businesses; max 2 in focus)",
+        "wake": "YYYY-MM-DD|null (only when frozen)",
+        "parent": "items id|null",
+        "hue": "number (businesses)",
+        "summary": "string", "notes": "string", "tags": "string[]",
+        "links": "[{label,url}]",
+        "log": "[{at,text}] max 200",
+        "next": "string, next step in one sentence",
+        "dash": "url", "dashLabel": "string", "dashMobile": "url",
+        "life": "boolean, life area shown beside businesses",
+        "NEW impact": "string|null, expected effect on income, free text until metrics exist",
+        "NEW target": "{metric, value, by}|null, for type goal"
+      }
+    },
+    "tasks": {
+      "state": "existing, new optional fields",
+      "id": "t-…",
+      "fields": {
+        "title": "string<=200, required",
+        "item": "items id|null", "area": "areas id|null",
+        "done": "boolean", "doneAt": "ISO|null",
+        "day": "YYYY-MM-DD|null", "slot": "must|bonus|null (max 3 must per day)",
+        "week": "ISO week|null", "est": "minutes: 10|15|25|45|60|90|120", "order": "number",
+        "NEW due": "YYYY-MM-DD|null, hard deadline (day is the plan, due is the limit)",
+        "NEW role": "deep|short|keep|null, same vocabulary as blocks.role",
+        "NEW owner": "me|system, who is expected to do it; default me",
+        "NEW mission": "missions id|null, the delegated outcome it came from",
+        "NEW source": "{t: user|assistant|capture|mission|hq, id}|null",
+        "NEW after": "tasks id[]|null, tasks that must be done first",
+        "NEW status": "open|cancelled, default open; done stays the boolean"
+      }
+    },
+    "blocks": {
+      "state": "existing; this is the calendar",
+      "id": "b-…",
+      "fields": {
+        "day": "YYYY-MM-DD, required", "start": "minutes since midnight", "dur": "minutes, default 30",
+        "title": "string<=160", "kind": "work|life|rest", "role": "deep|short|keep|null",
+        "fixed": "boolean: true = an event at a fixed time that planning must not move",
+        "done": "boolean", "doneAt": "ISO|null", "skipped": "boolean (routine blocks)",
+        "src": "null|{t: task|wait|routine, id}|{t: batch, ids}",
+        "hue": "number", "lab": "string", "area": "areas id|null",
+        "NEW with": "string|null, other people involved; a block with `with` is a commitment and is never moved without a decision",
+        "NEW place": "string|null", "NEW note": "string|null",
+        "NEW allDay": "boolean, default false (deadline or all-day event; start ignored)"
+      }
+    },
+    "routines": {"state": "existing", "id": "r-…", "fields": {"title": "string<=100", "area": "areas id|null", "days": "[1..7]", "start": "minutes|null", "dur": "minutes", "kind": "work|life|rest", "off": "boolean", "NEW owner": "me|system", "NEW capability": "capabilities id|null, when the system performs it"}},
+    "areas": {"state": "existing", "id": "slug+3", "fields": {"title": "string<=60", "note": "string<=300", "hue": "number", "order": "number"}},
+    "inbox": {
+      "state": "existing, behaviour change: kept after processing",
+      "id": "in-…",
+      "fields": {
+        "text": "string, required, never edited after capture",
+        "NEW kind": "text|voice|link, default text",
+        "NEW status": "new|proposed|processed|discarded, default new",
+        "NEW results": "[{c: collection, id}] everything created from it",
+        "NEW asked": "string|null, the one question when classification is unclear",
+        "NEW processedAt": "ISO|null"
+      }
+    },
+    "waiting": {"state": "existing, written by the HQ bridge, read-only for the app", "fields": {"biz": "items id", "title": "string", "detail": "string", "kind": "string", "minutes": "number", "rank": "number", "due": "date", "href": "url", "where": "string", "more": "[{t,l,u,copy}]", "opts": "[{k,l,c,note}]"}},
+    "replies": {"state": "existing", "id": "= waiting id", "fields": {"row": "waiting id", "biz": "items id", "title": "string", "where": "string", "key": "string", "label": "string", "note": "string<=500", "status": "queued|delivered|failed", "msg": "string", "at": "ISO"}},
+    "missions": {
+      "state": "new",
+      "id": "m-…",
+      "fields": {
+        "title": "string, required", "goal": "string, required, the outcome in the owner's words",
+        "business": "items id|null", "project": "items id|null",
+        "done_criteria": "string[]", "budget": "{max_minutes, max_runs, max_web_searches}",
+        "status": "queued|planned|running|review|waiting_decision|done|stopped",
+        "plan": "[{n, step, capability}]",
+        "outputs": "[{c: collection, id}]", "decision": "decisions id|null",
+        "summary": "{done[], assumptions[], needs_attention[], limits_hit[]}",
+        "started": "ISO|null", "finished": "ISO|null", "source": "{t: user|assistant|routine|opportunity, id}|null"
+      }
+    },
+    "runs": {"state": "new, append-only", "id": "run-…", "fields": {"mission": "missions id|null", "capability": "capabilities id|null", "step": "string", "where": "app|cloud|device", "started": "ISO", "finished": "ISO|null", "ok": "boolean|null (null = started, no end record = failure)", "note": "string", "error": "string|null", "cost": "{minutes, searches, pages}"}},
+    "decisions": {
+      "state": "new; waiting+replies stay until the HQs are consolidated, the app shows both in one list",
+      "id": "d-…",
+      "fields": {
+        "title": "string, required", "why": "string", "business": "items id|null", "mission": "missions id|null",
+        "options": "[{key, label, consequence}]", "recommended": "key|null",
+        "action": "{class: internal|plan|important|external|money, summary, reversible: boolean}",
+        "batch": "[{c, id, include: boolean}]|null",
+        "status": "pending|approved|edited|rejected|executed|failed",
+        "answer": "{key, note, at}|null", "result": "string|null", "rule": "policies id|null, when answered by a standing rule"
+      }
+    },
+    "knowledge": {"state": "new", "id": "k-…", "fields": {"title": "string, required", "kind": "note|reference|sop|fact|brand|output|lesson", "stage": "raw|processed|approved", "business": "items id|null", "project": "items id|null", "mission": "missions id|null", "body": "markdown string|null", "url": "string|null (file in storage or web link)", "tags": "string[]", "sources": "[{title,url,opened}]", "claims": "[{claim,status,url,checked_at}]|null", "supersedes": "knowledge id|null"}},
+    "metrics": {"state": "new", "id": "<business>-<metric>-<YYYY-MM-DD>", "fields": {"business": "items id", "metric": "string, e.g. revenue, orders, followers", "day": "YYYY-MM-DD", "value": "number", "unit": "string", "source": "integration id", "read_at": "ISO"}},
+    "policies": {"state": "new", "id": "p-…", "fields": {"title": "string", "class": "internal|plan|important|external|money", "business": "items id|null (null = all)", "channel": "string|null", "allow": "auto|ask|never", "cap": "{per_day, amount}|null", "requires": "string[] e.g. quality_check_passed", "off": "boolean"}},
+    "capabilities": {"state": "new, register only; definitions live as files in the repository", "id": "slug", "fields": {"title": "string", "purpose": "string", "file": "repo path", "tools": "{read: string[], act: string[]}", "trust": "supervised|autonomous", "clean_streak": "number", "last_run": "ISO|null", "from": "string[] names of the HQ agents it replaces"}},
+    "health": {"state": "new", "id": "source or integration id", "fields": {"title": "string", "kind": "hq|connector|device|schedule", "last_ok": "ISO|null", "last_error": "{at, message, fix}|null", "stale_after_min": "number"}},
+    "meta": {
+      "state": "existing",
+      "docs": {
+        "state": "{triageAt, lastReview}",
+        "planner": "{start, end, cap, gap} minutes",
+        "sync": "{at, count, sources}",
+        "NEW schema": "{version: 1, migrated_at}",
+        "NEW prefs": "{timezone, workdays, morning_plan_at, evening_summary_at, planning_method: '3-3-3', language}",
+        "NEW autonomy": "{paused: boolean (emergency brake), paused_at}",
+        "NEW memory": "{facts: [{text, at, source}]} max 200"
+      }
+    }
+  },
+  "invariants": [
+    "tasks.item, tasks.area, tasks.mission, tasks.after, blocks.src.id, blocks.area, routines.area, items.parent, missions.business, decisions.mission, knowledge.business must point to existing documents or be null",
+    "at most 2 businesses with mode focus",
+    "at most 3 tasks with slot must per day",
+    "3-3-3 per day: at most 1 deep, 3 short, 3 keep blocks placed by the planner",
+    "a block with `with` or fixed=true is never moved or removed by the system without an approved decision",
+    "every run with started and no finished after its budget is reported as a failure",
+    "inbox.text is immutable; a processed capture lists everything created from it"
+  ],
+  "known_issues_in_current_app": [
+    "ids use 3 random characters: collisions possible when several documents are created in the same millisecond",
+    "meta/state and meta/planner are written whole and can overwrite fields written elsewhere",
+    "no version checks: concurrent edits of log and links arrays lose one side",
+    "week limit (3 priorities) and 3-3-3 are not enforced on every path",
+    "inbox documents are deleted after triage, so the original text is lost"
+  ]
+}
