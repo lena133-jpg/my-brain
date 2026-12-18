@@ -25,3 +25,11 @@ mirrors the HQ `waiting` list from the old app's database and forwards `replies`
 (research, planning and drafting; result in `knowledge/k-<mission id>`), writes `knowledge/brief-<day>` each morning
 and `knowledge/plan-<day>` each evening, and stamps `meta/engine`. It takes no external action: no email, posting,
 purchases or git. The prompt lives in the scheduled task itself.
+
+## Live threads (since 2026-12-18)
+
+`src/g.threads.html`: a job can run as a real Claude Code session that the page creates, watches and messages through the
+`mcp` capability (server "Claude Code Remote": list_environments, create_session, get_session, list_events, send_message,
+interrupt_session, archive_session). Publish with `capabilities: {db: {}, sample: {}, mcp: {servers: [...]}}`.
+Open question: a reply sent from the page may reach the session as a peer message rather than as the owner's own;
+the opening prompt tells the session to accept lines starting with `MY BRAIN REPLY <code>`. Not yet verified in her viewer.
