@@ -17,3 +17,11 @@ The approved House of Her design wired to real data. Every room reads and writes
 ## Not connected yet
 
 The engine that performs house jobs, automatic briefs and plans, imports from stores or banks, the HQ `waiting` list of the old app, notifications.
+
+## Engine (since 2026-12-18)
+
+A scheduled cloud task "My Brain engine" (hourly, 6:00 to 22:00 Asia/Makassar) works through the database only:
+mirrors the HQ `waiting` list from the old app's database and forwards `replies` back, performs queued `missions`
+(research, planning and drafting; result in `knowledge/k-<mission id>`), writes `knowledge/brief-<day>` each morning
+and `knowledge/plan-<day>` each evening, and stamps `meta/engine`. It takes no external action: no email, posting,
+purchases or git. The prompt lives in the scheduled task itself.

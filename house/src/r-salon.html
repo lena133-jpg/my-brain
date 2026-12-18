@@ -199,7 +199,14 @@ const backlog=()=>S.openTasks().filter(t=>!S.blockOf(t)).reduce((a,t)=>a+(t.est|
 function candidates(){const td=S.today(),fo=t=>{const b=S.bizOf(t.item);return b&&b.mode==="focus"?0:1};
   return S.openTasks().filter(t=>!S.blockOf(t)&&!S.blockedBy(t).length&&!(S.bizOf(t.item)||{}).mode?.startsWith("froz")).sort((a,b)=>((a.due&&a.due<td)?0:1)-((b.due&&b.due<td)?0:1)||(a.due||"9999").localeCompare(b.due||"9999")||fo(a)-fo(b)||(a.created||"").localeCompare(b.created||""))}
 /* rule-based draft of tomorrow: overdue and due first, one deep block, up to three short ones, inside capacity, around what is fixed */
-function propose(){const day=S.addDays(S.today(),1),p=S.planner(),bs=S.blocksOn(day).filter(b=>!b.allDay),work=bs.filter(b=>b.kind==="work");
+/* a plan written by the engine for tomorrow takes the place of the rule-based draft while it is still proposed */
+function housePlan(day){const pl=S.plan(day);if(!pl||pl.status!=="proposed")return null;const list=[];
+  pl.blocks.forEach(b=>{if(!b)return;const start=Number(b.start),dur=Number(b.dur)||30;if(!isFinite(start)||start<0||start>1439)return;const t=b.task?S.get("tasks",b.task):null;
+    if(b.task&&(!t||t.done||S.gone(t)))return;if(t){const ob=S.blockOf(t);if(ob&&ob.day===day)return}
+    list.push({task:t?{id:t.id,title:t.title}:{id:null,title:String(b.title||"Block")},start,dur,k:b.role==="deep"?"the big thing":b.kind&&b.kind!=="work"?"for you":"short",kind:["work","life","rest"].includes(b.kind)?b.kind:"work",role:b.role||null})});
+  return{day,list:list.sort((a,b)=>a.start-b.start),from:"house",body:String(pl.body||""),planId:pl.id,at:pl.updated||pl.created}}
+function propose(){const hp=housePlan(S.addDays(S.today(),1));if(hp&&hp.list.length)return hp;return proposeRules()}
+function proposeRules(){const day=S.addDays(S.today(),1),p=S.planner(),bs=S.blocksOn(day).filter(b=>!b.allDay),work=bs.filter(b=>b.kind==="work");
   let room=p.cap-S.workMin(day),deepFree=!work.some(b=>b.role==="deep"||(b.dur||30)>=90),shortFree=Math.max(0,3-work.filter(b=>b.role!=="deep"&&(b.dur||30)<90).length);
   const placed=[],occ=bs.map(b=>[b.start,b.start+(b.dur||30)]);
   const slot=len=>{for(let s=p.start;s+len<=p.end;s+=15)if(!occ.some(o=>s<o[1]&&o[0]<s+len))return s;return null};
@@ -207,7 +214,7 @@ function propose(){const day=S.addDays(S.today(),1),p=S.planner(),bs=S.blocksOn(
   const c=candidates();if(deepFree){const d=c.find(t=>t.role==="deep"||(t.est||30)>=90);if(d)put(d,"the big thing")}
   for(const t of c){if(!shortFree)break;if(placed.some(x=>x.task.id===t.id)||t.role==="deep"||(t.est||30)>=90)continue;if(put(t,"short"))shortFree--}
   return{day,list:placed.sort((a,b)=>a.start-b.start)}}
-function accept(){const pr=propose();if(!pr.list.length){toast("There is nothing to add to tomorrow.");return}let n=0;pr.list.forEach(x=>{if(S.schedule(x.task.id,pr.day,x.start))n++});ui().draft="open";
+function accept(){const pr=propose();if(!pr.list.length){toast("There is nothing to add to tomorrow.");return}let n=0;pr.list.forEach(x=>{if(x.task.id){if(S.schedule(x.task.id,pr.day,x.start))n++}else{S.add("blocks",{day:pr.day,start:x.start,dur:x.dur,title:x.task.title,kind:x.kind||"work",role:x.role||null,done:false});n++}});if(pr.from==="house")S.set("knowledge",pr.planId,{status:"accepted"});ui().draft="open";
   toast(`${n} ${n===1?"block is":"blocks are"} on ${S.dayLabel(pr.day)}'s calendar: ${fmtH(S.workMin(pr.day))} of work.${S.mode==="sample"?" Sample mode, nothing is saved.":""}`)}
 
 /* ---------- pieces ---------- */
@@ -240,13 +247,13 @@ function rule(){const td=S.today(),bs=S.blocksOn(td).filter(b=>!b.allDay),work=b
   return `<div class="sl-333"><div class="sl-3 big"><span class="lab">Three hours, one big thing</span>${big?`<h3>${esc(big.title)}</h3><p>${big.done?"Done.":hm(big.start)+" to "+hm(big.start+(big.dur||30))}${bizName(big.item)?", "+esc(bizName(big.item)):""}</p><div class="pace" style="--w:${Math.min(100,bm/180*100).toFixed(0)}%;--t:100%"><i></i></div><p>${dur(bm)} booked of the three hours the rule allows.</p>`:`<h3>Nothing big today</h3><p>${sd?"Fits: "+esc(sd.title)+".":"The day holds only short things."}</p>${sd?`<button class="btn pri sm" style="margin-top:14px" data-sl-today="${sd.id}">Schedule it</button>`:""}`}</div>
    <div class="sl-3"><span class="lab">Three short ones</span><ol>${sl}</ol></div>
    <div class="sl-3 you"><span class="lab">Three for you</span><ol>${you.length?you.map(e=>`<li class="${e.done?"done":""}"><b>${esc(e.title)}</b><small>${hm(e.start)}${e.fixed?", fixed":""}</small></li>`).join(""):`<li><b>Nothing yet</b><small>Add one thing that is only for you.</small></li>`}</ol></div></div>`}
-function draft(pr){const u=ui(),day=pr.day,have=S.blocksOn(day).filter(b=>!b.allDay),nm=dayLong(day),badge=`<span class="k-badge plan">planned</span><span class="k-note">Rule-based draft made in this page. The house's AI planning is planned.</span>`;
+function draft(pr){const u=ui(),day=pr.day,have=S.blocksOn(day).filter(b=>!b.allDay),nm=dayLong(day),hs=pr.from==="house",tk=hs&&pr.at?new Date(pr.at):null,badge=hs?`<span class="k-badge">from the house</span><span class="k-note">Written by the engine${tk&&!isNaN(tk)?" at "+hm(tk.getHours()*60+tk.getMinutes()):""}. Nothing is on the calendar until you accept.</span>`:`<span class="k-badge plan">rule-based</span><span class="k-note">Made by simple rules in this page. The house writes its own plan each evening when the engine runs.</span>`;
   const row=(s,e,t,k,kept)=>`<li class="${kept?"kept":""}"><time>${hm(s)} to ${hm(e)}</time><b>${esc(t)}</b><em>${k}</em></li>`;
   const rows=[...have.map(b=>({s:b.start,h:row(b.start,b.start+(b.dur||30),b.title,"already there",true)})),...(u.draft==="open"?pr.list.map(x=>({s:x.start,h:row(x.start,x.start+x.dur,x.task.title,x.k)})):[])].sort((a,b)=>a.s-b.s).map(x=>x.h).join("");
   if(u.draft==="no"&&pr.list.length)return `<div class="sl-dr ok" id="sl-draft"><span class="lab">${esc(nm)}</span><h3>Left open</h3><p>You set the draft aside. Tomorrow keeps only what is already there.</p><div class="sl-da"><button class="btn line sm" data-sl-draft="open">Show the draft again</button></div></div>`;
   if(!pr.list.length)return `<div class="sl-dr ok" id="sl-draft"><span class="lab">${esc(nm)}</span><h3>${have.length?"Planned":"Wide open"}</h3><p>${have.length?`${fmtH(S.workMin(day))} of work on the calendar. No open task still needs a place tomorrow.`:"Nothing on the calendar and no open task that needs a place. Leave it open, or add a task and it will show up here."}</p>${rows?`<ul class="sl-dl">${rows}</ul>`:""}<div class="sl-da"><button class="btn line sm" data-sl-day="${day}">Open the day</button><button class="btn line sm" data-sl-newtask>Add a task</button></div></div>`;
-  const wm=pr.list.reduce((a,x)=>a+x.dur,0)+S.workMin(day);
-  return `<div class="sl-dr" id="sl-draft"><span class="lab">A proposal for ${esc(nm)}</span><h3>The draft</h3><p>One big thing at most and up to three short ones, overdue and due first, around what is fixed. ${fmtH(wm)} of work, inside the ${fmtH(cap())} capacity.</p>
+  const wm=pr.list.reduce((a,x)=>a+((x.kind||"work")==="work"?x.dur:0),0)+S.workMin(day);
+  return `<div class="sl-dr" id="sl-draft"><span class="lab">A proposal for ${esc(nm)}</span><h3>${hs?"From the house":"The draft"}</h3><p>${hs?esc(pr.body||"The house's plan for tomorrow.")+" ":"One big thing at most and up to three short ones, overdue and due first, around what is fixed. "}${fmtH(wm)} of work${wm<=cap()?", inside the "+fmtH(cap())+" capacity":", over the "+fmtH(cap())+" capacity"}.</p>
    <ul class="sl-dl">${rows}</ul><div class="sl-da"><button class="btn ink sm" data-sl-draft="ok">Accept the draft</button><button class="btn line sm" data-sl-draft="no">Not yet</button></div><p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center">${badge}</p></div>`}
 function tasksTbl(){const u=ui(),all=S.all("tasks"),rank=t=>{const k=tstat(t)[0];return k==="done"?5:k==="over"?0:1};
   const bz=S.businesses().filter(b=>all.some(t=>(S.bizOf(t.item)||{}).id===b.id)).slice(0,5),hasNone=all.some(t=>!S.bizOf(t.item));if(u.fb!=="all"&&u.fb!=="none"&&!bz.some(b=>b.id===u.fb))u.fb="all";
@@ -276,7 +283,7 @@ function draw(){const u=ui(),w=S.weekOf(S.today()),sum=w.reduce((a,d)=>a+S.workM
    <div><div class="sh"><div><span class="lab">Tomorrow</span><h2 class="dis">${DF[S.dow(pr.day)-1]}</h2></div></div>${draft(pr)}</div></div></section>
    <section class="sec" data-in style="--i:4" id="sl-tasks">${tasksTbl()}</section>
    <section class="sec" data-in style="--i:6">${rules()}</section>
-   <p class="sl-foot">${S.mode==="sample"?"Sample mode. This is a sample week and nothing is saved.":"Everything here is saved as you change it."} The draft for tomorrow is made by simple rules in this page; planning by the house's AI is planned.</p>`;
+   <p class="sl-foot">${S.mode==="sample"?"Sample mode. This is a sample week and nothing is saved.":"Everything here is saved as you change it."} The draft for tomorrow comes from the house when the engine has written one, otherwise from simple rules in this page.</p>`;
   u.fresh=null;if(keep!=null)scrollTo(0,keep)}
 
 /* ---------- editors ---------- */
@@ -310,7 +317,7 @@ function onClick(e){const t=e.target,u=ui();let el;
   if((el=t.closest("[data-sl-day]"))){u.day=el.dataset.slDay;u.view="day";draw();const c=root.querySelector(".sl-days");if(c){const r=c.getBoundingClientRect();if(r.top<70||r.top>innerHeight-120)c.scrollIntoView({block:"center"})}return}
   if(t.classList.contains("sl-col")){const r=t.getBoundingClientRect(),m=Math.round(((e.clientY-r.top)/PX*60+T0*60)/30)*30;blockForm(null,t.dataset.slCol,Math.max(T0*60,Math.min(T1*60-30,m)));return}
   if((el=t.closest("[data-sl-fix]"))){const q=fixes()[+el.dataset.slFix];if(!q)return;const nm=q.ref.mv.title,s=S.fixClash(q);toast(s!=null?`“${nm}” moves to ${hm(s)}. The fixed one stays.`:"There is no free place left on that day. Open the day and decide.");return}
-  if((el=t.closest("[data-sl-draft]"))){const a=el.dataset.slDraft;if(a==="ok")accept();else{u.draft=a;draw();if(a==="no")toast("Set aside. Tomorrow keeps only what is already there.")}return}
+  if((el=t.closest("[data-sl-draft]"))){const a=el.dataset.slDraft;if(a==="ok")accept();else{if(a==="no"){const pr=propose();if(pr.from==="house")S.set("knowledge",pr.planId,{status:"declined"})}u.draft=a;draw();if(a==="no")toast("Set aside. Tomorrow keeps only what is already there.")}return}
   if((el=t.closest("[data-sl-fb]"))){u.fb=el.dataset.slFb;draw();return}
   if((el=t.closest("[data-sl-fs]"))){u.fs=el.dataset.slFs;draw();return}
   if((el=t.closest("[data-sl-tick]"))){const k=S.get("tasks",el.dataset.slTick);if(!k)return;S.setDone("tasks",k.id,!k.done);toast(k.done?"Back on the list.":"Ticked off.");return}

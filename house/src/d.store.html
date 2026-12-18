@@ -4,7 +4,7 @@
    sample = no database (signed out, preview, tests); an in-memory sample week, nothing is saved
    Shapes follow schema/core-schema (days YYYY-MM-DD, clock times in minutes since midnight). */
 window.Store=(()=>{
-const COLS=["items","tasks","blocks","routines","habits","habitlog","ledger","content","inbox","knowledge","decisions","missions","policies","meta"];
+const COLS=["items","tasks","blocks","routines","habits","habitlog","ledger","content","inbox","knowledge","decisions","missions","policies","waiting","replies","meta"];
 const D={};COLS.forEach(c=>D[c]=new Map());
 let db=null,mode="boot",lastError=null;const subs=[],seeds=[],chain={};
 const SAMPLE_NOW=new Date(2026,11,15,9,41,0);let t0=Date.now();
@@ -97,12 +97,24 @@ function signal(biz){const b=get("items",biz);if(!b)return["ok",""];if(b.mode===
   if(ms)return["ok","next milestone "+dayLabel(ms.day)+": "+ms.t];return["ok",ts.length?"nothing needed today":"no open tasks"]}
 
 /* ---- the ranked list of what needs her ---- */
-function queue(){const td=today(),out=[];
-  all("decisions",d=>d.status==="pending").forEach(d=>out.push({id:"d:"+d.id,kind:"dec",sev:"today",tag:"Decision",t:d.title,why:d.why||"",ref:d,room:"service"}));
-  openTasks().filter(t=>t.due&&t.due<td&&!blockOf(t)).sort((a,b)=>a.due<b.due?-1:1).forEach(t=>out.push({id:"t:"+t.id,kind:"sched",sev:"today",tag:"Overdue since "+dayLabel(t.due),t:t.title,why:"Takes "+dur(t.est||30)+"."+(blockedBy(t).length?" Waits on: "+blockedBy(t)[0].title+".":""),ref:t,room:"salon"}));
-  for(let i=0;i<7;i++){const d=addDays(td,i);clashes(d).forEach(([a,b])=>{const mv=a.fixed&&!b.fixed?b:b.fixed&&!a.fixed?a:null;out.push({id:"c:"+a.id+":"+b.id,kind:"fix",sev:i===0?"today":"soon",tag:"Clash "+(i===0?"today":"on "+dayLabel(d)),t:a.title+" clashes with "+b.title,why:"Both at "+hm(Math.max(a.start,b.start))+". "+(mv?"\u201c"+mv.title+"\u201d can move.":"Both are fixed, one has to give."),ref:{a,b,mv,day:d},room:"salon"})})}
-  openTasks().filter(t=>t.due&&t.due>=td&&diff(t.due,td)<=1&&!blockOf(t)&&!blockedBy(t).length).forEach(t=>out.push({id:"t:"+t.id,kind:"sched",sev:t.due===td?"today":"soon",tag:"Due "+dayLabel(t.due),t:t.title,why:"No slot in the calendar yet. Takes "+dur(t.est||30)+".",ref:t,room:"salon"}));
-  return out}
+const dayOf=s=>String(s||"").slice(0,10);
+function hqOpen(){return all("waiting",w=>{const r=D.replies.get(w.id);return!(r&&(r.status==="queued"||r.status==="delivered"))})}
+function queue(){const td=today(),A=[],B=[],C=[],E=[],F=[],G=[],H=[];
+  all("decisions",d=>d.status==="pending").forEach(d=>A.push({id:"d:"+d.id,kind:"dec",sev:"today",tag:"Decision",t:d.title,why:d.why||"",ref:d,room:"service"}));
+  openTasks().filter(t=>t.due&&t.due<td&&!blockOf(t)).sort((a,b)=>a.due<b.due?-1:1).forEach(t=>B.push({id:"t:"+t.id,kind:"sched",sev:"today",tag:"Overdue since "+dayLabel(t.due),t:t.title,why:"Takes "+dur(t.est||30)+"."+(blockedBy(t).length?" Waits on: "+blockedBy(t)[0].title+".":""),ref:t,room:"salon"}));
+  hqOpen().forEach(w=>{const d=dayOf(w.due),ok=/^\d{4}-\d\d-\d\d$/.test(d),now=ok&&d<=td,tm=ok&&String(w.due).length>10?" "+String(w.due).slice(11,16):"";
+    (now?C:H).push({id:"w:"+w.id,kind:"hq",sev:now?"today":"soon",tag:(w.kind||"from the HQ")+(ok?", due "+dayLabel(d)+tm:""),t:w.title||"Untitled",why:w.detail||w.where||"",ref:w,room:"service",_d:ok?d:"9999",_r:w.rank==null?99:w.rank})});
+  C.sort((a,b)=>a._r-b._r||(a._d<b._d?-1:a._d>b._d?1:0));H.sort((a,b)=>(a._d<b._d?-1:a._d>b._d?1:0)||a._r-b._r);
+  for(let i=0;i<7;i++){const d=addDays(td,i);clashes(d).forEach(([a,b])=>{const mv=a.fixed&&!b.fixed?b:b.fixed&&!a.fixed?a:null;(i===0?E:G).push({id:"c:"+a.id+":"+b.id,kind:"fix",sev:i===0?"today":"soon",tag:"Clash "+(i===0?"today":"on "+dayLabel(d)),t:a.title+" clashes with "+b.title,why:"Both at "+hm(Math.max(a.start,b.start))+". "+(mv?"\u201c"+mv.title+"\u201d can move.":"Both are fixed, one has to give."),ref:{a,b,mv,day:d},room:"salon"})})}
+  openTasks().filter(t=>t.due&&t.due>=td&&diff(t.due,td)<=1&&!blockOf(t)&&!blockedBy(t).length).forEach(t=>F.push({id:"t:"+t.id,kind:"sched",sev:t.due===td?"today":"soon",tag:"Due "+dayLabel(t.due),t:t.title,why:"No slot in the calendar yet. Takes "+dur(t.est||30)+".",ref:t,room:"salon"}));
+  return[...A,...B,...C,...E,...F,...G,...H]}
+/* answers to HQ items: one reply document per waiting id; the engine passes it on to the HQ */
+function reply(id,opt,note){const w=D.waiting.get(id);if(!w)return null;const doc={row:id,biz:w.biz||"",title:String(w.title||"").slice(0,200),where:w.where||"",key:String((opt&&(opt.k||opt.key))||"done"),label:String((opt&&(opt.l||opt.label))||"Done"),note:String(note||"").slice(0,500),status:"queued",at:new Date().toISOString()};
+  D.replies.set(id,doc);push("replies",id,r=>r.set(doc));emit();return{id,...doc}}
+function unreply(id){const r=D.replies.get(id);if(!r||r.status!=="queued")return false;D.replies.delete(id);push("replies",id,r=>r.delete());emit();return true}
+const brief=day=>{const b=get("knowledge","brief-"+(day||today()));return b&&!gone(b)&&Array.isArray(b.lines)&&b.lines.length?b:null};
+const plan=day=>{const p=get("knowledge","plan-"+(day||addDays(today(),1)));return p&&!gone(p)&&Array.isArray(p.blocks)?p:null};
+const engine=()=>meta("engine");
 function fixClash(q){const{a,b,mv,day}=q.ref;if(!mv)return null;const other=mv===a?b:a,s=findSlot(day,mv.dur||30,other.start+(other.dur||30),mv.id);if(s==null)return null;realize(mv,{start:s});return s}
 function decide(id,key,note){const d=get("decisions",id);if(!d)return;set("decisions",id,{status:key==="reject"?"rejected":"approved",answer:{key,note:note||null,at:new Date().toISOString()}});if(d.mission){const m=get("missions",d.mission);if(m&&m.status==="waiting_decision")set("missions",d.mission,{status:mode==="sample"?"done":"queued",finished:mode==="sample"?new Date().toISOString():null})}}
 
@@ -129,7 +141,7 @@ return{COLS,get mode(){return mode},get error(){return lastError},init,on,emit,s
   blocksOn,realize,workMin,clashes,findSlot,freeMin,overlap,
   openTasks,blockOf,blockedBy,schedule,setDone,
   businesses,projects,bizOf,income,spending,months,nextMilestone,signal,
-  queue,fixClash,decide,habits,toggleHabit,nextTrip};
+  queue,fixClash,decide,habits,toggleHabit,nextTrip,hqOpen,reply,unreply,brief,plan,engine};
 })();
 
 /* ---------- core sample week (14 to 20 December 2026). Only used when no database is connected. ---------- */
@@ -180,6 +192,11 @@ Store.sample(put=>{
   M("j3","Topics for next week","running",{at:0,t0:564,t1:780,business:"luma",plan:["Read what worked","Propose five topics","Draft the opening lines"],fx:"Luma Maison after launch.",room:"atelier"});
   M("j4","Linua weekly review","queued",{at:-1,t0:960,t1:1020,business:"linua",plan:["Collect sales and visits","Compare with last week","Write three sentences"],fx:"Friday's review.",room:"atelier"});
   put("decisions","d1",{title:"Nine prices couldn't be verified. What now?",why:"Lili, Etsy and Payhip wouldn't let me in. Without your yes I can't finish Thursday's money review.",mission:"j1",options:[{key:"mark",label:"Mark them as unverified",consequence:"Marked as unverified. I'll finish Thursday's review."},{key:"self",label:"I'll check them myself",consequence:"I'll leave links to the three sites in the Treasury."}],recommended:"mark",status:"pending"});
+  put("waiting","hq-luma-reel",{biz:"luma",title:"Publish on Instagram: reel, a business with options",detail:"Today by 15:00, the video and the caption are ready.",kind:"publish",minutes:5,rank:0,due:"2026-12-15 15:00",where:"Luma Maison HQ",more:[{l:"Steps",t:"1. Open Instagram.\n2. Upload the reel from this week's folder.\n3. Paste the caption.\n4. Publish at the given time."},{l:"Caption",copy:true,t:"A business with options isn't a big one. It's a measured one.\n\nThree options, three numbers."},{l:"If you do nothing",t:"The post does not go out and the calendar moves by a day."}]});
+  put("waiting","hq-melune-perm",{biz:"melune",title:"Add two read-only permissions before launch?",detail:"The store app asks for two more read permissions.",kind:"decide",minutes:3,rank:1,due:"2026-12-17",where:"Melune HQ",opts:[{k:"add",l:"Add the two permissions",c:"A new app version that you confirm; read only."},{k:"later",l:"Not now",c:"Order checks stay on your manual confirmation."}]});
+  put("waiting","hq-brand-day10",{biz:"brand",title:"Day 10 of 90: learning how to edit",detail:"Only a topic so far, no script.",kind:"write and film",rank:2,due:"2026-12-19",where:"Personal Brand calendar"});
+  put("knowledge","brief-2026-12-15",{kind:"brief",day:"2026-12-15",title:"Brief for Tuesday",by:"engine",updated:"2026-12-15T07:02:00",lines:[{icon:"check",text:"Overnight I finished the backup and the competitor research for Luma Maison."},{icon:"bell",text:"\u201cFinance tool prices\u201d stopped at nine prices I could not verify. It needs your yes."},{icon:"clock",text:"Tomorrow\u2019s plan will be ready by lunch."},{icon:"spark",text:"After work you have 4 h 45 min free. I\u2019d leave it that way."}]});
+  put("meta","engine",{lastTick:"2026-12-15T09:00:00",briefDay:"2026-12-15",note:"sample"});
   put("meta","planner",{start:540,end:1080,cap:360,gap:0,weekCap:1800});put("meta","money",{goal:2000,budgets:{}});put("meta","prefs",{planning_method:"3-3-3",language:"en"});
 });
 </script>
