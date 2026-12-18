@@ -1,0 +1,63 @@
+CURRENT WORKFORCE ARCHITECTURE. 18 December 2026. Four separate systems built at different times, plus a control layer.
+
+
+LUMA MAISON HQ
+Runtime: 3 paths: (1) launchd engine OS/engine.py (KeepAlive, pid alive, heartbeat 2026-12-18 22:33) spawns headless `claude -p` per task with the role from OS/data/workforce.json + agent .md appended as system prompt, engine-fixed permissions, empty MCP config, JSON-schema result; (2) Claude desktop scheduled tasks (5 luma-*); (3) interactive chat sessions acting as ALEX, with .claude/agents as subagents. HQ server OS/os.py serve :4323 also under launchd.
+- task origin: OS/loop.py cycles create tasks; CEO inputs from HQ (inputs.csv, 41); chat sessions; ALEX triage
+- assignment: owner column in tasks.csv; engine dispatches exec=auto (237) by budget tier; exec=manual (107) waits for a chat session
+- context delivery: prompt file per run (OS/data/runs/R-*.prompt.md) + role and agent .md as appended system prompt
+- handoffs: handoffs.csv (160, 150 closed), mostly maker to VERA and back
+- approvals: CEO actions in HQ (ceo-actions.json: 235, 45 open); levels in AUTONOMY-MATRIX; publish and deploy reserved for CEO or approved campaign
+- result storage: OS/reports/runs/R-*.json, runs.csv, deliverables.csv (130), activity.csv, evidence.csv
+- failure handling: 25 min timeout, max 2 retries, ALEX diagnose run, then 'needs_session' or CEO after 3 fails; macOS notification
+- resumable: task state persists in csv; a failed run restarts from scratch, no mid-run resume found
+- state preserved: OS/data (csv/json, file locks), OS/brain, git (344 uncommitted paths, last commit 2026-12-08)
+
+LINUA HQ
+Runtime: Claude desktop-app scheduled tasks (~/.claude/scheduled-tasks/<name>/SKILL.md), each firing a fresh local Claude session with cwd in this folder; 'agents' are personas adopted by those sessions, there are no .claude/agents subagents. Plus one launchd job (com.linua.hq) running hq/app/server.py: dashboard server with an internal sync/reconcile thread, no LLM. Manual chat sessions use project skills vera and refresh-hq.
+- task origin: CEO messages/decisions on HQ cards or phone, ORION findings, fixed cron routines; tasks T-0001..T-0080 in work/tasks.json
+- assignment: assignee field set via hq_work.py; dedicated tasks for KAIRO/VERA routines, everything else waits for hourly linua-worker-shift
+- context delivery: Each run is a fresh session: task prompt names files to read (brief, ledger, KIT_STYLE, Blueprint) + CLAUDE.md + auto-memory index
+- handoffs: handoffs field + events.jsonl (1079 events since 21 Nov); in practice one session plays several roles
+- approvals: CEO answers on HQ cards (ceo_decision), standing authorisation files (LAUNCH-AUTHORIZED.txt, creators/AUTHORIZATION.md); enforced by prompt wording and engine code limits, not by permissions
+- result storage: Files under hq/ and linuacars-fulfillment/docs/marketing, HQ data JSON/JS, CRM xlsx; not a git repo (only the backend subfolder is)
+- failure handling: Daily reconcile writes findings (missed/at risk) and notifies; refresh keeps last valid data and marks PARTIAL; PAUSE-file stop for sales; no automatic retry or repair of broken sources
+- resumable: Partly: state in files so the next run continues; an interrupted run is not resumed
+- state preserved: tasks.json, events.jsonl, threads.json, ledger, CRM, run folders, history snapshots, .bak-<date> copies
+
+PERSONAL BRAND HQ
+Runtime: Interactive Claude Code chat session (= 'Brand Director') that spawns 7 project subagents via the Agent tool, orchestrated by 5 project skills. No headless runs, no launchd job, no scheduled task of its own. Not a git repo.
+- task origin: Lenka types in chat; dashboard Today 'Claude's turn' computed from post status; Studio 'Send to Claude' flag
+- assignment: Main session picks the skill and spawns subagents by name; subagents cannot call each other
+- context delivery: Each subagent definition lists files to read; brief is written by the main session
+- handoffs: Sequential inside one chat turn; results return as text to the main session, which writes files and dashboard
+- approvals: QE PASS ≥85 before she sees it (documented); Lenka approves in chat; deploy only on her word
+- result storage: Project files, dashboard artifact db, STATUS.md, LEARNINGS.md; no run log
+- failure handling: None formal: REVISE max 2 rounds, then show best with open issues; rejections logged in LEARNINGS.md
+- resumable: Only by reading STATUS.md, dashboard status fields and session transcripts
+- state preserved: Files + dashboard + auto-memory; no git history, backups are .bak files
+
+MELUNE HQ
+Runtime: Three layers. (1) Python HQ server `./mel hq` on 127.0.0.1:4710, kept alive by launchd com.melune.hq (running). (2) AI employees = headless `claude -p` launched by melune/employees.py from an HQ button or `./mel employee run`: model sonnet, --restricted, --strict-mcp-config, per-role tool list, isolated run dir var/agent/AR-*. HQ chat operator = same CLI via melune/chat.py. (3) Claude desktop scheduled tasks (melune-*) drive Chrome and `./mel`. Only layer 3 does daily work today.
+- task origin: Three sources: roadmap.json synced into Core tasks, Launch Control checks that open tasks automatically, and Lena's notes in HQ.
+- assignment: Manual: Lena presses a button on a task or approves ALEX's batch plan. No automatic dispatch to employees; scheduled tasks act only on content status and founder notes.
+- context delivery: Per run a folder var/agent/AR-* with context/*.json (business state, task, team, previous version, feedback) and copies of the context_docs; agent sees only that folder.
+- handoffs: ALEX plan → delegations run one after another → VERA review → ALEX final report (coordination.py). Used twice, both on 28 Nov.
+- approvals: Founder approves batch plans, outputs (accept/revise/reject), theme deploys and content items in HQ. In practice 16 of 19 outputs still AWAITING_REVIEW since 28 Nov; 4 decision requests OPEN since 22 Nov.
+- result storage: var/melune.db (outputs, events, evidence, content_items) plus run folders, var/reports, var/deployments, var/theme-changes.
+- failure handling: Employees: timeout 900 s, stale runs auto-failed, review/final retried once, failure recorded on batch. Scheduled tasks: report in session summary and HQ note; app marks the run 'succeeded' even when the post did not go out.
+- resumable: Partly: outputs are versioned and a redo carries the previous version and feedback; redo_review exists for a batch without review. A scheduled task that missed a post does not retry later.
+- state preserved: Everything in SQLite with an event log (1,537 events); daily db backups (14 kept) locally; chat memory file; Claude project memory.
+
+CONTROL LAYER (00 HQ and My Brain)
+- 00 HQ holds CLAUDE.md (rules; My Brain artifact is the hub), priority.md (NOW/NEXT/LATER/PAUSED), inbox.md (ideas, 72 h rule), mini-dashboard/ (template for 5 small artifact dashboards) and brain-sync/. Every project CLAUDE.md tells sessions to update STATUS.md and its My Brain item at session end.
+- my-brain-sync: Hourly. Step 0 reads queued `replies` in My Brain and runs brain-sync/deliver.py, which posts her answers into the LUMA, LINUA and Melune HQs. Then collect.py --diff reads the three HQs, Personal Brand rows come from its artifact db, and the task writes My Brain collections `waiting`, `replies`, `meta/sync`; collect.py --commit writes brain-sync/last.json.
+- my-brain-export: Daily read-only dump of 17 My Brain collections to iCloud Drive/Zaloha My Brain/<date>/ (one JSON per doc plus MANIFEST), keeps 30 folders, silent on success.
+
+PROJECTS WITHOUT AN HQ
+- Farfound: agents or skills: none. Instructions ask: Reply in Slovak, update STATUS.md, My Brain item farfound and its artifact dashboard at session end. Automation: none (git repo, wrangler site, tools/ not inspected)
+- Coloring Books: agents or skills: skill coloring-studio (user level) plus 6 folder copies and 4 zips in Pracovné balíky. Instructions ask: Same pattern; My Brain item lenamarsh (one project with Lena Marsh). Automation: none
+- Merch on Demand: agents or skills: none. Instructions ask: Same pattern; My Brain item lm-merch. Automation: none
+- CapCut Kit: agents or skills: skill capcut-director (vectcut-api/.agents/skills and vectcut-skill); MCP server source. Instructions ask: No CLAUDE.md. Automation: none; a tool, not a business
+- Second Brain: agents or skills: archived Supervízor (skill-supervizor, prompt, log). Instructions ask: No CLAUDE.md. Automation: none; its task supervizor-denne is disabled
+- Luma Maison/her-blueprint: agents or skills: none. Instructions ask: No CLAUDE.md; FOUNDATION.md is the decision log (ask before building). Automation: none scheduled; Cloudflare Worker app with in-product AI coach (coach.js). Holds .dev.vars and .access-code, not read.

@@ -1,0 +1,71 @@
+SKILL INVENTORY. 18 December 2026.
+
+
+LUMA MAISON HQ (20 project skills)
+- ceo-brief [business-specific] Morning brief and HQ refresh Used by: ALEX, luma-hq-morning. 21 lines, changed 2026-11-20. Tests: none. Duplicate of: .agents/skills copy (differs).
+- weekly-business-review [business-specific] Friday review Used by: ALEX, luma-hq-weekly. 24 lines, changed 2026-11-20. Tests: none. Duplicate of: .agents copy (differs).
+- weekly-intelligence [business-specific] Weekly Etsy market scan Used by: NELA. 45 lines, changed 2026-11-20. Tests: none. Duplicate of: None.
+- monthly-strategy [business-specific] Monthly Etsy strategy Used by: NELA. 38 lines, changed 2026-11-20. Tests: none. Duplicate of: None.
+- shop-review [business-specific] Whole-shop review Used by: NELA. 39 lines, changed 2026-11-20. Tests: none. Duplicate of: None.
+- listing-audit [business-specific] Audit of a live listing Used by: NELA. 38 lines, changed 2026-11-20. Tests: none. Duplicate of: plugin etsy-listing-optimizer (similar).
+- create-listing [business-specific] Full listing package Used by: NELA, LEX. 36 lines, changed 2026-11-21. Tests: listing_gate.py. Duplicate of: None.
+- create-product [business-specific] Product pipeline brief to QA Used by: NELA, STUDIO. 38 lines, changed 2026-11-20. Tests: self-test step. Duplicate of: None.
+- product-quality-check [business-specific] 100-point QA Used by: VERA. 36 lines, changed 2026-11-21. Tests: QA checklist. Duplicate of: None.
+- product-ideation [business-specific] Generate product ideas Used by: NOVA. 36 lines, changed 2026-11-20. Tests: none. Duplicate of: None.
+- product-research [business-specific] Demand research Used by: NOVA, SCOUT. 36 lines, changed 2026-11-20. Tests: none. Duplicate of: None.
+- product-roadmap [business-specific] Maintain roadmap Used by: NELA, NOVA. 35 lines, changed 2026-11-20. Tests: none. Duplicate of: None.
+- keyword-research [business-specific] Etsy keyword research Used by: LEX, SCOUT. 36 lines, changed 2026-11-20. Tests: none. Duplicate of: None.
+- competitor-analysis [business-specific] Competitor analysis Used by: ATLAS. 34 lines, changed 2026-11-20. Tests: none. Duplicate of: plugin competitor skills (generic).
+- complaint-mining [business-specific] Mine competitor reviews (mine_reviews.js) Used by: unassigned. 42 lines, changed 2026-12-18. Tests: none. Duplicate of: None.
+- device-testing [business-specific] Test products on devices Used by: unassigned. 37 lines, changed 2026-12-18. Tests: is a checklist. Duplicate of: None.
+- html-app-standard [business-specific] Standard for offline HTML apps Used by: unassigned. 71 lines, changed 2026-12-18. Tests: standard checklist. Duplicate of: None.
+- printable-product-standard [business-specific] Standard for printables (has scripts) Used by: unassigned. 45 lines, changed 2026-12-18. Tests: scripts folder. Duplicate of: None.
+- instruction-review [business-specific] Review buyer instructions Used by: unassigned. 38 lines, changed 2026-12-18. Tests: none. Duplicate of: None.
+- listing-visual-system [business-specific] Listing image system (has scripts) Used by: unassigned. 50 lines, changed 2026-12-18. Tests: scripts folder. Duplicate of: None.
+
+LINUA HQ (3 project skills)
+- vera [agent-specific] Pointer: work as VERA by following VERA-BRIEF.md, prepare-only. Used by: vera. 8 lines, changed 2026-11-21. Tests: none (hq/app/tests/test_mkt.py covers the tool, not the skill). Duplicate of: .agents/skills/vera.
+- refresh-hq [business-specific] Pointer to hq/app/REFRESH.md (221 lines), the read-only refresh procedure. Used by: orion. 8 lines, changed 2026-11-21. Tests: hq/app/tests/test_refresh.py. Duplicate of: linua-hq-daily-operations task runs the same procedure.
+- new-product [business-specific] Product listing templates; not found under .claude/skills here. Used by: nobody. 0 lines, changed . Tests: none. Duplicate of: None.
+
+PERSONAL BRAND HQ (6 project skills)
+- reel [business-specific] 9-step script package pipeline across strategist, psychology, writer, director, QE. Used by: brand-director. 15 lines, changed 2026-12-12. Tests: QE scorecard, max 2 rounds. Duplicate of: .agents/skills/reel (older Codex copy).
+- cut [business-specific] Footage to QC'd reel with Studio spec, render, cover. Used by: brand-director. 13 lines, changed 2026-12-12. Tests: reel-director QC + QE scorecard. Duplicate of: .agents/skills/cut (older).
+- carousel [business-specific] Carousel from concept to rendered PNGs and QA. Used by: brand-director. 12 lines, changed 2026-12-09. Tests: QE carousel scorecard. Duplicate of: .agents/skills/carousel (older).
+- weekly-plan [business-specific] Next week's plan from numbers, trends and the series path. Used by: brand-director. 12 lines, changed 2026-12-09. Tests: none. Duplicate of: .agents/skills/weekly-plan (identical).
+- trend-report [business-specific] Runs trend-scout and summarises for Lenka. Used by: brand-director. 8 lines, changed 2026-12-09. Tests: none. Duplicate of: .agents/skills/trend-report (identical).
+- content-principles [generic reusable] Psychology of short-form attention, used for hook family B. Used by: head-writer, brand-director. 0 lines, changed unknown. Tests: none. Duplicate of: None.
+
+MELUNE HQ (0 project skills)
+
+USER LEVEL (available to every project on the Mac)
+- coloring-studio: KDP coloring book workflow 75 lines. Referenced by: Coloring Books (named in 00 HQ/CLAUDE.md).
+- content-principles: psychology of short-form content, hooks, scripts 189 lines. Referenced by: Personal Brand (CLAUDE.md, brand-brain/QUALITY-CHECKLIST.md, scripts).
+- frontend-design: visual design guidance for UI 55 lines. Referenced by: Linua/.claude/settings.local.json, Luma Maison/OS/data/workforce.json.
+- impeccable: design, critique and polish of frontend interfaces 87 lines. Referenced by: none found (only named in 14 Dec automation reports).
+- ui-ux-pro-max: searchable UI/UX style database 196 lines. Referenced by: Linua/.claude/settings.local.json.
+- (.trash) artifact-emulator, etsy-listing-optimizer: deleted skills still on disk 0 lines. Referenced by: nothing.
+- (synced bucket): skills synced from the claude.ai account, not read one by one 0 lines. Referenced by: nothing.
+
+PLUGINS (skill bundles installed in Claude, not written by her)
+- CLI enabled: superpowers, shopify-ai-toolkit, andrej-karpathy-skills, humanizer, marketing-skills, document-skills, i-have-adhd
+- account-synced: adspirer-ads-agent, brand-voice, canva, cowork-plugin-management, data, design, etsy-listing-optimizer, finance, frontend-design, image-generation, marketing, postiz, product-management, productivity, skill-creator, small-business, social-media-skills, superme, shopify-plugin, anthropic-skills
+
+DUPLICATES AND DRIFT
+- Luma Maison, 15 skills (competitor-analysis, create-listing, create-product, device-testing, html-app-standard, keyword-research, listing-audit, monthly-strategy, printable-product-standard, product-ideation, product-quality-check, product-research, product-roadmap, shop-review, weekly-intelligence): identical = yes. Locations: Luma Maison/.claude/skills; Luma Maison/.agents/skills
+- Luma Maison: ceo-brief, complaint-mining, instruction-review, listing-visual-system, weekly-business-review: identical = near (same line count, different hash). Locations: Luma Maison/.claude/skills; Luma Maison/.agents/skills
+- Personal Brand: trend-report, weekly-plan: identical = yes. Locations: Personal Brand/.claude/skills; Personal Brand/.agents/skills
+- Personal Brand: carousel, cut, reel: identical = near (drifted; .claude newer for cut and reel). Locations: Personal Brand/.claude/skills; Personal Brand/.agents/skills
+- Linua: refresh-hq, vera: identical = yes. Locations: Linua/.claude/skills; Linua/.agents/skills
+- coloring-studio: identical = near (75 lines both, different hash). Locations: ~/.claude/skills/coloring-studio; Coloring Books/Pracovné balíky/coloring-studio; ...coloring-studio 2 to 6 and 4 zips
+- frontend-design: identical = near (same description; not hashed). Locations: ~/.claude/skills/frontend-design; plugin frontend-design
+- docx, xlsx, pptx, pdf: identical = not compared. Locations: plugin document-skills; anthropic-skills
+- seo-audit, competitor-analysis, skill-creator, etsy-listing-optimizer: identical = different or not compared. Locations: marketing vs marketing-skills; Luma Maison vs social-media-skills; skill-creator vs anthropic-skills; plugin vs ~/.claude/skills/.trash
+- every synced plugin: identical = not compared (two generations on disk). Locations: ~/.claude/plugins/synced/<id>; ~/.claude/plugins/synced/<id>~g2 or ~g3
+
+READING
+- No skill is shared between two HQs today. Every HQ wrote its own.
+- The only truly generic skill in use is content-principles (user level, used by Personal Brand).
+- Luma Maison has 20 skills; 6 added on 18 Dec are assigned to nobody and the Luma engine never references skills at all.
+- Melune has no skills: its procedures live in task prompts and Python code.
+- Each HQ keeps a second copy of its skills in .agents/skills for another tool (Codex); several copies have drifted.

@@ -1,0 +1,763 @@
+[
+ {
+  "hq": "Luma Maison HQ",
+  "path": "products/social/POSITIONING.md",
+  "exists": true,
+  "last_modified": "2026-11-13",
+  "read_by": [
+   "MAYA"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "products/social/ETAPA-3-SYSTEM.md",
+  "exists": true,
+  "last_modified": "2026-11-17",
+  "read_by": [
+   "MAYA"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "OS/knowledge/SOURCE-OF-TRUTH.md",
+  "exists": true,
+  "last_modified": "2026-11-20",
+  "read_by": [
+   "ALEX"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "OS/governance/AUTONOMY-MATRIX.md",
+  "exists": true,
+  "last_modified": "2026-11-20",
+  "read_by": [
+   "ALEX"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "NELA/08-OPERATIONS/TEMPLATES/QA-REPORT-TEMPLATE.md",
+  "exists": true,
+  "last_modified": "2026-11-20",
+  "read_by": [
+   "VERA"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "NELA/08-OPERATIONS/RELEASE-2026-11-20.md",
+  "exists": true,
+  "last_modified": "2026-11-20",
+  "read_by": [
+   "IVY"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "NELA/README.md",
+  "exists": true,
+  "last_modified": "2026-11-20",
+  "read_by": [
+   "NELA"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "NELA/05-CREATIVE-STUDIO/DESIGN-SYSTEM.md",
+  "exists": true,
+  "last_modified": "2026-11-20",
+  "read_by": [
+   "STUDIO"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "NELA/01-STRATEGY/PRODUCT-STRATEGY.md",
+  "exists": true,
+  "last_modified": "2026-11-20",
+  "read_by": [
+   "NOVA"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "NELA/00-CORE/OPERATING-PRINCIPLES.md",
+  "exists": true,
+  "last_modified": "2026-11-21",
+  "read_by": [
+   "NELA"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "NELA/00-CORE/FOUNDER-PREFERENCES.md",
+  "exists": true,
+  "last_modified": "2026-11-21",
+  "read_by": [
+   "MUSE"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "NELA/00-CORE/LEARNINGS.md",
+  "exists": true,
+  "last_modified": "2026-11-24",
+  "read_by": [
+   "STUDIO"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "wrangler.jsonc",
+  "exists": true,
+  "last_modified": "2026-11-29",
+  "read_by": [
+   "IVY"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "NELA/02-RESEARCH/KEYWORD-RESEARCH/KEYWORD-DATABASE.csv",
+  "exists": true,
+  "last_modified": "2026-12-08",
+  "read_by": [
+   "LEX"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "products/social/ig-profile-2026-12/STRATEGIA-REELS-2026-12.md",
+  "exists": true,
+  "last_modified": "2026-12-08",
+  "read_by": [
+   "REEL DIRECTOR"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "OS/data/rules.json",
+  "exists": true,
+  "last_modified": "2026-12-08",
+  "read_by": [
+   "REEL DIRECTOR"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "LUMA_MAISON_brief.md",
+  "exists": true,
+  "last_modified": "2026-12-09",
+  "read_by": [
+   "ALEX"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "OS/knowledge/PRODUCT-FACTS.md",
+  "exists": true,
+  "last_modified": "2026-12-09",
+  "read_by": [
+   "MAYA",
+   "FINANCE CONTROLLER"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "OS/governance/QA-SYSTEM.md",
+  "exists": true,
+  "last_modified": "2026-12-09",
+  "read_by": [
+   "VERA"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "OS/knowledge/FINANCE-PLAYBOOK.md",
+  "exists": true,
+  "last_modified": "2026-12-12",
+  "read_by": [
+   "FINANCE CONTROLLER"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "OS/brain/BRAIN.md",
+  "exists": true,
+  "last_modified": "2026-12-15",
+  "read_by": [
+   "ALEX"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "NELA/03-PRODUCTS/OPPORTUNITY-BACKLOG.csv",
+  "exists": true,
+  "last_modified": "2026-12-18",
+  "read_by": [
+   "NOVA"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "NELA/02-RESEARCH/",
+  "exists": true,
+  "last_modified": "2026-12-18",
+  "read_by": [
+   "SCOUT"
+  ]
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "path": "NELA/02-RESEARCH/COMPETITOR-INTELLIGENCE/COMPETITOR-DATABASE.csv",
+  "exists": true,
+  "last_modified": "2026-12-18",
+  "read_by": [
+   "ATLAS"
+  ]
+ },
+ {
+  "hq": "Linua HQ",
+  "path": "hq/app/data/linua/incoming/briefing.md",
+  "exists": false,
+  "last_modified": "",
+  "read_by": [
+   "ORION"
+  ]
+ },
+ {
+  "hq": "Linua HQ",
+  "path": "hq/linua/vera/creators/ig-cooldown.txt",
+  "exists": false,
+  "last_modified": "",
+  "read_by": [
+   "VERA"
+  ]
+ },
+ {
+  "hq": "Linua HQ",
+  "path": "linuacars-fulfillment/docs/marketing/agent/PLAYBOOK.md",
+  "exists": true,
+  "last_modified": "2026-11-07",
+  "read_by": [
+   "VERA"
+  ]
+ },
+ {
+  "hq": "Linua HQ",
+  "path": "hq/app/REFRESH.md",
+  "exists": true,
+  "last_modified": "2026-11-23",
+  "read_by": [
+   "ORION"
+  ]
+ },
+ {
+  "hq": "Linua HQ",
+  "path": "hq/linua/vera/ORGANIC-STRATEGY-2026-11.md",
+  "exists": true,
+  "last_modified": "2026-11-23",
+  "read_by": [
+   "VERA"
+  ]
+ },
+ {
+  "hq": "Linua HQ",
+  "path": "hq/linua/vera/creators/AUTHORIZATION.md",
+  "exists": true,
+  "last_modified": "2026-11-23",
+  "read_by": [
+   "VERA"
+  ]
+ },
+ {
+  "hq": "Linua HQ",
+  "path": "hq/app/data/linua/register.json",
+  "exists": true,
+  "last_modified": "2026-11-24",
+  "read_by": [
+   "ORION"
+  ]
+ },
+ {
+  "hq": "Linua HQ",
+  "path": "hq/linua/sales/LAUNCH-AUTHORIZED.txt",
+  "exists": true,
+  "last_modified": "2026-11-24",
+  "read_by": [
+   "KAIRO"
+  ]
+ },
+ {
+  "hq": "Linua HQ",
+  "path": "hq/linua/sales/B2B-SCHEDULE.md",
+  "exists": true,
+  "last_modified": "2026-11-24",
+  "read_by": [
+   "KAIRO"
+  ]
+ },
+ {
+  "hq": "Linua HQ",
+  "path": "hq/linua/tools/live_run.py",
+  "exists": true,
+  "last_modified": "2026-12-10",
+  "read_by": [
+   "KAIRO"
+  ]
+ },
+ {
+  "hq": "Linua HQ",
+  "path": "linuacars-fulfillment/docs/marketing/agent/KIT_STYLE.md",
+  "exists": true,
+  "last_modified": "2026-12-14",
+  "read_by": [
+   "VERA"
+  ]
+ },
+ {
+  "hq": "Linua HQ",
+  "path": "hq/linua/vera/MARKETING-LEDGER.md",
+  "exists": true,
+  "last_modified": "2026-12-15",
+  "read_by": [
+   "VERA"
+  ]
+ },
+ {
+  "hq": "Linua HQ",
+  "path": "hq/linua/numbers.md",
+  "exists": true,
+  "last_modified": "2026-12-15",
+  "read_by": [
+   "ELIAS"
+  ]
+ },
+ {
+  "hq": "Linua HQ",
+  "path": "hq/LINUA-BLUEPRINT.md",
+  "exists": true,
+  "last_modified": "2026-12-18",
+  "read_by": [
+   "ORION"
+  ]
+ },
+ {
+  "hq": "Linua HQ",
+  "path": "LinuaCars_B2B_CRM.xlsx",
+  "exists": true,
+  "last_modified": "2026-12-18",
+  "read_by": [
+   "KAIRO"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "research/trends-*.md",
+  "exists": false,
+  "last_modified": "",
+  "read_by": [
+   "Content Strategist"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "research/watchlist.md",
+  "exists": false,
+  "last_modified": "",
+  "read_by": [
+   "Trend & Audience Scout"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "research/trends-YYYY-MM-DD.md",
+  "exists": false,
+  "last_modified": "",
+  "read_by": [
+   "Trend & Audience Scout"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "studio/qc.py",
+  "exists": true,
+  "last_modified": "2026-11-30",
+  "read_by": [
+   "Quality Editor",
+   "Reel Director"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "AGENTS.md",
+  "exists": true,
+  "last_modified": "2026-12-02",
+  "read_by": [
+   "Brand Director (main session)"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "hook-bank.md",
+  "exists": true,
+  "last_modified": "2026-12-03",
+  "read_by": [
+   "Head Writer"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "studio/work/d90/specrender.py",
+  "exists": true,
+  "last_modified": "2026-12-07",
+  "read_by": [
+   "Reel Director"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "edit-tools/specproj.py",
+  "exists": true,
+  "last_modified": "2026-12-07",
+  "read_by": [
+   "Reel Director"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "studio/work/d90day1/verb.py",
+  "exists": true,
+  "last_modified": "2026-12-08",
+  "read_by": [
+   "Quality Editor"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "karusely/PRAVIDLA.md",
+  "exists": true,
+  "last_modified": "2026-12-09",
+  "read_by": [
+   "Art Director"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "karusely/d90-day1/slides.html",
+  "exists": true,
+  "last_modified": "2026-12-09",
+  "read_by": [
+   "Art Director"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "brand-brain/AUDIENCE.md",
+  "exists": true,
+  "last_modified": "2026-12-09",
+  "read_by": [
+   "Content Strategist",
+   "Trend & Audience Scout"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "brand-brain/BRAND.md",
+  "exists": true,
+  "last_modified": "2026-12-10",
+  "read_by": [
+   "Quality Editor",
+   "Head Writer",
+   "Psychology Advisor"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "challenge-90.md",
+  "exists": true,
+  "last_modified": "2026-12-10",
+  "read_by": [
+   "Head Writer",
+   "Content Strategist"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "karusely/render.mjs",
+  "exists": true,
+  "last_modified": "2026-12-10",
+  "read_by": [
+   "Art Director"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "studio/work/d90day2v8/vo9.py",
+  "exists": true,
+  "last_modified": "2026-12-11",
+  "read_by": [
+   "Reel Director"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "brand-brain/VOICE.md",
+  "exists": true,
+  "last_modified": "2026-12-12",
+  "read_by": [
+   "Quality Editor",
+   "Head Writer",
+   "Psychology Advisor"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "brand-brain/VISUAL.md",
+  "exists": true,
+  "last_modified": "2026-12-12",
+  "read_by": [
+   "Art Director",
+   "Reel Director"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "brand-brain/QUALITY-CHECKLIST.md",
+  "exists": true,
+  "last_modified": "2026-12-13",
+  "read_by": [
+   "Quality Editor"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "research/psychology/ (14 notes)",
+  "exists": true,
+  "last_modified": "2026-12-15",
+  "read_by": [
+   "Psychology Advisor"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "CLAUDE.md",
+  "exists": true,
+  "last_modified": "2026-12-17",
+  "read_by": [
+   "Brand Director (main session)"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "brand-brain/brand-profile.md",
+  "exists": true,
+  "last_modified": "2026-12-17",
+  "read_by": [
+   "Brand Director (main session)"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "STATUS.md",
+  "exists": true,
+  "last_modified": "2026-12-18",
+  "read_by": [
+   "Brand Director (main session)"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "brand-brain/LEARNINGS.md",
+  "exists": true,
+  "last_modified": "2026-12-18",
+  "read_by": [
+   "Brand Director (main session)",
+   "Quality Editor"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "dva-profily.md",
+  "exists": true,
+  "last_modified": "2026-12-18",
+  "read_by": [
+   "Brand Director (main session)"
+  ]
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "path": "instagram-stav.json",
+  "exists": true,
+  "last_modified": "2026-12-18",
+  "read_by": [
+   "Content Strategist"
+  ]
+ },
+ {
+  "hq": "Melune HQ",
+  "path": "Linua/hq/melune/policies-woyc.md",
+  "exists": true,
+  "last_modified": "2026-11-16",
+  "read_by": [
+   "Alex"
+  ]
+ },
+ {
+  "hq": "Melune HQ",
+  "path": "Linua/hq/melune/hq/PRODUCTS.md",
+  "exists": true,
+  "last_modified": "2026-11-21",
+  "read_by": [
+   "Alex"
+  ]
+ },
+ {
+  "hq": "Melune HQ",
+  "path": "Linua/hq/melune/hq/CONTENT-AUDIT.md",
+  "exists": true,
+  "last_modified": "2026-11-21",
+  "read_by": [
+   "Alex"
+  ]
+ },
+ {
+  "hq": "Melune HQ",
+  "path": "Linua/hq/melune/etsy-reviews/ANALYZA-RECENZII.md",
+  "exists": true,
+  "last_modified": "2026-11-21",
+  "read_by": [
+   "Alex"
+  ]
+ },
+ {
+  "hq": "Melune HQ",
+  "path": "Linua/hq/melune/hq/OPERATIONS.md",
+  "exists": true,
+  "last_modified": "2026-11-22",
+  "read_by": [
+   "Alex"
+  ]
+ },
+ {
+  "hq": "Melune HQ",
+  "path": "docs/BLUEPRINT-OS-2026-11-22.md",
+  "exists": true,
+  "last_modified": "2026-11-22",
+  "read_by": [
+   "Alex"
+  ]
+ },
+ {
+  "hq": "Melune HQ",
+  "path": "docs/strategy/STRATEGIA-ZNACKY-A-INSTAGRAM-2026-11-23.md",
+  "exists": true,
+  "last_modified": "2026-11-23",
+  "read_by": [
+   "Alex"
+  ]
+ },
+ {
+  "hq": "Melune HQ",
+  "path": "docs/strategy/RESEARCH-2026-11-23.md",
+  "exists": true,
+  "last_modified": "2026-11-23",
+  "read_by": [
+   "Alex"
+  ]
+ },
+ {
+  "hq": "Melune HQ",
+  "path": "content/instagram/captions.md",
+  "exists": true,
+  "last_modified": "2026-11-23",
+  "read_by": [
+   "Alex"
+  ]
+ },
+ {
+  "hq": "Melune HQ",
+  "path": "docs/GROWTH-PLAN.md",
+  "exists": true,
+  "last_modified": "2026-11-25",
+  "read_by": [
+   "Alex"
+  ]
+ },
+ {
+  "hq": "Melune HQ",
+  "path": "Linua/hq/melune/MELUNE-MASTER.md",
+  "exists": true,
+  "last_modified": "2026-11-28",
+  "read_by": [
+   "Alex"
+  ]
+ },
+ {
+  "hq": "Melune HQ",
+  "path": "same 11 context_docs as ALEX",
+  "exists": true,
+  "last_modified": "2026-11-28",
+  "read_by": [
+   "Maya",
+   "Muse"
+  ]
+ },
+ {
+  "hq": "Melune HQ",
+  "path": "same 11 context_docs as ALEX + theme copy in run dir",
+  "exists": true,
+  "last_modified": "2026-11-28",
+  "read_by": [
+   "Ivy"
+  ]
+ },
+ {
+  "hq": "Melune HQ",
+  "path": "same 11 context_docs as ALEX + review_queue.json + theme diffs",
+  "exists": true,
+  "last_modified": "2026-11-28",
+  "read_by": [
+   "Vera (Melune)"
+  ]
+ },
+ {
+  "hq": "Melune HQ",
+  "path": "same as ALEX",
+  "exists": true,
+  "last_modified": "2026-11-28",
+  "read_by": [
+   "Scout",
+   "Atlas",
+   "Nova",
+   "Lex"
+  ]
+ },
+ {
+  "hq": "Melune HQ",
+  "path": "docs/KNOWLEDGE.md",
+  "exists": true,
+  "last_modified": "2026-11-28",
+  "read_by": [
+   "Operator (HQ chat + scheduled-task operator)"
+  ]
+ },
+ {
+  "hq": "Melune HQ",
+  "path": "docs/OPERATING.md",
+  "exists": true,
+  "last_modified": "2026-11-28",
+  "read_by": [
+   "Operator (HQ chat + scheduled-task operator)"
+  ]
+ },
+ {
+  "hq": "Melune HQ",
+  "path": "docs/chat/MEMORY.md",
+  "exists": true,
+  "last_modified": "2026-11-28",
+  "read_by": [
+   "Operator (HQ chat + scheduled-task operator)"
+  ]
+ }
+]

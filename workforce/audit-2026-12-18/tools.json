@@ -1,0 +1,838 @@
+{
+ "tools": [
+  {
+   "hq": "Luma Maison HQ",
+   "name": "claude CLI (headless)",
+   "type": "CLI",
+   "used_by": [
+    "engine"
+   ],
+   "state": "working: engine.json runtime ok, 25 runs on 2026-12-18"
+  },
+  {
+   "hq": "Luma Maison HQ",
+   "name": "OS/run.py sandbox gate",
+   "type": "script",
+   "used_by": [
+    "all engine agents"
+   ],
+   "state": "working: exec-log.csv 1,109 commands, 1,015 exit 0, last 2026-12-18"
+  },
+  {
+   "hq": "Luma Maison HQ",
+   "name": "OS/os.py HQ server :4323",
+   "type": "script",
+   "used_by": [
+    "CEO",
+    "ALEX"
+   ],
+   "state": "working: health.json 21/21 pages 2026-12-18 21:40"
+  },
+  {
+   "hq": "Luma Maison HQ",
+   "name": "Etsy API + session",
+   "type": "API",
+   "used_by": [
+    "NELA"
+   ],
+   "state": "CONNECTED — VERIFIED per connections.json (2026-12-12)"
+  },
+  {
+   "hq": "Luma Maison HQ",
+   "name": "Instagram API",
+   "type": "API",
+   "used_by": [
+    "MAYA"
+   ],
+   "state": "connected; web_instagram PARTIALLY FUNCTIONAL"
+  },
+  {
+   "hq": "Luma Maison HQ",
+   "name": "Pinterest",
+   "type": "API",
+   "used_by": [
+    "MAYA"
+   ],
+   "state": "broken: AUTHENTICATION REQUIRED / BLOCKED"
+  },
+  {
+   "hq": "Luma Maison HQ",
+   "name": "MailerLite, Cloudflare, CF analytics, orders",
+   "type": "API",
+   "used_by": [
+    "IVY",
+    "ALEX"
+   ],
+   "state": "CONNECTED — VERIFIED per connections.json"
+  },
+  {
+   "hq": "Luma Maison HQ",
+   "name": "Canva",
+   "type": "connector",
+   "used_by": [
+    "ALEX chat"
+   ],
+   "state": "unknown: allowlisted in engine.py, no usage trace checked"
+  },
+  {
+   "hq": "Luma Maison HQ",
+   "name": "Claude in Chrome",
+   "type": "browser automation",
+   "used_by": [
+    "luma-campaign-runner",
+    "luma-etsy-publish-window"
+   ],
+   "state": "unknown: tasks ran 2026-12-18, results not read"
+  },
+  {
+   "hq": "Luma Maison HQ",
+   "name": "MCP in engine",
+   "type": "MCP server",
+   "used_by": [],
+   "state": "none by design (--strict-mcp-config, empty)"
+  },
+  {
+   "hq": "Linua HQ",
+   "name": "Claude app scheduled tasks",
+   "type": "CLI",
+   "used_by": [
+    "all"
+   ],
+   "state": "working: 10 Linua tasks enabled, all ran 14-18 Dec; some skips (global_limit 12-13 Dec, not_recorded 15-17 Dec)"
+  },
+  {
+   "hq": "Linua HQ",
+   "name": "hq/app/server.py + sync thread (launchd com.linua.hq)",
+   "type": "script",
+   "used_by": [
+    "orion"
+   ],
+   "state": "running since 2026-12-09, heartbeat 2026-12-18; its Shopify/Meta pulls broken since 4 Dec ('no credentials in the Keychain'); log file empty"
+  },
+  {
+   "hq": "Linua HQ",
+   "name": "hq_work.py / hq_refresh.py / hq_mkt.py / hq_mobile.py / hq_bi.py",
+   "type": "script",
+   "used_by": [
+    "all"
+   ],
+   "state": "working: files written 18 Dec; unit tests exist (last touched 24 Nov)"
+  },
+  {
+   "hq": "Linua HQ",
+   "name": "sales_engine.py / live_run.py",
+   "type": "script",
+   "used_by": [
+    "kairo"
+   ],
+   "state": "working: live runs to 17-18 Dec"
+  },
+  {
+   "hq": "Linua HQ",
+   "name": "Gmail connector",
+   "type": "connector",
+   "used_by": [
+    "kairo",
+    "vera"
+   ],
+   "state": "working: sends confirmed in run summaries 18 Dec"
+  },
+  {
+   "hq": "Linua HQ",
+   "name": "Shopify connector",
+   "type": "connector",
+   "used_by": [
+    "orion",
+    "vera",
+    "elias"
+   ],
+   "state": "partly: orders read 18 Dec; sessions source stale since 5 Dec; STATUS.md says re-login needed"
+  },
+  {
+   "hq": "Linua HQ",
+   "name": "Meta Ads",
+   "type": "API",
+   "used_by": [
+    "orion",
+    "vera"
+   ],
+   "state": "broken/stale since 2026-12-04"
+  },
+  {
+   "hq": "Linua HQ",
+   "name": "Claude in Chrome (IG, TikTok, Pinterest)",
+   "type": "browser automation",
+   "used_by": [
+    "vera"
+   ],
+   "state": "working per run summaries (Pinterest 15 Dec, IG searches 18 Dec)"
+  },
+  {
+   "hq": "Linua HQ",
+   "name": "shopify-melune MCP (.mcp.json)",
+   "type": "MCP server",
+   "used_by": [],
+   "state": "Melune tool configured in the Linua folder; not a Linua tool"
+  },
+  {
+   "hq": "Linua HQ",
+   "name": "HQ mobile artifact + my-brain-sync",
+   "type": "connector",
+   "used_by": [
+    "orion"
+   ],
+   "state": "working: mobile/data.json 18 Dec; my-brain-sync last run 18 Dec"
+  },
+  {
+   "hq": "Linua HQ",
+   "name": "linua_backup.py",
+   "type": "script",
+   "used_by": [
+    "orion"
+   ],
+   "state": "unknown: not checked"
+  },
+  {
+   "hq": "Personal Brand HQ",
+   "name": "claude-artifacts (dashboard db 3912c3f6…, wall, My Brain)",
+   "type": "MCP server",
+   "used_by": [
+    "brand-director",
+    "quality-editor",
+    "psychology-advisor"
+   ],
+   "state": "working: dashboard/index.html 2026-12-17; my-brain-sync reads it hourly"
+  },
+  {
+   "hq": "Personal Brand HQ",
+   "name": "edit-tools/ig_sync.py (Instagram API via LUMA project token, read-only)",
+   "type": "script",
+   "used_by": [
+    "brand-director",
+    "content-strategist"
+   ],
+   "state": "working: instagram-stav.json and dva-profily.md written 2026-12-18"
+  },
+  {
+   "hq": "Personal Brand HQ",
+   "name": "ffmpeg / mlx-whisper / Remotion / studio scripts",
+   "type": "CLI",
+   "used_by": [
+    "reel-director",
+    "quality-editor",
+    "brand-director"
+   ],
+   "state": "working: cuts-preview/ modified 2026-12-18"
+  },
+  {
+   "hq": "Personal Brand HQ",
+   "name": "karusely/render.mjs (Playwright)",
+   "type": "script",
+   "used_by": [
+    "art-director"
+   ],
+   "state": "working: outputs 2026-12-15; must run outside sandbox"
+  },
+  {
+   "hq": "Personal Brand HQ",
+   "name": "Edits (Instagram Edits Mac app)",
+   "type": "MCP server",
+   "used_by": [
+    "reel-director",
+    "brand-director"
+   ],
+   "state": "unknown: tools listed in session, not called in this audit"
+  },
+  {
+   "hq": "Personal Brand HQ",
+   "name": "wrangler (Cloudflare Pages + KV e-mail gate)",
+   "type": "CLI",
+   "used_by": [
+    "brand-director"
+   ],
+   "state": "working per STATUS.md: site live 2026-12-17; not re-verified"
+  },
+  {
+   "hq": "Personal Brand HQ",
+   "name": "edit-tools/emails.py",
+   "type": "script",
+   "used_by": [
+    "brand-director"
+   ],
+   "state": "unknown: not run (would touch customer data)"
+  },
+  {
+   "hq": "Personal Brand HQ",
+   "name": "In-app browser (Instagram embed fetch)",
+   "type": "browser automation",
+   "used_by": [
+    "trend-scout",
+    "brand-director"
+   ],
+   "state": "unknown: no run trace checked"
+  },
+  {
+   "hq": "Personal Brand HQ",
+   "name": "Canva connector",
+   "type": "connector",
+   "used_by": [
+    "art-director"
+   ],
+   "state": "unknown: connected, no proof of use here"
+  },
+  {
+   "hq": "Melune HQ",
+   "name": "shopify-melune gateway",
+   "type": "MCP server",
+   "used_by": [
+    "operator",
+    "ivy (theme_cli)"
+   ],
+   "state": "broken per STATUS.md and 14 Dec report: invalid_request since 5 Dec; last db evidence captured 2026-12-04. Code lives in ~/Projekty/Linua/hq/tools/shopify_gateway; registered only in Linua/.mcp.json; Melune has no .mcp.json"
+  },
+  {
+   "hq": "Melune HQ",
+   "name": "Claude in Chrome (Browser 1)",
+   "type": "browser automation",
+   "used_by": [
+    "operator"
+   ],
+   "state": "unstable: IG posts missed 9, 12, 16 Dec (Chrome disconnected) per task run summaries; worked 14 and 18 Dec"
+  },
+  {
+   "hq": "Melune HQ",
+   "name": "Threads web",
+   "type": "browser automation",
+   "used_by": [
+    "operator"
+   ],
+   "state": "broken: logged out, run summaries 14–17 Dec; 16 approved posts unscheduled"
+  },
+  {
+   "hq": "Melune HQ",
+   "name": "Pinterest web",
+   "type": "browser automation",
+   "used_by": [
+    "operator"
+   ],
+   "state": "unknown: no pins in Core after 13 Dec"
+  },
+  {
+   "hq": "Melune HQ",
+   "name": "./mel CLI + var/melune.db",
+   "type": "CLI",
+   "used_by": [
+    "all"
+   ],
+   "state": "working: db modified 18 Dec, 28 tables, schema v4"
+  },
+  {
+   "hq": "Melune HQ",
+   "name": "HQ server",
+   "type": "script",
+   "used_by": [
+    "Lena",
+    "operator"
+   ],
+   "state": "working: launchd com.melune.hq loaded with pid; log last written 9 Dec"
+  },
+  {
+   "hq": "Melune HQ",
+   "name": "claude CLI headless",
+   "type": "CLI",
+   "used_by": [
+    "9 employees",
+    "HQ chat"
+   ],
+   "state": "working per HQ log (AI execution available); not used by employees since 28 Nov"
+  },
+  {
+   "hq": "Melune HQ",
+   "name": "melune-studio (Vercel → Printify)",
+   "type": "API",
+   "used_by": [
+    "store orders"
+   ],
+   "state": "unknown: order hand-off never verified (T-0011, check BLOCKED); code in Linua folder"
+  },
+  {
+   "hq": "Melune HQ",
+   "name": "Daily db backup",
+   "type": "script",
+   "used_by": [
+    "HQ"
+   ],
+   "state": "working: ~/Melune-Backups melune-daily-20261218.db"
+  },
+  {
+   "hq": "machine",
+   "name": "edits",
+   "defined_in": "~/.claude.json (projects Personal Brand and Desktop/Instagram alias)",
+   "connects_to": "local Instagram Edits app, http 127.0.0.1:19501",
+   "used_by": [
+    "Personal Brand"
+   ],
+   "state": "working: process Edits listens on 19501"
+  },
+  {
+   "hq": "machine",
+   "name": "shopify-melune",
+   "defined_in": "Linua/.mcp.json",
+   "connects_to": "local Python gateway (Linua/hq/tools/shopify_gateway) to the Melune Shopify store",
+   "used_by": [
+    "Linua sessions; serves Melune"
+   ],
+   "state": "unknown: not started in this audit"
+  },
+  {
+   "hq": "machine",
+   "name": "claude.ai connectors: Gmail, Google Drive, Docs, Sheets, Slides, Calendar, Canva, Shopify, Fiverr, Higgsfield (read-only), Claude Docs, claude-artifacts",
+   "defined_in": "claude.ai account",
+   "connects_to": "those services",
+   "used_by": [
+    "kairo-b2b-* (Gmail)",
+    "my-brain-sync/export (claude-artifacts db)",
+    "project sessions"
+   ],
+   "state": "working: tools are listed in this session"
+  },
+  {
+   "hq": "machine",
+   "name": "claude-in-chrome, computer-use, scheduled-tasks, Claude Browser",
+   "defined_in": "Claude desktop app built-ins",
+   "connects_to": "her logged-in Chrome, the desktop, the app scheduler",
+   "used_by": [
+    "luma-etsy-publish-window",
+    "luma-campaign-runner",
+    "melune-ig-daily-post",
+    "melune-schedule-week"
+   ],
+   "state": "working: tools listed; scheduler answered"
+  },
+  {
+   "hq": "machine",
+   "name": "about 66 plugin-bundled servers (slack, notion, hubspot, stripe, klaviyo, adspirer, zapier...)",
+   "defined_in": "~/.claude/plugins/synced/*/.mcp.json",
+   "connects_to": "SaaS endpoints",
+   "used_by": [
+    "nothing found"
+   ],
+   "state": "not authorized: 66 names in mcp-needs-auth-cache.json"
+  },
+  {
+   "hq": "machine",
+   "name": "plugin:data:definite",
+   "defined_in": "synced data plugin",
+   "connects_to": "api.definite.app",
+   "used_by": [],
+   "state": "broken: ENDPOINT_NOT_FOUND"
+  },
+  {
+   "hq": "machine",
+   "name": "plugin:brand-voice:granola",
+   "defined_in": "synced brand-voice plugin",
+   "connects_to": "mcp.granola.ai",
+   "used_by": [],
+   "state": "broken: connected but tool listing failed"
+  },
+  {
+   "hq": "machine",
+   "name": "capcut-mcp-server",
+   "defined_in": "CapCut Kit (only mcp_config.example.json)",
+   "connects_to": "local CapCut projects",
+   "used_by": [
+    "none registered"
+   ],
+   "state": "unknown: not in any config found"
+  }
+ ],
+ "scheduled_tasks": [
+  {
+   "name": "luma-hq-morning",
+   "serves": "Luma Maison",
+   "schedule": "daily 08:42",
+   "does": "refreshes the OS and HQ, morning brief",
+   "acts_as": "ALEX",
+   "can": "writes files",
+   "enabled": "yes (scheduler)",
+   "last_run": "2026-12-18"
+  },
+  {
+   "name": "luma-hq-weekly",
+   "serves": "Luma Maison",
+   "schedule": "Fri 16:12",
+   "does": "weekly business review",
+   "acts_as": "ALEX",
+   "can": "writes files",
+   "enabled": "yes",
+   "last_run": "2026-12-18"
+  },
+  {
+   "name": "luma-hq-daily-check",
+   "serves": "Luma Maison",
+   "schedule": "daily 09:13",
+   "does": "HQ health check, fixes safe issues; text says until 30 Nov",
+   "acts_as": "ALEX",
+   "can": "writes files",
+   "enabled": "yes",
+   "last_run": "2026-12-18"
+  },
+  {
+   "name": "luma-campaign-runner",
+   "serves": "Luma Maison",
+   "schedule": "daily 08:20, 12:20, 16:20, 20:20",
+   "does": "sets, reverts and verifies Payhip prices in Chrome when a campaign job is due",
+   "acts_as": "campaign orchestrator",
+   "can": "publishes (changes live store prices)",
+   "enabled": "yes",
+   "last_run": "2026-12-18"
+  },
+  {
+   "name": "luma-etsy-publish-window",
+   "serves": "Luma Maison",
+   "schedule": "daily 09:03",
+   "does": "publishes CEO-approved items on Etsy via Chrome",
+   "acts_as": "NELA",
+   "can": "publishes",
+   "enabled": "yes",
+   "last_run": "2026-12-18"
+  },
+  {
+   "name": "linua-hq-daily-operations",
+   "serves": "Linua",
+   "schedule": "daily 08:12",
+   "does": "read-only collection, HQ refresh, CEO briefing",
+   "acts_as": "LINUA HQ",
+   "can": "writes files",
+   "enabled": "yes",
+   "last_run": "2026-12-18"
+  },
+  {
+   "name": "linua-hq-ceo-replies",
+   "serves": "Linua",
+   "schedule": "hourly 08-23 at :05",
+   "does": "answers her HQ card messages, carries out instructions within approvals",
+   "acts_as": "responsible worker",
+   "can": "writes files; wider scope not verified (text mentions Gmail)",
+   "enabled": "yes",
+   "last_run": "2026-12-18"
+  },
+  {
+   "name": "linua-worker-shift",
+   "serves": "Linua",
+   "schedule": "hourly 08-12",
+   "does": "does approved HQ tasks of the manual workers",
+   "acts_as": "VERA, ELIAS, SOREN, VESPER, ORION, KAIRO",
+   "can": "writes files; outward scope depends on approvals, not verified",
+   "enabled": "yes",
+   "last_run": "2026-12-18"
+  },
+  {
+   "name": "linua-magnet-ideas",
+   "serves": "Linua",
+   "schedule": "Mon 08:40",
+   "does": "10 new magnet ideas into HQ",
+   "acts_as": "",
+   "can": "writes files",
+   "enabled": "yes",
+   "last_run": "2026-12-14"
+  },
+  {
+   "name": "linuacars-reel-batches",
+   "serves": "Linua",
+   "schedule": "Mon, Thu 07:00",
+   "does": "makes reel batches into HQ; she schedules them",
+   "acts_as": "VERA",
+   "can": "writes files",
+   "enabled": "yes",
+   "last_run": "2026-12-17"
+  },
+  {
+   "name": "kairo-b2b-send",
+   "serves": "Linua",
+   "schedule": "Tue-Sat 07:15",
+   "does": "B2B outreach emails to US driving schools from the shop mailbox",
+   "acts_as": "KAIRO",
+   "can": "sends email",
+   "enabled": "yes",
+   "last_run": "2026-12-18, succeeded; summary says 5 follow-ups sent"
+  },
+  {
+   "name": "kairo-b2b-inbox",
+   "serves": "Linua",
+   "schedule": "Tue-Sat 08:00",
+   "does": "reads lead replies, reports in HQ",
+   "acts_as": "KAIRO",
+   "can": "read-only on mail, writes HQ",
+   "enabled": "yes",
+   "last_run": "2026-12-18"
+  },
+  {
+   "name": "vera-creator-outreach",
+   "serves": "Linua",
+   "schedule": "daily 09:20, 22:20",
+   "does": "contacts up to 10 US creators, follow-ups, briefs, gifts",
+   "acts_as": "VERA",
+   "can": "sends messages; gifts cost money (channel not verified)",
+   "enabled": "yes",
+   "last_run": "2026-12-18"
+  },
+  {
+   "name": "vera-pinterest-gift-pins",
+   "serves": "Linua",
+   "schedule": "Tue, Sat 18:00",
+   "does": "makes and bulk-schedules pins",
+   "acts_as": "VERA",
+   "can": "publishes",
+   "enabled": "yes",
+   "last_run": "2026-12-15"
+  },
+  {
+   "name": "vera-organic-weekly-review",
+   "serves": "Linua",
+   "schedule": "Mon 10:12",
+   "does": "reads social and Shopify numbers, reports in HQ",
+   "acts_as": "VERA",
+   "can": "writes files",
+   "enabled": "yes",
+   "last_run": "2026-12-14"
+  },
+  {
+   "name": "melune-ig-daily-post",
+   "serves": "Melune",
+   "schedule": "daily 21:03",
+   "does": "posts the approved post to Instagram via Chrome",
+   "acts_as": "",
+   "can": "publishes",
+   "enabled": "yes",
+   "last_run": "2026-12-18"
+  },
+  {
+   "name": "melune-schedule-week",
+   "serves": "Melune",
+   "schedule": "daily 18:40",
+   "does": "schedules approved Threads and Pinterest posts",
+   "acts_as": "",
+   "can": "publishes",
+   "enabled": "yes",
+   "last_run": "2026-12-18"
+  },
+  {
+   "name": "melune-ig-engagement-brief",
+   "serves": "Melune",
+   "schedule": "daily 10:10",
+   "does": "read-only IG pass, comment tips into HQ",
+   "acts_as": "",
+   "can": "writes files",
+   "enabled": "yes",
+   "last_run": "2026-12-18"
+  },
+  {
+   "name": "melune-hq-founder-inbox",
+   "serves": "Melune",
+   "schedule": "hourly 08-23 at :10",
+   "does": "does what she wrote in Melune HQ, replies there",
+   "acts_as": "",
+   "can": "writes files",
+   "enabled": "yes",
+   "last_run": "2026-12-18"
+  },
+  {
+   "name": "my-brain-sync",
+   "serves": "00 HQ / My Brain",
+   "schedule": "hourly 08-22 at :25",
+   "does": "delivers her tapped answers to the HQs, mirrors waiting items into My Brain",
+   "acts_as": "",
+   "can": "writes My Brain db and HQs (via deliver.py)",
+   "enabled": "yes",
+   "last_run": "2026-12-18, succeeded, 44 rows; 141 runs"
+  },
+  {
+   "name": "my-brain-export",
+   "serves": "00 HQ / My Brain",
+   "schedule": "daily 12:51",
+   "does": "backs up the My Brain db to iCloud Drive",
+   "acts_as": "",
+   "can": "writes files (iCloud only)",
+   "enabled": "yes",
+   "last_run": "2026-12-18 but status stopped; all 3 runs stopped"
+  },
+  {
+   "name": "linuacars-marketing-agent",
+   "serves": "Linua",
+   "schedule": "Sun 18:07",
+   "does": "VERA weekly prepare-only cycle",
+   "acts_as": "VERA",
+   "can": "writes files",
+   "enabled": "no",
+   "last_run": "2026-11-15"
+  },
+  {
+   "name": "supervizor-denne",
+   "serves": "00 HQ",
+   "schedule": "daily 08:00",
+   "does": "supervisor check-in, switched off 8 Dec",
+   "acts_as": "Supervízor",
+   "can": "writes files",
+   "enabled": "no",
+   "last_run": "2026-12-08"
+  },
+  {
+   "name": "linuacars-daily-reel",
+   "serves": "Linua",
+   "schedule": "daily 07:09",
+   "does": "replaced by reel-batches",
+   "acts_as": "VERA",
+   "can": "writes files",
+   "enabled": "no",
+   "last_run": "2026-11-23"
+  },
+  {
+   "name": "linuacars-reel-due-reminder",
+   "serves": "Linua",
+   "schedule": "daily 09:36",
+   "does": "replaced reminder",
+   "acts_as": "",
+   "can": "read-only",
+   "enabled": "no",
+   "last_run": "2026-11-23"
+  },
+  {
+   "name": "melune-threads-daily-post",
+   "serves": "Melune",
+   "schedule": "daily 19:08",
+   "does": "replaced by melune-schedule-week",
+   "acts_as": "",
+   "can": "publishes",
+   "enabled": "no",
+   "last_run": "2026-11-28"
+  },
+  {
+   "name": "kairo-b2b-first-run-check",
+   "serves": "Linua",
+   "schedule": "once 23 Nov",
+   "does": "verified the first B2B run",
+   "acts_as": "",
+   "can": "read-only",
+   "enabled": "no",
+   "last_run": "2026-11-23"
+  },
+  {
+   "name": "linuacars-adf-dog-stop-22nov",
+   "serves": "Linua",
+   "schedule": "once 23 Nov",
+   "does": "pause one Meta ad",
+   "acts_as": "",
+   "can": "changes ads",
+   "enabled": "no",
+   "last_run": "none recorded"
+  },
+  {
+   "name": "linuacars-bf-prep-22nov",
+   "serves": "Linua",
+   "schedule": "once 22 Nov",
+   "does": "pause an ad, check the BF campaign",
+   "acts_as": "",
+   "can": "changes ads",
+   "enabled": "no",
+   "last_run": "none recorded"
+  },
+  {
+   "name": "linuacars-bf-checkout-test-reminder",
+   "serves": "Linua",
+   "schedule": "once 23 Nov",
+   "does": "reminder",
+   "acts_as": "",
+   "can": "read-only",
+   "enabled": "no",
+   "last_run": "none recorded"
+  },
+  {
+   "name": "linuacars-adf-dog-verify",
+   "serves": "Linua",
+   "schedule": "once 8 Nov",
+   "does": "checked an ad's posts",
+   "acts_as": "",
+   "can": "read-only",
+   "enabled": "no",
+   "last_run": "2026-11-08"
+  },
+  {
+   "name": "linuacars-evening-check-9nov",
+   "serves": "Linua",
+   "schedule": "once 9 Nov",
+   "does": "reminder and pin check",
+   "acts_as": "",
+   "can": "read-only",
+   "enabled": "no",
+   "last_run": "2026-11-09"
+  },
+  {
+   "name": "linuacars-spending-limit-reminder",
+   "serves": "Linua",
+   "schedule": "once 13 Nov",
+   "does": "reminder",
+   "acts_as": "",
+   "can": "read-only",
+   "enabled": "no",
+   "last_run": "2026-11-13"
+  },
+  {
+   "name": "pripomienka-black-friday",
+   "serves": "Linua",
+   "schedule": "once 28 Oct",
+   "does": "reminder",
+   "acts_as": "",
+   "can": "read-only",
+   "enabled": "no",
+   "last_run": "2026-10-28"
+  },
+  {
+   "name": "pripomienka-tiktok-videa",
+   "serves": "Linua",
+   "schedule": "once 21 Oct",
+   "does": "reminder",
+   "acts_as": "",
+   "can": "read-only",
+   "enabled": "no",
+   "last_run": "2026-10-21"
+  },
+  {
+   "name": "remind-top-up-meta-schedule-19-oct",
+   "serves": "Linua",
+   "schedule": "once 19 Oct",
+   "does": "reminder",
+   "acts_as": "",
+   "can": "read-only",
+   "enabled": "no",
+   "last_run": "2026-10-19"
+  }
+ ],
+ "launchd": [
+  {
+   "label": "com.lumamaison.hq",
+   "runs": "python3 ~/Desktop/LumaMaison/OS/os.py serve --port 4323, KeepAlive",
+   "loaded": "yes (PID, port 4323 listening)"
+  },
+  {
+   "label": "com.lumamaison.engine",
+   "runs": "python3 ~/Desktop/LumaMaison/OS/engine.py run, KeepAlive",
+   "loaded": "yes (PID present)"
+  },
+  {
+   "label": "com.linua.hq",
+   "runs": "python3 ~/Desktop/Linua/hq/app/server.py, KeepAlive",
+   "loaded": "yes (PID, port 4188)"
+  },
+  {
+   "label": "com.melune.hq",
+   "runs": "~/Melune/mel hq, KeepAlive",
+   "loaded": "yes (PID, port 4710)"
+  },
+  {
+   "label": "com.google.GoogleUpdater.wake, com.google.keystone.*",
+   "runs": "Google updater, unrelated",
+   "loaded": "yes"
+  }
+ ]
+}

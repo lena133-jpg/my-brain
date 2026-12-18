@@ -1,0 +1,151 @@
+DISCOVERY GAPS AND PROBLEMS FOUND. 18 December 2026.
+
+WHAT THE AUDIT COULD NOT DETERMINE
+
+Luma Maison HQ
+- Outcome of each scheduled-task run (only last-run times read; run transcripts not opened)
+- Which model engine runs actually use (config empty = account default)
+- Whether headless runs load .claude/skills (no reference in engine.py, logs not parsed for it)
+- Cost per run (cost column not read, by the no-revenue/spend rule)
+- Content of settings.local.json allow rules, credentials store and OS/data/private (not opened, may hold secrets)
+- Live state of Etsy/Instagram connections today (connections.json last written 2026-12-12; no sync run by me)
+- Real use of Canva tools
+- NELA sub-registries (NELA/09-APPROVALS, DASHBOARD.html) not inspected in depth
+
+Linua HQ
+- Contents of settings.local.json allow list (only counted, not read, to avoid exposing secrets)
+- Whether docs/marketing/posts/batches/pov-log.json and 2026-11-25-pov exist (listing was cut; a later read command was denied)
+- Backup state in ~/LINUA-Backups and git state of linuacars-fulfillment (command denied; not retried)
+- Whether Shopify connector is currently signed in (not called)
+- What server.py's sync thread does in detail (code not read line by line)
+- Cloud scheduled tasks, if any (only local scheduler listed)
+- Who actually acted in each event: actor field is self-declared by the session
+
+Personal Brand HQ
+- Whether dashboard posts really carry the qa field: dashboard db not queried in this audit
+- Whether the Codex agent set was ever run: no Codex logs searched
+- Edits MCP, Canva, e-mail KV and wrangler state not exercised (would need calls beyond file reads)
+- Line counts and date of the content-principles skill: it lives outside the project folder
+- Transcript dates are UTC and counts cover only Agent/Skill tool calls found in ~/.claude/projects transcripts for this folder
+- Whether My Brain item items/personal-brand is updated each session: not read
+
+Melune HQ
+- Which model the scheduled tasks run on (not stated in SKILL.md or task list).
+- Whether Threads posts marked scheduled in Core really exist on Threads (not opened; read-only audit, logged-out account).
+- Whether tests pass (46+ test files present in tests/, not run to avoid writing state).
+- Real cause of the gateway invalid_request (credentials not inspected by design).
+- Content of individual scheduled-task sessions beyond one-line summaries.
+- Whether the Melune files in Linua are still in sync: Linua contains hq/melune (40 entries incl. MELUNE-MASTER.md, theme, pdp images), melune-studio (Vercel backend with local env files), hq/tools/shopify_gateway (own git repo, stores/melune.json).
+
+Machine-wide
+- Full bodies of most scheduled tasks were not read; 'can' comes from descriptions and keyword matches, except my-brain-sync and my-brain-export.
+- Why my-brain-export runs stop (session transcripts not opened).
+- Whether the missing runs of the two ad-pause tasks mean the ads were paused another way.
+- Whether shopify-melune and capcut-mcp-server work (not started).
+- Cloud scheduled tasks (RemoteTrigger) were not listed; the local scheduler omits them.
+- Contents of ~/.claude/skills/synced and exact file equality of plugin skill duplicates.
+- Whether the Mac's UTC+7 clock is intended (travel) or a wrong setting.
+- Farfound/tools and her-blueprint secrets files were not opened.
+
+My own gaps
+- I did not read the full text of every instruction file; quality notes come from the auditing sessions.
+- Cost per run was deliberately not read.
+- Claude.ai Projects and ordinary chats are not visible to me; only Claude Code sessions and the Mac folders are.
+- No agent was run or tested: every 'verified' is proof of past output, not of current quality. Scoring comes in the next phase.
+- Far Found, Coloring Books, Merch on Demand and CapCut Kit were inspected only for agent definitions, not for how work is done there.
+
+
+PROBLEMS FOUND, WITH EVIDENCE
+
+Luma Maison HQ
+- 228 of 706 engine runs FAILED; 211 are the 25-minute timeout; 125 failures since 2026-12-09 (30 on 12 Dec)
+- ALEX spends 107 runs diagnosing failures, sharing the 60 runs/day cap with real work
+- 22 tasks blocked; at least 12 marked 'engine error, not task error'; last 3 ALEX diagnoses ended needs_session
+- REEL DIRECTOR and FINANCE CONTROLLER have 0 engine runs and no owned tasks; FIN OK gate leaves no trace in logs
+- NELA and ALEX have no agent file; NELA's definition is 14 lines
+- CLAUDE.md lists 12 team members, workforce.json has 13 (FINANCE CONTROLLER missing in CLAUDE.md)
+- maya.md still names week-2026-11-23 as current and pre-pivot strategy docs from Nov
+- workforce.json points ATLAS and LEX to database paths that do not exist (files live one folder deeper)
+- 6 skills added 2026-12-18 are assigned to nobody in workforce.json; engine never references skills
+- AGENTS.md (2026-11-26) and .agents/skills are a stale Codex copy; 5 skills differ from .claude/skills
+- luma-hq-daily-check was meant to end 30 Nov, still runs daily
+- luma-etsy-publish-window publishes on Etsy while platforms rule says the CEO publishes on Etsy
+- Pinterest not connected, yet MAYA owns Pinterest; K-07/K-08 KPIs dated 2026-11-20, revenue KPIs NO DATA
+- launchd, scheduled tasks use the old ~/Desktop/LumaMaison path via symlink; removing the symlink breaks all
+- Launch date conflict: 23 Jan 2027 (status.json) vs 23 Feb 2027 (CLAUDE.md)
+- 344 uncommitted paths; engine log not written since 2026-12-09, hq log since 2026-12-13
+- STUDIO and MUSE have no engine run since late Nov while holding approved tasks
+- CEO queue: 45 open actions, 4 overdue tasks
+
+Linua HQ
+- Shopify sessions and Meta data stale since 4-5 Dec: sync thread reports 'no credentials in the Keychain', every daily refresh since 5 Dec is PARTIAL and nothing fixes it
+- findings.json: 19 missed, 7 at risk; 13 KAIRO tasks ASSIGNED and overdue since 25-26 Nov while worker-shift (115 runs) keeps reporting nothing to do: task list and real work have drifted apart
+- workers.json (24 Nov) contradicts reality: KAIRO 'sending switched off, never sent' vs 22 live send runs; VERA 'manual_session, prepare-only' vs 5 scheduled tasks that send and schedule; ELIAS/SOREN/VESPER 'PLANNED' but have completed tasks
+- register.json agents list (24 Nov) still shows supervisor and daily-reel as agents; CLAUDE.md says six agents run via scheduled tasks, but only ORION/KAIRO/VERA have their own tasks
+- ELIAS, SOREN, VESPER have no brief or instructions, only a registry entry; VESPER's independent review is the same session type; REN is a name only
+- No per-agent tool limits: no model or allowed-tools in any task; one allow list of 169 entries applies to every run (register risks R-03, R-04 still open)
+- VERA brief and vera skill (21-23 Nov) say prepare-only, later prompts grant sending/scheduling: newest rule lives only in task prompts
+- Task prompts and launchd plist use the old ~/Desktop/Linua path; works only through a symlink
+- Prompts say WITA (UTC+8) but timestamps are now +07:00, so runs fire about an hour off the described times
+- Missing referenced files: hq/app/data/linua/incoming/briefing.md, hq/linua/vera/creators/ig-cooldown.txt (may be created on demand)
+- Skills duplicated in .claude/skills and .agents/skills; .mcp.json and settings.json in this folder configure a Melune Shopify tool
+- Scheduler skips: global_limit (12-13 Dec) and not_recorded (15-17 Dec, Mac asleep/app closed); everything depends on this Mac being awake
+- launchd log file is empty (0 bytes since 4 Dec): server errors are not captured there
+- Output is low: recent creator runs 0 new contacts, reel batch 17 Dec nothing new, B2B first emails blocked by calendar until 1 Jan, reel style v6 awaiting CEO yes since 12 Dec
+- 12 dead task folders (disabled one-time or replaced) remain in the scheduler list
+
+Personal Brand HQ
+- trend-scout effectively dead: 3 runs, all 2026-12-09; no research/trends-*.md; research/watchlist.md missing
+- /trend-report and /weekly-plan skills have 0 invocations in transcripts; no scheduler for their Monday/Sunday cadence
+- AUDIENCE.md 'What we learned from our own numbers' still '_Empty._', file untouched since 2026-12-09
+- All 7 agent definitions predate the 2026-12-17 rebrand; none reads brand-brain/brand-profile.md; they point to BRAND.md (2026-12-10), four pillars, 90-day series
+- art-director + carousel skill still name the retired Day 1 template and Caveat font; current rule is Gaegu + Inter Tight on reel frames
+- head-writer asks for line-by-line Slovak under English, banned by Lenka 2026-12-10
+- reel-director and AGENTS.md say RAM 8 GB; CLAUDE.md says 16 GB
+- content-strategist says carousel 'next day'; rule is same day
+- AGENTS.md stale (2026-12-02): no team, one-profile rule later reversed
+- Second, stale agent set for Codex: .codex/agents has 6 roles (no psychology-advisor), .agents/skills copies of reel/cut/carousel differ from .claude versions
+- 5 of 7 subagents have no tool restriction, so 'never publishes' is only a written rule
+- CLAUDE.md carries superseded rules in place ('outdated', 'voids', 'replaces'); high risk of an agent following a dead rule
+- STATUS.md is 15.8 KB against its own 'max ~20 lines' rule; header date 2026-12-17 but file changed 2026-12-18
+- No run logs and no git: the only proof of agent runs is chat transcripts; .qa/ and skripty/ folders are empty
+- Usage is lopsided: quality-editor 73 runs vs content-strategist 4, trend-scout 3; recent cuts done by main session, reel-director last used 2026-12-14
+
+Melune HQ
+- The 9-person AI team has not run since 28 Nov (21 runs total, 22–28 Nov; SCOUT never). All daily work is done by scheduled tasks and chat, not by the named team.
+- 16 of 19 team outputs still wait for founder review since 28 Nov; 12 of 19 outputs ended 'partial'.
+- Shopify gateway broken since 5 Dec; Launch Control last ran 4 Dec; HQ shows store state from 4 Dec.
+- Threads logged out since about 8 Dec: 16 approved posts (18–28 Dec) unscheduled; the task has reported the same blocker daily since 14 Dec without resolution.
+- Instagram posts missed on 9, 12, 16 Dec (Chrome disconnected) with no automatic catch-up; runs still show 'succeeded'.
+- Pinterest has nothing in Core after 13 Dec.
+- Agents' knowledge comes from ~/Projekty/Linua/hq/melune (dated 16–28 Nov), which AGENTS.md itself calls stale; newer copies in Melune docs/reference (e.g. MELUNE-MASTER 29 Nov) are not wired in config/sources.json.
+- Hard dependency on the Linua folder through the ~/Desktop/Linua symlink: gateway python and theme_cli, theme_dir, docs dir, melune-studio. Phase 2 migration not done; the 4 tasks run with Linua as working folder.
+- Name clash: Melune VERA (QA) versus LINUA VERA (marketing).
+- Role definitions are launch-phase (written before 29 Nov); IVY's limit about the unpublished theme contradicts allow_published=true.
+- Contradiction on daily cap: OPERATING.md says 10 runs/day, config/hq.json says 20.
+- docs/chat/MEMORY.md has had no new entry since 28 Nov although chat was used until 14 Dec.
+- No skills exist for Melune (no .claude/skills); all procedure lives in task prompts and Python code.
+- An empty 0-byte melune.db sits in the project root next to the real var/melune.db.
+- Order hand-off to Printify (T-0011) never verified; readiness 15/16 critical, NOT_READY, while the store is live.
+- MUSE duplicates in name what the operator and scheduled tasks actually do for content; she produced 1 output.
+
+Machine-wide
+- my-brain-export has not produced a backup since 15 Dec; it is silent by design, so nobody was told.
+- Luma Maison CLAUDE.md says the CEO publishes on Etsy, but the enabled task luma-etsy-publish-window publishes on Etsy every morning.
+- Seven enabled unattended tasks act outward: kairo-b2b-send (email), vera-creator-outreach (messages, gifts), vera-pinterest-gift-pins, melune-ig-daily-post, melune-schedule-week, luma-etsy-publish-window, luma-campaign-runner (live prices).
+- Task texts state times in WITA (UTC+8) but the Mac clock is UTC+7 (`date` shows +07; next runs match +07), so every run fires one hour later than its label.
+- luma-hq-daily-check says 'first week, until 30 Nov 2026' and is still enabled and running daily.
+- Three one-time tasks have no recorded run: linuacars-adf-dog-stop-22nov, linuacars-bf-prep-22nov (both were to pause ads) and linuacars-bf-checkout-test-reminder.
+- 15 of 36 scheduled tasks are disabled leftovers.
+- All automation needs this Mac awake with the Claude app open; skipped runs are recorded.
+- launchd agents and task prompts use ~/Desktop/Linua, ~/Desktop/LumaMaison and ~/Melune, which are symlinks into ~/Projekty; removing a symlink breaks them.
+- Linua/.mcp.json defines shopify-melune, so Melune store access lives in the Linua folder although 00 HQ calls Melune fully separate.
+- Name collision: VERA is Linua's marketing worker (skill and tasks) and Luma Maison's QA auditor agent.
+- No user-level CLAUDE.md: shared rules (Slovak, STATUS.md, My Brain update) are copied into each project file.
+- About 66 plugin MCP servers are installed but not authorized; definite and granola fail.
+- Backup is not running: only folder 2026-12-15 exists (79 docs, verified); the 3 scheduled runs on 16, 17, 18 Dec all ended 'stopped' and wrote no folder.
+- 00 HQ/CLAUDE.md says nothing is answered from the brain yet, but my-brain-sync step 0 and deliver.py write answers into the HQs.
+- priority.md is stale: week 7-13 Dec, still marked as a proposal waiting for her confirmation, based on the switched-off supervisor.
+- inbox.md holds 5 items dated 8-12 Dec, unsorted past the 72 h rule.
+- my-brain-sync had 5 skipped runs in 7 days (not_recorded: Mac asleep or app closed).
+- brain-sync keeps collect.py.bak-pre-replies; mini-dashboard has becoming-her.html with no project folder.

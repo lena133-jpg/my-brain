@@ -1,0 +1,301 @@
+AGENT INVENTORY. Read-only audit of the Mac, 18 December 2026. Evidence, not names: 'verified' means a real output or log proves it; 'documented' means it is only written in the definition.
+
+
+LUMA MAISON HQ
+How agents really run here: 3 paths: (1) launchd engine OS/engine.py (KeepAlive, pid alive, heartbeat 2026-12-18 22:33) spawns headless `claude -p` per task with the role from OS/data/workforce.json + agent .md appended as system prompt, engine-fixed permissions, empty MCP config, JSON-schema result; (2) Claude desktop scheduled tasks (5 luma-*); (3) interactive chat sessions acting as ALEX, with .claude/agents as subagents. HQ server OS/os.py serve :4323 also under launchd.
+
+- ALEX [active] Chief of Staff; triages CEO input, diagnoses failed runs, runs the OS
+  Runs as: engine continuous + scheduled tasks. Model: account default (engine model ""). Last proven activity: 2026-12-18 (OS/data/runs.csv R-0706 22:20).
+  Definition: CLAUDE.md + OS/README.md + workforce.json (no agent file), 256 lines, changed 2026-12-09. Quality: clear but spread over 3 files; CLAUDE.md is one dense paragraph.
+  Verified: triage (45 runs); diagnose (107 runs); HQ chat (8 runs).
+  Only documented: weekly review; campaign orchestration.
+  Untested or missing: 96 of 188 runs FAILED.
+  Memory: OS/data/*.csv|json, OS/brain, STATUS.md, Claude auto-memory folder. Permissions: engine: writes project files, no deploy/publish/send; chat session: whatever the session allows (browser, connectors). Confidence: high.
+- MAYA [active] Head of Growth: IG/Pinterest content packages, calendar, emails
+  Runs as: engine cycles. Model: inherit. Last proven activity: 2026-12-18 (runs.csv 08:22; 246 runs).
+  Definition: .claude/agents/maya.md, 65 lines, changed 2026-12-09. Quality: outdated in part: 'current' week folder is 2026-11-23, pre-pivot strategy docs.
+  Verified: content production; 64 deliverables.
+  Only documented: Pinterest; email sequences.
+  Untested or missing: 88 of 246 runs FAILED (timeouts); Pinterest not connected.
+  Memory: OS/data (content.csv, growth-memory.csv), products/social. Permissions: writes files; never publishes (declared and engine-enforced). Confidence: high.
+- VERA [active] Independent quality auditor
+  Runs as: engine, after maker runs. Model: inherit. Last proven activity: 2026-12-17 (runs.csv 10:26).
+  Definition: .claude/agents/vera.md, 43 lines, changed 2026-12-18. Quality: clear, Etsy-centred while most QA is content.
+  Verified: 99 QA runs: 55 pass, 42 fail.
+  Only documented: competitive QA.
+  Untested or missing: only 72 of 368 tasks use independent QA.
+  Memory: qa_result in tasks.csv, handoffs.csv, OS/reports/qa. Permissions: writes reports only. Confidence: high.
+- IVY [active] Website and direct sales lead
+  Runs as: engine. Model: inherit. Last proven activity: 2026-12-18 (runs.csv 08:17).
+  Definition: .claude/agents/ivy.md, 27 lines, changed 2026-11-20. Quality: clear, short; predates Controller pivot.
+  Verified: 67 runs, 34 done.
+  Only documented: deploy on 'nasaď'.
+  Untested or missing: deploy impossible from engine; 17 failed.
+  Memory: OS/data, brief log. Permissions: writes files; engine denies worker/, wrangler, npx, deploy. Confidence: high.
+- NELA [active] Etsy operations and growth manager
+  Runs as: engine. Model: account default. Last proven activity: 2026-12-18 (runs.csv R-0703 21:19 (blocked)).
+  Definition: NELA/CLAUDE.md, 14 lines, changed 2026-11-21. Quality: vague: 14 lines, no agent file, relies on NELA/00-CORE.
+  Verified: 28 runs, 17 done.
+  Only documented: listing-audit from Etsy stats.
+  Untested or missing: last 2 runs blocked, needs session.
+  Memory: NELA/ folders, OS/data. Permissions: writes files; Etsy publishing only via scheduled task in CEO Chrome. Confidence: medium.
+- STUDIO [paused] Builds digital products
+  Runs as: engine, on demand. Model: inherit. Last proven activity: 2026-11-29 (last engine run; task rows touched 2026-12-18).
+  Definition: .claude/agents/studio.md, 47 lines, changed 2026-12-18. Quality: clear.
+  Verified: 20 runs, 174 sandbox commands.
+  Only documented: Google Sheets.
+  Untested or missing: no engine run for 19 days; 10 tasks APPROVED.
+  Memory: product folders. Permissions: writes files. Confidence: medium.
+- MUSE [paused] Creative director, listing visuals
+  Runs as: on demand. Model: inherit. Last proven activity: 2026-11-26 (last engine run; activity.csv 2026-12-12).
+  Definition: .claude/agents/muse.md, 45 lines, changed 2026-12-18. Quality: clear for Etsy; reel graphics role only in other agents' files.
+  Verified: 12 runs.
+  Only documented: reel graphics, covers.
+  Untested or missing: no engine run since 26 Nov.
+  Memory: design files. Permissions: writes files. Confidence: medium.
+- NOVA [active] Product strategist
+  Runs as: engine, low volume. Model: inherit. Last proven activity: 2026-12-14 (runs.csv).
+  Definition: .claude/agents/nova.md, 36 lines, changed 2026-12-18. Quality: clear.
+  Verified: 10 runs, 6 done.
+  Only documented: bundles.
+  Untested or missing: roadmap file not changed since 2026-11-20.
+  Memory: backlog csv, roadmap. Permissions: writes files. Confidence: medium.
+- SCOUT [active] Market researcher
+  Runs as: engine, max 2 research tasks/day. Model: inherit. Last proven activity: 2026-12-17 (runs.csv).
+  Definition: .claude/agents/scout.md, 44 lines, changed 2026-12-18. Quality: clear.
+  Verified: 7 runs, none failed.
+  Only documented: seasonal monitoring.
+  Untested or missing: web access inside engine not verified.
+  Memory: research files, research-log.csv. Permissions: writes files. Confidence: medium.
+- ATLAS [active] Competitor analyst
+  Runs as: low volume. Model: inherit. Last proven activity: 2026-12-16 (runs.csv).
+  Definition: .claude/agents/atlas.md, 39 lines, changed 2026-12-18. Quality: clear.
+  Verified: 8 runs.
+  Only documented: review analysis.
+  Untested or missing: none.
+  Memory: competitor csv. Permissions: writes files. Confidence: medium.
+- LEX [active] Etsy SEO specialist
+  Runs as: low volume. Model: inherit. Last proven activity: 2026-12-15 (runs.csv).
+  Definition: .claude/agents/lex.md, 38 lines, changed 2026-12-18. Quality: clear.
+  Verified: 8 runs.
+  Only documented: SEO audits.
+  Untested or missing: none.
+  Memory: keyword csv. Permissions: writes files. Confidence: medium.
+- REEL DIRECTOR [active] Scripts, cuts and reads out every reel
+  Runs as: on demand. Model: inherit. Last proven activity: 2026-12-15 (activity.csv (27 rows); 0 engine runs).
+  Definition: .claude/agents/reel-director.md, 51 lines, changed 2026-12-09. Quality: clear.
+  Verified: script work logged in activity.csv.
+  Only documented: cutting footage; read-outs.
+  Untested or missing: never run by engine; owns no task in tasks.csv.
+  Memory: products/social scripts. Permissions: writes files; never publishes. Confidence: low.
+- FINANCE CONTROLLER [unknown] Signs off the finance substance of content (FIN OK)
+  Runs as: on demand. Model: inherit. Last proven activity: 2026-12-09 (activity.csv (5 rows); playbook edited 2026-12-12; 0 engine runs).
+  Definition: .claude/agents/finance-controller.md, 39 lines, changed 2026-12-09. Quality: clear.
+  Verified: playbook exists (25 KB).
+  Only documented: FIN OK gate before CEO.
+  Untested or missing: no FIN OK trace found in logs; not in CLAUDE.md team list.
+  Memory: FINANCE-PLAYBOOK.md. Permissions: writes files. Confidence: low.
+
+LINUA HQ
+How agents really run here: Claude desktop-app scheduled tasks (~/.claude/scheduled-tasks/<name>/SKILL.md), each firing a fresh local Claude session with cwd in this folder; 'agents' are personas adopted by those sessions, there are no .claude/agents subagents. Plus one launchd job (com.linua.hq) running hq/app/server.py: dashboard server with an internal sync/reconcile thread, no LLM. Manual chat sessions use project skills vera and refresh-hq.
+
+- ORION [active] Chief of Staff: daily HQ refresh, briefing, task assignment and verification, answers CEO messages.
+  Runs as: daily 08:12; ceo-replies hourly 08-23; worker-shift hourly 08-12. Model: inherits session (none stated). Last proven activity: 2026-12-18 (refresh run R-20261218-081736; runs.js updated 2026-12-18 23:10; task run list).
+  Definition: hq/linua/ORION-ROLE-CARD.md (+ workers.json entry, + 3 task prompts), 112 lines, changed 2026-11-21. Quality: clear but outdated: card predates the hourly tasks that now do its work.
+  Verified: Daily refresh+briefing (30 runs, PARTIAL since 5 Dec); Hourly CEO replies and runs table; Mobile data sync file.
+  Only documented: Verifying finished work; Weekly numbers, backups.
+  Untested or missing: Getting stale sources re-read (Shopify sessions/Meta stale 13 days); Clearing 19 'missed' findings.
+  Memory: Files only: hq/app/data/linua (snapshot.js, history/ ~600 snapshots+runs, briefings, work/events.jsonl, tasks.json, threads.json, findings.json), Blueprint decision log, project auto-memory MEMORY.md. Permissions: Declared: writes HQ data only, no Shopify/Meta/email/CRM without CEO yes. Technically: same session-wide allow list (169 entries) as every other task. Confidence: high.
+- KAIRO [active] B2B sales: outbound email sequence to US driving schools and detailers, inbox reply check.
+  Runs as: send Tue-Sat 07:15; inbox Tue-Sat 08:00. Model: inherits session. Last proven activity: 2026-12-18 (task run 2026-12-18 succeeded (5 follow-ups); inbox-checks/2026-12-18.json; CRM modified 2026-12-18).
+  Definition: ~/.claude/scheduled-tasks/kairo-b2b-send/SKILL.md (+ kairo-b2b-inbox; workers.json entry), 38 lines, changed 2026-12-14. Quality: clear task prompt; workers.json entry contradictory (says sending is switched off and it never sent).
+  Verified: Live sends, 22 runs since 23 Nov; Daily inbox checks; Engine tests (l0_tests/live_tests).
+  Only documented: Quotes, samples, lead research.
+  Untested or missing: No positive reply yet so reply→quote path never exercised; 13 ASSIGNED HQ tasks overdue since late Nov not reconciled with what the engine actually sends.
+  Memory: CRM workbook, hq/linua/sales/live-runs/<date>/ journals, inbox-checks/<date>.json, HQ task events. Permissions: Can send external email (authorised by LAUNCH-AUTHORIZED.txt, daily limits in code). Inbox task read-only. Confidence: high.
+- VERA [active] Marketing & Growth: content batches, Pinterest, creator outreach, weekly organic review.
+  Runs as: creator outreach 09:20+22:20 daily; reel batches Mon+Thu 07:00; Pinterest Tue+Sat 18:00; weekly review Mon 10:12; weekly cycle task disabled. Model: inherits session. Last proven activity: 2026-12-18 (events.jsonl last line (vera, 22:23); creators/run-2026-12-18-2220.md).
+  Definition: hq/linua/vera/VERA-BRIEF.md + .claude/skills/vera/SKILL.md + 5 task prompts, 93 lines, changed 2026-11-23. Quality: contradictory: brief/skill/workers.json say prepare-only and 'manual_session'; later task prompts let her send creator emails and schedule pins.
+  Verified: Creator outreach runs (52 runs, run file each); Weekly reviews 23 Nov-14 Dec; Pinterest scheduling run 15 Dec; Reel batch runs.
+  Only documented: Paid campaign proposals → CEO authorisation; Experiments.
+  Untested or missing: Recent outreach runs report 0 new contacts; Reel batch 17 Dec produced nothing new; Reel style v6 still awaiting CEO yes.
+  Memory: MARKETING-LEDGER.md, creators/tracker.json + run-<date>-<time>.md per run, reviews/<date>-WEEKLY-REVIEW.md, work/marketing.json, HQ events. Permissions: Declared prepare-only + specific authorisations (creator email outreach, Pinterest scheduling). Technically can publish/send via Chrome and Gmail; register risk R-04 says prepare-only is 'a rule, not a lock'. Confidence: high.
+- ELIAS [active] Finance & Analytics: weekly numbers file.
+  Runs as: no own schedule. Model: inherits session. Last proven activity: 2026-12-15 (events.jsonl actor elias; numbers.md mtime 2026-12-15).
+  Definition: hq/app/data/linua/work/workers.json (entry only), 0 lines, changed 2026-11-24. Quality: vague: one registry entry, no brief; status PLANNED though tasks were completed under its name.
+  Verified: 4 COMPLETED tasks; numbers.md kept.
+  Only documented: Stripe/Printify reconciliation; Cash view.
+  Untested or missing: No separate instructions or checks.
+  Memory: hq/linua/numbers.md, HQ task events. Permissions: Declared: reads figures, writes numbers file. Confidence: medium.
+- SOREN [planned] Commerce & Operations: conversion diagnosis, order check.
+  Runs as: none. Model: inherits session. Last proven activity: 2026-11-26 (hq/linua/soren/2026-11-26-CLARITY-CART-REVIEW.md; last event 2026-11-26).
+  Definition: workers.json entry only, 0 lines, changed 2026-11-24. Quality: vague: PLANNED, no brief.
+  Verified: 2 COMPLETED tasks in Nov.
+  Only documented: Order monitoring.
+  Untested or missing: Order→Printify check never automated (risk R-02 open).
+  Memory: hq/linua/soren/ (1 file). Permissions: Declared: read store, drafts only. Confidence: medium.
+- VESPER [planned] Quality control: independent review before work reaches CEO.
+  Runs as: none. Model: inherits session. Last proven activity: 2026-12-16 (events.jsonl actor vesper).
+  Definition: workers.json entry only, 0 lines, changed 2026-11-24. Quality: vague: PLANNED, no brief, zero tasks ever assigned.
+  Verified: Some review events logged.
+  Only documented: Never reviews own work.
+  Untested or missing: Independence not real: same session type plays worker and reviewer.
+  Memory: review field on HQ tasks. Permissions: Declared: approve/return only. Confidence: low.
+- REN [planned] Customer Experience (name reserved).
+  Runs as: none. Model: unknown. Last proven activity: unknown (no trace).
+  Definition: register.json planned_agents only, 0 lines, changed 2026-11-24. Quality: missing.
+  Verified: nothing proven.
+  Only documented: none.
+  Untested or missing: Everything.
+  Memory: none. Permissions: none. Confidence: high.
+- Supervízor [paused] Daily check-in across projects (archived).
+  Runs as: disabled. Model: unknown. Last proven activity: 2026-12-08 (scheduler lastRunAt).
+  Definition: hq/supervisor-prompt.md → symlink to Second Brain/Supervízor, 0 lines, changed 2026-12-08. Quality: outdated: switched off 8 Dec.
+  Verified: nothing proven.
+  Only documented: none.
+  Untested or missing: none.
+  Memory: hq/log.md symlink. Permissions: n/a. Confidence: high.
+
+PERSONAL BRAND HQ
+How agents really run here: Interactive Claude Code chat session (= 'Brand Director') that spawns 7 project subagents via the Agent tool, orchestrated by 5 project skills. No headless runs, no launchd job, no scheduled task of its own. Not a git repo.
+
+- Brand Director (main session) [active] Orchestrates the team, talks to Lenka, writes all results to dashboard and files.
+  Runs as: on demand. Model: inherits session. Last proven activity: 2026-12-18 (STATUS.md, LEARNINGS.md, cuts-preview/, instagram-stav.json all modified 2026-12-18).
+  Definition: CLAUDE.md (section 'The team') + rest of file, 53 lines, changed 2026-12-17. Quality: contradictory: 24 KB in 53 very long lines, many layered 'overrides/outdated/voids' rules; 2026-12-17 rebrand overrides older parts without removing them.
+  Verified: scripts, cuts, carousels, site deploys (STATUS.md entries to 2026-12-17/18); ig_sync run 2026-12-18.
+  Only documented: end-of-session My Brain item update; nothing reaches her without QE PASS.
+  Untested or missing: Monday trend report and weekly plan routine.
+  Memory: CLAUDE.md, STATUS.md, brand-brain/*.md, auto-memory dir (~50 notes), dashboard artifact db, My Brain item items/personal-brand. Permissions: Writes files; can deploy site (wrangler) and publish artifacts; connectors for mail, Canva, Shopify etc. are available to the session; rule = deploy only on her word. Confidence: high.
+- Quality Editor [active] Independent final scorecard on every script, carousel and cut.
+  Runs as: on demand. Model: inherits session. Last proven activity: 2026-12-18 (73 Agent calls in session transcripts, last 2026-12-18; STATUS.md 'QE 86 PASS' entries).
+  Definition: .claude/agents/quality-editor.md, 33 lines, changed 2026-12-09. Quality: clear: fixed output shape and scoring; must read all of a 48 KB LEARNINGS.md every check.
+  Verified: script and carousel scorecards.
+  Only documented: cut checks with frames, transcript, loudness.
+  Untested or missing: cannot hear audio or see motion (stated).
+  Memory: none of its own; verdicts noted in STATUS.md and (as documented) post field qa. Permissions: Declared read-only; Bash makes writes technically possible. Confidence: high.
+- Head Writer [active] Writes hooks, scripts, carousel copy, captions and DM replies in Lenka's voice.
+  Runs as: on demand. Model: inherits session. Last proven activity: 2026-12-18 (25 Agent calls, last 2026-12-18; skripty-ai-seria-v2.md 2026-12-18).
+  Definition: .claude/agents/head-writer.md, 33 lines, changed 2026-12-12. Quality: contradictory: asks for line-by-line Slovak under English (she banned it 2026-12-10); still series/BRAND.md-centred, pre-rebrand.
+  Verified: scripts and hook sets.
+  Only documented: DM replies; LEARNINGS proposals.
+  Untested or missing: LEARNINGS 2026-12-18: 'my first business' scripts rejected.
+  Memory: none of its own; LEARNINGS.md/VOICE.md via main session. Permissions: Unrestricted tools; role says write only. Confidence: high.
+- Art Director [active] Carousels, covers, grid look and the design system.
+  Runs as: on demand. Model: inherits session. Last proven activity: 2026-12-15 (21 Agent calls, last 2026-12-15; karusely/gym-transformation-v3 2026-12-15).
+  Definition: .claude/agents/art-director.md, 26 lines, changed 2026-12-09. Quality: outdated: names Caveat font and retired Day 1 template; 'never a video frame' contradicts the 2026-12-11 reel-frame look.
+  Verified: rendered carousels.
+  Only documented: grid preview; keeping design tokens in sync across dashboard, Spec.jsx, CSS.
+  Untested or missing: several looks rejected by her 2026-12-11 (LEARNINGS).
+  Memory: VISUAL.md. Permissions: Unrestricted tools incl. Canva connector; writes files. Confidence: high.
+- Reel Director [active] Filming brief, reference study, cut, Studio spec, 4K render, Edits project, cover.
+  Runs as: on demand. Model: inherits session. Last proven activity: 2026-12-14 (18 Agent calls, last 2026-12-14; later cuts (my story 2026-12-17) appear done by main session).
+  Definition: .claude/agents/reel-director.md, 39 lines, changed 2026-12-11. Quality: outdated: says RAM 8 GB (corrected to 16 GB on 2026-12-10); series-centred; otherwise concrete.
+  Verified: cuts and previews exist (cuts/ 103 entries).
+  Only documented: Edits project via specproj.py.
+  Untested or missing: specproj.py 'not yet run against the app' (CLAUDE.md); cannot judge audio or motion.
+  Memory: none of its own; dashboard refs docs, studio/work/* scripts. Permissions: Unrestricted tools; role says never publishes. Confidence: medium.
+- Psychology Advisor [active] Checks and sources the psychology in scripts and carousels, signs PSY OK.
+  Runs as: on demand. Model: inherits session. Last proven activity: 2026-12-18 (16 Agent calls, last 2026-12-18; newest note 2026-12-15).
+  Definition: .claude/agents/psychology-advisor.md, 31 lines, changed 2026-12-09. Quality: clear: explicit steps and verdict format.
+  Verified: 14 concept notes written.
+  Only documented: PSY verdicts on every script.
+  Untested or missing: 4 notes are stubs under 510 bytes.
+  Memory: research/psychology/<concept>.md. Permissions: Writes files; no Bash, no publish. Confidence: high.
+- Content Strategist [active] Decides what goes out and why; weekly plan and reading own numbers.
+  Runs as: on demand (weekly intended). Model: inherits session. Last proven activity: 2026-12-18 (4 Agent calls in total, last 2026-12-18).
+  Definition: .claude/agents/content-strategist.md, 27 lines, changed 2026-12-09. Quality: outdated: built on 90-day series, four pillars, Ambitious Mind, carousel 'next day'; the 2026-12-17 rebrand archives the series.
+  Verified: ran 4 times.
+  Only documented: weekly plan; weekly numbers review.
+  Untested or missing: no numbers finding ever written to AUDIENCE.md; /weekly-plan never invoked.
+  Memory: AUDIENCE.md 'own numbers' section (still '_Empty._'). Permissions: Unrestricted tools; role says never publishes. Confidence: medium.
+- Trend & Audience Scout [paused] Weekly trend report, audience language, reference reels.
+  Runs as: Monday intended; no trigger exists. Model: inherits session. Last proven activity: 2026-12-09 (3 Agent calls, all 2026-12-09; research/series-opening-2026-12-09.md).
+  Definition: .claude/agents/trend-scout.md, 31 lines, changed 2026-12-09. Quality: outdated: niche is pre-rebrand; clear and honest about access limits.
+  Verified: one research note 2026-12-09.
+  Only documented: weekly report; watch list; audience language bank.
+  Untested or missing: no trend report file ever produced; watchlist.md missing.
+  Memory: intended: research/trends-*.md, watchlist.md, AUDIENCE.md (first two do not exist). Permissions: Unrestricted tools; no logged-in Instagram. Confidence: high.
+
+MELUNE HQ
+How agents really run here: Three layers. (1) Python HQ server `./mel hq` on 127.0.0.1:4710, kept alive by launchd com.melune.hq (running). (2) AI employees = headless `claude -p` launched by melune/employees.py from an HQ button or `./mel employee run`: model sonnet, --restricted, --strict-mcp-config, per-role tool list, isolated run dir var/agent/AR-*. HQ chat operator = same CLI via melune/chat.py. (3) Claude desktop scheduled tasks (melune-*) drive Chrome and `./mel`. Only layer 3 does daily work today.
+
+- Alex [paused] Chief of staff: plans delegation batches and writes the single final report.
+  Runs as: on demand. Model: sonnet (config/hq.json agent.model). Last proven activity: 2026-11-28 (db events agent.start: 5 runs, all on 28 Nov; 5 outputs, all 'partial').
+  Definition: config/roadmap.json team[] (mirrored in db table employees); prompt built in melune/employees.py prompt_for + melune/coordination.py, 1167 lines, changed 2026-12-01. Quality: clear: mission, capabilities and limitations per role, but only ~25 lines each and no examples.
+  Verified: batch plan and final report (2 batches DONE).
+  Only documented: founder overviews, blocker lists.
+  Untested or missing: any use after launch (29 Nov).
+  Memory: No memory of its own. Each run gets a fresh context pack (business_state.json, task.json, team.json, previous version + founder feedback). Outputs persist in var/melune.db outputs.. Permissions: Read-only by tool list; cannot publish, send or spend. Confidence: high.
+- Maya [paused] Marketing and growth: positioning, launch strategy, customer research.
+  Runs as: on demand. Model: sonnet. Last proven activity: 2026-11-22 (db events agent.start: 1 run; 1 output 'done').
+  Definition: config/roadmap.json team[], 1167 lines, changed 2026-12-01. Quality: clear but launch-phase wording, outdated after 29 Nov launch.
+  Verified: one research document with checked citations.
+  Only documented: campaign plans, growth opportunities.
+  Untested or missing: everything since 22 Nov.
+  Memory: none of its own; outputs in db. Permissions: read + web; cannot publish or spend. Confidence: high.
+- Ivy [paused] Store and web: edits a working copy of the theme into a change proposal.
+  Runs as: on demand. Model: sonnet. Last proven activity: 2026-11-28 (db agent.start 5 runs 22–28 Nov; 5 outputs (4 partial, 1 needs_founder); theme_changes: 13 APPLIED, 5 REJECTED, 2 ROLLED_BACK, last 29 Nov).
+  Definition: config/roadmap.json team[], 1167 lines, changed 2026-12-01. Quality: outdated: says uploads go only to the unpublished theme, but hq.json allow_published=true and commit 29 Nov (D-0016) allow the live theme.
+  Verified: theme edits (52 Edit, 7 Write tool calls logged); proposals that were deployed and verified.
+  Only documented: admin copy instructions.
+  Untested or missing: cannot see live store; gateway broken since 5 Dec.
+  Memory: none of its own; theme_changes (TC-…) and deployments (DEP-…) in db, files in var/theme-changes, var/deployments. Permissions: writes files only inside its run dir; deploy to Shopify is a separate founder-approved step through the gateway. Confidence: high.
+- Muse [paused] Creative and content: voice, content plan, reel scripts.
+  Runs as: on demand. Model: sonnet. Last proven activity: 2026-11-23 (db agent.start: 1 run; 1 output).
+  Definition: config/roadmap.json team[], 1167 lines, changed 2026-12-01. Quality: clear but unused; real content work is done by chat sessions and scheduled tasks.
+  Verified: one research output.
+  Only documented: content plans, captions, reel scripts.
+  Untested or missing: no link to content_items (147 items were created by founder/operator, not MUSE).
+  Memory: none. Permissions: read + web. Confidence: high.
+- Vera (Melune) [paused] Independent quality reviewer of colleagues' outputs.
+  Runs as: on demand / end of batch. Model: sonnet. Last proven activity: 2026-11-28 (db agent.start: 5 runs 23–28 Nov; 4 outputs, all 'partial').
+  Definition: config/roadmap.json team[] + REVIEW_PROMPT in melune/coordination.py, 1167 lines, changed 2026-12-01. Quality: clear; name collides with LINUA's VERA (marketing), a different agent.
+  Verified: batch reviews; found TC-0009/TC-0010 conflict (docs/chat/MEMORY.md).
+  Only documented: readiness assessment.
+  Untested or missing: cannot test live store or orders.
+  Memory: none. Permissions: read + web; her verdict is advice only. Confidence: high.
+- Scout [planned] Specialist: market research on request.
+  Runs as: on demand. Model: sonnet. Last proven activity: unknown (no agent.start event, no output: never ran).
+  Definition: config/roadmap.json team[], 1167 lines, changed 2026-12-01. Quality: vague: one-line mission.
+  Verified: nothing proven.
+  Only documented: web trend research.
+  Untested or missing: everything.
+  Memory: none. Permissions: read + web. Confidence: high.
+- Atlas [paused] Specialist: competitor comparison on request.
+  Runs as: on demand. Model: sonnet. Last proven activity: 2026-11-22 (db agent.start: 1 run; output 'partial').
+  Definition: config/roadmap.json team[], 1167 lines, changed 2026-12-01. Quality: vague: one-line mission.
+  Verified: one competitor research.
+  Only documented: none.
+  Untested or missing: many sites block fetch (WebFetch 31 ok of 49 overall).
+  Memory: none. Permissions: read + web. Confidence: high.
+- Nova [paused] Specialist: product and catalogue questions on request.
+  Runs as: on demand. Model: sonnet. Last proven activity: 2026-11-28 (db agent.start: 1 run; delegation DONE).
+  Definition: config/roadmap.json team[], 1167 lines, changed 2026-12-01. Quality: vague: one-line mission.
+  Verified: one delegated document.
+  Only documented: none.
+  Untested or missing: none.
+  Memory: none. Permissions: read + web. Confidence: high.
+- Lex [paused] Specialist: drafts of legal texts on request.
+  Runs as: on demand. Model: sonnet. Last proven activity: 2026-11-28 (db agent.start: 2 runs; delegations 1 DONE, 1 FAILED).
+  Definition: config/roadmap.json team[], 1167 lines, changed 2026-12-01. Quality: vague: one-line mission.
+  Verified: one draft.
+  Only documented: none.
+  Untested or missing: 1 of 2 runs failed.
+  Memory: none. Permissions: read + web. Confidence: high.
+- Operator (HQ chat + scheduled-task operator) [active] The Claude that actually runs Melune: answers Lena in HQ chat and executes the scheduled tasks.
+  Runs as: chat on demand; tasks hourly/daily. Model: chat: sonnet (hq.json chat.model); scheduled tasks: inherits app default. Last proven activity: 2026-12-18 (scheduled-task runs 18 Dec; db events actor 'claude' content.status 18 Dec; chat_messages last assistant message 14 Dec (8 total)).
+  Definition: melune/chat.py system prompt; AGENTS.md = CLAUDE.md (28 lines, identical); docs/OPERATING.md (329 lines); 4 task SKILL.md, 329 lines, changed 2026-12-17. Quality: clear for AGENTS.md; OPERATING.md outdated in places (says max 10 runs/day, config says 20; written 28 Nov before launch).
+  Verified: IG carousel posting with permalink recorded (23 published); Threads scheduling until 8 Dec (24 published); daily engagement brief (23 runs); hourly inbox check (299 runs).
+  Only documented: daily Shopify snapshot + Launch Control inside founder-inbox task.
+  Untested or missing: Shopify read since 5 Dec; Threads since 8 Dec; Pinterest after 13 Dec.
+  Memory: docs/chat/MEMORY.md (14 lines, 9 entries, all dated 28 Nov) appended to chat prompt; Claude project memory ~/.claude/projects/-Users-lenkamerkova-Projekty-Melune/memory (17 files, index 8 Dec); var/melune.db (events, tasks, decisions, content_items, chat_messages). Permissions: chat: writes files (limited), reads Shopify. Scheduled tasks: can publish to Instagram, Threads, Pinterest through Lena's logged-in Chrome. No email sending, no spending declared.. Confidence: high.
+
+MY BRAIN'S OWN
+- The House: Claude inside the My Brain page, answers in real time. Verified working in the owner's window on 18 Dec (connection check). No files, no memory beyond the database and saved conversations.
+- The Engine: cloud scheduled task, hourly 06:00 to 22:00. Verified: mirrors the HQ waiting list, wrote the brief for 18 Dec and the plan for 19 Dec. Untested: performing a queued job, forwarding a reply.
+- Threads: sessions started from the page. Verified: session creation, reading progress and replies work (test of 18 Dec). Untested: a real thread started by the owner on the Mac.
+
+CLOUD SCHEDULED TASKS (outside the Mac)
+- My Brain engine: enabled, hourly.
+- My Brain dispatcher (phase 0 test): leftover from testing, no schedule.
+- Far Found weekly batch: disabled, bound to her computer, last ran 3 Dec.

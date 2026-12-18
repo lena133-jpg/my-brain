@@ -1,0 +1,100 @@
+KNOWLEDGE SOURCE INVENTORY. 18 December 2026. Files each agent is told to read, whether they exist and when they last changed.
+
+
+LUMA MAISON HQ (24 sources)
+- products/social/POSITIONING.md | exists: True | changed: 2026-11-13 | read by: MAYA
+- products/social/ETAPA-3-SYSTEM.md | exists: True | changed: 2026-11-17 | read by: MAYA
+- OS/knowledge/SOURCE-OF-TRUTH.md | exists: True | changed: 2026-11-20 | read by: ALEX
+- OS/governance/AUTONOMY-MATRIX.md | exists: True | changed: 2026-11-20 | read by: ALEX
+- NELA/08-OPERATIONS/TEMPLATES/QA-REPORT-TEMPLATE.md | exists: True | changed: 2026-11-20 | read by: VERA
+- NELA/08-OPERATIONS/RELEASE-2026-11-20.md | exists: True | changed: 2026-11-20 | read by: IVY
+- NELA/README.md | exists: True | changed: 2026-11-20 | read by: NELA
+- NELA/05-CREATIVE-STUDIO/DESIGN-SYSTEM.md | exists: True | changed: 2026-11-20 | read by: STUDIO
+- NELA/01-STRATEGY/PRODUCT-STRATEGY.md | exists: True | changed: 2026-11-20 | read by: NOVA
+- NELA/00-CORE/OPERATING-PRINCIPLES.md | exists: True | changed: 2026-11-21 | read by: NELA
+- NELA/00-CORE/FOUNDER-PREFERENCES.md | exists: True | changed: 2026-11-21 | read by: MUSE
+- NELA/00-CORE/LEARNINGS.md | exists: True | changed: 2026-11-24 | read by: STUDIO
+- wrangler.jsonc | exists: True | changed: 2026-11-29 | read by: IVY
+- NELA/02-RESEARCH/KEYWORD-RESEARCH/KEYWORD-DATABASE.csv | exists: True | changed: 2026-12-08 | read by: LEX
+- products/social/ig-profile-2026-12/STRATEGIA-REELS-2026-12.md | exists: True | changed: 2026-12-08 | read by: REEL DIRECTOR
+- OS/data/rules.json | exists: True | changed: 2026-12-08 | read by: REEL DIRECTOR
+- LUMA_MAISON_brief.md | exists: True | changed: 2026-12-09 | read by: ALEX
+- OS/knowledge/PRODUCT-FACTS.md | exists: True | changed: 2026-12-09 | read by: MAYA, FINANCE CONTROLLER
+- OS/governance/QA-SYSTEM.md | exists: True | changed: 2026-12-09 | read by: VERA
+- OS/knowledge/FINANCE-PLAYBOOK.md | exists: True | changed: 2026-12-12 | read by: FINANCE CONTROLLER
+- OS/brain/BRAIN.md | exists: True | changed: 2026-12-15 | read by: ALEX
+- NELA/03-PRODUCTS/OPPORTUNITY-BACKLOG.csv | exists: True | changed: 2026-12-18 | read by: NOVA
+- NELA/02-RESEARCH/ | exists: True | changed: 2026-12-18 | read by: SCOUT
+- NELA/02-RESEARCH/COMPETITOR-INTELLIGENCE/COMPETITOR-DATABASE.csv | exists: True | changed: 2026-12-18 | read by: ATLAS
+
+LINUA HQ (15 sources)
+- hq/app/data/linua/incoming/briefing.md | exists: False | changed:  | read by: ORION
+- hq/linua/vera/creators/ig-cooldown.txt | exists: False | changed:  | read by: VERA
+- linuacars-fulfillment/docs/marketing/agent/PLAYBOOK.md | exists: True | changed: 2026-11-07 | read by: VERA
+- hq/app/REFRESH.md | exists: True | changed: 2026-11-23 | read by: ORION
+- hq/linua/vera/ORGANIC-STRATEGY-2026-11.md | exists: True | changed: 2026-11-23 | read by: VERA
+- hq/linua/vera/creators/AUTHORIZATION.md | exists: True | changed: 2026-11-23 | read by: VERA
+- hq/app/data/linua/register.json | exists: True | changed: 2026-11-24 | read by: ORION
+- hq/linua/sales/LAUNCH-AUTHORIZED.txt | exists: True | changed: 2026-11-24 | read by: KAIRO
+- hq/linua/sales/B2B-SCHEDULE.md | exists: True | changed: 2026-11-24 | read by: KAIRO
+- hq/linua/tools/live_run.py | exists: True | changed: 2026-12-10 | read by: KAIRO
+- linuacars-fulfillment/docs/marketing/agent/KIT_STYLE.md | exists: True | changed: 2026-12-14 | read by: VERA
+- hq/linua/vera/MARKETING-LEDGER.md | exists: True | changed: 2026-12-15 | read by: VERA
+- hq/linua/numbers.md | exists: True | changed: 2026-12-15 | read by: ELIAS
+- hq/LINUA-BLUEPRINT.md | exists: True | changed: 2026-12-18 | read by: ORION
+- LinuaCars_B2B_CRM.xlsx | exists: True | changed: 2026-12-18 | read by: KAIRO
+
+PERSONAL BRAND HQ (26 sources)
+- research/trends-*.md | exists: False | changed:  | read by: Content Strategist
+- research/watchlist.md | exists: False | changed:  | read by: Trend & Audience Scout
+- research/trends-YYYY-MM-DD.md | exists: False | changed:  | read by: Trend & Audience Scout
+- studio/qc.py | exists: True | changed: 2026-11-30 | read by: Quality Editor, Reel Director
+- AGENTS.md | exists: True | changed: 2026-12-02 | read by: Brand Director (main session)
+- hook-bank.md | exists: True | changed: 2026-12-03 | read by: Head Writer
+- studio/work/d90/specrender.py | exists: True | changed: 2026-12-07 | read by: Reel Director
+- edit-tools/specproj.py | exists: True | changed: 2026-12-07 | read by: Reel Director
+- studio/work/d90day1/verb.py | exists: True | changed: 2026-12-08 | read by: Quality Editor
+- karusely/PRAVIDLA.md | exists: True | changed: 2026-12-09 | read by: Art Director
+- karusely/d90-day1/slides.html | exists: True | changed: 2026-12-09 | read by: Art Director
+- brand-brain/AUDIENCE.md | exists: True | changed: 2026-12-09 | read by: Content Strategist, Trend & Audience Scout
+- brand-brain/BRAND.md | exists: True | changed: 2026-12-10 | read by: Quality Editor, Head Writer, Psychology Advisor
+- challenge-90.md | exists: True | changed: 2026-12-10 | read by: Head Writer, Content Strategist
+- karusely/render.mjs | exists: True | changed: 2026-12-10 | read by: Art Director
+- studio/work/d90day2v8/vo9.py | exists: True | changed: 2026-12-11 | read by: Reel Director
+- brand-brain/VOICE.md | exists: True | changed: 2026-12-12 | read by: Quality Editor, Head Writer, Psychology Advisor
+- brand-brain/VISUAL.md | exists: True | changed: 2026-12-12 | read by: Art Director, Reel Director
+- brand-brain/QUALITY-CHECKLIST.md | exists: True | changed: 2026-12-13 | read by: Quality Editor
+- research/psychology/ (14 notes) | exists: True | changed: 2026-12-15 | read by: Psychology Advisor
+- CLAUDE.md | exists: True | changed: 2026-12-17 | read by: Brand Director (main session)
+- brand-brain/brand-profile.md | exists: True | changed: 2026-12-17 | read by: Brand Director (main session)
+- STATUS.md | exists: True | changed: 2026-12-18 | read by: Brand Director (main session)
+- brand-brain/LEARNINGS.md | exists: True | changed: 2026-12-18 | read by: Brand Director (main session), Quality Editor
+- dva-profily.md | exists: True | changed: 2026-12-18 | read by: Brand Director (main session)
+- instagram-stav.json | exists: True | changed: 2026-12-18 | read by: Content Strategist
+
+MELUNE HQ (18 sources)
+- Linua/hq/melune/policies-woyc.md | exists: True | changed: 2026-11-16 | read by: Alex
+- Linua/hq/melune/hq/PRODUCTS.md | exists: True | changed: 2026-11-21 | read by: Alex
+- Linua/hq/melune/hq/CONTENT-AUDIT.md | exists: True | changed: 2026-11-21 | read by: Alex
+- Linua/hq/melune/etsy-reviews/ANALYZA-RECENZII.md | exists: True | changed: 2026-11-21 | read by: Alex
+- Linua/hq/melune/hq/OPERATIONS.md | exists: True | changed: 2026-11-22 | read by: Alex
+- docs/BLUEPRINT-OS-2026-11-22.md | exists: True | changed: 2026-11-22 | read by: Alex
+- docs/strategy/STRATEGIA-ZNACKY-A-INSTAGRAM-2026-11-23.md | exists: True | changed: 2026-11-23 | read by: Alex
+- docs/strategy/RESEARCH-2026-11-23.md | exists: True | changed: 2026-11-23 | read by: Alex
+- content/instagram/captions.md | exists: True | changed: 2026-11-23 | read by: Alex
+- docs/GROWTH-PLAN.md | exists: True | changed: 2026-11-25 | read by: Alex
+- Linua/hq/melune/MELUNE-MASTER.md | exists: True | changed: 2026-11-28 | read by: Alex
+- same 11 context_docs as ALEX | exists: True | changed: 2026-11-28 | read by: Maya, Muse
+- same 11 context_docs as ALEX + theme copy in run dir | exists: True | changed: 2026-11-28 | read by: Ivy
+- same 11 context_docs as ALEX + review_queue.json + theme diffs | exists: True | changed: 2026-11-28 | read by: Vera (Melune)
+- same as ALEX | exists: True | changed: 2026-11-28 | read by: Scout, Atlas, Nova, Lex
+- docs/KNOWLEDGE.md | exists: True | changed: 2026-11-28 | read by: Operator (HQ chat + scheduled-task operator)
+- docs/OPERATING.md | exists: True | changed: 2026-11-28 | read by: Operator (HQ chat + scheduled-task operator)
+- docs/chat/MEMORY.md | exists: True | changed: 2026-11-28 | read by: Operator (HQ chat + scheduled-task operator)
+
+READING
+- Knowledge is files in each HQ folder. There is no shared knowledge base, no retrieval system and no freshness tracking anywhere.
+- Personal Brand: all seven agent files point to brand documents from before the 17 December rebrand; none reads the new brand profile.
+- Melune: the team's knowledge is wired to copies in the Linua folder dated 16 to 28 November, which Melune's own instructions call stale.
+- Luma Maison: two agents are pointed at database paths that do not exist (the files sit one folder deeper).
+- Linua: the registry that describes the workers contradicts what the scheduled tasks actually do.

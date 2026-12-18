@@ -1,0 +1,146 @@
+TOOL AND INTEGRATION INVENTORY. 18 December 2026.
+
+
+LUMA MAISON HQ
+- claude CLI (headless) (CLI): working: engine.json runtime ok, 25 runs on 2026-12-18. Used by: engine.
+- OS/run.py sandbox gate (script): working: exec-log.csv 1,109 commands, 1,015 exit 0, last 2026-12-18. Used by: all engine agents.
+- OS/os.py HQ server :4323 (script): working: health.json 21/21 pages 2026-12-18 21:40. Used by: CEO, ALEX.
+- Etsy API + session (API): CONNECTED — VERIFIED per connections.json (2026-12-12). Used by: NELA.
+- Instagram API (API): connected; web_instagram PARTIALLY FUNCTIONAL. Used by: MAYA.
+- Pinterest (API): broken: AUTHENTICATION REQUIRED / BLOCKED. Used by: MAYA.
+- MailerLite, Cloudflare, CF analytics, orders (API): CONNECTED — VERIFIED per connections.json. Used by: IVY, ALEX.
+- Canva (connector): unknown: allowlisted in engine.py, no usage trace checked. Used by: ALEX chat.
+- Claude in Chrome (browser automation): unknown: tasks ran 2026-12-18, results not read. Used by: luma-campaign-runner, luma-etsy-publish-window.
+- MCP in engine (MCP server): none by design (--strict-mcp-config, empty). Used by: not recorded.
+
+LINUA HQ
+- Claude app scheduled tasks (CLI): working: 10 Linua tasks enabled, all ran 14-18 Dec; some skips (global_limit 12-13 Dec, not_recorded 15-17 Dec). Used by: all.
+- hq/app/server.py + sync thread (launchd com.linua.hq) (script): running since 2026-12-09, heartbeat 2026-12-18; its Shopify/Meta pulls broken since 4 Dec ('no credentials in the Keychain'); log file empty. Used by: orion.
+- hq_work.py / hq_refresh.py / hq_mkt.py / hq_mobile.py / hq_bi.py (script): working: files written 18 Dec; unit tests exist (last touched 24 Nov). Used by: all.
+- sales_engine.py / live_run.py (script): working: live runs to 17-18 Dec. Used by: kairo.
+- Gmail connector (connector): working: sends confirmed in run summaries 18 Dec. Used by: kairo, vera.
+- Shopify connector (connector): partly: orders read 18 Dec; sessions source stale since 5 Dec; STATUS.md says re-login needed. Used by: orion, vera, elias.
+- Meta Ads (API): broken/stale since 2026-12-04. Used by: orion, vera.
+- Claude in Chrome (IG, TikTok, Pinterest) (browser automation): working per run summaries (Pinterest 15 Dec, IG searches 18 Dec). Used by: vera.
+- shopify-melune MCP (.mcp.json) (MCP server): Melune tool configured in the Linua folder; not a Linua tool. Used by: not recorded.
+- HQ mobile artifact + my-brain-sync (connector): working: mobile/data.json 18 Dec; my-brain-sync last run 18 Dec. Used by: orion.
+- linua_backup.py (script): unknown: not checked. Used by: orion.
+
+PERSONAL BRAND HQ
+- claude-artifacts (dashboard db 3912c3f6…, wall, My Brain) (MCP server): working: dashboard/index.html 2026-12-17; my-brain-sync reads it hourly. Used by: brand-director, quality-editor, psychology-advisor.
+- edit-tools/ig_sync.py (Instagram API via LUMA project token, read-only) (script): working: instagram-stav.json and dva-profily.md written 2026-12-18. Used by: brand-director, content-strategist.
+- ffmpeg / mlx-whisper / Remotion / studio scripts (CLI): working: cuts-preview/ modified 2026-12-18. Used by: reel-director, quality-editor, brand-director.
+- karusely/render.mjs (Playwright) (script): working: outputs 2026-12-15; must run outside sandbox. Used by: art-director.
+- Edits (Instagram Edits Mac app) (MCP server): unknown: tools listed in session, not called in this audit. Used by: reel-director, brand-director.
+- wrangler (Cloudflare Pages + KV e-mail gate) (CLI): working per STATUS.md: site live 2026-12-17; not re-verified. Used by: brand-director.
+- edit-tools/emails.py (script): unknown: not run (would touch customer data). Used by: brand-director.
+- In-app browser (Instagram embed fetch) (browser automation): unknown: no run trace checked. Used by: trend-scout, brand-director.
+- Canva connector (connector): unknown: connected, no proof of use here. Used by: art-director.
+
+MELUNE HQ
+- shopify-melune gateway (MCP server): broken per STATUS.md and 14 Dec report: invalid_request since 5 Dec; last db evidence captured 2026-12-04. Code lives in ~/Projekty/Linua/hq/tools/shopify_gateway; registered only in Linua/.mcp.json; Melune has no .mcp.json. Used by: operator, ivy (theme_cli).
+- Claude in Chrome (Browser 1) (browser automation): unstable: IG posts missed 9, 12, 16 Dec (Chrome disconnected) per task run summaries; worked 14 and 18 Dec. Used by: operator.
+- Threads web (browser automation): broken: logged out, run summaries 14–17 Dec; 16 approved posts unscheduled. Used by: operator.
+- Pinterest web (browser automation): unknown: no pins in Core after 13 Dec. Used by: operator.
+- ./mel CLI + var/melune.db (CLI): working: db modified 18 Dec, 28 tables, schema v4. Used by: all.
+- HQ server (script): working: launchd com.melune.hq loaded with pid; log last written 9 Dec. Used by: Lena, operator.
+- claude CLI headless (CLI): working per HQ log (AI execution available); not used by employees since 28 Nov. Used by: 9 employees, HQ chat.
+- melune-studio (Vercel → Printify) (API): unknown: order hand-off never verified (T-0011, check BLOCKED); code in Linua folder. Used by: store orders.
+- Daily db backup (script): working: ~/Melune-Backups melune-daily-20261218.db. Used by: HQ.
+
+MACHINE-WIDE CONNECTIONS
+- edits -> local Instagram Edits app, http 127.0.0.1:19501: working: process Edits listens on 19501. Used by: Personal Brand.
+- shopify-melune -> local Python gateway (Linua/hq/tools/shopify_gateway) to the Melune Shopify store: unknown: not started in this audit. Used by: Linua sessions; serves Melune.
+- claude.ai connectors: Gmail, Google Drive, Docs, Sheets, Slides, Calendar, Canva, Shopify, Fiverr, Higgsfield (read-only), Claude Docs, claude-artifacts -> those services: working: tools are listed in this session. Used by: kairo-b2b-* (Gmail), my-brain-sync/export (claude-artifacts db), project sessions.
+- claude-in-chrome, computer-use, scheduled-tasks, Claude Browser -> her logged-in Chrome, the desktop, the app scheduler: working: tools listed; scheduler answered. Used by: luma-etsy-publish-window, luma-campaign-runner, melune-ig-daily-post, melune-schedule-week.
+- about 66 plugin-bundled servers (slack, notion, hubspot, stripe, klaviyo, adspirer, zapier...) -> SaaS endpoints: not authorized: 66 names in mcp-needs-auth-cache.json. Used by: nothing found.
+- plugin:data:definite -> api.definite.app: broken: ENDPOINT_NOT_FOUND. Used by: nothing found.
+- plugin:brand-voice:granola -> mcp.granola.ai: broken: connected but tool listing failed. Used by: nothing found.
+- capcut-mcp-server -> local CapCut projects: unknown: not in any config found. Used by: none registered.
+
+LOCAL SERVERS KEPT ALIVE BY THE MAC
+- com.lumamaison.hq: python3 ~/Desktop/LumaMaison/OS/os.py serve --port 4323, KeepAlive (loaded: yes (PID, port 4323 listening))
+- com.lumamaison.engine: python3 ~/Desktop/LumaMaison/OS/engine.py run, KeepAlive (loaded: yes (PID present))
+- com.linua.hq: python3 ~/Desktop/Linua/hq/app/server.py, KeepAlive (loaded: yes (PID, port 4188))
+- com.melune.hq: ~/Melune/mel hq, KeepAlive (loaded: yes (PID, port 4710))
+- com.google.GoogleUpdater.wake, com.google.keystone.*: Google updater, unrelated (loaded: yes)
+
+OTHER AUTOMATION
+- n8n: Not installed: no binary, no ~/.n8n, no docker, no listening port. The word only appears as data in Linua/hq/app/mobile/data.json.
+- cron: No crontab for the user.
+- Agent frameworks: No LangGraph, LangChain, CrewAI or AutoGen. Custom only: Luma OS/engine.py (launchd), Melune melune/employees.py and chat.py (spawn `claude -p`), Linua hq/app/server.py. The OpenAI Codex desktop app is running; .agents/ skill mirrors exist in Luma Maison, Linua, Personal Brand.
+- OpenAI: No OpenAI API calls in project code. Text-only matches: Linua/hq/linua/sales/*dry-run*/*.json, Linua/hq/linua/shadow-run/*.json, Luma Maison/products/luma-controller/app/csv.js (vendor keyword list). her-blueprint/coach.js uses the Anthropic SDK plus the Cloudflare Workers AI whisper model.
+
+SCHEDULED TASKS ON THE MAC (36)
+- luma-hq-morning | serves Luma Maison | daily 08:42 | acts as: ALEX | can: writes files | enabled: yes (scheduler) | last run: 2026-12-18
+  refreshes the OS and HQ, morning brief
+- luma-hq-weekly | serves Luma Maison | Fri 16:12 | acts as: ALEX | can: writes files | enabled: yes | last run: 2026-12-18
+  weekly business review
+- luma-hq-daily-check | serves Luma Maison | daily 09:13 | acts as: ALEX | can: writes files | enabled: yes | last run: 2026-12-18
+  HQ health check, fixes safe issues; text says until 30 Nov
+- luma-campaign-runner | serves Luma Maison | daily 08:20, 12:20, 16:20, 20:20 | acts as: campaign orchestrator | can: publishes (changes live store prices) | enabled: yes | last run: 2026-12-18
+  sets, reverts and verifies Payhip prices in Chrome when a campaign job is due
+- luma-etsy-publish-window | serves Luma Maison | daily 09:03 | acts as: NELA | can: publishes | enabled: yes | last run: 2026-12-18
+  publishes CEO-approved items on Etsy via Chrome
+- linua-hq-daily-operations | serves Linua | daily 08:12 | acts as: LINUA HQ | can: writes files | enabled: yes | last run: 2026-12-18
+  read-only collection, HQ refresh, CEO briefing
+- linua-hq-ceo-replies | serves Linua | hourly 08-23 at :05 | acts as: responsible worker | can: writes files; wider scope not verified (text mentions Gmail) | enabled: yes | last run: 2026-12-18
+  answers her HQ card messages, carries out instructions within approvals
+- linua-worker-shift | serves Linua | hourly 08-12 | acts as: VERA, ELIAS, SOREN, VESPER, ORION, KAIRO | can: writes files; outward scope depends on approvals, not verified | enabled: yes | last run: 2026-12-18
+  does approved HQ tasks of the manual workers
+- linua-magnet-ideas | serves Linua | Mon 08:40 | acts as: no named agent | can: writes files | enabled: yes | last run: 2026-12-14
+  10 new magnet ideas into HQ
+- linuacars-reel-batches | serves Linua | Mon, Thu 07:00 | acts as: VERA | can: writes files | enabled: yes | last run: 2026-12-17
+  makes reel batches into HQ; she schedules them
+- kairo-b2b-send | serves Linua | Tue-Sat 07:15 | acts as: KAIRO | can: sends email | enabled: yes | last run: 2026-12-18, succeeded; summary says 5 follow-ups sent
+  B2B outreach emails to US driving schools from the shop mailbox
+- kairo-b2b-inbox | serves Linua | Tue-Sat 08:00 | acts as: KAIRO | can: read-only on mail, writes HQ | enabled: yes | last run: 2026-12-18
+  reads lead replies, reports in HQ
+- vera-creator-outreach | serves Linua | daily 09:20, 22:20 | acts as: VERA | can: sends messages; gifts cost money (channel not verified) | enabled: yes | last run: 2026-12-18
+  contacts up to 10 US creators, follow-ups, briefs, gifts
+- vera-pinterest-gift-pins | serves Linua | Tue, Sat 18:00 | acts as: VERA | can: publishes | enabled: yes | last run: 2026-12-15
+  makes and bulk-schedules pins
+- vera-organic-weekly-review | serves Linua | Mon 10:12 | acts as: VERA | can: writes files | enabled: yes | last run: 2026-12-14
+  reads social and Shopify numbers, reports in HQ
+- melune-ig-daily-post | serves Melune | daily 21:03 | acts as: no named agent | can: publishes | enabled: yes | last run: 2026-12-18
+  posts the approved post to Instagram via Chrome
+- melune-schedule-week | serves Melune | daily 18:40 | acts as: no named agent | can: publishes | enabled: yes | last run: 2026-12-18
+  schedules approved Threads and Pinterest posts
+- melune-ig-engagement-brief | serves Melune | daily 10:10 | acts as: no named agent | can: writes files | enabled: yes | last run: 2026-12-18
+  read-only IG pass, comment tips into HQ
+- melune-hq-founder-inbox | serves Melune | hourly 08-23 at :10 | acts as: no named agent | can: writes files | enabled: yes | last run: 2026-12-18
+  does what she wrote in Melune HQ, replies there
+- my-brain-sync | serves 00 HQ / My Brain | hourly 08-22 at :25 | acts as: no named agent | can: writes My Brain db and HQs (via deliver.py) | enabled: yes | last run: 2026-12-18, succeeded, 44 rows; 141 runs
+  delivers her tapped answers to the HQs, mirrors waiting items into My Brain
+- my-brain-export | serves 00 HQ / My Brain | daily 12:51 | acts as: no named agent | can: writes files (iCloud only) | enabled: yes | last run: 2026-12-18 but status stopped; all 3 runs stopped
+  backs up the My Brain db to iCloud Drive
+- linuacars-marketing-agent | serves Linua | Sun 18:07 | acts as: VERA | can: writes files | enabled: no | last run: 2026-11-15
+  VERA weekly prepare-only cycle
+- supervizor-denne | serves 00 HQ | daily 08:00 | acts as: Supervízor | can: writes files | enabled: no | last run: 2026-12-08
+  supervisor check-in, switched off 8 Dec
+- linuacars-daily-reel | serves Linua | daily 07:09 | acts as: VERA | can: writes files | enabled: no | last run: 2026-11-23
+  replaced by reel-batches
+- linuacars-reel-due-reminder | serves Linua | daily 09:36 | acts as: no named agent | can: read-only | enabled: no | last run: 2026-11-23
+  replaced reminder
+- melune-threads-daily-post | serves Melune | daily 19:08 | acts as: no named agent | can: publishes | enabled: no | last run: 2026-11-28
+  replaced by melune-schedule-week
+- kairo-b2b-first-run-check | serves Linua | once 23 Nov | acts as: no named agent | can: read-only | enabled: no | last run: 2026-11-23
+  verified the first B2B run
+- linuacars-adf-dog-stop-22nov | serves Linua | once 23 Nov | acts as: no named agent | can: changes ads | enabled: no | last run: none recorded
+  pause one Meta ad
+- linuacars-bf-prep-22nov | serves Linua | once 22 Nov | acts as: no named agent | can: changes ads | enabled: no | last run: none recorded
+  pause an ad, check the BF campaign
+- linuacars-bf-checkout-test-reminder | serves Linua | once 23 Nov | acts as: no named agent | can: read-only | enabled: no | last run: none recorded
+  reminder
+- linuacars-adf-dog-verify | serves Linua | once 8 Nov | acts as: no named agent | can: read-only | enabled: no | last run: 2026-11-08
+  checked an ad's posts
+- linuacars-evening-check-9nov | serves Linua | once 9 Nov | acts as: no named agent | can: read-only | enabled: no | last run: 2026-11-09
+  reminder and pin check
+- linuacars-spending-limit-reminder | serves Linua | once 13 Nov | acts as: no named agent | can: read-only | enabled: no | last run: 2026-11-13
+  reminder
+- pripomienka-black-friday | serves Linua | once 28 Oct | acts as: no named agent | can: read-only | enabled: no | last run: 2026-10-28
+  reminder
+- pripomienka-tiktok-videa | serves Linua | once 21 Oct | acts as: no named agent | can: read-only | enabled: no | last run: 2026-10-21
+  reminder
+- remind-top-up-meta-schedule-19-oct | serves Linua | once 19 Oct | acts as: no named agent | can: read-only | enabled: no | last run: 2026-10-19
+  reminder

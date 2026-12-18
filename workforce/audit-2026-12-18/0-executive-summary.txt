@@ -1,0 +1,49 @@
+WORKFORCE AUDIT, PHASE 1: EXECUTIVE SUMMARY. 18 December 2026.
+
+Method: five read-only sessions on the Mac (Luma Maison, Linua, Personal Brand, Melune, machine-wide). Nothing was changed, run or sent. Counts below come from those sessions' evidence; nothing is estimated.
+
+HOW MANY
+- 39 named agents or roles in four HQs: Luma Maison 13, Melune 10, Linua 8, Personal Brand 8. Plus My Brain's own two (the House in the page, the Engine in the cloud).
+- By evidence of real activity: 22 active, 12 paused, 4 planned (a name with nothing behind it), 1 unknown.
+- 36 scheduled tasks on the Mac: 21 enabled, 15 disabled leftovers. 3 cloud scheduled tasks.
+- 29 project skills (Luma Maison 20, Personal Brand 6, Linua 3, Melune 0) and 5 user-level skills.
+- No n8n, no agent framework, no OpenAI API use. Everything is Claude: chat sessions, scheduled tasks and two home-made engines that launch headless Claude.
+
+WHAT IS REALLY RUNNING
+- Luma Maison: a real engine. 706 runs on record, but 228 failed, 211 of them on the 25 minute timeout, and ALEX spent 107 runs diagnosing failures. REEL DIRECTOR and FINANCE CONTROLLER have no engine runs and no tasks. STUDIO and MUSE have not run since late November.
+- Linua: there are no agents in the technical sense. Ten scheduled tasks start fresh sessions that take on a persona. ORION, KAIRO and VERA do real work. ELIAS, SOREN and VESPER are registry entries without instructions. REN is only a name.
+- Personal Brand: seven subagents called from your chat with the Brand Director. They work, but usage is lopsided (Quality Editor 73 runs, Content Strategist 4, Trend Scout 3, none since 9 December), and all seven definitions predate the 17 December rebrand.
+- Melune: the nine-person team has not run since 28 November (21 runs in total, SCOUT never). Daily work is done by four scheduled tasks and chat, not by the named team. 16 of the team's 19 outputs still wait for your review.
+
+DUPLICATION (same job in several places, to be judged in the redesign, not merged by name)
+- Chief of staff: ALEX (Luma Maison), ALEX (Melune), ORION (Linua), Brand Director (Personal Brand), Operator (Melune).
+- Quality check: VERA (Luma Maison), VERA (Melune), VESPER (Linua), Quality Editor (Personal Brand).
+- Marketing and content: MAYA (Luma Maison), MAYA (Melune), VERA (Linua), MUSE twice, Content Strategist, Head Writer.
+- Reels: REEL DIRECTOR (Luma Maison), Reel Director (Personal Brand), VERA's reel batches (Linua).
+- Research: SCOUT twice, ATLAS twice, Trend Scout.
+- Product: NOVA twice, STUDIO.
+- Same name, different job: VERA is quality in Luma Maison and Melune but marketing in Linua. LEX is Etsy search in Luma Maison but policies in Melune.
+
+SHARED SKILLS
+- None between HQs. Each HQ wrote its own. The one generic skill in use is content-principles.
+
+BROKEN OR MISSING
+- Melune shop gateway broken since 5 December; Threads logged out; Instagram posts missed on 9, 12 and 16 December while runs report success; order hand-off to the printer never verified although the shop is live.
+- Linua: shop sessions and ad data stale since 4 to 5 December; 13 KAIRO tasks overdue since late November while the hourly shift reports nothing to do.
+- Luma Maison: Pinterest not connected; launch date written as 23 January in one file and 23 February in another.
+- My Brain backup to iCloud has not produced a folder since 15 December and fails silently.
+- Every task fires one hour later than its label (prompts say Bali time, the Mac clock is one hour behind).
+- Everything depends on one Mac being awake with Claude open.
+
+RISK TO DECIDE SOON
+- Seven enabled, unattended tasks act outward: they send email, message creators, publish on Etsy, Instagram, Threads and Pinterest, and change live prices. One of them publishes on Etsy every morning although Luma Maison's own rules say only you publish there.
+- Most agents have no tool limits. "Never publishes" is a written rule, not a technical one, for five of seven Personal Brand agents and for every Linua task.
+
+POTENTIALLY UNNECESSARY (evidence only, no decision)
+- Names with nothing behind them: REN, SOREN, ELIAS, VESPER (Linua), SCOUT (Melune).
+- Defined but unused: FINANCE CONTROLLER and REEL DIRECTOR in the Luma engine, Trend Scout, most of the Melune team.
+- 15 dead scheduled tasks, the archived Supervisor, stale second copies of skills and agents for another tool.
+
+WHAT THIS PHASE DID NOT DO
+- No agent was tested. "Verified" means proof of past output, not current quality. Scoring each agent on the seven parts of its anatomy is the next phase.
+- Costs were not read. Claude.ai Projects and ordinary chats are not visible to the audit.

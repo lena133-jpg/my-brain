@@ -1,0 +1,56 @@
+AGENT DEPENDENCY MAP. 18 December 2026.
+
+
+LUMA MAISON HQ
+- ALEX depends on: engine.py, os.py, loop.py, all agents
+- MAYA depends on: VERA, MUSE, content.py, growth.py
+- VERA depends on: all makers
+- IVY depends on: VERA, campaign.py
+- NELA depends on: STUDIO, LEX, MUSE, VERA, luma-etsy-publish-window
+- STUDIO depends on: NOVA, MUSE, VERA
+- MUSE depends on: STUDIO, VERA
+- NOVA depends on: SCOUT, ATLAS
+- SCOUT depends on: NOVA
+- ATLAS depends on: SCOUT
+- LEX depends on: NELA
+- REEL DIRECTOR depends on: MAYA, MUSE, FINANCE CONTROLLER
+- FINANCE CONTROLLER depends on: REEL DIRECTOR, MAYA
+
+LINUA HQ
+- ORION depends on: hq_refresh.py, hq_work.py, Shopify connector, launchd HQ server, Claude app scheduler
+- KAIRO depends on: Gmail connector, sales_engine.py/live_run.py, hq_work.py
+- VERA depends on: Claude in Chrome signed-in profiles, Gmail connector, Shopify connector, HQ tools
+- ELIAS depends on: linua-worker-shift, Shopify connector
+- SOREN depends on: linua-worker-shift
+- VESPER depends on: linua-worker-shift
+- REN depends on: nothing recorded
+- Supervízor depends on: nothing recorded
+
+PERSONAL BRAND HQ
+- Brand Director (main session) depends on: 7 subagents, edit-tools/*.py, studio/, claude-artifacts, Edits MCP, in-app browser
+- Quality Editor depends on: psychology-advisor verdict, qc.py, whisper env, ffprobe
+- Head Writer depends on: psychology-advisor, quality-editor
+- Art Director depends on: head-writer, psychology-advisor, quality-editor, render.mjs
+- Reel Director depends on: ffmpeg, mlx-whisper, Remotion, Edits MCP, dashboard db, quality-editor
+- Psychology Advisor depends on: WebSearch
+- Content Strategist depends on: ig_sync.py, trend-scout report, dashboard db
+- Trend & Audience Scout depends on: in-app browser, WebSearch, dashboard db
+
+MELUNE HQ
+- Alex depends on: melune/coordination.py, claude CLI, VERA review
+- Maya depends on: claude CLI, citation_check in employees.py
+- Ivy depends on: shopify gateway theme_cli.py (in Linua folder), melune/theme.py, melune/deploy.py
+- Muse depends on: claude CLI
+- Vera (Melune) depends on: coordination.py
+- Scout depends on: nothing recorded
+- Atlas depends on: nothing recorded
+- Nova depends on: ALEX
+- Lex depends on: ALEX
+- Operator (HQ chat + scheduled-task operator) depends on: ./mel CLI, Claude in Chrome (Browser 1), shopify-melune gateway, HQ server
+
+CROSS-HQ AND MACHINE DEPENDENCIES
+- Everything depends on this one Mac being awake with the Claude app open. Skipped runs are recorded.
+- Melune depends on the Linua folder: its shop gateway, theme tools, documents and four scheduled tasks run from there.
+- Scheduled tasks and local servers still use old Desktop paths that work only through symlinks into Projekty.
+- My Brain depends on the hourly my-brain-sync task on the Mac for what waits for her, and on the cloud engine to mirror it into the new app.
+- Publishing and messaging depend on her logged-in Chrome.

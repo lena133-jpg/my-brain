@@ -1,0 +1,546 @@
+[
+ {
+  "hq": "Luma Maison HQ",
+  "name": "ceo-brief",
+  "path": ".claude/skills/ceo-brief",
+  "lines": 21,
+  "last_modified": "2026-11-20",
+  "what": "Morning brief and HQ refresh",
+  "inputs": "OS data",
+  "outputs": "Slovak summary",
+  "used_by": [
+   "ALEX",
+   "luma-hq-morning"
+  ],
+  "scope": "business-specific",
+  "tests": "none",
+  "duplicate_of": ".agents/skills copy (differs)"
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "weekly-business-review",
+  "path": ".claude/skills/weekly-business-review",
+  "lines": 24,
+  "last_modified": "2026-11-20",
+  "what": "Friday review",
+  "inputs": "OS data",
+  "outputs": "OS/reports/weekly",
+  "used_by": [
+   "ALEX",
+   "luma-hq-weekly"
+  ],
+  "scope": "business-specific",
+  "tests": "none",
+  "duplicate_of": ".agents copy (differs)"
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "weekly-intelligence",
+  "path": ".claude/skills/weekly-intelligence",
+  "lines": 45,
+  "last_modified": "2026-11-20",
+  "what": "Weekly Etsy market scan",
+  "inputs": "web",
+  "outputs": "NELA reports",
+  "used_by": [
+   "NELA"
+  ],
+  "scope": "business-specific",
+  "tests": "none",
+  "duplicate_of": null
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "monthly-strategy",
+  "path": ".claude/skills/monthly-strategy",
+  "lines": 38,
+  "last_modified": "2026-11-20",
+  "what": "Monthly Etsy strategy",
+  "inputs": "NELA data",
+  "outputs": "strategy doc",
+  "used_by": [
+   "NELA"
+  ],
+  "scope": "business-specific",
+  "tests": "none",
+  "duplicate_of": null
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "shop-review",
+  "path": ".claude/skills/shop-review",
+  "lines": 39,
+  "last_modified": "2026-11-20",
+  "what": "Whole-shop review",
+  "inputs": "Etsy stats",
+  "outputs": "report",
+  "used_by": [
+   "NELA"
+  ],
+  "scope": "business-specific",
+  "tests": "none",
+  "duplicate_of": null
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "listing-audit",
+  "path": ".claude/skills/listing-audit",
+  "lines": 38,
+  "last_modified": "2026-11-20",
+  "what": "Audit of a live listing",
+  "inputs": "Etsy stats",
+  "outputs": "optimization queue",
+  "used_by": [
+   "NELA"
+  ],
+  "scope": "business-specific",
+  "tests": "none",
+  "duplicate_of": "plugin etsy-listing-optimizer (similar)"
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "create-listing",
+  "path": ".claude/skills/create-listing",
+  "lines": 36,
+  "last_modified": "2026-11-21",
+  "what": "Full listing package",
+  "inputs": "product",
+  "outputs": "listing files",
+  "used_by": [
+   "NELA",
+   "LEX"
+  ],
+  "scope": "business-specific",
+  "tests": "listing_gate.py",
+  "duplicate_of": null
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "create-product",
+  "path": ".claude/skills/create-product",
+  "lines": 38,
+  "last_modified": "2026-11-20",
+  "what": "Product pipeline brief to QA",
+  "inputs": "brief",
+  "outputs": "product files",
+  "used_by": [
+   "NELA",
+   "STUDIO"
+  ],
+  "scope": "business-specific",
+  "tests": "self-test step",
+  "duplicate_of": null
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "product-quality-check",
+  "path": ".claude/skills/product-quality-check",
+  "lines": 36,
+  "last_modified": "2026-11-21",
+  "what": "100-point QA",
+  "inputs": "product",
+  "outputs": "QA report",
+  "used_by": [
+   "VERA"
+  ],
+  "scope": "business-specific",
+  "tests": "QA checklist",
+  "duplicate_of": null
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "product-ideation",
+  "path": ".claude/skills/product-ideation",
+  "lines": 36,
+  "last_modified": "2026-11-20",
+  "what": "Generate product ideas",
+  "inputs": "research",
+  "outputs": "backlog rows",
+  "used_by": [
+   "NOVA"
+  ],
+  "scope": "business-specific",
+  "tests": "none",
+  "duplicate_of": null
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "product-research",
+  "path": ".claude/skills/product-research",
+  "lines": 36,
+  "last_modified": "2026-11-20",
+  "what": "Demand research",
+  "inputs": "web",
+  "outputs": "research file",
+  "used_by": [
+   "NOVA",
+   "SCOUT"
+  ],
+  "scope": "business-specific",
+  "tests": "none",
+  "duplicate_of": null
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "product-roadmap",
+  "path": ".claude/skills/product-roadmap",
+  "lines": 35,
+  "last_modified": "2026-11-20",
+  "what": "Maintain roadmap",
+  "inputs": "backlog",
+  "outputs": "PRODUCT-ROADMAP.md",
+  "used_by": [
+   "NELA",
+   "NOVA"
+  ],
+  "scope": "business-specific",
+  "tests": "none",
+  "duplicate_of": null
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "keyword-research",
+  "path": ".claude/skills/keyword-research",
+  "lines": 36,
+  "last_modified": "2026-11-20",
+  "what": "Etsy keyword research",
+  "inputs": "web",
+  "outputs": "keyword csv",
+  "used_by": [
+   "LEX",
+   "SCOUT"
+  ],
+  "scope": "business-specific",
+  "tests": "none",
+  "duplicate_of": null
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "competitor-analysis",
+  "path": ".claude/skills/competitor-analysis",
+  "lines": 34,
+  "last_modified": "2026-11-20",
+  "what": "Competitor analysis",
+  "inputs": "web",
+  "outputs": "competitor csv",
+  "used_by": [
+   "ATLAS"
+  ],
+  "scope": "business-specific",
+  "tests": "none",
+  "duplicate_of": "plugin competitor skills (generic)"
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "complaint-mining",
+  "path": ".claude/skills/complaint-mining",
+  "lines": 42,
+  "last_modified": "2026-12-18",
+  "what": "Mine competitor reviews (mine_reviews.js)",
+  "inputs": "reviews",
+  "outputs": "findings",
+  "used_by": [
+   "unassigned"
+  ],
+  "scope": "business-specific",
+  "tests": "none",
+  "duplicate_of": null
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "device-testing",
+  "path": ".claude/skills/device-testing",
+  "lines": 37,
+  "last_modified": "2026-12-18",
+  "what": "Test products on devices",
+  "inputs": "product",
+  "outputs": "test notes",
+  "used_by": [
+   "unassigned"
+  ],
+  "scope": "business-specific",
+  "tests": "is a checklist",
+  "duplicate_of": null
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "html-app-standard",
+  "path": ".claude/skills/html-app-standard",
+  "lines": 71,
+  "last_modified": "2026-12-18",
+  "what": "Standard for offline HTML apps",
+  "inputs": "app",
+  "outputs": "compliant app",
+  "used_by": [
+   "unassigned"
+  ],
+  "scope": "business-specific",
+  "tests": "standard checklist",
+  "duplicate_of": null
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "printable-product-standard",
+  "path": ".claude/skills/printable-product-standard",
+  "lines": 45,
+  "last_modified": "2026-12-18",
+  "what": "Standard for printables (has scripts)",
+  "inputs": "printable",
+  "outputs": "compliant file",
+  "used_by": [
+   "unassigned"
+  ],
+  "scope": "business-specific",
+  "tests": "scripts folder",
+  "duplicate_of": null
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "instruction-review",
+  "path": ".claude/skills/instruction-review",
+  "lines": 38,
+  "last_modified": "2026-12-18",
+  "what": "Review buyer instructions",
+  "inputs": "instructions",
+  "outputs": "fixes",
+  "used_by": [
+   "unassigned"
+  ],
+  "scope": "business-specific",
+  "tests": "none",
+  "duplicate_of": null
+ },
+ {
+  "hq": "Luma Maison HQ",
+  "name": "listing-visual-system",
+  "path": ".claude/skills/listing-visual-system",
+  "lines": 50,
+  "last_modified": "2026-12-18",
+  "what": "Listing image system (has scripts)",
+  "inputs": "product",
+  "outputs": "images",
+  "used_by": [
+   "unassigned"
+  ],
+  "scope": "business-specific",
+  "tests": "scripts folder",
+  "duplicate_of": null
+ },
+ {
+  "hq": "Linua HQ",
+  "name": "vera",
+  "path": ".claude/skills/vera/SKILL.md (identical copy in .agents/skills)",
+  "lines": 8,
+  "last_modified": "2026-11-21",
+  "what": "Pointer: work as VERA by following VERA-BRIEF.md, prepare-only.",
+  "inputs": "CEO request or vera task",
+  "outputs": "File deliverable + ledger update",
+  "used_by": [
+   "vera"
+  ],
+  "scope": "agent-specific",
+  "tests": "none (hq/app/tests/test_mkt.py covers the tool, not the skill)",
+  "duplicate_of": ".agents/skills/vera"
+ },
+ {
+  "hq": "Linua HQ",
+  "name": "refresh-hq",
+  "path": ".claude/skills/refresh-hq/SKILL.md (copy in .agents/skills)",
+  "lines": 8,
+  "last_modified": "2026-11-21",
+  "what": "Pointer to hq/app/REFRESH.md (221 lines), the read-only refresh procedure.",
+  "inputs": "CEO request",
+  "outputs": "New snapshot + change report",
+  "used_by": [
+   "orion"
+  ],
+  "scope": "business-specific",
+  "tests": "hq/app/tests/test_refresh.py",
+  "duplicate_of": "linua-hq-daily-operations task runs the same procedure"
+ },
+ {
+  "hq": "Linua HQ",
+  "name": "new-product",
+  "path": "not in this folder (memory mentions it)",
+  "lines": 0,
+  "last_modified": "",
+  "what": "Product listing templates; not found under .claude/skills here.",
+  "inputs": "",
+  "outputs": "",
+  "used_by": [],
+  "scope": "business-specific",
+  "tests": "none",
+  "duplicate_of": null
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "name": "reel",
+  "path": ".claude/skills/reel/SKILL.md",
+  "lines": 15,
+  "last_modified": "2026-12-12",
+  "what": "9-step script package pipeline across strategist, psychology, writer, director, QE.",
+  "inputs": "dashboard post or her request",
+  "outputs": "post fields script/shots/hook/caption/qa, status scripted",
+  "used_by": [
+   "brand-director"
+  ],
+  "scope": "business-specific",
+  "tests": "QE scorecard, max 2 rounds",
+  "duplicate_of": ".agents/skills/reel (older Codex copy)"
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "name": "cut",
+  "path": ".claude/skills/cut/SKILL.md",
+  "lines": 13,
+  "last_modified": "2026-12-12",
+  "what": "Footage to QC'd reel with Studio spec, render, cover.",
+  "inputs": "footage + post doc",
+  "outputs": "cuts, preview, refs cut doc, status edited",
+  "used_by": [
+   "brand-director"
+  ],
+  "scope": "business-specific",
+  "tests": "reel-director QC + QE scorecard",
+  "duplicate_of": ".agents/skills/cut (older)"
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "name": "carousel",
+  "path": ".claude/skills/carousel/SKILL.md",
+  "lines": 12,
+  "last_modified": "2026-12-09",
+  "what": "Carousel from concept to rendered PNGs and QA.",
+  "inputs": "episode post or topic",
+  "outputs": "karusely/<name>/out PNGs, dashboard post",
+  "used_by": [
+   "brand-director"
+  ],
+  "scope": "business-specific",
+  "tests": "QE carousel scorecard",
+  "duplicate_of": ".agents/skills/carousel (older)"
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "name": "weekly-plan",
+  "path": ".claude/skills/weekly-plan/SKILL.md",
+  "lines": 12,
+  "last_modified": "2026-12-09",
+  "what": "Next week's plan from numbers, trends and the series path.",
+  "inputs": "ig_sync, trend report",
+  "outputs": "dated dashboard posts",
+  "used_by": [
+   "brand-director"
+  ],
+  "scope": "business-specific",
+  "tests": "none",
+  "duplicate_of": ".agents/skills/weekly-plan (identical)"
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "name": "trend-report",
+  "path": ".claude/skills/trend-report/SKILL.md",
+  "lines": 8,
+  "last_modified": "2026-12-09",
+  "what": "Runs trend-scout and summarises for Lenka.",
+  "inputs": "date",
+  "outputs": "research/trends-YYYY-MM-DD.md",
+  "used_by": [
+   "brand-director"
+  ],
+  "scope": "business-specific",
+  "tests": "none",
+  "duplicate_of": ".agents/skills/trend-report (identical)"
+ },
+ {
+  "hq": "Personal Brand HQ",
+  "name": "content-principles",
+  "path": "user-level skill, not in project folder",
+  "lines": 0,
+  "last_modified": "unknown",
+  "what": "Psychology of short-form attention, used for hook family B.",
+  "inputs": "script task",
+  "outputs": "hook reasoning",
+  "used_by": [
+   "head-writer",
+   "brand-director"
+  ],
+  "scope": "generic reusable",
+  "tests": "none",
+  "duplicate_of": null
+ },
+ {
+  "hq": "user level",
+  "name": "coloring-studio",
+  "path": "~/.claude/skills/coloring-studio",
+  "lines": 75,
+  "last_modified": "2026-10-29",
+  "what": "KDP coloring book workflow",
+  "used_by": [
+   "Coloring Books (named in 00 HQ/CLAUDE.md)"
+  ]
+ },
+ {
+  "hq": "user level",
+  "name": "content-principles",
+  "path": "~/.claude/skills/content-principles",
+  "lines": 189,
+  "last_modified": "2026-12-12",
+  "what": "psychology of short-form content, hooks, scripts",
+  "used_by": [
+   "Personal Brand (CLAUDE.md, brand-brain/QUALITY-CHECKLIST.md, scripts)"
+  ]
+ },
+ {
+  "hq": "user level",
+  "name": "frontend-design",
+  "path": "~/.claude/skills/frontend-design",
+  "lines": 55,
+  "last_modified": "2026-08-05",
+  "what": "visual design guidance for UI",
+  "used_by": [
+   "Linua/.claude/settings.local.json",
+   "Luma Maison/OS/data/workforce.json"
+  ]
+ },
+ {
+  "hq": "user level",
+  "name": "impeccable",
+  "path": "~/.claude/skills/impeccable",
+  "lines": 87,
+  "last_modified": "2026-11-22",
+  "what": "design, critique and polish of frontend interfaces",
+  "used_by": [
+   "none found (only named in 14 Dec automation reports)"
+  ]
+ },
+ {
+  "hq": "user level",
+  "name": "ui-ux-pro-max",
+  "path": "~/.claude/skills/ui-ux-pro-max",
+  "lines": 196,
+  "last_modified": "2026-08-05",
+  "what": "searchable UI/UX style database",
+  "used_by": [
+   "Linua/.claude/settings.local.json"
+  ]
+ },
+ {
+  "hq": "user level",
+  "name": "(.trash) artifact-emulator, etsy-listing-optimizer",
+  "path": "~/.claude/skills/.trash",
+  "lines": 0,
+  "last_modified": "2026-12-09",
+  "what": "deleted skills still on disk",
+  "used_by": []
+ },
+ {
+  "hq": "user level",
+  "name": "(synced bucket)",
+  "path": "~/.claude/skills/synced",
+  "lines": 0,
+  "last_modified": "2026-12-18",
+  "what": "skills synced from the claude.ai account, not read one by one",
+  "used_by": []
+ }
+]

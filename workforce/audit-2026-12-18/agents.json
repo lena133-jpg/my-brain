@@ -1,0 +1,2820 @@
+[
+ {
+  "id": "alex",
+  "hq": "Luma Maison HQ",
+  "name": "ALEX",
+  "role": "Chief of Staff; triages CEO input, diagnoses failed runs, runs the OS",
+  "responsibilities": [
+   "triage of CEO inputs",
+   "diagnose failed runs",
+   "briefs and weekly review",
+   "keep OS/data current",
+   "browser-session tasks in chat"
+  ],
+  "definition": {
+   "path": "CLAUDE.md + OS/README.md + workforce.json (no agent file)",
+   "lines": 256,
+   "last_modified": "2026-12-09",
+   "quality": "clear but spread over 3 files; CLAUDE.md is one dense paragraph"
+  },
+  "model": "account default (engine model \"\")",
+  "skills": [
+   "ceo-brief",
+   "weekly-business-review"
+  ],
+  "tools": {
+   "declared": [
+    "engine allowlist: Read/Write/Edit, OS/run.py sandbox, read-only shell",
+    "Canva MCP in ALEX chat only"
+   ],
+   "evidence": "OS/engine.py PERMISSIONS, CANVA_TOOLS"
+  },
+  "knowledge": [
+   {
+    "path": "OS/knowledge/SOURCE-OF-TRUTH.md",
+    "exists": true,
+    "last_modified": "2026-11-20"
+   },
+   {
+    "path": "OS/governance/AUTONOMY-MATRIX.md",
+    "exists": true,
+    "last_modified": "2026-11-20"
+   },
+   {
+    "path": "OS/brain/BRAIN.md",
+    "exists": true,
+    "last_modified": "2026-12-15"
+   },
+   {
+    "path": "LUMA_MAISON_brief.md",
+    "exists": true,
+    "last_modified": "2026-12-09"
+   }
+  ],
+  "memory": "OS/data/*.csv|json, OS/brain, STATUS.md, Claude auto-memory folder",
+  "inputs": "CEO inputs (inputs.csv), failed runs, cycles, chat, scheduled tasks",
+  "outputs": "task updates, new tasks, CEO actions, daily/weekly reports",
+  "permissions": "engine: writes project files, no deploy/publish/send; chat session: whatever the session allows (browser, connectors)",
+  "dependencies": [
+   "engine.py",
+   "os.py",
+   "loop.py",
+   "all agents"
+  ],
+  "schedule": "engine continuous + scheduled tasks",
+  "last_activity": {
+   "date": "2026-12-18",
+   "evidence": "OS/data/runs.csv R-0706 22:20"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "triage (45 runs)",
+    "diagnose (107 runs)",
+    "HQ chat (8 runs)"
+   ],
+   "documented": [
+    "weekly review",
+    "campaign orchestration"
+   ],
+   "untested_or_missing": [
+    "96 of 188 runs FAILED"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "active"
+ },
+ {
+  "id": "maya",
+  "hq": "Luma Maison HQ",
+  "name": "MAYA",
+  "role": "Head of Growth: IG/Pinterest content packages, calendar, emails",
+  "responsibilities": [
+   "weekly IG packages",
+   "captions and stories",
+   "Pinterest pins",
+   "email sequences",
+   "read results"
+  ],
+  "definition": {
+   "path": ".claude/agents/maya.md",
+   "lines": 65,
+   "last_modified": "2026-12-09",
+   "quality": "outdated in part: 'current' week folder is 2026-11-23, pre-pivot strategy docs"
+  },
+  "model": "inherit",
+  "skills": [
+   "brand-voice",
+   "build_ig_week_*.py"
+  ],
+  "tools": {
+   "declared": [
+    "Read",
+    "Write",
+    "Edit",
+    "Bash",
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+   ],
+   "evidence": "frontmatter; engine overrides tool list"
+  },
+  "knowledge": [
+   {
+    "path": "products/social/POSITIONING.md",
+    "exists": true,
+    "last_modified": "2026-11-13"
+   },
+   {
+    "path": "products/social/ETAPA-3-SYSTEM.md",
+    "exists": true,
+    "last_modified": "2026-11-17"
+   },
+   {
+    "path": "OS/knowledge/PRODUCT-FACTS.md",
+    "exists": true,
+    "last_modified": "2026-12-09"
+   }
+  ],
+  "memory": "OS/data (content.csv, growth-memory.csv), products/social",
+  "inputs": "cycle-created tasks (exec=auto), engine queue",
+  "outputs": "content files, deliverables (64), VERA handoffs",
+  "permissions": "writes files; never publishes (declared and engine-enforced)",
+  "dependencies": [
+   "VERA",
+   "MUSE",
+   "content.py",
+   "growth.py"
+  ],
+  "schedule": "engine cycles",
+  "last_activity": {
+   "date": "2026-12-18",
+   "evidence": "runs.csv 08:22; 246 runs"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "content production",
+    "64 deliverables"
+   ],
+   "documented": [
+    "Pinterest",
+    "email sequences"
+   ],
+   "untested_or_missing": [
+    "88 of 246 runs FAILED (timeouts)",
+    "Pinterest not connected"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "active"
+ },
+ {
+  "id": "vera",
+  "hq": "Luma Maison HQ",
+  "name": "VERA",
+  "role": "Independent quality auditor",
+  "responsibilities": [
+   "QA of products, listings, content",
+   "100-point score",
+   "reject below 85"
+  ],
+  "definition": {
+   "path": ".claude/agents/vera.md",
+   "lines": 43,
+   "last_modified": "2026-12-18",
+   "quality": "clear, Etsy-centred while most QA is content"
+  },
+  "model": "inherit",
+  "skills": [
+   "product-quality-check"
+  ],
+  "tools": {
+   "declared": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Bash",
+    "Write"
+   ],
+   "evidence": "frontmatter"
+  },
+  "knowledge": [
+   {
+    "path": "OS/governance/QA-SYSTEM.md",
+    "exists": true,
+    "last_modified": "2026-12-09"
+   },
+   {
+    "path": "NELA/08-OPERATIONS/TEMPLATES/QA-REPORT-TEMPLATE.md",
+    "exists": true,
+    "last_modified": "2026-11-20"
+   }
+  ],
+  "memory": "qa_result in tasks.csv, handoffs.csv, OS/reports/qa",
+  "inputs": "handoffs from makers (qa=independent)",
+  "outputs": "pass/fail verdicts",
+  "permissions": "writes reports only",
+  "dependencies": [
+   "all makers"
+  ],
+  "schedule": "engine, after maker runs",
+  "last_activity": {
+   "date": "2026-12-17",
+   "evidence": "runs.csv 10:26"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "99 QA runs: 55 pass, 42 fail"
+   ],
+   "documented": [
+    "competitive QA"
+   ],
+   "untested_or_missing": [
+    "only 72 of 368 tasks use independent QA"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "active"
+ },
+ {
+  "id": "ivy",
+  "hq": "Luma Maison HQ",
+  "name": "IVY",
+  "role": "Website and direct sales lead",
+  "responsibilities": [
+   "site pages and copy",
+   "packages and delivery",
+   "releases and live checks",
+   "screenshots, demos"
+  ],
+  "definition": {
+   "path": ".claude/agents/ivy.md",
+   "lines": 27,
+   "last_modified": "2026-11-20",
+   "quality": "clear, short; predates Controller pivot"
+  },
+  "model": "inherit",
+  "skills": [
+   "build_v2.py",
+   "build_package.py"
+  ],
+  "tools": {
+   "declared": [
+    "Read",
+    "Write",
+    "Edit",
+    "Bash",
+    "Glob",
+    "Grep",
+    "WebFetch"
+   ],
+   "evidence": "frontmatter"
+  },
+  "knowledge": [
+   {
+    "path": "NELA/08-OPERATIONS/RELEASE-2026-11-20.md",
+    "exists": true,
+    "last_modified": "2026-11-20"
+   },
+   {
+    "path": "wrangler.jsonc",
+    "exists": true,
+    "last_modified": "2026-11-29"
+   }
+  ],
+  "memory": "OS/data, brief log",
+  "inputs": "engine tasks",
+  "outputs": "site builds in v2/, deliverables (24)",
+  "permissions": "writes files; engine denies worker/, wrangler, npx, deploy",
+  "dependencies": [
+   "VERA",
+   "campaign.py"
+  ],
+  "schedule": "engine",
+  "last_activity": {
+   "date": "2026-12-18",
+   "evidence": "runs.csv 08:17"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "67 runs, 34 done"
+   ],
+   "documented": [
+    "deploy on 'nasaď'"
+   ],
+   "untested_or_missing": [
+    "deploy impossible from engine; 17 failed"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "active"
+ },
+ {
+  "id": "nela",
+  "hq": "Luma Maison HQ",
+  "name": "NELA",
+  "role": "Etsy operations and growth manager",
+  "responsibilities": [
+   "Etsy pipeline",
+   "listings",
+   "shop review",
+   "roadmap"
+  ],
+  "definition": {
+   "path": "NELA/CLAUDE.md",
+   "lines": 14,
+   "last_modified": "2026-11-21",
+   "quality": "vague: 14 lines, no agent file, relies on NELA/00-CORE"
+  },
+  "model": "account default",
+  "skills": [
+   "weekly-intelligence",
+   "create-product",
+   "create-listing",
+   "listing-audit",
+   "shop-review",
+   "monthly-strategy",
+   "product-roadmap"
+  ],
+  "tools": {
+   "declared": [
+    "engine allowlist"
+   ],
+   "evidence": "engine.py"
+  },
+  "knowledge": [
+   {
+    "path": "NELA/README.md",
+    "exists": true,
+    "last_modified": "2026-11-20"
+   },
+   {
+    "path": "NELA/00-CORE/OPERATING-PRINCIPLES.md",
+    "exists": true,
+    "last_modified": "2026-11-21"
+   }
+  ],
+  "memory": "NELA/ folders, OS/data",
+  "inputs": "engine tasks, cycles",
+  "outputs": "listing packages, deliverables (13)",
+  "permissions": "writes files; Etsy publishing only via scheduled task in CEO Chrome",
+  "dependencies": [
+   "STUDIO",
+   "LEX",
+   "MUSE",
+   "VERA",
+   "luma-etsy-publish-window"
+  ],
+  "schedule": "engine",
+  "last_activity": {
+   "date": "2026-12-18",
+   "evidence": "runs.csv R-0703 21:19 (blocked)"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "28 runs, 17 done"
+   ],
+   "documented": [
+    "listing-audit from Etsy stats"
+   ],
+   "untested_or_missing": [
+    "last 2 runs blocked, needs session"
+   ]
+  },
+  "confidence": "medium",
+  "status_class": "active"
+ },
+ {
+  "id": "studio",
+  "hq": "Luma Maison HQ",
+  "name": "STUDIO",
+  "role": "Builds digital products",
+  "responsibilities": [
+   "xlsx, HTML apps, PDFs",
+   "ZIP packages",
+   "self-test"
+  ],
+  "definition": {
+   "path": ".claude/agents/studio.md",
+   "lines": 47,
+   "last_modified": "2026-12-18",
+   "quality": "clear"
+  },
+  "model": "inherit",
+  "skills": [
+   "create-product",
+   "html-app-standard",
+   "printable-product-standard"
+  ],
+  "tools": {
+   "declared": [
+    "Read",
+    "Write",
+    "Edit",
+    "Bash",
+    "Glob",
+    "Grep"
+   ],
+   "evidence": "frontmatter"
+  },
+  "knowledge": [
+   {
+    "path": "NELA/05-CREATIVE-STUDIO/DESIGN-SYSTEM.md",
+    "exists": true,
+    "last_modified": "2026-11-20"
+   },
+   {
+    "path": "NELA/00-CORE/LEARNINGS.md",
+    "exists": true,
+    "last_modified": "2026-11-24"
+   }
+  ],
+  "memory": "product folders",
+  "inputs": "product brief",
+  "outputs": "product files (14 deliverables)",
+  "permissions": "writes files",
+  "dependencies": [
+   "NOVA",
+   "MUSE",
+   "VERA"
+  ],
+  "schedule": "engine, on demand",
+  "last_activity": {
+   "date": "2026-11-29",
+   "evidence": "last engine run; task rows touched 2026-12-18"
+  },
+  "status": "paused",
+  "capabilities": {
+   "verified": [
+    "20 runs, 174 sandbox commands"
+   ],
+   "documented": [
+    "Google Sheets"
+   ],
+   "untested_or_missing": [
+    "no engine run for 19 days; 10 tasks APPROVED"
+   ]
+  },
+  "confidence": "medium",
+  "status_class": "paused"
+ },
+ {
+  "id": "muse",
+  "hq": "Luma Maison HQ",
+  "name": "MUSE",
+  "role": "Creative director, listing visuals",
+  "responsibilities": [
+   "visual direction",
+   "listing images",
+   "thumbnails"
+  ],
+  "definition": {
+   "path": ".claude/agents/muse.md",
+   "lines": 45,
+   "last_modified": "2026-12-18",
+   "quality": "clear for Etsy; reel graphics role only in other agents' files"
+  },
+  "model": "inherit",
+  "skills": [
+   "frontend-design",
+   "listing-visual-system"
+  ],
+  "tools": {
+   "declared": [
+    "Read",
+    "Write",
+    "Edit",
+    "Bash",
+    "Glob",
+    "Grep"
+   ],
+   "evidence": "frontmatter"
+  },
+  "knowledge": [
+   {
+    "path": "NELA/00-CORE/FOUNDER-PREFERENCES.md",
+    "exists": true,
+    "last_modified": "2026-11-21"
+   }
+  ],
+  "memory": "design files",
+  "inputs": "engine tasks",
+  "outputs": "images (6 deliverables)",
+  "permissions": "writes files",
+  "dependencies": [
+   "STUDIO",
+   "VERA"
+  ],
+  "schedule": "on demand",
+  "last_activity": {
+   "date": "2026-11-26",
+   "evidence": "last engine run; activity.csv 2026-12-12"
+  },
+  "status": "paused",
+  "capabilities": {
+   "verified": [
+    "12 runs"
+   ],
+   "documented": [
+    "reel graphics, covers"
+   ],
+   "untested_or_missing": [
+    "no engine run since 26 Nov"
+   ]
+  },
+  "confidence": "medium",
+  "status_class": "paused"
+ },
+ {
+  "id": "nova",
+  "hq": "Luma Maison HQ",
+  "name": "NOVA",
+  "role": "Product strategist",
+  "responsibilities": [
+   "score opportunities",
+   "roadmap",
+   "bundles"
+  ],
+  "definition": {
+   "path": ".claude/agents/nova.md",
+   "lines": 36,
+   "last_modified": "2026-12-18",
+   "quality": "clear"
+  },
+  "model": "inherit",
+  "skills": [
+   "product-ideation",
+   "product-research",
+   "product-roadmap"
+  ],
+  "tools": {
+   "declared": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit",
+    "Bash"
+   ],
+   "evidence": "frontmatter"
+  },
+  "knowledge": [
+   {
+    "path": "NELA/01-STRATEGY/PRODUCT-STRATEGY.md",
+    "exists": true,
+    "last_modified": "2026-11-20"
+   },
+   {
+    "path": "NELA/03-PRODUCTS/OPPORTUNITY-BACKLOG.csv",
+    "exists": true,
+    "last_modified": "2026-12-18"
+   }
+  ],
+  "memory": "backlog csv, roadmap",
+  "inputs": "research cycle tasks",
+  "outputs": "scores, roadmap",
+  "permissions": "writes files",
+  "dependencies": [
+   "SCOUT",
+   "ATLAS"
+  ],
+  "schedule": "engine, low volume",
+  "last_activity": {
+   "date": "2026-12-14",
+   "evidence": "runs.csv"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "10 runs, 6 done"
+   ],
+   "documented": [
+    "bundles"
+   ],
+   "untested_or_missing": [
+    "roadmap file not changed since 2026-11-20"
+   ]
+  },
+  "confidence": "medium",
+  "status_class": "active"
+ },
+ {
+  "id": "scout",
+  "hq": "Luma Maison HQ",
+  "name": "SCOUT",
+  "role": "Market researcher",
+  "responsibilities": [
+   "niche and demand research",
+   "trends"
+  ],
+  "definition": {
+   "path": ".claude/agents/scout.md",
+   "lines": 44,
+   "last_modified": "2026-12-18",
+   "quality": "clear"
+  },
+  "model": "inherit",
+  "skills": [
+   "product-research",
+   "keyword-research",
+   "complaint-mining"
+  ],
+  "tools": {
+   "declared": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Bash",
+    "WebSearch",
+    "WebFetch"
+   ],
+   "evidence": "frontmatter"
+  },
+  "knowledge": [
+   {
+    "path": "NELA/02-RESEARCH/",
+    "exists": true,
+    "last_modified": "2026-12-18"
+   }
+  ],
+  "memory": "research files, research-log.csv",
+  "inputs": "research cycle",
+  "outputs": "research files",
+  "permissions": "writes files",
+  "dependencies": [
+   "NOVA"
+  ],
+  "schedule": "engine, max 2 research tasks/day",
+  "last_activity": {
+   "date": "2026-12-17",
+   "evidence": "runs.csv"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "7 runs, none failed"
+   ],
+   "documented": [
+    "seasonal monitoring"
+   ],
+   "untested_or_missing": [
+    "web access inside engine not verified"
+   ]
+  },
+  "confidence": "medium",
+  "status_class": "active"
+ },
+ {
+  "id": "atlas",
+  "hq": "Luma Maison HQ",
+  "name": "ATLAS",
+  "role": "Competitor analyst",
+  "responsibilities": [
+   "competitor shops and listings",
+   "pricing, gaps"
+  ],
+  "definition": {
+   "path": ".claude/agents/atlas.md",
+   "lines": 39,
+   "last_modified": "2026-12-18",
+   "quality": "clear"
+  },
+  "model": "inherit",
+  "skills": [
+   "competitor-analysis"
+  ],
+  "tools": {
+   "declared": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Bash",
+    "WebSearch",
+    "WebFetch"
+   ],
+   "evidence": "frontmatter"
+  },
+  "knowledge": [
+   {
+    "path": "NELA/02-RESEARCH/COMPETITOR-INTELLIGENCE/COMPETITOR-DATABASE.csv",
+    "exists": true,
+    "last_modified": "2026-12-18"
+   }
+  ],
+  "memory": "competitor csv",
+  "inputs": "engine tasks",
+  "outputs": "analysis files",
+  "permissions": "writes files",
+  "dependencies": [
+   "SCOUT"
+  ],
+  "schedule": "low volume",
+  "last_activity": {
+   "date": "2026-12-16",
+   "evidence": "runs.csv"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "8 runs"
+   ],
+   "documented": [
+    "review analysis"
+   ],
+   "untested_or_missing": []
+  },
+  "confidence": "medium",
+  "status_class": "active"
+ },
+ {
+  "id": "lex",
+  "hq": "Luma Maison HQ",
+  "name": "LEX",
+  "role": "Etsy SEO specialist",
+  "responsibilities": [
+   "keywords",
+   "titles, 13 tags",
+   "SEO audits"
+  ],
+  "definition": {
+   "path": ".claude/agents/lex.md",
+   "lines": 38,
+   "last_modified": "2026-12-18",
+   "quality": "clear"
+  },
+  "model": "inherit",
+  "skills": [
+   "keyword-research",
+   "create-listing"
+  ],
+  "tools": {
+   "declared": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit",
+    "Bash",
+    "WebSearch",
+    "WebFetch"
+   ],
+   "evidence": "frontmatter"
+  },
+  "knowledge": [
+   {
+    "path": "NELA/02-RESEARCH/KEYWORD-RESEARCH/KEYWORD-DATABASE.csv",
+    "exists": true,
+    "last_modified": "2026-12-08"
+   }
+  ],
+  "memory": "keyword csv",
+  "inputs": "engine tasks",
+  "outputs": "listing copy",
+  "permissions": "writes files",
+  "dependencies": [
+   "NELA"
+  ],
+  "schedule": "low volume",
+  "last_activity": {
+   "date": "2026-12-15",
+   "evidence": "runs.csv"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "8 runs"
+   ],
+   "documented": [
+    "SEO audits"
+   ],
+   "untested_or_missing": []
+  },
+  "confidence": "medium",
+  "status_class": "active"
+ },
+ {
+  "id": "reel-director",
+  "hq": "Luma Maison HQ",
+  "name": "REEL DIRECTOR",
+  "role": "Scripts, cuts and reads out every reel",
+  "responsibilities": [
+   "hooks and scripts",
+   "cut from raw footage",
+   "covers",
+   "post-publish read-out"
+  ],
+  "definition": {
+   "path": ".claude/agents/reel-director.md",
+   "lines": 51,
+   "last_modified": "2026-12-09",
+   "quality": "clear"
+  },
+  "model": "inherit",
+  "skills": [
+   "ffmpeg",
+   "edit-tools (Personal Brand)"
+  ],
+  "tools": {
+   "declared": [
+    "Read",
+    "Write",
+    "Edit",
+    "Bash",
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+   ],
+   "evidence": "frontmatter"
+  },
+  "knowledge": [
+   {
+    "path": "products/social/ig-profile-2026-12/STRATEGIA-REELS-2026-12.md",
+    "exists": true,
+    "last_modified": "2026-12-08"
+   },
+   {
+    "path": "OS/data/rules.json",
+    "exists": true,
+    "last_modified": "2026-12-08"
+   }
+  ],
+  "memory": "products/social scripts",
+  "inputs": "chat sessions only",
+  "outputs": "scripts",
+  "permissions": "writes files; never publishes",
+  "dependencies": [
+   "MAYA",
+   "MUSE",
+   "FINANCE CONTROLLER"
+  ],
+  "schedule": "on demand",
+  "last_activity": {
+   "date": "2026-12-15",
+   "evidence": "activity.csv (27 rows); 0 engine runs"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "script work logged in activity.csv"
+   ],
+   "documented": [
+    "cutting footage",
+    "read-outs"
+   ],
+   "untested_or_missing": [
+    "never run by engine; owns no task in tasks.csv"
+   ]
+  },
+  "confidence": "low",
+  "status_class": "active"
+ },
+ {
+  "id": "finance-controller",
+  "hq": "Luma Maison HQ",
+  "name": "FINANCE CONTROLLER",
+  "role": "Signs off the finance substance of content (FIN OK)",
+  "responsibilities": [
+   "check logic and numbers",
+   "keep FINANCE-PLAYBOOK",
+   "teach MAYA and REEL DIRECTOR"
+  ],
+  "definition": {
+   "path": ".claude/agents/finance-controller.md",
+   "lines": 39,
+   "last_modified": "2026-12-09",
+   "quality": "clear"
+  },
+  "model": "inherit",
+  "skills": [],
+  "tools": {
+   "declared": [
+    "Read",
+    "Write",
+    "Edit",
+    "Bash",
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+   ],
+   "evidence": "frontmatter"
+  },
+  "knowledge": [
+   {
+    "path": "OS/knowledge/FINANCE-PLAYBOOK.md",
+    "exists": true,
+    "last_modified": "2026-12-12"
+   },
+   {
+    "path": "OS/knowledge/PRODUCT-FACTS.md",
+    "exists": true,
+    "last_modified": "2026-12-09"
+   }
+  ],
+  "memory": "FINANCE-PLAYBOOK.md",
+  "inputs": "chat sessions only",
+  "outputs": "playbook, sign-offs",
+  "permissions": "writes files",
+  "dependencies": [
+   "REEL DIRECTOR",
+   "MAYA"
+  ],
+  "schedule": "on demand",
+  "last_activity": {
+   "date": "2026-12-09",
+   "evidence": "activity.csv (5 rows); playbook edited 2026-12-12; 0 engine runs"
+  },
+  "status": "unknown",
+  "capabilities": {
+   "verified": [
+    "playbook exists (25 KB)"
+   ],
+   "documented": [
+    "FIN OK gate before CEO"
+   ],
+   "untested_or_missing": [
+    "no FIN OK trace found in logs; not in CLAUDE.md team list"
+   ]
+  },
+  "confidence": "low",
+  "status_class": "unknown"
+ },
+ {
+  "id": "orion",
+  "hq": "Linua HQ",
+  "name": "ORION",
+  "role": "Chief of Staff: daily HQ refresh, briefing, task assignment and verification, answers CEO messages.",
+  "responsibilities": [
+   "Daily refresh + briefing",
+   "Track CEO decisions",
+   "Assign and verify tasks",
+   "Exceptions/escalation",
+   "Runs table + mobile sync"
+  ],
+  "definition": {
+   "path": "hq/linua/ORION-ROLE-CARD.md (+ workers.json entry, + 3 task prompts)",
+   "lines": 112,
+   "last_modified": "2026-11-21",
+   "quality": "clear but outdated: card predates the hourly tasks that now do its work"
+  },
+  "model": "inherits session (none stated)",
+  "skills": [
+   "refresh-hq"
+  ],
+  "tools": {
+   "declared": [
+    "hq_refresh.py",
+    "hq_work.py",
+    "hq_mobile.py",
+    "hq_sync.py",
+    "Shopify connector (read)",
+    "scheduled-tasks list tools",
+    "notifications"
+   ],
+   "evidence": "task prompts linua-hq-daily-operations, linua-hq-ceo-replies, linua-worker-shift; no allowed-tools anywhere"
+  },
+  "knowledge": [
+   {
+    "path": "hq/app/REFRESH.md",
+    "exists": true,
+    "last_modified": "2026-11-23"
+   },
+   {
+    "path": "hq/LINUA-BLUEPRINT.md",
+    "exists": true,
+    "last_modified": "2026-12-18"
+   },
+   {
+    "path": "hq/app/data/linua/register.json",
+    "exists": true,
+    "last_modified": "2026-11-24"
+   },
+   {
+    "path": "hq/app/data/linua/incoming/briefing.md",
+    "exists": false,
+    "last_modified": ""
+   }
+  ],
+  "memory": "Files only: hq/app/data/linua (snapshot.js, history/ ~600 snapshots+runs, briefings, work/events.jsonl, tasks.json, threads.json, findings.json), Blueprint decision log, project auto-memory MEMORY.md",
+  "inputs": "Cron fire; CEO messages on HQ cards (threads.json) and phone taps via mobile artifact db / my-brain-sync",
+  "outputs": "snapshot, briefing.js, last_report.md, runs.js, mobile/data.json, replies in threads, notifications",
+  "permissions": "Declared: writes HQ data only, no Shopify/Meta/email/CRM without CEO yes. Technically: same session-wide allow list (169 entries) as every other task",
+  "dependencies": [
+   "hq_refresh.py",
+   "hq_work.py",
+   "Shopify connector",
+   "launchd HQ server",
+   "Claude app scheduler"
+  ],
+  "schedule": "daily 08:12; ceo-replies hourly 08-23; worker-shift hourly 08-12",
+  "last_activity": {
+   "date": "2026-12-18",
+   "evidence": "refresh run R-20261218-081736; runs.js updated 2026-12-18 23:10; task run list"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "Daily refresh+briefing (30 runs, PARTIAL since 5 Dec)",
+    "Hourly CEO replies and runs table",
+    "Mobile data sync file"
+   ],
+   "documented": [
+    "Verifying finished work",
+    "Weekly numbers, backups"
+   ],
+   "untested_or_missing": [
+    "Getting stale sources re-read (Shopify sessions/Meta stale 13 days)",
+    "Clearing 19 'missed' findings"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "active"
+ },
+ {
+  "id": "kairo",
+  "hq": "Linua HQ",
+  "name": "KAIRO",
+  "role": "B2B sales: outbound email sequence to US driving schools and detailers, inbox reply check.",
+  "responsibilities": [
+   "Send first emails/follow-ups within limits",
+   "Record in CRM workbook + run folder",
+   "Read replies (read-only)",
+   "Report to HQ"
+  ],
+  "definition": {
+   "path": "~/.claude/scheduled-tasks/kairo-b2b-send/SKILL.md (+ kairo-b2b-inbox; workers.json entry)",
+   "lines": 38,
+   "last_modified": "2026-12-14",
+   "quality": "clear task prompt; workers.json entry contradictory (says sending is switched off and it never sent)"
+  },
+  "model": "inherits session",
+  "skills": [],
+  "tools": {
+   "declared": [
+    "Gmail connector (send/read shop mailbox)",
+    "hq/linua/tools/live_run.py + sales_engine.py",
+    "hq_work.py",
+    "CRM xlsx",
+    "notifications"
+   ],
+   "evidence": "task prompts; engine code"
+  },
+  "knowledge": [
+   {
+    "path": "hq/linua/sales/LAUNCH-AUTHORIZED.txt",
+    "exists": true,
+    "last_modified": "2026-11-24"
+   },
+   {
+    "path": "hq/linua/sales/B2B-SCHEDULE.md",
+    "exists": true,
+    "last_modified": "2026-11-24"
+   },
+   {
+    "path": "LinuaCars_B2B_CRM.xlsx",
+    "exists": true,
+    "last_modified": "2026-12-18"
+   },
+   {
+    "path": "hq/linua/tools/live_run.py",
+    "exists": true,
+    "last_modified": "2026-12-10"
+   }
+  ],
+  "memory": "CRM workbook, hq/linua/sales/live-runs/<date>/ journals, inbox-checks/<date>.json, HQ task events",
+  "inputs": "Cron; engine decides who is due from CRM + calendar rules",
+  "outputs": "Sent emails, CRM rows, run folder, HQ task notes",
+  "permissions": "Can send external email (authorised by LAUNCH-AUTHORIZED.txt, daily limits in code). Inbox task read-only",
+  "dependencies": [
+   "Gmail connector",
+   "sales_engine.py/live_run.py",
+   "hq_work.py"
+  ],
+  "schedule": "send Tue-Sat 07:15; inbox Tue-Sat 08:00",
+  "last_activity": {
+   "date": "2026-12-18",
+   "evidence": "task run 2026-12-18 succeeded (5 follow-ups); inbox-checks/2026-12-18.json; CRM modified 2026-12-18"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "Live sends, 22 runs since 23 Nov",
+    "Daily inbox checks",
+    "Engine tests (l0_tests/live_tests)"
+   ],
+   "documented": [
+    "Quotes, samples, lead research"
+   ],
+   "untested_or_missing": [
+    "No positive reply yet so reply→quote path never exercised",
+    "13 ASSIGNED HQ tasks overdue since late Nov not reconciled with what the engine actually sends"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "active"
+ },
+ {
+  "id": "vera",
+  "hq": "Linua HQ",
+  "name": "VERA",
+  "role": "Marketing & Growth: content batches, Pinterest, creator outreach, weekly organic review.",
+  "responsibilities": [
+   "Reel batches into HQ",
+   "Pinterest pin scheduling",
+   "Creator outreach + follow-ups",
+   "Weekly organic review",
+   "Magnet ideas (run under her name)"
+  ],
+  "definition": {
+   "path": "hq/linua/vera/VERA-BRIEF.md + .claude/skills/vera/SKILL.md + 5 task prompts",
+   "lines": 93,
+   "last_modified": "2026-11-23",
+   "quality": "contradictory: brief/skill/workers.json say prepare-only and 'manual_session'; later task prompts let her send creator emails and schedule pins"
+  },
+  "model": "inherits session",
+  "skills": [
+   "vera"
+  ],
+  "tools": {
+   "declared": [
+    "Claude in Chrome (IG, TikTok, Pinterest, Meta)",
+    "Gmail connector",
+    "Shopify connector (read)",
+    "hq_mkt.py",
+    "hq_work.py",
+    "creators.py",
+    "render.py"
+   ],
+   "evidence": "task prompts vera-*, linuacars-reel-batches"
+  },
+  "knowledge": [
+   {
+    "path": "hq/linua/vera/MARKETING-LEDGER.md",
+    "exists": true,
+    "last_modified": "2026-12-15"
+   },
+   {
+    "path": "linuacars-fulfillment/docs/marketing/agent/KIT_STYLE.md",
+    "exists": true,
+    "last_modified": "2026-12-14"
+   },
+   {
+    "path": "linuacars-fulfillment/docs/marketing/agent/PLAYBOOK.md",
+    "exists": true,
+    "last_modified": "2026-11-07"
+   },
+   {
+    "path": "hq/linua/vera/ORGANIC-STRATEGY-2026-11.md",
+    "exists": true,
+    "last_modified": "2026-11-23"
+   },
+   {
+    "path": "hq/linua/vera/creators/AUTHORIZATION.md",
+    "exists": true,
+    "last_modified": "2026-11-23"
+   },
+   {
+    "path": "hq/linua/vera/creators/ig-cooldown.txt",
+    "exists": false,
+    "last_modified": ""
+   }
+  ],
+  "memory": "MARKETING-LEDGER.md, creators/tracker.json + run-<date>-<time>.md per run, reviews/<date>-WEEKLY-REVIEW.md, work/marketing.json, HQ events",
+  "inputs": "Cron; HQ tasks assigned to vera; CEO messages on cards",
+  "outputs": "Reels/captions in HQ, scheduled pins, creator emails, weekly review files",
+  "permissions": "Declared prepare-only + specific authorisations (creator email outreach, Pinterest scheduling). Technically can publish/send via Chrome and Gmail; register risk R-04 says prepare-only is 'a rule, not a lock'",
+  "dependencies": [
+   "Claude in Chrome signed-in profiles",
+   "Gmail connector",
+   "Shopify connector",
+   "HQ tools"
+  ],
+  "schedule": "creator outreach 09:20+22:20 daily; reel batches Mon+Thu 07:00; Pinterest Tue+Sat 18:00; weekly review Mon 10:12; weekly cycle task disabled",
+  "last_activity": {
+   "date": "2026-12-18",
+   "evidence": "events.jsonl last line (vera, 22:23); creators/run-2026-12-18-2220.md"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "Creator outreach runs (52 runs, run file each)",
+    "Weekly reviews 23 Nov-14 Dec",
+    "Pinterest scheduling run 15 Dec",
+    "Reel batch runs"
+   ],
+   "documented": [
+    "Paid campaign proposals → CEO authorisation",
+    "Experiments"
+   ],
+   "untested_or_missing": [
+    "Recent outreach runs report 0 new contacts",
+    "Reel batch 17 Dec produced nothing new",
+    "Reel style v6 still awaiting CEO yes"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "active"
+ },
+ {
+  "id": "elias",
+  "hq": "Linua HQ",
+  "name": "ELIAS",
+  "role": "Finance & Analytics: weekly numbers file.",
+  "responsibilities": [
+   "Weekly numbers update",
+   "Unit economics",
+   "Reconciliation"
+  ],
+  "definition": {
+   "path": "hq/app/data/linua/work/workers.json (entry only)",
+   "lines": 0,
+   "last_modified": "2026-11-24",
+   "quality": "vague: one registry entry, no brief; status PLANNED though tasks were completed under its name"
+  },
+  "model": "inherits session",
+  "skills": [],
+  "tools": {
+   "declared": [],
+   "evidence": "none; acts only via linua-worker-shift"
+  },
+  "knowledge": [
+   {
+    "path": "hq/linua/numbers.md",
+    "exists": true,
+    "last_modified": "2026-12-15"
+   }
+  ],
+  "memory": "hq/linua/numbers.md, HQ task events",
+  "inputs": "HQ tasks picked up by linua-worker-shift",
+  "outputs": "numbers.md updates",
+  "permissions": "Declared: reads figures, writes numbers file",
+  "dependencies": [
+   "linua-worker-shift",
+   "Shopify connector"
+  ],
+  "schedule": "no own schedule",
+  "last_activity": {
+   "date": "2026-12-15",
+   "evidence": "events.jsonl actor elias; numbers.md mtime 2026-12-15"
+  },
+  "status": "active (as a label on shift work)",
+  "capabilities": {
+   "verified": [
+    "4 COMPLETED tasks; numbers.md kept"
+   ],
+   "documented": [
+    "Stripe/Printify reconciliation",
+    "Cash view"
+   ],
+   "untested_or_missing": [
+    "No separate instructions or checks"
+   ]
+  },
+  "confidence": "medium",
+  "status_class": "active"
+ },
+ {
+  "id": "soren",
+  "hq": "Linua HQ",
+  "name": "SOREN",
+  "role": "Commerce & Operations: conversion diagnosis, order check.",
+  "responsibilities": [
+   "Conversion diagnosis",
+   "Order→Printify check",
+   "Store changes as drafts"
+  ],
+  "definition": {
+   "path": "workers.json entry only",
+   "lines": 0,
+   "last_modified": "2026-11-24",
+   "quality": "vague: PLANNED, no brief"
+  },
+  "model": "inherits session",
+  "skills": [],
+  "tools": {
+   "declared": [],
+   "evidence": "none"
+  },
+  "knowledge": [],
+  "memory": "hq/linua/soren/ (1 file)",
+  "inputs": "HQ tasks via worker shift",
+  "outputs": "One review file",
+  "permissions": "Declared: read store, drafts only",
+  "dependencies": [
+   "linua-worker-shift"
+  ],
+  "schedule": "none",
+  "last_activity": {
+   "date": "2026-11-26",
+   "evidence": "hq/linua/soren/2026-11-26-CLARITY-CART-REVIEW.md; last event 2026-11-26"
+  },
+  "status": "planned (dormant)",
+  "capabilities": {
+   "verified": [
+    "2 COMPLETED tasks in Nov"
+   ],
+   "documented": [
+    "Order monitoring"
+   ],
+   "untested_or_missing": [
+    "Order→Printify check never automated (risk R-02 open)"
+   ]
+  },
+  "confidence": "medium",
+  "status_class": "planned"
+ },
+ {
+  "id": "vesper",
+  "hq": "Linua HQ",
+  "name": "VESPER",
+  "role": "Quality control: independent review before work reaches CEO.",
+  "responsibilities": [
+   "Review deliverables",
+   "Approve/return"
+  ],
+  "definition": {
+   "path": "workers.json entry only",
+   "lines": 0,
+   "last_modified": "2026-11-24",
+   "quality": "vague: PLANNED, no brief, zero tasks ever assigned"
+  },
+  "model": "inherits session",
+  "skills": [],
+  "tools": {
+   "declared": [],
+   "evidence": "none"
+  },
+  "knowledge": [],
+  "memory": "review field on HQ tasks",
+  "inputs": "Tasks in review, via worker shift",
+  "outputs": "Review events",
+  "permissions": "Declared: approve/return only",
+  "dependencies": [
+   "linua-worker-shift"
+  ],
+  "schedule": "none",
+  "last_activity": {
+   "date": "2026-12-16",
+   "evidence": "events.jsonl actor vesper"
+  },
+  "status": "planned (label used occasionally)",
+  "capabilities": {
+   "verified": [
+    "Some review events logged"
+   ],
+   "documented": [
+    "Never reviews own work"
+   ],
+   "untested_or_missing": [
+    "Independence not real: same session type plays worker and reviewer"
+   ]
+  },
+  "confidence": "low",
+  "status_class": "planned"
+ },
+ {
+  "id": "ren",
+  "hq": "Linua HQ",
+  "name": "REN",
+  "role": "Customer Experience (name reserved).",
+  "responsibilities": [],
+  "definition": {
+   "path": "register.json planned_agents only",
+   "lines": 0,
+   "last_modified": "2026-11-24",
+   "quality": "missing"
+  },
+  "model": "unknown",
+  "skills": [],
+  "tools": {
+   "declared": [],
+   "evidence": "none"
+  },
+  "knowledge": [],
+  "memory": "none",
+  "inputs": "none",
+  "outputs": "none",
+  "permissions": "none",
+  "dependencies": [],
+  "schedule": "none",
+  "last_activity": {
+   "date": "unknown",
+   "evidence": "no trace"
+  },
+  "status": "planned",
+  "capabilities": {
+   "verified": [],
+   "documented": [],
+   "untested_or_missing": [
+    "Everything"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "planned"
+ },
+ {
+  "id": "supervisor",
+  "hq": "Linua HQ",
+  "name": "Supervízor",
+  "role": "Daily check-in across projects (archived).",
+  "responsibilities": [],
+  "definition": {
+   "path": "hq/supervisor-prompt.md → symlink to Second Brain/Supervízor",
+   "lines": 0,
+   "last_modified": "2026-12-08",
+   "quality": "outdated: switched off 8 Dec"
+  },
+  "model": "unknown",
+  "skills": [],
+  "tools": {
+   "declared": [],
+   "evidence": ""
+  },
+  "knowledge": [],
+  "memory": "hq/log.md symlink",
+  "inputs": "cron (disabled)",
+  "outputs": "none now",
+  "permissions": "n/a",
+  "dependencies": [],
+  "schedule": "disabled",
+  "last_activity": {
+   "date": "2026-12-08",
+   "evidence": "scheduler lastRunAt"
+  },
+  "status": "paused",
+  "capabilities": {
+   "verified": [],
+   "documented": [],
+   "untested_or_missing": []
+  },
+  "confidence": "high",
+  "status_class": "paused"
+ },
+ {
+  "id": "brand-director",
+  "hq": "Personal Brand HQ",
+  "name": "Brand Director (main session)",
+  "role": "Orchestrates the team, talks to Lenka, writes all results to dashboard and files.",
+  "responsibilities": [
+   "Brief subagents via skills",
+   "Resolve trade-offs",
+   "Write dashboard posts/refs/broll",
+   "Update STATUS.md, LEARNINGS.md, My Brain item",
+   "Run ig_sync at session start"
+  ],
+  "definition": {
+   "path": "CLAUDE.md (section 'The team') + rest of file",
+   "lines": 53,
+   "last_modified": "2026-12-17",
+   "quality": "contradictory: 24 KB in 53 very long lines, many layered 'overrides/outdated/voids' rules; 2026-12-17 rebrand overrides older parts without removing them"
+  },
+  "model": "inherits session",
+  "skills": [
+   "reel",
+   "cut",
+   "carousel",
+   "weekly-plan",
+   "trend-report",
+   "content-principles"
+  ],
+  "tools": {
+   "declared": [
+    "all session tools"
+   ],
+   "evidence": ".claude/settings.local.json only allows 3 read permissions; no .mcp.json in project"
+  },
+  "knowledge": [
+   {
+    "path": "CLAUDE.md",
+    "exists": true,
+    "last_modified": "2026-12-17"
+   },
+   {
+    "path": "STATUS.md",
+    "exists": true,
+    "last_modified": "2026-12-18"
+   },
+   {
+    "path": "brand-brain/brand-profile.md",
+    "exists": true,
+    "last_modified": "2026-12-17"
+   },
+   {
+    "path": "brand-brain/LEARNINGS.md",
+    "exists": true,
+    "last_modified": "2026-12-18"
+   },
+   {
+    "path": "dva-profily.md",
+    "exists": true,
+    "last_modified": "2026-12-18"
+   },
+   {
+    "path": "AGENTS.md",
+    "exists": true,
+    "last_modified": "2026-12-02"
+   }
+  ],
+  "memory": "CLAUDE.md, STATUS.md, brand-brain/*.md, auto-memory dir (~50 notes), dashboard artifact db, My Brain item items/personal-brand",
+  "inputs": "Lenka's chat messages; dashboard Today 'Claude's turn'; Studio specState:'sent'",
+  "outputs": "Scripts (.md), cuts/, cuts-preview/, karusely/*/out, dashboard docs, site deploys",
+  "permissions": "Writes files; can deploy site (wrangler) and publish artifacts; connectors for mail, Canva, Shopify etc. are available to the session; rule = deploy only on her word",
+  "dependencies": [
+   "7 subagents",
+   "edit-tools/*.py",
+   "studio/",
+   "claude-artifacts",
+   "Edits MCP",
+   "in-app browser"
+  ],
+  "schedule": "on demand",
+  "last_activity": {
+   "date": "2026-12-18",
+   "evidence": "STATUS.md, LEARNINGS.md, cuts-preview/, instagram-stav.json all modified 2026-12-18"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "scripts, cuts, carousels, site deploys (STATUS.md entries to 2026-12-17/18)",
+    "ig_sync run 2026-12-18"
+   ],
+   "documented": [
+    "end-of-session My Brain item update",
+    "nothing reaches her without QE PASS"
+   ],
+   "untested_or_missing": [
+    "Monday trend report and weekly plan routine"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "active"
+ },
+ {
+  "id": "quality-editor",
+  "hq": "Personal Brand HQ",
+  "name": "Quality Editor",
+  "role": "Independent final scorecard on every script, carousel and cut.",
+  "responsibilities": [
+   "Score vs QUALITY-CHECKLIST (PASS ≥85)",
+   "Hard-fail BLOCK",
+   "Exact line edits",
+   "Technical checks of cuts",
+   "Name what it cannot judge"
+  ],
+  "definition": {
+   "path": ".claude/agents/quality-editor.md",
+   "lines": 33,
+   "last_modified": "2026-12-09",
+   "quality": "clear: fixed output shape and scoring; must read all of a 48 KB LEARNINGS.md every check"
+  },
+  "model": "inherits session",
+  "skills": [],
+  "tools": {
+   "declared": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Bash",
+    "WebSearch",
+    "WebFetch",
+    "db_get",
+    "db_query",
+    "db_list"
+   ],
+   "evidence": "frontmatter tools:"
+  },
+  "knowledge": [
+   {
+    "path": "brand-brain/QUALITY-CHECKLIST.md",
+    "exists": true,
+    "last_modified": "2026-12-13"
+   },
+   {
+    "path": "brand-brain/VOICE.md",
+    "exists": true,
+    "last_modified": "2026-12-12"
+   },
+   {
+    "path": "brand-brain/BRAND.md",
+    "exists": true,
+    "last_modified": "2026-12-10"
+   },
+   {
+    "path": "brand-brain/LEARNINGS.md",
+    "exists": true,
+    "last_modified": "2026-12-18"
+   },
+   {
+    "path": "studio/qc.py",
+    "exists": true,
+    "last_modified": "2026-11-30"
+   },
+   {
+    "path": "studio/work/d90day1/verb.py",
+    "exists": true,
+    "last_modified": "2026-12-08"
+   }
+  ],
+  "memory": "none of its own; verdicts noted in STATUS.md and (as documented) post field qa",
+  "inputs": "Brief from main session",
+  "outputs": "VERDICT/SCORE text returned to main session",
+  "permissions": "Declared read-only; Bash makes writes technically possible",
+  "dependencies": [
+   "psychology-advisor verdict",
+   "qc.py",
+   "whisper env",
+   "ffprobe"
+  ],
+  "schedule": "on demand",
+  "last_activity": {
+   "date": "2026-12-18",
+   "evidence": "73 Agent calls in session transcripts, last 2026-12-18; STATUS.md 'QE 86 PASS' entries"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "script and carousel scorecards"
+   ],
+   "documented": [
+    "cut checks with frames, transcript, loudness"
+   ],
+   "untested_or_missing": [
+    "cannot hear audio or see motion (stated)"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "active"
+ },
+ {
+  "id": "head-writer",
+  "hq": "Personal Brand HQ",
+  "name": "Head Writer",
+  "role": "Writes hooks, scripts, carousel copy, captions and DM replies in Lenka's voice.",
+  "responsibilities": [
+   "Hooks in two families (hook bank + content-principles)",
+   "Full spoken script",
+   "On-screen text and caption",
+   "[brackets] for her facts",
+   "Propose LEARNINGS entries"
+  ],
+  "definition": {
+   "path": ".claude/agents/head-writer.md",
+   "lines": 33,
+   "last_modified": "2026-12-12",
+   "quality": "contradictory: asks for line-by-line Slovak under English (she banned it 2026-12-10); still series/BRAND.md-centred, pre-rebrand"
+  },
+  "model": "inherits session",
+  "skills": [
+   "content-principles"
+  ],
+  "tools": {
+   "declared": [
+    "all tools (none listed)"
+   ],
+   "evidence": "no tools: in frontmatter"
+  },
+  "knowledge": [
+   {
+    "path": "brand-brain/VOICE.md",
+    "exists": true,
+    "last_modified": "2026-12-12"
+   },
+   {
+    "path": "brand-brain/BRAND.md",
+    "exists": true,
+    "last_modified": "2026-12-10"
+   },
+   {
+    "path": "hook-bank.md",
+    "exists": true,
+    "last_modified": "2026-12-03"
+   },
+   {
+    "path": "challenge-90.md",
+    "exists": true,
+    "last_modified": "2026-12-10"
+   }
+  ],
+  "memory": "none of its own; LEARNINGS.md/VOICE.md via main session",
+  "inputs": "Brief from main session",
+  "outputs": "Script package text; files like skripty-ai-seria-v1/v2.md",
+  "permissions": "Unrestricted tools; role says write only",
+  "dependencies": [
+   "psychology-advisor",
+   "quality-editor"
+  ],
+  "schedule": "on demand",
+  "last_activity": {
+   "date": "2026-12-18",
+   "evidence": "25 Agent calls, last 2026-12-18; skripty-ai-seria-v2.md 2026-12-18"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "scripts and hook sets"
+   ],
+   "documented": [
+    "DM replies",
+    "LEARNINGS proposals"
+   ],
+   "untested_or_missing": [
+    "LEARNINGS 2026-12-18: 'my first business' scripts rejected"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "active"
+ },
+ {
+  "id": "art-director",
+  "hq": "Personal Brand HQ",
+  "name": "Art Director",
+  "role": "Carousels, covers, grid look and the design system.",
+  "responsibilities": [
+   "Build and render carousels",
+   "Reel covers",
+   "Grid preview vs last 6 posts",
+   "Own VISUAL.md",
+   "Photo selection"
+  ],
+  "definition": {
+   "path": ".claude/agents/art-director.md",
+   "lines": 26,
+   "last_modified": "2026-12-09",
+   "quality": "outdated: names Caveat font and retired Day 1 template; 'never a video frame' contradicts the 2026-12-11 reel-frame look"
+  },
+  "model": "inherits session",
+  "skills": [],
+  "tools": {
+   "declared": [
+    "all tools (none listed)"
+   ],
+   "evidence": "no tools: in frontmatter"
+  },
+  "knowledge": [
+   {
+    "path": "brand-brain/VISUAL.md",
+    "exists": true,
+    "last_modified": "2026-12-12"
+   },
+   {
+    "path": "karusely/PRAVIDLA.md",
+    "exists": true,
+    "last_modified": "2026-12-09"
+   },
+   {
+    "path": "karusely/d90-day1/slides.html",
+    "exists": true,
+    "last_modified": "2026-12-09"
+   },
+   {
+    "path": "karusely/render.mjs",
+    "exists": true,
+    "last_modified": "2026-12-10"
+   }
+  ],
+  "memory": "VISUAL.md",
+  "inputs": "Brief from main session",
+  "outputs": "karusely/<name>/slides.html + out/NN.png",
+  "permissions": "Unrestricted tools incl. Canva connector; writes files",
+  "dependencies": [
+   "head-writer",
+   "psychology-advisor",
+   "quality-editor",
+   "render.mjs"
+  ],
+  "schedule": "on demand",
+  "last_activity": {
+   "date": "2026-12-15",
+   "evidence": "21 Agent calls, last 2026-12-15; karusely/gym-transformation-v3 2026-12-15"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "rendered carousels"
+   ],
+   "documented": [
+    "grid preview",
+    "keeping design tokens in sync across dashboard, Spec.jsx, CSS"
+   ],
+   "untested_or_missing": [
+    "several looks rejected by her 2026-12-11 (LEARNINGS)"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "active"
+ },
+ {
+  "id": "reel-director",
+  "hq": "Personal Brand HQ",
+  "name": "Reel Director",
+  "role": "Filming brief, reference study, cut, Studio spec, 4K render, Edits project, cover.",
+  "responsibilities": [
+   "Shot list and B-roll picks",
+   "Reference reel analysis",
+   "Cut with captions and cutaways",
+   "Studio clean cut + spec, 4K render",
+   "Own QC before hand-over"
+  ],
+  "definition": {
+   "path": ".claude/agents/reel-director.md",
+   "lines": 39,
+   "last_modified": "2026-12-11",
+   "quality": "outdated: says RAM 8 GB (corrected to 16 GB on 2026-12-10); series-centred; otherwise concrete"
+  },
+  "model": "inherits session",
+  "skills": [],
+  "tools": {
+   "declared": [
+    "all tools (none listed)"
+   ],
+   "evidence": "no tools: in frontmatter"
+  },
+  "knowledge": [
+   {
+    "path": "brand-brain/VISUAL.md",
+    "exists": true,
+    "last_modified": "2026-12-12"
+   },
+   {
+    "path": "studio/work/d90day2v8/vo9.py",
+    "exists": true,
+    "last_modified": "2026-12-11"
+   },
+   {
+    "path": "studio/work/d90/specrender.py",
+    "exists": true,
+    "last_modified": "2026-12-07"
+   },
+   {
+    "path": "edit-tools/specproj.py",
+    "exists": true,
+    "last_modified": "2026-12-07"
+   },
+   {
+    "path": "studio/qc.py",
+    "exists": true,
+    "last_modified": "2026-11-30"
+   }
+  ],
+  "memory": "none of its own; dashboard refs docs, studio/work/* scripts",
+  "inputs": "Brief from main session; footage in ~/Downloads",
+  "outputs": "cuts/*.mp4, cuts-preview/*.mp4, dashboard refs docs",
+  "permissions": "Unrestricted tools; role says never publishes",
+  "dependencies": [
+   "ffmpeg",
+   "mlx-whisper",
+   "Remotion",
+   "Edits MCP",
+   "dashboard db",
+   "quality-editor"
+  ],
+  "schedule": "on demand",
+  "last_activity": {
+   "date": "2026-12-14",
+   "evidence": "18 Agent calls, last 2026-12-14; later cuts (my story 2026-12-17) appear done by main session"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "cuts and previews exist (cuts/ 103 entries)"
+   ],
+   "documented": [
+    "Edits project via specproj.py"
+   ],
+   "untested_or_missing": [
+    "specproj.py 'not yet run against the app' (CLAUDE.md)",
+    "cannot judge audio or motion"
+   ]
+  },
+  "confidence": "medium",
+  "status_class": "active"
+ },
+ {
+  "id": "psychology-advisor",
+  "hq": "Personal Brand HQ",
+  "name": "Psychology Advisor",
+  "role": "Checks and sources the psychology in scripts and carousels, signs PSY OK.",
+  "responsibilities": [
+   "Concept notes with sources",
+   "Evidence strength",
+   "Safe wording",
+   "PSY OK/FIX/BLOCK",
+   "Propose concepts"
+  ],
+  "definition": {
+   "path": ".claude/agents/psychology-advisor.md",
+   "lines": 31,
+   "last_modified": "2026-12-09",
+   "quality": "clear: explicit steps and verdict format"
+  },
+  "model": "inherits session",
+  "skills": [],
+  "tools": {
+   "declared": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit",
+    "WebSearch",
+    "WebFetch",
+    "db_get",
+    "db_query"
+   ],
+   "evidence": "frontmatter tools:"
+  },
+  "knowledge": [
+   {
+    "path": "brand-brain/BRAND.md",
+    "exists": true,
+    "last_modified": "2026-12-10"
+   },
+   {
+    "path": "brand-brain/VOICE.md",
+    "exists": true,
+    "last_modified": "2026-12-12"
+   },
+   {
+    "path": "research/psychology/ (14 notes)",
+    "exists": true,
+    "last_modified": "2026-12-15"
+   }
+  ],
+  "memory": "research/psychology/<concept>.md",
+  "inputs": "Brief from main session",
+  "outputs": "Concept notes + verdict text",
+  "permissions": "Writes files; no Bash, no publish",
+  "dependencies": [
+   "WebSearch"
+  ],
+  "schedule": "on demand",
+  "last_activity": {
+   "date": "2026-12-18",
+   "evidence": "16 Agent calls, last 2026-12-18; newest note 2026-12-15"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "14 concept notes written"
+   ],
+   "documented": [
+    "PSY verdicts on every script"
+   ],
+   "untested_or_missing": [
+    "4 notes are stubs under 510 bytes"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "active"
+ },
+ {
+  "id": "content-strategist",
+  "hq": "Personal Brand HQ",
+  "name": "Content Strategist",
+  "role": "Decides what goes out and why; weekly plan and reading own numbers.",
+  "responsibilities": [
+   "Weekly ranked plan",
+   "Angle/objective per piece",
+   "Series continuity",
+   "Pillar balance",
+   "Findings into AUDIENCE.md"
+  ],
+  "definition": {
+   "path": ".claude/agents/content-strategist.md",
+   "lines": 27,
+   "last_modified": "2026-12-09",
+   "quality": "outdated: built on 90-day series, four pillars, Ambitious Mind, carousel 'next day'; the 2026-12-17 rebrand archives the series"
+  },
+  "model": "inherits session",
+  "skills": [],
+  "tools": {
+   "declared": [
+    "all tools (none listed)"
+   ],
+   "evidence": "no tools: in frontmatter"
+  },
+  "knowledge": [
+   {
+    "path": "brand-brain/AUDIENCE.md",
+    "exists": true,
+    "last_modified": "2026-12-09"
+   },
+   {
+    "path": "challenge-90.md",
+    "exists": true,
+    "last_modified": "2026-12-10"
+   },
+   {
+    "path": "instagram-stav.json",
+    "exists": true,
+    "last_modified": "2026-12-18"
+   },
+   {
+    "path": "research/trends-*.md",
+    "exists": false,
+    "last_modified": ""
+   }
+  ],
+  "memory": "AUDIENCE.md 'own numbers' section (still '_Empty._')",
+  "inputs": "Brief from main session",
+  "outputs": "Plan table returned to main session",
+  "permissions": "Unrestricted tools; role says never publishes",
+  "dependencies": [
+   "ig_sync.py",
+   "trend-scout report",
+   "dashboard db"
+  ],
+  "schedule": "on demand (weekly intended)",
+  "last_activity": {
+   "date": "2026-12-18",
+   "evidence": "4 Agent calls in total, last 2026-12-18"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "ran 4 times"
+   ],
+   "documented": [
+    "weekly plan",
+    "weekly numbers review"
+   ],
+   "untested_or_missing": [
+    "no numbers finding ever written to AUDIENCE.md",
+    "/weekly-plan never invoked"
+   ]
+  },
+  "confidence": "medium",
+  "status_class": "active"
+ },
+ {
+  "id": "trend-scout",
+  "hq": "Personal Brand HQ",
+  "name": "Trend & Audience Scout",
+  "role": "Weekly trend report, audience language, reference reels.",
+  "responsibilities": [
+   "Monday trend report",
+   "Audience phrases",
+   "Watch list",
+   "Save reference reels",
+   "Top 3 recommendations"
+  ],
+  "definition": {
+   "path": ".claude/agents/trend-scout.md",
+   "lines": 31,
+   "last_modified": "2026-12-09",
+   "quality": "outdated: niche is pre-rebrand; clear and honest about access limits"
+  },
+  "model": "inherits session",
+  "skills": [],
+  "tools": {
+   "declared": [
+    "all tools (none listed)"
+   ],
+   "evidence": "no tools: in frontmatter"
+  },
+  "knowledge": [
+   {
+    "path": "brand-brain/AUDIENCE.md",
+    "exists": true,
+    "last_modified": "2026-12-09"
+   },
+   {
+    "path": "research/watchlist.md",
+    "exists": false,
+    "last_modified": ""
+   },
+   {
+    "path": "research/trends-YYYY-MM-DD.md",
+    "exists": false,
+    "last_modified": ""
+   }
+  ],
+  "memory": "intended: research/trends-*.md, watchlist.md, AUDIENCE.md (first two do not exist)",
+  "inputs": "Brief from main session",
+  "outputs": "research/series-opening-2026-12-09.md, research/refs/hannahelizzzy",
+  "permissions": "Unrestricted tools; no logged-in Instagram",
+  "dependencies": [
+   "in-app browser",
+   "WebSearch",
+   "dashboard db"
+  ],
+  "schedule": "Monday intended; no trigger exists",
+  "last_activity": {
+   "date": "2026-12-09",
+   "evidence": "3 Agent calls, all 2026-12-09; research/series-opening-2026-12-09.md"
+  },
+  "status": "paused",
+  "capabilities": {
+   "verified": [
+    "one research note 2026-12-09"
+   ],
+   "documented": [
+    "weekly report",
+    "watch list",
+    "audience language bank"
+   ],
+   "untested_or_missing": [
+    "no trend report file ever produced",
+    "watchlist.md missing"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "paused"
+ },
+ {
+  "id": "alex",
+  "hq": "Melune HQ",
+  "name": "Alex",
+  "role": "Chief of staff: plans delegation batches and writes the single final report.",
+  "responsibilities": [
+   "priorities and sequencing",
+   "delegation plan",
+   "dependencies",
+   "founder summaries",
+   "decision briefs"
+  ],
+  "definition": {
+   "path": "config/roadmap.json team[] (mirrored in db table employees); prompt built in melune/employees.py prompt_for + melune/coordination.py",
+   "lines": 1167,
+   "last_modified": "2026-12-01",
+   "quality": "clear: mission, capabilities and limitations per role, but only ~25 lines each and no examples"
+  },
+  "model": "sonnet (config/hq.json agent.model)",
+  "skills": [],
+  "tools": {
+   "declared": [
+    "Read",
+    "Grep",
+    "Glob"
+   ],
+   "evidence": "config/hq.json agent.tools"
+  },
+  "knowledge": [
+   {
+    "path": "Linua/hq/melune/hq/PRODUCTS.md",
+    "exists": true,
+    "last_modified": "2026-11-21"
+   },
+   {
+    "path": "Linua/hq/melune/hq/CONTENT-AUDIT.md",
+    "exists": true,
+    "last_modified": "2026-11-21"
+   },
+   {
+    "path": "Linua/hq/melune/hq/OPERATIONS.md",
+    "exists": true,
+    "last_modified": "2026-11-22"
+   },
+   {
+    "path": "Linua/hq/melune/MELUNE-MASTER.md",
+    "exists": true,
+    "last_modified": "2026-11-28"
+   },
+   {
+    "path": "Linua/hq/melune/policies-woyc.md",
+    "exists": true,
+    "last_modified": "2026-11-16"
+   },
+   {
+    "path": "Linua/hq/melune/etsy-reviews/ANALYZA-RECENZII.md",
+    "exists": true,
+    "last_modified": "2026-11-21"
+   },
+   {
+    "path": "docs/BLUEPRINT-OS-2026-11-22.md",
+    "exists": true,
+    "last_modified": "2026-11-22"
+   },
+   {
+    "path": "docs/strategy/STRATEGIA-ZNACKY-A-INSTAGRAM-2026-11-23.md",
+    "exists": true,
+    "last_modified": "2026-11-23"
+   },
+   {
+    "path": "docs/strategy/RESEARCH-2026-11-23.md",
+    "exists": true,
+    "last_modified": "2026-11-23"
+   },
+   {
+    "path": "content/instagram/captions.md",
+    "exists": true,
+    "last_modified": "2026-11-23"
+   },
+   {
+    "path": "docs/GROWTH-PLAN.md",
+    "exists": true,
+    "last_modified": "2026-11-25"
+   }
+  ],
+  "memory": "No memory of its own. Each run gets a fresh context pack (business_state.json, task.json, team.json, previous version + founder feedback). Outputs persist in var/melune.db outputs.",
+  "inputs": "Task T-… in Core; started by HQ button or `./mel employee run`",
+  "outputs": "Delegation plan and final report as outputs rows (O-…); run folder var/agent/AR-*",
+  "permissions": "Read-only by tool list; cannot publish, send or spend",
+  "dependencies": [
+   "melune/coordination.py",
+   "claude CLI",
+   "VERA review"
+  ],
+  "schedule": "on demand",
+  "last_activity": {
+   "date": "2026-11-28",
+   "evidence": "db events agent.start: 5 runs, all on 28 Nov; 5 outputs, all 'partial'"
+  },
+  "status": "paused",
+  "capabilities": {
+   "verified": [
+    "batch plan and final report (2 batches DONE)"
+   ],
+   "documented": [
+    "founder overviews, blocker lists"
+   ],
+   "untested_or_missing": [
+    "any use after launch (29 Nov)"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "paused"
+ },
+ {
+  "id": "maya",
+  "hq": "Melune HQ",
+  "name": "Maya",
+  "role": "Marketing and growth: positioning, launch strategy, customer research.",
+  "responsibilities": [
+   "brand positioning",
+   "launch strategy",
+   "marketing plans",
+   "customer research",
+   "campaign planning"
+  ],
+  "definition": {
+   "path": "config/roadmap.json team[]",
+   "lines": 1167,
+   "last_modified": "2026-12-01",
+   "quality": "clear but launch-phase wording, outdated after 29 Nov launch"
+  },
+  "model": "sonnet",
+  "skills": [],
+  "tools": {
+   "declared": [
+    "Read",
+    "Grep",
+    "Glob",
+    "WebSearch",
+    "WebFetch"
+   ],
+   "evidence": "config/hq.json agent.tools"
+  },
+  "knowledge": [
+   {
+    "path": "same 11 context_docs as ALEX",
+    "exists": true,
+    "last_modified": "2026-11-28"
+   }
+  ],
+  "memory": "none of its own; outputs in db",
+  "inputs": "Core task, manual start",
+  "outputs": "research/plan document in outputs",
+  "permissions": "read + web; cannot publish or spend",
+  "dependencies": [
+   "claude CLI",
+   "citation_check in employees.py"
+  ],
+  "schedule": "on demand",
+  "last_activity": {
+   "date": "2026-11-22",
+   "evidence": "db events agent.start: 1 run; 1 output 'done'"
+  },
+  "status": "paused",
+  "capabilities": {
+   "verified": [
+    "one research document with checked citations"
+   ],
+   "documented": [
+    "campaign plans, growth opportunities"
+   ],
+   "untested_or_missing": [
+    "everything since 22 Nov"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "paused"
+ },
+ {
+  "id": "ivy",
+  "hq": "Melune HQ",
+  "name": "Ivy",
+  "role": "Store and web: edits a working copy of the theme into a change proposal.",
+  "responsibilities": [
+   "Shopify readiness",
+   "product pages",
+   "UX and customer journey",
+   "theme change proposals"
+  ],
+  "definition": {
+   "path": "config/roadmap.json team[]",
+   "lines": 1167,
+   "last_modified": "2026-12-01",
+   "quality": "outdated: says uploads go only to the unpublished theme, but hq.json allow_published=true and commit 29 Nov (D-0016) allow the live theme"
+  },
+  "model": "sonnet",
+  "skills": [],
+  "tools": {
+   "declared": [
+    "Read",
+    "Grep",
+    "Glob",
+    "WebSearch",
+    "WebFetch",
+    "Edit",
+    "Write"
+   ],
+   "evidence": "config/hq.json agent.tools"
+  },
+  "knowledge": [
+   {
+    "path": "same 11 context_docs as ALEX + theme copy in run dir",
+    "exists": true,
+    "last_modified": "2026-11-28"
+   }
+  ],
+  "memory": "none of its own; theme_changes (TC-…) and deployments (DEP-…) in db, files in var/theme-changes, var/deployments",
+  "inputs": "Core task or ALEX delegation",
+  "outputs": "theme diff → TC proposal with automatic code check",
+  "permissions": "writes files only inside its run dir; deploy to Shopify is a separate founder-approved step through the gateway",
+  "dependencies": [
+   "shopify gateway theme_cli.py (in Linua folder)",
+   "melune/theme.py",
+   "melune/deploy.py"
+  ],
+  "schedule": "on demand",
+  "last_activity": {
+   "date": "2026-11-28",
+   "evidence": "db agent.start 5 runs 22–28 Nov; 5 outputs (4 partial, 1 needs_founder); theme_changes: 13 APPLIED, 5 REJECTED, 2 ROLLED_BACK, last 29 Nov"
+  },
+  "status": "paused",
+  "capabilities": {
+   "verified": [
+    "theme edits (52 Edit, 7 Write tool calls logged)",
+    "proposals that were deployed and verified"
+   ],
+   "documented": [
+    "admin copy instructions"
+   ],
+   "untested_or_missing": [
+    "cannot see live store; gateway broken since 5 Dec"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "paused"
+ },
+ {
+  "id": "muse",
+  "hq": "Melune HQ",
+  "name": "Muse",
+  "role": "Creative and content: voice, content plan, reel scripts.",
+  "responsibilities": [
+   "creative direction",
+   "content ideas",
+   "Instagram content",
+   "reel scripts",
+   "content plan"
+  ],
+  "definition": {
+   "path": "config/roadmap.json team[]",
+   "lines": 1167,
+   "last_modified": "2026-12-01",
+   "quality": "clear but unused; real content work is done by chat sessions and scheduled tasks"
+  },
+  "model": "sonnet",
+  "skills": [],
+  "tools": {
+   "declared": [
+    "Read",
+    "Grep",
+    "Glob",
+    "WebSearch",
+    "WebFetch"
+   ],
+   "evidence": "config/hq.json agent.tools"
+  },
+  "knowledge": [
+   {
+    "path": "same 11 context_docs as ALEX",
+    "exists": true,
+    "last_modified": "2026-11-28"
+   }
+  ],
+  "memory": "none",
+  "inputs": "Core task",
+  "outputs": "research document",
+  "permissions": "read + web",
+  "dependencies": [
+   "claude CLI"
+  ],
+  "schedule": "on demand",
+  "last_activity": {
+   "date": "2026-11-23",
+   "evidence": "db agent.start: 1 run; 1 output"
+  },
+  "status": "paused",
+  "capabilities": {
+   "verified": [
+    "one research output"
+   ],
+   "documented": [
+    "content plans, captions, reel scripts"
+   ],
+   "untested_or_missing": [
+    "no link to content_items (147 items were created by founder/operator, not MUSE)"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "paused"
+ },
+ {
+  "id": "vera-melune",
+  "hq": "Melune HQ",
+  "name": "Vera (Melune)",
+  "role": "Independent quality reviewer of colleagues' outputs.",
+  "responsibilities": [
+   "review of delivered work",
+   "inconsistencies",
+   "launch conditions",
+   "risks"
+  ],
+  "definition": {
+   "path": "config/roadmap.json team[] + REVIEW_PROMPT in melune/coordination.py",
+   "lines": 1167,
+   "last_modified": "2026-12-01",
+   "quality": "clear; name collides with LINUA's VERA (marketing), a different agent"
+  },
+  "model": "sonnet",
+  "skills": [],
+  "tools": {
+   "declared": [
+    "Read",
+    "Grep",
+    "Glob",
+    "WebSearch",
+    "WebFetch"
+   ],
+   "evidence": "config/hq.json agent.tools"
+  },
+  "knowledge": [
+   {
+    "path": "same 11 context_docs as ALEX + review_queue.json + theme diffs",
+    "exists": true,
+    "last_modified": "2026-11-28"
+   }
+  ],
+  "memory": "none",
+  "inputs": "automatic after every batch, or on demand per output",
+  "outputs": "review document",
+  "permissions": "read + web; her verdict is advice only",
+  "dependencies": [
+   "coordination.py"
+  ],
+  "schedule": "on demand / end of batch",
+  "last_activity": {
+   "date": "2026-11-28",
+   "evidence": "db agent.start: 5 runs 23–28 Nov; 4 outputs, all 'partial'"
+  },
+  "status": "paused",
+  "capabilities": {
+   "verified": [
+    "batch reviews; found TC-0009/TC-0010 conflict (docs/chat/MEMORY.md)"
+   ],
+   "documented": [
+    "readiness assessment"
+   ],
+   "untested_or_missing": [
+    "cannot test live store or orders"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "paused"
+ },
+ {
+  "id": "scout",
+  "hq": "Melune HQ",
+  "name": "Scout",
+  "role": "Specialist: market research on request.",
+  "responsibilities": [
+   "market research"
+  ],
+  "definition": {
+   "path": "config/roadmap.json team[]",
+   "lines": 1167,
+   "last_modified": "2026-12-01",
+   "quality": "vague: one-line mission"
+  },
+  "model": "sonnet",
+  "skills": [],
+  "tools": {
+   "declared": [
+    "Read",
+    "Grep",
+    "Glob",
+    "WebSearch",
+    "WebFetch"
+   ],
+   "evidence": "config/hq.json"
+  },
+  "knowledge": [
+   {
+    "path": "same as ALEX",
+    "exists": true,
+    "last_modified": "2026-11-28"
+   }
+  ],
+  "memory": "none",
+  "inputs": "Core task",
+  "outputs": "none ever",
+  "permissions": "read + web",
+  "dependencies": [],
+  "schedule": "on demand",
+  "last_activity": {
+   "date": "unknown",
+   "evidence": "no agent.start event, no output: never ran"
+  },
+  "status": "planned",
+  "capabilities": {
+   "verified": [],
+   "documented": [
+    "web trend research"
+   ],
+   "untested_or_missing": [
+    "everything"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "planned"
+ },
+ {
+  "id": "atlas",
+  "hq": "Melune HQ",
+  "name": "Atlas",
+  "role": "Specialist: competitor comparison on request.",
+  "responsibilities": [
+   "competitor analysis"
+  ],
+  "definition": {
+   "path": "config/roadmap.json team[]",
+   "lines": 1167,
+   "last_modified": "2026-12-01",
+   "quality": "vague: one-line mission"
+  },
+  "model": "sonnet",
+  "skills": [],
+  "tools": {
+   "declared": [
+    "Read",
+    "Grep",
+    "Glob",
+    "WebSearch",
+    "WebFetch"
+   ],
+   "evidence": "config/hq.json"
+  },
+  "knowledge": [
+   {
+    "path": "same as ALEX",
+    "exists": true,
+    "last_modified": "2026-11-28"
+   }
+  ],
+  "memory": "none",
+  "inputs": "Core task",
+  "outputs": "1 research output",
+  "permissions": "read + web",
+  "dependencies": [],
+  "schedule": "on demand",
+  "last_activity": {
+   "date": "2026-11-22",
+   "evidence": "db agent.start: 1 run; output 'partial'"
+  },
+  "status": "paused",
+  "capabilities": {
+   "verified": [
+    "one competitor research"
+   ],
+   "documented": [],
+   "untested_or_missing": [
+    "many sites block fetch (WebFetch 31 ok of 49 overall)"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "paused"
+ },
+ {
+  "id": "nova",
+  "hq": "Melune HQ",
+  "name": "Nova",
+  "role": "Specialist: product and catalogue questions on request.",
+  "responsibilities": [
+   "product ideas",
+   "catalogue decisions"
+  ],
+  "definition": {
+   "path": "config/roadmap.json team[]",
+   "lines": 1167,
+   "last_modified": "2026-12-01",
+   "quality": "vague: one-line mission"
+  },
+  "model": "sonnet",
+  "skills": [],
+  "tools": {
+   "declared": [
+    "Read",
+    "Grep",
+    "Glob",
+    "WebSearch",
+    "WebFetch"
+   ],
+   "evidence": "config/hq.json"
+  },
+  "knowledge": [
+   {
+    "path": "same as ALEX",
+    "exists": true,
+    "last_modified": "2026-11-28"
+   }
+  ],
+  "memory": "none",
+  "inputs": "ALEX delegation",
+  "outputs": "1 document",
+  "permissions": "read + web",
+  "dependencies": [
+   "ALEX"
+  ],
+  "schedule": "on demand",
+  "last_activity": {
+   "date": "2026-11-28",
+   "evidence": "db agent.start: 1 run; delegation DONE"
+  },
+  "status": "paused",
+  "capabilities": {
+   "verified": [
+    "one delegated document"
+   ],
+   "documented": [],
+   "untested_or_missing": []
+  },
+  "confidence": "high",
+  "status_class": "paused"
+ },
+ {
+  "id": "lex",
+  "hq": "Melune HQ",
+  "name": "Lex",
+  "role": "Specialist: drafts of legal texts on request.",
+  "responsibilities": [
+   "policy and terms drafts"
+  ],
+  "definition": {
+   "path": "config/roadmap.json team[]",
+   "lines": 1167,
+   "last_modified": "2026-12-01",
+   "quality": "vague: one-line mission"
+  },
+  "model": "sonnet",
+  "skills": [],
+  "tools": {
+   "declared": [
+    "Read",
+    "Grep",
+    "Glob",
+    "WebSearch",
+    "WebFetch"
+   ],
+   "evidence": "config/hq.json"
+  },
+  "knowledge": [
+   {
+    "path": "same as ALEX",
+    "exists": true,
+    "last_modified": "2026-11-28"
+   }
+  ],
+  "memory": "none",
+  "inputs": "ALEX delegation",
+  "outputs": "1 research output",
+  "permissions": "read + web",
+  "dependencies": [
+   "ALEX"
+  ],
+  "schedule": "on demand",
+  "last_activity": {
+   "date": "2026-11-28",
+   "evidence": "db agent.start: 2 runs; delegations 1 DONE, 1 FAILED"
+  },
+  "status": "paused",
+  "capabilities": {
+   "verified": [
+    "one draft"
+   ],
+   "documented": [],
+   "untested_or_missing": [
+    "1 of 2 runs failed"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "paused"
+ },
+ {
+  "id": "operator",
+  "hq": "Melune HQ",
+  "name": "Operator (HQ chat + scheduled-task operator)",
+  "role": "The Claude that actually runs Melune: answers Lena in HQ chat and executes the scheduled tasks.",
+  "responsibilities": [
+   "act on founder notes in HQ",
+   "post approved IG posts",
+   "schedule Threads/Pinterest",
+   "daily engagement brief",
+   "record state in Core via ./mel"
+  ],
+  "definition": {
+   "path": "melune/chat.py system prompt; AGENTS.md = CLAUDE.md (28 lines, identical); docs/OPERATING.md (329 lines); 4 task SKILL.md",
+   "lines": 329,
+   "last_modified": "2026-12-17",
+   "quality": "clear for AGENTS.md; OPERATING.md outdated in places (says max 10 runs/day, config says 20; written 28 Nov before launch)"
+  },
+  "model": "chat: sonnet (hq.json chat.model); scheduled tasks: inherits app default",
+  "skills": [],
+  "tools": {
+   "declared": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Edit",
+    "Write",
+    "WebSearch",
+    "WebFetch",
+    "Bash(./mel *)",
+    "mcp__shopify-melune__identity",
+    "mcp__shopify-melune__read"
+   ],
+   "evidence": "melune/chat.py TOOLS/ALLOWED, with Edit/Write denied on melune/, tests/, var/, theme/, config/hq.json"
+  },
+  "knowledge": [
+   {
+    "path": "docs/KNOWLEDGE.md",
+    "exists": true,
+    "last_modified": "2026-11-28"
+   },
+   {
+    "path": "docs/OPERATING.md",
+    "exists": true,
+    "last_modified": "2026-11-28"
+   },
+   {
+    "path": "docs/chat/MEMORY.md",
+    "exists": true,
+    "last_modified": "2026-11-28"
+   }
+  ],
+  "memory": "docs/chat/MEMORY.md (14 lines, 9 entries, all dated 28 Nov) appended to chat prompt; Claude project memory ~/.claude/projects/-Users-lenkamerkova-Projekty-Melune/memory (17 files, index 8 Dec); var/melune.db (events, tasks, decisions, content_items, chat_messages)",
+  "inputs": "HQ chat messages, founder notes on tasks/content, cron",
+  "outputs": "Core records, IG/Threads/Pinterest posts, HQ notes, STATUS.md",
+  "permissions": "chat: writes files (limited), reads Shopify. Scheduled tasks: can publish to Instagram, Threads, Pinterest through Lena's logged-in Chrome. No email sending, no spending declared.",
+  "dependencies": [
+   "./mel CLI",
+   "Claude in Chrome (Browser 1)",
+   "shopify-melune gateway",
+   "HQ server"
+  ],
+  "schedule": "chat on demand; tasks hourly/daily",
+  "last_activity": {
+   "date": "2026-12-18",
+   "evidence": "scheduled-task runs 18 Dec; db events actor 'claude' content.status 18 Dec; chat_messages last assistant message 14 Dec (8 total)"
+  },
+  "status": "active",
+  "capabilities": {
+   "verified": [
+    "IG carousel posting with permalink recorded (23 published)",
+    "Threads scheduling until 8 Dec (24 published)",
+    "daily engagement brief (23 runs)",
+    "hourly inbox check (299 runs)"
+   ],
+   "documented": [
+    "daily Shopify snapshot + Launch Control inside founder-inbox task"
+   ],
+   "untested_or_missing": [
+    "Shopify read since 5 Dec",
+    "Threads since 8 Dec",
+    "Pinterest after 13 Dec"
+   ]
+  },
+  "confidence": "high",
+  "status_class": "active"
+ }
+]
