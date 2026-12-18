@@ -1,0 +1,51 @@
+<style>
+/* ---------- connection check: one explicit tap that tests real-time Claude and agent threads in this view ---------- */
+#diagbar{display:none;max-width:1440px;margin:14px auto 0;padding:0 var(--gxr) 0 var(--gx)}
+#diagbar.on{display:block}
+#diagbar>div{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px 18px;border-radius:18px;background:var(--blush);color:var(--esp);font-size:14px}
+#diagbar b{font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;font-size:19px;line-height:1}
+#diagbar span{flex:1;min-width:200px}
+.dg-row{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.dg-row i{width:12px;height:12px;border-radius:50%;margin-top:4px;background:var(--c)}
+.dg-row b{display:block}.dg-row span{color:var(--mocha)}
+</style>
+<div id="diagbar"><div><b>Connect Claude</b><span>One tap checks that real-time answers and agent threads work in this window. Claude will ask your permission once.</span><button class="btn ink sm" data-diag>Check connections</button></div></div>
+<script>
+(()=>{const SRV="Claude Code Remote",bar=document.getElementById("diagbar"),app=document.getElementById("app");
+const main=app&&app.querySelector("main");if(main&&bar)app.insertBefore(bar,main);
+const code=e=>String(e&&(e.code||e.name)||e||"error").slice(0,60),msg=e=>String(e&&e.message||"").slice(0,200);
+const wait=(ms,v)=>new Promise(r=>setTimeout(()=>r(v),ms));let busy=false;
+function show(){const d=Store.meta("diag");bar.classList.toggle("on",Store.mode==="live"&&!d.at&&!MB.ui.diagHide)}
+function line(ok,title,text){return `<div class="dg-row"><i style="--c:${ok===true?"var(--esp)":ok===false?"var(--burg)":"var(--taupe)"}"></i><div><b>${MB.esc(title)}</b><span>${MB.esc(text)}</span></div></div>`}
+function report(r){const s=r.sample||{},m=r.mcp||{};
+  const sOk=s.state==="works",mOk=m.state==="works";
+  const sT=sOk?"Works. Answered “"+(s.reply||"")+"”"+(s.model?" on "+s.model:"")+".":s.state==="null"?"Not available in this window. Claude did not offer real-time answers to this page.":s.state==="timeout"?"No answer from Claude within 20 seconds.":"Did not work: "+(s.error||s.state||"unknown")+(s.msg?" ("+s.msg+")":"");
+  const mT=mOk?"Works. "+(m.tools||[]).length+" tools offered, "+(m.envs!=null?m.envs+" places to run found.":"environments not read."):m.state==="null"?"Not available in this window. Claude did not offer the session connector to this page.":m.state==="no_tools"?"The connector is there but offers no tools here"+(m.auth?" ("+m.auth+")":"")+".":m.state==="timeout"?"No answer within 20 seconds.":"Did not work: "+(m.error||m.state||"unknown")+(m.msg?" ("+m.msg+")":"");
+  MB.peekHTML(`<span class="lab">Connection check</span><h3>${sOk&&mOk?"Both work":sOk||mOk?"One of two works":"Not connected here"}</h3><p>Checked just now in this window. The result is saved so it can be looked at later.</p>${line(sOk,"Real-time answers (Ask the house, Talk here)",sT)}${line(mOk,"Agent threads (sessions in the cloud or on your Mac)",mT)}${m.tools&&m.tools.length?line(null,"Tools offered to this page",m.tools.join(", ")):""}<div class="acts" style="margin-top:18px"><button class="btn line sm" data-diag>Check again</button></div>`)}
+async function run(){if(busy)return;busy=true;MB.toast("Checking. Claude may ask your permission.");
+  const r={at:new Date().toISOString(),w:innerWidth,h:innerHeight,sample:{},mcp:{}};
+  try{const s=window.claude&&window.claude.use?await Promise.race([window.claude.use("sample"),wait(20000,"timeout")]):null;
+    if(s==="timeout")r.sample.state="timeout";else if(!s)r.sample.state="null";
+    else{r.sample.state="granted";try{const l=await s.limits();r.sample.limits=JSON.parse(JSON.stringify(l||{}))}catch(e){r.sample.limitsError=code(e)}
+      try{const a=await Promise.race([s("Reply with the single word: ready",{cache:false}),wait(60000,"timeout")]);
+        if(a==="timeout")r.sample.state="call_timeout";else{r.sample.reply=String(a&&a.text||"").slice(0,40);r.sample.model=a&&(a.modelApplied||a.modelTierApplied)||null;r.sample.state="works"}}
+      catch(e){r.sample.state="call_failed";r.sample.error=code(e);r.sample.msg=msg(e)}}}
+  catch(e){r.sample.state="use_failed";r.sample.error=code(e);r.sample.msg=msg(e)}
+  try{const m=window.claude&&window.claude.use?await Promise.race([window.claude.use("mcp"),wait(20000,"timeout")]):null;
+    if(m==="timeout")r.mcp.state="timeout";else if(!m)r.mcp.state="null";
+    else{r.mcp.state="granted";
+      try{const lt=await Promise.race([m.listTools(SRV),wait(30000,"timeout")]);
+        if(lt==="timeout")r.mcp.state="list_timeout";else{const sv=(lt&&lt.servers||[]).find(x=>x&&x.server===SRV);r.mcp.servers=(lt&&lt.servers||[]).map(x=>x&&x.server).slice(0,10);r.mcp.auth=sv&&sv.authStatus||null;r.mcp.tools=sv&&Array.isArray(sv.tools)?sv.tools.map(t=>t&&t.name).filter(Boolean):[];
+          if(!r.mcp.tools.length)r.mcp.state="no_tools";
+          else if(r.mcp.tools.includes("list_environments")){try{const res=await Promise.race([m.callTool(SRV,"list_environments",{},{cache:false}),wait(40000,"timeout")]);
+              if(res==="timeout")r.mcp.state="call_timeout";else{let p=res&&res.payload!==undefined?res.payload:res;r.mcp.payloadType=typeof p;const t=typeof p==="string"?p:JSON.stringify(p||"");r.mcp.envs=(t.match(/environment_id/g)||[]).length;r.mcp.state="works"}}
+            catch(e){r.mcp.state="call_failed";r.mcp.error=code(e);r.mcp.msg=msg(e)}}
+          else r.mcp.state="works"}}
+      catch(e){r.mcp.state="list_failed";r.mcp.error=code(e);r.mcp.msg=msg(e)}}}
+  catch(e){r.mcp.state="use_failed";r.mcp.error=code(e);r.mcp.msg=msg(e)}
+  try{Store.set("meta","diag",r)}catch(e){console.error(e)}busy=false;show();report(r)}
+document.addEventListener("click",e=>{if(e.target.closest("[data-diag]")){e.preventDefault();run()}});
+const f=document.querySelector("#cmd form");if(f)f.addEventListener("submit",e=>{const i=document.getElementById("say");if(i&&/^check( connections?)?$/i.test(i.value.trim())){e.preventDefault();e.stopImmediatePropagation();i.value="";i.blur();run()}},true);
+Store.on(show);const t=setInterval(()=>{if(Store.mode!=="boot"){show();clearInterval(t)}},400);
+})();
+</script>
