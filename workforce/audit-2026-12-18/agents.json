@@ -2782,7 +2782,7 @@
     "last_modified": "2026-11-28"
    }
   ],
-  "memory": "docs/chat/MEMORY.md (14 lines, 9 entries, all dated 28 Nov) appended to chat prompt; Claude project memory ~/.claude/projects/-Users-lenkamerkova-Projekty-Melune/memory (17 files, index 8 Dec); var/melune.db (events, tasks, decisions, content_items, chat_messages)",
+  "memory": "docs/chat/MEMORY.md (14 lines, 9 entries, all dated 28 Nov) appended to chat prompt; Claude project memory ~/.claude/projects/-Users-owner-Projekty-Melune/memory (17 files, index 8 Dec); var/melune.db (events, tasks, decisions, content_items, chat_messages)",
   "inputs": "HQ chat messages, founder notes on tasks/content, cron",
   "outputs": "Core records, IG/Threads/Pinterest posts, HQ notes, STATUS.md",
   "permissions": "chat: writes files (limited), reads Shopify. Scheduled tasks: can publish to Instagram, Threads, Pinterest through Lena's logged-in Chrome. No email sending, no spending declared.",

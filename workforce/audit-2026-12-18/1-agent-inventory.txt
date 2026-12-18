@@ -288,7 +288,7 @@ How agents really run here: Three layers. (1) Python HQ server `./mel hq` on 127
   Verified: IG carousel posting with permalink recorded (23 published); Threads scheduling until 8 Dec (24 published); daily engagement brief (23 runs); hourly inbox check (299 runs).
   Only documented: daily Shopify snapshot + Launch Control inside founder-inbox task.
   Untested or missing: Shopify read since 5 Dec; Threads since 8 Dec; Pinterest after 13 Dec.
-  Memory: docs/chat/MEMORY.md (14 lines, 9 entries, all dated 28 Nov) appended to chat prompt; Claude project memory ~/.claude/projects/-Users-lenkamerkova-Projekty-Melune/memory (17 files, index 8 Dec); var/melune.db (events, tasks, decisions, content_items, chat_messages). Permissions: chat: writes files (limited), reads Shopify. Scheduled tasks: can publish to Instagram, Threads, Pinterest through Lena's logged-in Chrome. No email sending, no spending declared.. Confidence: high.
+  Memory: docs/chat/MEMORY.md (14 lines, 9 entries, all dated 28 Nov) appended to chat prompt; Claude project memory ~/.claude/projects/-Users-owner-Projekty-Melune/memory (17 files, index 8 Dec); var/melune.db (events, tasks, decisions, content_items, chat_messages). Permissions: chat: writes files (limited), reads Shopify. Scheduled tasks: can publish to Instagram, Threads, Pinterest through Lena's logged-in Chrome. No email sending, no spending declared.. Confidence: high.
 
 MY BRAIN'S OWN
 - The House: Claude inside the My Brain page, answers in real time. Verified working in the owner's window on 18 Dec (connection check). No files, no memory beyond the database and saved conversations.
