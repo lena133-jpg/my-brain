@@ -65,7 +65,7 @@ const ic=n=>`<svg class="ic" viewBox="0 0 18 18" aria-hidden="true">${I[n]}</svg
 
 /* ---------- data comes from Store (d.store.html); this file holds no data of its own ---------- */
 const St=Store,hm=St.hm,dur=St.dur,eur=St.eur;
-const ROOMS=[["today","Today"],["salon","Salon"],["atelier","Atelier"],["treasury","Treasury"],["service","Back Office"],["boudoir","Boudoir"],["library","Library"]];
+const ROOMS=[["today","Today"],["salon","Salon"],["atelier","Atelier"],["treasury","Treasury"],["service","Back Office"],["staff","Staff"],["boudoir","Boudoir"],["library","Library"]];
 const U={room:null,openBiz:null,qopen:null,showAll:false,fresh:null};
 const KC={work:"w",life:"b",rest:"v"};
 const cap=()=>St.planner().cap;
@@ -92,7 +92,7 @@ function rhero(o){const lines=o.title.map((l,i)=>`<span class="ln"><span style="
   return `<section class="rhero grain"><div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="rh-l"><div class="rh-k lab"><span>${o.kicker}</span><i></i><b>${o.note||"sample data"}</b></div><h1 class="rh-t">${lines}</h1><p class="rh-s">${o.sub}</p><div class="rh-st">${(o.stats||[]).map(s=>`<div><b class="${s[2]?"hot":""}">${s[0]}</b><span class="lab">${s[1]}</span></div>`).join("")}</div></div><div class="rh-v">${o.visual||""}</div></section>`}
 
 /* ---------- top bar ---------- */
-function dotFor(id,q,ms){if(id==="today")return null;if(id==="service"&&window.MB&&MB.threads&&MB.threads.needsYou())return"var(--burg)";if(q.some(x=>x.room===id&&x.sev==="today"))return"var(--burg)";if(id==="service"&&ms.some(m=>m.status==="running"))return"var(--rose)";if(ms.some(m=>m.status==="running"&&m.room===id))return"var(--rose)";return null}
+function dotFor(id,q,ms){if(id==="today")return null;if(id==="service"&&window.MB&&MB.threads&&MB.threads.needsYou())return"var(--burg)";if(id==="staff"){const A=window.MB&&MB.staff?MB.staff.all().filter(a=>!a.builtin).map(a=>MB.staff.stateOf(a)[0]):[];return A.includes("needs")?"var(--burg)":A.includes("working")?"var(--rose)":null}if(q.some(x=>x.room===id&&x.sev==="today"))return"var(--burg)";if(id==="service"&&ms.some(m=>m.status==="running"))return"var(--rose)";if(ms.some(m=>m.status==="running"&&m.room===id))return"var(--rose)";return null}
 function drawBar(){const q=St.queue(),ms=missions();$("#doors").innerHTML=ROOMS.map(([id,n])=>{const c=dotFor(id,q,ms);return `<button class="door" data-room="${id}" aria-current="${id===(U.room||"today")}">${n}<s class="${c?"":"off"}" style="--c:${c||"transparent"}"></s></button>`}).join("");
   $("#tools").innerHTML=[["search","Search","find"],["plus","Add  N","add"],["cal","Calendar  K","cal"],["tasks","Tasks  T","tasks"]].map(t=>`<button class="tool" data-tool="${t[2]}" data-tip="${t[1]}" aria-label="${t[1]}">${ic(t[0])}</button>`).join("")+`<span id="mono" aria-hidden="true">m</span>`;
   $("#tabbar").innerHTML=[["door","Today","home"],["cal","Calendar","cal"],["plus","","add"],["search","Search","find"],["tasks","Rooms","rooms"]].map((t,i)=>`<button data-tab="${t[2]}" ${i===(U.room?4:0)?'aria-current="true"':""} aria-label="${t[1]||"Add"}">${i===2?`<span class="add">${ic("plus")}</span>`:ic(t[0])+t[1]}</button>`).join("");
@@ -281,12 +281,14 @@ function addMenu(){peekHTML(`<span class="lab">Add</span><h3>What is it?</h3><p>
 function addWhat(k,el){const item=el&&el.dataset.item||"";if(k==="task")editTask(null,{item});else if(k==="block")editBlock(null);else if(k==="note"||k==="idea")addNote(k);else if(k==="entry")addEntry();else if(k==="business")addBusiness();else if(k==="habit")addHabit();else if(k==="goal")setGoal()}
 
 /* ---------- search ---------- */
-function openSearch(){peekHTML(`<span class="lab">Search</span><h3>Find it</h3><form class="k-form" onsubmit="return false"><label>Tasks, blocks, businesses, projects, notes<input id="findq" type="text" autocomplete="off" placeholder="Type at least two letters"></label></form><div id="findr" class="addm"></div>`);setTimeout(()=>{const i=$("#findq");if(i)i.focus()},140)}
+function openSearch(){peekHTML(`<span class="lab">Search</span><h3>Find it</h3><form class="k-form" onsubmit="return false"><label>Tasks, blocks, businesses, notes, staff, conversations<input id="findq" type="text" autocomplete="off" placeholder="Type at least two letters"></label></form><div id="findr" class="addm"></div>`);setTimeout(()=>{const i=$("#findq");if(i)i.focus()},140)}
 function runSearch(q){q=q.trim().toLowerCase();const out=[],r=$("#findr");if(!r)return;if(q.length<2){r.innerHTML="";return}const hit=s=>s&&String(s).toLowerCase().includes(q);
   St.all("tasks",t=>hit(t.title)).slice(0,8).forEach(t=>out.push([`data-peek="task:${esc(t.id)}"`,t.title,"Task, "+(t.done?"done":taskWhen(t))]));
   St.all("blocks",b=>hit(b.title)&&b.day>=St.today()).sort((a,b)=>a.day<b.day?-1:1).slice(0,6).forEach(b=>out.push([`data-peek="ev:${esc(b.id)}"`,b.title,"Block, "+St.dayLabel(b.day)+" "+hm(b.start)]));
   St.all("items",i=>hit(i.title)||hit(i.summary)).slice(0,8).forEach(i=>out.push([i.type==="business"?`data-peek="biz:${esc(i.id)}"`:`data-room="${i.type==="trip"?"boudoir":"atelier"}"`,i.title,i.type.charAt(0).toUpperCase()+i.type.slice(1)]));
   St.all("knowledge",k=>hit(k.title)||hit(k.body)).slice(0,8).forEach(k=>out.push([`data-room="library"`,k.title,(k.kind||"note").charAt(0).toUpperCase()+(k.kind||"note").slice(1)+", in the Library"]));
+  if(MB.staff)MB.staff.all().filter(a=>hit(a.name)||hit(a.role)||hit(a.hq)||(a.skills||[]).some(hit)).slice(0,6).forEach(a=>out.push([`data-sf-open="${esc(a.id)}"`,a.name,"Staff, "+(a.hq||"no HQ")]));
+  St.all("chats",c=>hit(c.title)||(c.messages||[]).some(x=>hit(x.text))).sort((a,b)=>String(b.updated||"").localeCompare(String(a.updated||""))).slice(0,6).forEach(c=>out.push([`data-find-chat="${esc(c.id)}"`,c.title||"Conversation","Conversation, "+(c.messages||[]).length+" messages"]));
   St.all("inbox",k=>k.status!=="processed"&&hit(k.text)).slice(0,4).forEach(k=>out.push([`data-room="library"`,k.text.slice(0,60),"Idea, in the Library inbox"]));
   r.innerHTML=out.length?out.map(o=>`<button ${o[0]}><b>${esc(o[1])}</b><small>${esc(o[2])}</small>${ic("chev")}</button>`).join(""):`<p class="k-note">Nothing matches \u201c${esc(q)}\u201d.</p>`}
 
@@ -343,6 +345,8 @@ function ask(q){q=q.trim();if(!q)return;const n=q.toLowerCase().replace(/[\u2019
   if((m=n.match(/^schedule (.+)/))){const t=findTask(m[1].replace(/ (for )?(today|now)$/,""));if(!t){toast("I can't find an open task by that name.");return}if(St.blockOf(t)){const b=St.blockOf(t);toast(`It is already on the calendar, ${St.dayLabel(b.day)} at ${hm(b.start)}.`);return}const b=schedTask(t);toast(b?`Scheduled for ${St.dayLabel(b.day)} at ${hm(b.start)}.`:"I found no free slot in the next two weeks.");return}
   if((m=n.match(/^(?:done|finished|tick) (.+)/))){const t=findTask(m[1]);if(t){St.setDone("tasks",t.id,true);toast("Ticked off: "+t.title+".");return}}
   if((m=n.match(/^remember:?\s+/))){const t=q.slice(m[0].length).trim();if(!t){toast("Tell me what to remember.");return}St.remember(t,"me");toast("Remembered. Every conversation here and the engine will know it.");return}
+  if(/^(staff|agents|team|my agents|my team)$/.test(n)){go("staff");return}
+  if(MB.staff&&MB.chat&&MB.chat.talk&&(m=q.match(/^(?:talk to|talk with|ask)\s+([^:]{2,40}?)(?:\s*:\s*([\s\S]*))?$/i))){const a=MB.staff.find(m[1].replace(/^the /i,"").trim())||MB.staff.find(m[1].trim());if(a){MB.chat.talk(a.id,m[2]||"");return}if(/^talk /i.test(q)){toast("I can't find anyone on the staff called "+m[1].trim()+".");return}}
   if((m=n.match(/^thread:/))){const t=q.slice(q.indexOf(":")+1).trim();if(MB.threads)MB.threads.form(t);else toast("Live threads are not available here.");return}
   if((m=n.match(/^(job|research):/))){const t=q.slice(q.indexOf(":")+1).trim();if(!t){toast("Give me the job after the colon.");return}queueJob(t);return}
   /* everything else is a question or a request for Claude, answered in real time */
@@ -366,6 +370,7 @@ St.on(()=>{if(St.mode==="boot")return;if(U.room){drawBar();roomRefresh()}else if
 /* ---------- events ---------- */
 addEventListener("scroll",()=>root.classList.toggle("dock",scrollY>140),{passive:true});
 document.addEventListener("input",e=>{if(e.target.id==="findq")runSearch(e.target.value)});
+document.addEventListener("click",e=>{const el=e.target.closest("[data-find-chat]");if(el&&MB.chat&&MB.chat.openChat){closePeek();MB.chat.openChat(el.dataset.findChat)}});
 document.addEventListener("click",e=>{const t=e.target;let el;
   if(root.classList.contains("dock")&&t.closest("#cmd form")&&!$("#cmd").classList.contains("on")){e.preventDefault();$("#say").focus();return}
   if(t.closest("[data-reset]")){St.resetSample();U.qopen=null;U.openBiz=null;U.showAll=false;MB.ui={};if(U.room){const R=ROOM[U.room],pl=$("#place .rm");if(R&&pl){try{R.mount(pl)}catch(err){console.error(err)}}}else enter();toast("The sample week is back to its start.");return}

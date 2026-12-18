@@ -93,7 +93,9 @@
 <style>#peek .lb-json{width:100%;height:42vh;font:12px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--hair);border-radius:12px;padding:12px;background:var(--cream);color:var(--esp);resize:vertical;margin:0 0 14px}</style>
 <script>
 (()=>{const {ROOM,esc,ic,rhero,toast,peekHTML,Store}=MB,S=Store;
-const TY={note:["Note","var(--esp)"],idea:["Idea","var(--rose)"],doc:["Document","var(--brass)"],report:["Report","var(--mocha)"]};
+const TY={note:["Note","var(--esp)"],idea:["Idea","var(--rose)"],doc:["Document","var(--brass)"],report:["Report","var(--mocha)"],chat:["Conversation","var(--taupe)"]};
+/* conversations with the house and the staff are kept in their own collection and shown under their own chip */
+const chatItems=()=>S.all("chats").map(c=>{const ms=Array.isArray(c.messages)?c.messages:[],ag=c.agent&&MB.staff?MB.staff.get(c.agent):null;return{key:"chats:"+c.id,c:"chats",id:c.id,ty:"chat",t:c.title||"Conversation",x:ms.map(m=>(m.role==="user"?"You: ":"")+String(m.text||"")).join("\n"),ts:String(c.updated||c.created||"").slice(0,16),use:[ag?ag.name:"The house","staff"],pin:!!c.pinned,tags:[],src:c}});
 const KIND={note:"note",fact:"note",document:"doc",reference:"doc",sop:"doc",brand:"doc",output:"report",lesson:"report"};
 const ROOMN={treasury:"Treasury",salon:"Salon",boudoir:"Boudoir",service:"Back Office",atelier:"Atelier",library:"Library"};
 const ui=()=>MB.ui.library||(MB.ui.library={q:"",f:"all",sort:"new"});
@@ -137,14 +139,15 @@ function hi(text,q){const e=esc(text);if(!q)return e;const k=esc(q).replace(/[.*
 function snip(x,q){const flat=x.replace(/\n/g," ");if(!q)return flat;const i=flat.toLowerCase().indexOf(q.toLowerCase());return i>40?"\u2026 "+flat.slice(i-30):flat}
 function match(it,q){if(!q)return true;return(it.t+" "+it.x+" "+TY[it.ty][0]+" "+(it.use?it.use[0]:"")+" "+it.tags.join(" ")).toLowerCase().includes(q.toLowerCase())}
 function list(){const s=ui(),q=s.q.trim(),every=all();let a=every.filter(it=>match(it,q));const counts={all:a.length};Object.keys(TY).forEach(k=>counts[k]=a.filter(i=>i.ty===k).length);
-  if(s.f!=="all")a=a.filter(i=>i.ty===s.f);
+  const ch=chatItems().filter(it=>match(it,q));counts.chat=ch.length;
+  if(s.f==="chat")a=ch;else if(s.f!=="all")a=a.filter(i=>i.ty===s.f);
   a.sort(s.sort==="new"?(x,y)=>y.ts.localeCompare(x.ts):s.sort==="type"?(x,y)=>x.ty.localeCompare(y.ty)||y.ts.localeCompare(x.ts):(x,y)=>x.t.localeCompare(y.t));return{a,counts,q,total:every.length}}
 const star='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>';
 function row(it,q,i){return `<div class="lb-row" data-in style="--i:${Math.min(i,10)+2}"><button class="lb-open" data-lb-open="${esc(it.key)}" aria-label="Open ${esc(it.t)}"></button>
   <span class="ty lab" style="--c:${TY[it.ty][1]}"><i></i>${TY[it.ty][0]}</span><span class="tx"><h4>${hi(it.t,q)}</h4><p>${hi(snip(it.x,q),q)}</p></span><span class="use">${it.use?esc(it.use[0]):it.inbox?"Inbox":"Unfiled"}</span><span class="dt">${esc(dlabel(it.ts))}</span>
   <button class="lb-pin" data-lb-pin="${esc(it.key)}" aria-pressed="${it.pin}" aria-label="${it.pin?"Unpin":"Pin"}">${star}</button></div>`}
 function drawList(){const s=ui(),{a,counts,q,total}=list(),box=root.querySelector("#lb-list");if(!box)return;
-  root.querySelector("#lb-tabs").innerHTML=[["all","All"],["note","Notes"],["idea","Ideas"],["doc","Documents"],["report","Reports"]].map(t=>`<button data-lb-f="${t[0]}" aria-pressed="${s.f===t[0]}">${t[1]}<span>${counts[t[0]]}</span></button>`).join("");
+  root.querySelector("#lb-tabs").innerHTML=[["all","All"],["note","Notes"],["idea","Ideas"],["doc","Documents"],["report","Reports"],["chat","Conversations"]].map(t=>`<button data-lb-f="${t[0]}" aria-pressed="${s.f===t[0]}">${t[1]}<span>${counts[t[0]]}</span></button>`).join("");
   root.querySelectorAll("[data-lb-sort]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lbSort===s.sort)));
   box.innerHTML=a.length?a.map((it,i)=>row(it,q,i)).join("")+`<p class="lb-end">${q?`${a.length} of ${total} items match.`:`${a.length} ${a.length===1?"item":"items"} shown.`}${S.mode==="sample"?" This is a sample shelf.":""}</p>`
     :q?`<div class="lb-none"><b>Nothing found</b>No item mentions \u201c${esc(q)}\u201d. Try a business name, or clear the search.</div>`
@@ -173,7 +176,7 @@ function draw(){const s=ui();
 
 /* ---------- open, edit, pin ---------- */
 const find=key=>all().find(i=>i.key===key);
-function openItem(key){const it=find(key);if(!it)return;const words=it.x.trim()?it.x.trim().split(/\s+/).length:0,ed=it.c==="knowledge"||it.c==="items";
+function openItem(key){if(String(key).startsWith("chats:")){if(MB.chat&&MB.chat.openChat)MB.chat.openChat(String(key).slice(6));return}const it=find(key);if(!it)return;const words=it.x.trim()?it.x.trim().split(/\s+/).length:0,ed=it.c==="knowledge"||it.c==="items";
   peekHTML(`<span class="lab">${TY[it.ty][0]}</span><h3>${esc(it.t)}</h3>${it.x?it.x.split("\n").map(p=>`<p>${esc(p)}</p>`).join(""):`<p>Nothing written inside yet.</p>`}
    <dl><dt>Type</dt><dd>${TY[it.ty][0]}${it.inbox?", in the inbox":""}</dd><dt>Written</dt><dd>${esc(dlabel(it.ts))}</dd><dt>Used in</dt><dd>${it.use?esc(it.use[0]):"Not filed anywhere"}</dd><dt>Length</dt><dd>${words} ${words===1?"word":"words"}</dd>${it.tags.length?`<dt>Tags</dt><dd>${esc(it.tags.join(", "))}</dd>`:""}${it.c==="missions"||it.src.mission?`<dt>Source</dt><dd>The house${S.mode==="sample"?", sample":""}</dd>`:""}</dl>
    <div class="acts">${ed?`<button class="btn ink sm" data-lb-edit="${esc(it.key)}">Edit</button>`:""}${it.use?`<button class="btn line sm" data-room="${it.use[1]}">Open ${it.use[1]==="atelier"?"in the Atelier":it.use[1]==="service"?"in the Back Office":"the "+esc(it.use[0])}</button>`:""}<button class="btn line sm" data-lb-pin="${esc(it.key)}" data-lb-close>${it.pin?"Take off the shelf":"Pin to the shelf"}</button></div>`)}
@@ -188,7 +191,7 @@ function editItem(key,kindNew){const it=key?find(key):null;
     onSave(v){const d={title:v.title.slice(0,160),kind:v.kind,business:v.business||null,body:v.body,tags:v.tags.split(",").map(t=>t.trim()).filter(Boolean).slice(0,12)};
       if(k)S.set("knowledge",k.id,d);else{S.add("knowledge",{...d,stage:"raw",day:S.today(),pinned:false});const s=ui();s.q="";s.f="all";s.sort="new";toast("On the shelf, newest first.")}},
     remove:k?{label:"Remove from the library",on(){S.remove("knowledge",k.id);toast("Removed from the shelf. Nothing is deleted for good.")}}:null})}
-function togglePin(key){const it=find(key);if(!it)return;S.set(it.c,it.id,{pinned:!it.pin})}
+function togglePin(key){if(String(key).startsWith("chats:")){const c=S.get("chats",String(key).slice(6));if(c)S.set("chats",c.id,{pinned:!c.pinned});return}const it=find(key);if(!it)return;S.set(it.c,it.id,{pinned:!it.pin})}
 function add(kind,text,inbox){const t=String(text||"").trim();if(!t)return null;const title=(t.charAt(0).toUpperCase()+t.slice(1));
   if(kind==="idea"||inbox)return S.add("inbox",{text:title.slice(0,2000),kind:"text",status:"new"});
   const[tt,body]=split(title);return S.add("knowledge",{title:tt,kind:"note",stage:"raw",day:S.today(),body,tags:[],pinned:false})}

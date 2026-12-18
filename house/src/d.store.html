@@ -4,7 +4,7 @@
    sample = no database (signed out, preview, tests); an in-memory sample week, nothing is saved
    Shapes follow schema/core-schema (days YYYY-MM-DD, clock times in minutes since midnight). */
 window.Store=(()=>{
-const COLS=["items","tasks","blocks","routines","habits","habitlog","ledger","content","inbox","knowledge","decisions","missions","policies","waiting","replies","meta"];
+const COLS=["items","tasks","blocks","routines","habits","habitlog","ledger","content","inbox","knowledge","decisions","missions","policies","waiting","replies","chats","agents","meta"];
 const D={};COLS.forEach(c=>D[c]=new Map());
 let db=null,mode="boot",lastError=null;const subs=[],seeds=[],chain={};
 const SAMPLE_NOW=new Date(2026,11,15,9,41,0);let t0=Date.now();
@@ -25,7 +25,7 @@ const eur=n=>(n<0?"\u2212":"")+Math.abs(Math.round(n)).toLocaleString("en-GB")+"
 const dayLabel=(s,long)=>{const d=diff(s,today());if(d===0)return"today";if(d===1)return"tomorrow";if(d===-1)return"yesterday";const p=parse(s);return DN[dow(s)-1]+" "+p.getDate()+" "+MN[p.getMonth()]+(long||p.getFullYear()!==now().getFullYear()?" "+p.getFullYear():"")};
 const rid=p=>p+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,8).padEnd(6,"0");
 const slug=t=>(String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"item")+"-"+Math.random().toString(36).slice(2,6).padEnd(4,"0");
-const PRE={tasks:"t",blocks:"b",routines:"r",habits:"h",ledger:"l",content:"c",inbox:"in",knowledge:"k",decisions:"d",missions:"m",policies:"p"};
+const PRE={tasks:"t",blocks:"b",routines:"r",habits:"h",ledger:"l",content:"c",inbox:"in",knowledge:"k",decisions:"d",missions:"m",policies:"p",chats:"ch",agents:"a"};
 
 /* ---- change notification (coalesced) ---- */
 let pend=false;function emit(){if(pend)return;pend=true;setTimeout(()=>{pend=false;subs.forEach(f=>{try{f()}catch(e){console.error(e)}})},0)}

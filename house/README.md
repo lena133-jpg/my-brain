@@ -33,3 +33,9 @@ purchases or git. The prompt lives in the scheduled task itself.
 interrupt_session, archive_session). Publish with `capabilities: {db: {}, sample: {}, mcp: {servers: [...]}}`.
 Open question: a reply sent from the page may reach the session as a peer message rather than as the owner's own;
 the opening prompt tells the session to accept lines starting with `MY BRAIN REPLY <code>`. Not yet verified in her viewer.
+
+## Staff, conversation history (since 2026-12-18)
+
+- `src/r-staff.html`: room "Staff". Profiles live in `agents` (see CONTRACT-style shape in the file header); the first 38 were written from read-only inventories of the Luma Maison, Linua and Personal Brand HQ folders. Profiles describe the agents; the real definitions stay in the HQ folders.
+- Conversations with the in-page Claude are saved in `chats`; threads stay as `missions` with `session`.
+- Each conversation and thread shows who she is talking to: kind, model, what it was given, what it can do.

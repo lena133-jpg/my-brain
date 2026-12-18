@@ -1,0 +1,236 @@
+<style>
+/* Staff: everyone who works for her. A roster in the hero, the map of who hands work to whom, the team by HQ, how work moves. */
+.rm-staff .sf-ros{display:grid;gap:14px;align-content:center}
+.rm-staff .sf-rg{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--hair-d)}
+.rm-staff .sf-rg:first-child{border-top:0}
+.rm-staff .sf-rg>span{color:var(--taupe)}
+.rm-staff .sf-rg>div{display:flex;flex-wrap:wrap;gap:8px}
+.rm-staff .sf-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--fd);font-weight:800;font-stretch:62%;font-size:17px;text-transform:uppercase;background:rgba(250,246,241,.08);border:1px solid var(--hair-d);color:var(--ivory);transition:transform .35s var(--spring),background .3s}
+.rm-staff .sf-av:hover{transform:translateY(-3px);background:rgba(250,246,241,.16)}
+.rm-staff .sf-av.working{background:var(--rose);color:var(--esp);border-color:var(--rose);animation:sf-pulse 2.2s ease-in-out infinite}
+.rm-staff .sf-av.needs{background:var(--burg);border-color:var(--burg)}
+.rm-staff .sf-av.paused{border-style:dashed;color:var(--taupe)}
+@keyframes sf-pulse{0%,100%{box-shadow:0 0 0 0 rgba(227,164,174,.5)}50%{box-shadow:0 0 0 9px rgba(227,164,174,0)}}
+.rm-staff .sf-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--taupe);margin-top:6px}
+.rm-staff .sf-leg i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px}
+/* the map */
+.rm-staff .sf-mapw{background:var(--cream);border-radius:160px 160px 24px 24px;padding:44px 28px 26px;overflow:hidden}
+.rm-staff .sf-map{display:block;margin:0 auto;max-width:100%;height:auto}
+.rm-staff .sf-map text{font-family:var(--ft);fill:var(--esp)}
+.rm-staff .sf-map .nm{font-family:var(--fd);font-weight:800;font-stretch:62%;font-size:17px;text-transform:uppercase;letter-spacing:.01em}
+.rm-staff .sf-map .rl{font-size:10.5px;fill:var(--mocha)}
+.rm-staff .sf-map .cl{font-family:var(--fl);font-weight:600;font-stretch:118%;font-size:10px;letter-spacing:.16em;text-transform:uppercase;fill:var(--mocha)}
+.rm-staff .sf-map .cb{fill:var(--ivory);stroke:var(--hair);stroke-width:1}
+.rm-staff .sf-map .nd{cursor:pointer}
+.rm-staff .sf-map .nd rect{fill:var(--ivory);stroke:var(--esp);stroke-width:1.2;transition:fill .3s,transform .35s var(--out)}
+.rm-staff .sf-map .nd:hover rect{fill:var(--blush)}
+.rm-staff .sf-map .nd:focus-visible rect{stroke:var(--burg);stroke-width:2.5}
+.rm-staff .sf-map .nd.you rect,.rm-staff .sf-map .nd.core rect{fill:var(--esp)}
+.rm-staff .sf-map .nd.you text,.rm-staff .sf-map .nd.core text{fill:var(--ivory)}.rm-staff .sf-map .nd.core .rl,.rm-staff .sf-map .nd.you .rl{fill:var(--taupe)}
+.rm-staff .sf-map .nd.you{cursor:default}
+.rm-staff .sf-map .nd.working rect{fill:var(--rose)}
+.rm-staff .sf-map .nd.needs rect{fill:var(--burg);stroke:var(--burg)}.rm-staff .sf-map .nd.needs text{fill:var(--ivory)}.rm-staff .sf-map .nd.needs .rl{fill:var(--blush)}
+.rm-staff .sf-map .nd.paused rect{stroke-dasharray:4 4;stroke:var(--taupe)}.rm-staff .sf-map .nd.paused text{fill:var(--mocha)}
+.rm-staff .sf-map .ln{fill:none;stroke:var(--taupe);stroke-width:1.2}
+.rm-staff .sf-map .hd{fill:none;stroke:var(--esp);stroke-width:1.4}
+.rm-staff .sf-map .rp{fill:none;stroke:var(--brass);stroke-width:1.2;stroke-dasharray:3 4}
+.rm-staff.fresh .sf-map .ln,.rm-staff.fresh .sf-map .hd{stroke-dasharray:1;stroke-dashoffset:1;animation:sf-draw 1s var(--out) forwards;animation-delay:calc(.9s + var(--i,0) * .07s)}
+.rm-staff.fresh .sf-map .nd{animation:fade .6s both;animation-delay:calc(.6s + var(--i,0) * .05s)}
+@keyframes sf-draw{to{stroke-dashoffset:0}}
+.rm-staff .sf-mk{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:16px;font-size:12px;color:var(--mocha)}
+.rm-staff .sf-mk i{display:inline-block;width:22px;height:0;border-top:1.4px solid var(--esp);vertical-align:middle;margin-right:7px}
+.rm-staff .sf-mk i.r{border-top:1.2px dashed var(--brass)}.rm-staff .sf-mk i.d{width:9px;height:9px;border:0;border-radius:50%;background:var(--c)}
+/* the team */
+.rm-staff .sf-hq{display:flex;align-items:baseline;gap:14px;margin:26px 0 0;padding-bottom:10px;border-bottom:1px solid var(--esp)}
+.rm-staff .sf-hq:first-of-type{margin-top:0}
+.rm-staff .sf-hq b{font-family:var(--fd);font-weight:800;font-stretch:62%;text-transform:uppercase;font-size:26px;line-height:1}
+.rm-staff .sf-hq span{color:var(--mocha);font-size:13px}
+.rm-staff .sf-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.9fr) 110px auto;gap:10px 20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--hair);transition:background .25s,padding .35s var(--out)}
+.rm-staff .sf-row:hover{background:var(--cream);padding-left:12px;padding-right:12px}
+.rm-staff .sf-row.paused{opacity:.6}
+.rm-staff .sf-who{min-width:0;text-align:left}
+.rm-staff .sf-who b{display:block;font-family:var(--fd);font-weight:800;font-stretch:62%;text-transform:uppercase;font-size:24px;line-height:1}
+.rm-staff .sf-who small{display:block;font-size:13.5px;color:var(--mocha);margin-top:4px;line-height:1.35}
+.rm-staff .sf-c{font-size:13px;color:var(--mocha);min-width:0}
+.rm-staff .sf-c b{display:block;color:var(--esp);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rm-staff .sf-st{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.rm-staff .sf-st i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.rm-staff .sf-b{display:flex;gap:8px;justify-content:flex-end}
+.rm-staff .sf-flow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:start}
+.rm-staff .sf-ch{padding:16px 0;border-top:1px solid var(--esp)}
+.rm-staff .sf-ch .lab{color:var(--mocha);display:block;margin-bottom:10px}
+.rm-staff .sf-ch p{margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.rm-staff .sf-ch p button{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--taupe);font-weight:700}
+.rm-staff .sf-ch p i{font-style:normal;color:var(--taupe)}
+.rm-staff .sf-ch p em{font-style:normal;color:var(--burg);font-weight:700}
+.rm-staff .sf-rt{background:var(--esp);color:var(--ivory);border-radius:28px 28px 28px 4px;padding:26px 26px 22px}
+.rm-staff .sf-rt .lab{color:var(--brass)}
+.rm-staff .sf-rt h3{font-family:var(--fd);font-weight:800;font-stretch:62%;text-transform:uppercase;font-size:28px;line-height:1;margin:8px 0 12px}
+.rm-staff .sf-rt div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:11px 0;border-top:1px solid var(--hair-d);font-size:14px}
+.rm-staff .sf-rt div span:last-child{color:var(--taupe);text-align:right}
+.rm-staff .sf-rt p{margin:10px 0 0;font-size:12.5px;color:var(--taupe)}
+.rm-staff .sf-foot{font-size:12.5px;color:var(--mocha);text-align:center;margin:36px auto 0;max-width:70ch}
+@media (max-width:1100px){.rm-staff .sf-row{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 110px auto}.rm-staff .sf-row .sf-c.m{display:none}.rm-staff .sf-flow{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media (max-width:860px){.rm-staff .sf-rg{grid-template-columns:minmax(0,1fr);gap:8px}.rm-staff .sf-av{width:40px;height:40px;font-size:15px}
+  .rm-staff .sf-mapw{border-radius:90px 90px 18px 18px;padding:34px 0 20px}.rm-staff .sf-mapw .k-scroll{margin:0;padding:0 12px}.rm-staff .sf-map{max-width:none}
+  .rm-staff .sf-row{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.rm-staff .sf-row .sf-c{display:none}.rm-staff .sf-row .sf-c.h{display:block;grid-column:1/-1;grid-row:2}.rm-staff .sf-b{grid-column:1/-1;justify-content:flex-start}.rm-staff .sf-who b{font-size:22px}
+  .rm-staff .sf-row:hover{padding-left:0;padding-right:0;background:none}}
+@media (prefers-reduced-motion:reduce){.rm-staff .sf-av.working{animation:none}}
+/* the profile lives in the side door, outside the room */
+#peek .sf-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+#peek .sf-tags span{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--taupe);color:var(--mocha)}
+#peek .sf-sub{font-family:var(--fl);font-weight:var(--lw);font-stretch:var(--lst);font-size:10px;letter-spacing:var(--lls);text-transform:uppercase;color:var(--mocha);margin:18px 0 8px;display:block}
+#peek .sf-brief{white-space:pre-wrap;font-size:14px;line-height:1.5;color:var(--esp);background:var(--cream);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+#peek .sf-li{display:block;width:100%;text-align:left;padding:9px 0;border-bottom:1px solid var(--hair);font-size:14px}
+#peek .sf-li small{display:block;font-size:12px;color:var(--mocha)}
+#peek .sf-lk{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--taupe);font-weight:600}
+</style>
+<script>
+(()=>{const {ROOM,esc,ic,rhero,toast,peekHTML,Store}=MB,S=Store;
+const ui=()=>MB.ui.staff||(MB.ui.staff={});
+const clip=(s,n)=>{s=String(s==null?"":s).replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"\u2026":s};
+const arr=v=>Array.isArray(v)?v.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim()):[];
+const lines=v=>String(v||"").split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean).slice(0,60);
+
+/* ---------- sample team (sample mode only) ---------- */
+Store.sample(put=>{
+  const A=(id,name,role,hq,x)=>put("agents",id,{name,role,kind:"agent",home:"mac",hq,env:null,envName:"On your Mac: "+hq.replace(/ HQ$/,""),model:null,skills:[],tools:[],knowledge:[],writes:[],handsTo:[],reportsTo:null,schedule:null,definition:null,brief:"",status:"active",source:"inventory",...x});
+  A("a-iris","Iris","Plans the week for Luma Maison and decides what gets made.","Luma Maison HQ",{business:"luma",order:1,skills:["weekly plan","content calendar","priorities"],knowledge:["brand/voice.md","plans/quarter.md"],writes:["plans/week.md"],handsTo:["a-odette","a-margaux"],definition:".claude/agents/iris.md",brief:"Keep the week to one launch and three supporting pieces. Ask me before adding anything new."});
+  A("a-odette","Odette","Writes sales pages, emails and captions in the Luma Maison voice.","Luma Maison HQ",{business:"luma",order:2,skills:["sales copy","email","captions"],knowledge:["brand/voice.md","products/her-blueprint/"],writes:["drafts/copy/"],handsTo:["a-colette"],reportsTo:"a-iris",definition:".claude/agents/odette.md"});
+  A("a-margaux","Margaux","Cuts reels and prepares covers from the week's footage.","Luma Maison HQ",{business:"luma",order:3,skills:["reel edit","captions on video","covers"],tools:["video editor on the Mac"],knowledge:["footage/","brand/look.md"],writes:["products/social/"],handsTo:["a-colette"],reportsTo:"a-iris",definition:".claude/agents/margaux.md"});
+  A("a-colette","Colette","Checks every piece against the brand and the facts before it reaches you.","Luma Maison HQ",{business:"luma",order:4,skills:["quality check","fact check"],knowledge:["brand/voice.md","brand/look.md"],writes:["review/"],handsTo:[],reportsTo:"a-iris",definition:".claude/agents/colette.md"});
+  A("a-juno","Juno","Plans Linua's content and keeps the launch list moving.","Linua HQ",{business:"linua",order:1,skills:["launch plan","content plan"],knowledge:["planner/spec.md"],writes:["plan/"],handsTo:["a-wren"],definition:".claude/agents/juno.md"});
+  A("a-wren","Wren","Designs planner pages, store previews and pins.","Linua HQ",{business:"linua",order:2,skills:["page design","store previews","pins"],knowledge:["planner/pages/","brand/linua.md"],writes:["store/previews/"],handsTo:[],reportsTo:"a-juno",definition:".claude/agents/wren.md"});
+  put("agents","a-sol",{name:"Sol",role:"Answers the questions you leave in the Linua HQ, once an hour.",kind:"routine",home:"mac",hq:"Linua HQ",business:"linua",env:null,envName:"On your Mac: Linua",model:null,skills:["answers"],tools:[],knowledge:["inbox/questions.md"],writes:["inbox/answers.md"],handsTo:[],reportsTo:"a-juno",schedule:"every hour",definition:null,brief:"",status:"active",source:"inventory",order:3});
+  put("chats","c-s3",{title:"Opening line for the sales page",agent:"a-odette",room:"staff",updated:"2026-12-14T15:10:00.000Z",messages:[{role:"user",text:"Give me two opening lines for the Her Blueprint sales page.",at:"2026-12-14T15:09:00.000Z"},{role:"assistant",text:"1. You do not need a bigger plan. You need one you can read on a Monday.\n2. This is the page I wish I had the year I started.",at:"2026-12-14T15:10:00.000Z",tools:[],model:null}]});
+  put("knowledge","k-odette-1",{title:"Words Odette never uses",kind:"note",stage:"processed",agent:"a-odette",business:"luma",body:"No hype words, no exclamation marks, no countdown pressure. Short sentences. One idea per line.",day:"2026-12-10",tags:["voice"]});
+});
+
+/* ---------- the roster: two built in, the rest from the agents collection ---------- */
+function builtins(){const e=S.engine?S.engine():{};return[
+  {id:"house",name:"The House",role:"Answers you in real time from what is in My Brain, and writes into it when you ask.",kind:"assistant",home:"page",hq:"My Brain",model:null,skills:["answers about your day, businesses and money","scripts, plans and captions","adds tasks, blocks and notes"],tools:["add a task","schedule a task","add a calendar block","save a note","add a content piece","remember a fact","queue a job","open the thread form"],knowledge:["everything in My Brain","the memory facts","pinned and reference notes"],writes:["tasks, calendar, Library, memory"],handsTo:["engine"],reportsTo:null,schedule:"when you write to it",definition:null,brief:"",status:"active",source:"built-in",order:0,builtin:true},
+  {id:"engine",name:"The Engine",role:"Works through queued jobs, writes the morning brief and tomorrow's plan, and keeps the HQ list in step.",kind:"engine",home:"cloud",hq:"My Brain",model:null,skills:["research and drafting jobs","morning brief","plan for tomorrow","mirror of the HQ list"],tools:["the My Brain database","web search"],knowledge:["everything in My Brain","the memory facts","the HQ waiting list"],writes:["Library (results, briefs, plans)","decisions when it needs your yes"],handsTo:[],reportsTo:null,schedule:"hourly, 6:00 to 22:00",definition:null,brief:"",status:"active",source:"built-in",order:1,builtin:true,lastTick:e&&e.lastTick||null,note:e&&e.note||null}]}
+function all(){const docs={};S.all("agents").forEach(a=>docs[a.id]=a);const out=builtins().map(b=>docs[b.id]?{...b,...docs[b.id],builtin:true,kind:b.kind,home:b.home,hq:b.hq}:b);
+  S.all("agents",a=>a.id!=="house"&&a.id!=="engine").sort((a,b)=>String(a.hq||"").localeCompare(String(b.hq||""))||(a.order||0)-(b.order||0)||String(a.name||"").localeCompare(String(b.name||""))).forEach(a=>out.push({...a,name:a.name||"Unnamed",skills:arr(a.skills),tools:arr(a.tools),knowledge:arr(a.knowledge),writes:arr(a.writes),handsTo:arr(a.handsTo)}));return out}
+const get=id=>all().find(a=>a.id===id)||null;
+const find=x=>{if(!x)return null;const q=String(x).trim().toLowerCase(),A=all();return A.find(a=>a.id===x)||A.find(a=>a.name.toLowerCase()===q)||A.find(a=>a.name.toLowerCase().replace(/^the /,"")===q.replace(/^the /,""))||(q.length>=3&&A.find(a=>a.name.toLowerCase().startsWith(q)))||null};
+const nameOf=x=>{const a=find(x);return a?a.name:String(x||"")};
+const homeOf=a=>a.home==="page"?"In the page":a.home==="cloud"?"In the cloud":a.envName?clip(a.envName,50):"On your Mac"+(a.hq?": "+clip(String(a.hq).replace(/ HQ$/,""),40):"");
+const groups=()=>{const g=[];all().forEach(a=>{const k=a.hq||"No HQ";let x=g.find(y=>y.k===k);if(!x)g.push(x={k,a:[]});x.a.push(a)});return g};
+const threadsOf=a=>MB.threads&&MB.threads.all?MB.threads.all().filter(m=>m.agent===a.id):[];
+const chatsOf=a=>S.all("chats",c=>(a.id==="house"?!c.agent:c.agent===a.id)).sort((x,y)=>String(y.updated||"").localeCompare(String(x.updated||"")));
+function stateOf(a){if(a.status==="paused")return["paused","paused","var(--taupe)"];const ts=threadsOf(a).filter(m=>!m.closed&&!m.archived).map(m=>MB.threads.stateOf(m)[0]);
+  if(ts.includes("needs"))return["needs","needs you","var(--burg)"];if(ts.includes("working"))return["working","working now","var(--rose)"];
+  if(a.id==="engine"&&S.all("missions",m=>!m.session&&m.status==="waiting_decision").length)return["needs","needs you","var(--burg)"];
+  if(a.id==="engine"&&S.all("missions",m=>!m.session&&m.status==="running").length)return["working","working now","var(--rose)"];
+  return["idle","idle","var(--taupe)"]}
+function lastOf(a){let best=a.lastTick||"";threadsOf(a).forEach(m=>{const t=m.updated||m.started||"";if(t>best)best=t});const c=chatsOf(a)[0];if(c&&(c.updated||"")>best)best=c.updated;if(!best)return"no activity yet";const d=new Date(best);if(isNaN(d))return"no activity yet";return S.dayLabel(S.iso(d))+" "+d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}
+const ini=n=>{const w=String(n).replace(/^the /i,"").trim().split(/\s+/);return(w[0][0]+(w[1]?w[1][0]:w[0][1]||"")).toUpperCase()};
+MB.staff={all,get,find,nameOf,stateOf};
+
+/* ---------- the map: you, the house and the engine, then one cluster per HQ ---------- */
+function map(){const narrow=window.innerWidth<=860,per=narrow?2:4,NW=narrow?150:164,NH=58,G=16,P=16,gs=groups().filter(g=>g.k!=="My Brain"),core=all().filter(a=>a.builtin);
+  const cl=gs.map(g=>{const cols=Math.min(per,Math.max(1,g.a.length)),rows=Math.ceil(g.a.length/per);return{g,w:cols*NW+(cols-1)*G+2*P,h:44+rows*NH+(rows-1)*G+P,cols}});
+  const maxW=narrow?Math.max(340,...cl.map(c=>c.w)):Math.min(1320,Math.max(700,cl.reduce((s,c)=>s+c.w+24,0)-24));
+  /* place clusters in rows */
+  let x=0,y=0,rowH=0;const rowsArr=[[]];cl.forEach(c=>{if(x&&x+c.w>maxW){x=0;y+=rowH+26;rowH=0;rowsArr.push([])}c.x=x;c.y=y;x+=c.w+24;rowH=Math.max(rowH,c.h);rowsArr[rowsArr.length-1].push(c)});
+  rowsArr.forEach(r=>{if(!r.length)return;const w=r[r.length-1].x+r[r.length-1].w,off=(maxW-w)/2;r.forEach(c=>c.x+=off)});
+  const top=206,H=top+(cl.length?y+rowH:0)+8,W=maxW,cx=W/2,pos={},out=[];let li=0,ni=0;
+  const node=(a,nx,ny,cls,w)=>{pos[a.id]={x:nx,y:ny,w:w||NW,h:NH};const st=a.id==="you"?"":stateOf(a)[0];
+    return `<g class="nd ${cls||""} ${st==="idle"?"":st}" ${a.id==="you"?"":`data-sf-open="${esc(a.id)}" tabindex="0" role="button" aria-label="${esc(a.name)}, ${esc(st||"")}"`} style="--i:${ni++}"><rect x="${nx}" y="${ny}" width="${w||NW}" height="${NH}" rx="14"/><text class="nm" x="${nx+14}" y="${ny+25}">${esc(clip(a.name,narrow?13:15))}</text><text class="rl" x="${nx+14}" y="${ny+43}">${esc(clip(a.sub||a.kind||"",26))}</text></g>`};
+  const you={id:"you",name:"You",sub:"decide and approve"},yw=150;
+  const nodes=[node(you,cx-yw/2,6,"you",yw)];
+  const cw=narrow?150:170,cg=narrow?14:40;core.forEach((a,i)=>{nodes.push(node({...a,sub:a.id==="house"?"real time, in the page":"hourly, in the cloud"},i===0?cx-cg/2-cw:cx+cg/2,104,"core",cw))});
+  const lnk=(a,b,cls)=>{const A=pos[a],B=pos[b];if(!A||!B)return"";const x1=A.x+A.w/2,y1=A.y+A.h,x2=B.x+B.w/2,y2=B.y,my=(y1+y2)/2;return `<path class="${cls}" pathLength="1" style="--i:${li++}" d="M${x1} ${y1}C${x1} ${my} ${x2} ${my} ${x2} ${y2}"/>`};
+  const lines=[];core.forEach(a=>lines.push(lnk("you",a.id,"ln")));
+  cl.forEach(c=>{const X=c.x,Y=top+c.y;out.push(`<rect class="cb" x="${X}" y="${Y}" width="${c.w}" height="${c.h}" rx="22"/><text class="cl" x="${X+P}" y="${Y+22}">${esc(clip(c.g.k,narrow?30:34))}</text>`);
+    c.g.a.forEach((a,i)=>{const col=i%per,row=Math.floor(i/per);nodes.push(node({...a,sub:a.kind==="routine"?(a.schedule||"routine"):clip(a.role||a.kind,26)},X+P+col*(NW+G),Y+44+row*(NH+G)))});
+    /* you to the cluster */
+    const x2=X+c.w/2,y2=Y,x1=cx,y1=64+0,my=176;lines.push(`<path class="ln" pathLength="1" style="--i:${li++}" d="M${x1} ${y1}C${x1} ${my} ${x2} ${my-30} ${x2} ${y2}"/>`)});
+  /* hand-offs and reports inside and across clusters */
+  const edge=(a,b,cls)=>{const A=pos[a],B=pos[b];if(!A||!B||a===b)return"";const ax=A.x+A.w/2,ay=A.y+A.h/2,bx=B.x+B.w/2,by=B.y+B.h/2;let x1,y1,x2,y2;
+    if(Math.abs(ay-by)<4&&Math.abs(bx-ax)>A.w+40){/* same row, not neighbours: arc over the ones in between */const up=cls==="hd"?-1:1,ya=up<0?A.y:A.y+A.h,yb=up<0?B.y-2:B.y+B.h+2,o=up*24;return `<path class="${cls}" pathLength="1" style="--i:${li++}" ${cls==="hd"?'marker-end="url(#sf-arr)"':""} d="M${ax+(bx>ax?18:-18)} ${ya}C${ax+(bx>ax?18:-18)} ${ya+o} ${bx+(bx>ax?-18:18)} ${yb+o} ${bx+(bx>ax?-18:18)} ${yb}"/>`}
+    if(Math.abs(ay-by)<4){const r=bx>ax;x1=r?A.x+A.w:A.x;y1=ay;x2=r?B.x-2:B.x+B.w+2;y2=by;return `<path class="${cls}" pathLength="1" style="--i:${li++}" ${cls==="hd"?'marker-end="url(#sf-arr)"':""} d="M${x1} ${y1}L${x2} ${y2}"/>`}
+    const d=by>ay;x1=ax;y1=d?A.y+A.h:A.y;x2=bx;y2=d?B.y-2:B.y+B.h+2;const my=(y1+y2)/2;return `<path class="${cls}" pathLength="1" style="--i:${li++}" ${cls==="hd"?'marker-end="url(#sf-arr)"':""} d="M${x1} ${y1}C${x1} ${my} ${x2} ${my} ${x2} ${y2}"/>`};
+  all().forEach(a=>{if(a.builtin)return;a.handsTo.forEach(h=>{const t=find(h);if(t)lines.push(edge(a.id,t.id,"hd"))});if(a.reportsTo){const t=find(a.reportsTo);if(t&&!t.handsTo.map(h=>(find(h)||{}).id).includes(a.id))lines.push(edge(a.id,t.id,"rp"))}});
+  return `<svg class="sf-map" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Map of your staff: you at the top, the house and the engine, then each HQ with its agents and who hands work to whom"><defs><marker id="sf-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#1B1210"/></marker></defs>${out.join("")}${lines.join("")}${nodes.join("")}</svg>`}
+
+/* ---------- how work moves: chains of hand-offs per HQ ---------- */
+function chains(g){const ids=g.a.map(a=>a.id),to=a=>a.handsTo.map(h=>find(h)).filter(t=>t&&ids.includes(t.id)),handed=new Set();g.a.forEach(a=>to(a).forEach(t=>handed.add(t.id)));
+  let starts=g.a.filter(a=>!handed.has(a.id)&&to(a).length);const out=[];
+  /* real teams hand work round in circles, so nobody is a clean start: begin at whoever reports to nobody, and follow one path per first hand-off */
+  if(!starts.length)starts=g.a.filter(a=>!a.reportsTo&&to(a).length).slice(0,1);if(!starts.length)starts=g.a.filter(a=>to(a).length).slice(0,1);
+  starts.forEach(a=>to(a).forEach(t=>{const path=[a.id,t.id];let cur=t;while(path.length<6){const n=to(cur).find(x=>!path.includes(x.id));if(!n)break;path.push(n.id);cur=n}out.push(path)}));return out.slice(0,9)}
+
+/* ---------- drawing ---------- */
+let root=null;
+function draw(){const A=all(),team=A.filter(a=>!a.builtin),gs=groups(),hqs=gs.filter(g=>g.k!=="My Brain"),work=A.filter(a=>stateOf(a)[0]==="working").length,need=A.filter(a=>stateOf(a)[0]==="needs").length,paused=team.filter(a=>a.status==="paused").length;
+  const title=team.length?[team.length+" on staff"+(hqs.length>1?",":"."),`<em>${hqs.length>1?hqs.length+" HQs.":work?work+" working.":"all in view."}</em>`]:["The house","<em>and its engine.</em>"];
+  const sub=team.length?`${team.length} ${team.length===1?"agent":"agents"} in ${hqs.length} ${hqs.length===1?"HQ":"HQs"}, plus the house and the engine. ${need?need+(need===1?" needs":" need")+" you.":work?work+(work===1?" is":" are")+" working right now.":"Nobody is waiting on you."}`:"Two work for you inside My Brain already. Add the agents from your HQs to see how they connect, what they know and what they are doing.";
+  const ros=`<div class="sf-ros">${gs.map(g=>`<div class="sf-rg"><span class="lab">${esc(clip(g.k,28))}</span><div>${g.a.map(a=>`<button class="sf-av ${stateOf(a)[0]}" data-sf-open="${esc(a.id)}" aria-label="${esc(a.name)}, ${esc(stateOf(a)[1])}" title="${esc(a.name)}">${esc(ini(a.name))}</button>`).join("")}</div></div>`).join("")}<div class="sf-leg"><span><i style="--c:var(--rose)"></i>working now</span><span><i style="--c:var(--burg)"></i>needs you</span><span><i style="--c:rgba(250,246,241,.3)"></i>idle</span></div></div>`;
+  let h=rhero({kicker:"Staff",note:S.mode==="sample"?"sample data":A.length+" in the house",title,sub,stats:[[String(A.length),"on staff"],[String(hqs.length),hqs.length===1?"HQ":"HQs"],[String(work),"working now"],[String(need),need===1?"needs you":"need you",need>0]],visual:ros});
+  h+=`<section class="sec" data-in style="--i:1"><div class="sh"><div><span class="lab">Who hands work to whom</span><h2 class="dis">The <em>map</em></h2></div><p>Tap anyone to open their profile. Arrows are hand-offs, dotted lines are who they report to.</p></div>
+    <div class="sf-mapw"><div class="k-scroll">${map()}</div><div class="sf-mk"><span><i></i>hands work to</span><span><i class="r"></i>reports to</span><span><i class="d" style="--c:var(--rose)"></i>working now</span><span><i class="d" style="--c:var(--burg)"></i>needs you</span></div></div></section>`;
+  h+=`<section class="sec"><div class="sh"><div><span class="lab">Everyone, by HQ</span><h2 class="dis">The <em>team</em></h2></div><p><button class="btn ink sm" data-sf="add">Add an agent</button></p></div>
+    ${gs.map(g=>`<div class="sf-hq"><b>${esc(g.k)}</b><span>${g.a.length} ${g.a.length===1?"member":"members"}</span></div>${g.a.map((a,i)=>{const st=stateOf(a);return `<div class="sf-row ${a.status==="paused"?"paused":""}" data-in style="--i:${Math.min(i,8)+2}"><button class="sf-who" data-sf-open="${esc(a.id)}"><b>${esc(a.name)}</b><small>${esc(clip(a.role||"",150))}</small></button>
+      <span class="sf-c h"><b>${esc(homeOf(a))}</b>${esc(a.model||(a.home==="page"?"model chosen by Claude":"model not recorded"))}${a.schedule?" \u00b7 "+esc(clip(a.schedule,40)):""}</span><span class="sf-c m"><b>${esc(lastOf(a))}</b>last activity</span>
+      <span class="sf-st"><i style="--c:${st[2]}"></i>${st[1]}</span><span class="sf-b"><button class="btn ink sm" data-sf-talk="${esc(a.id)}">Talk</button><button class="btn line sm" data-sf-open="${esc(a.id)}">Open</button></span></div>`}).join("")}`).join("")}
+    ${team.length?"":`<div class="k-empty" style="margin-top:22px"><b>Your HQ agents are not listed yet</b><span>This is the place for everyone who works for you: each agent in each HQ, what it does, what it reads, who it hands work to and what you told it. Add them here, or let the house fill this in from an inventory of your HQ folders.</span><button class="btn ink sm" data-sf="add">Add an agent</button></div>`}</section>`;
+  const flows=hqs.map(g=>({g,c:chains(g)})).filter(x=>x.c.length),rts=A.filter(a=>a.schedule);
+  h+=`<section class="sec"><div class="sh"><div><span class="lab">From first step to your yes</span><h2 class="dis">How work <em>moves</em></h2></div><p>Read from the hand-offs each agent has. Change a hand-off in a profile and this changes with it.</p></div>
+    <div class="sf-flow"><div>${flows.length?flows.map(x=>`<div class="sf-ch"><span class="lab">${esc(x.g.k)}</span>${x.c.map(p=>`<p>${p.map(id=>`<button data-sf-open="${esc(id)}">${esc(nameOf(id))}</button>`).join("<i>\u2192</i>")}<i>\u2192</i><em>you approve</em></p>`).join("")}</div>`).join(""):`<div class="k-empty"><b>No hand-offs recorded</b><span>When an agent's profile says who it hands work to, the chain shows here, ending with you.</span></div>`}</div>
+     <div class="sf-rt"><span class="lab">On their own schedule</span><h3>Routines</h3>${rts.map(a=>`<div><span>${esc(a.name)}</span><span>${esc(clip(a.schedule,44))}</span></div>`).join("")||`<p>Nothing runs on a schedule yet.</p>`}<p>${S.mode==="live"?"The engine's schedule is real. Schedules of HQ agents are what their profile says; they run on your Mac, not from this page.":"Sample schedules."}</p></div></div></section>`;
+  h+=`<p class="sf-foot">${S.mode==="sample"?"Sample mode. This team is invented and nothing is saved.":"Profiles are what is written here. An agent's real files, skills and tools live where it runs; a thread reaches the real one, Talk reaches Claude in this page with its brief."}</p>`;
+  root.innerHTML=h}
+
+/* ---------- profile ---------- */
+function profile(id){const a=get(id);if(!a)return;const st=stateOf(a),ths=threadsOf(a).slice(0,5),chs=chatsOf(a).slice(0,3),notes=S.all("knowledge",k=>k.agent===a.id),tags=x=>x.length?`<div class="sf-tags">${x.map(t=>`<span>${esc(clip(t,70))}</span>`).join("")}</div>`:`<p>Not recorded.</p>`;
+  const link=x=>{const t=find(x);return t?`<button class="sf-lk" data-sf-open="${esc(t.id)}">${esc(t.name)}</button>`:esc(String(x))};
+  peekHTML(`<span class="lab">${esc(a.hq||"Staff")} \u00b7 ${esc(st[1])}</span><h3>${esc(a.name)}</h3><p>${esc(a.role||"No role written yet.")}</p>
+   <div class="acts"><button class="btn ink sm" data-sf-talk="${esc(a.id)}">Talk here</button>${a.home!=="page"&&a.id!=="engine"?`<button class="btn line sm" data-sf-thread="${esc(a.id)}">Start a thread with it</button>`:""}${a.id==="engine"?`<button class="btn line sm" data-sf="job">Give it a job</button>`:""}</div>
+   <p class="k-note" style="margin-top:10px">${a.home==="page"?"Talk here is the house itself.":"Talk here is Claude in this page with this agent's brief and notes, not its files. "+(a.id==="engine"?"The engine itself only works through jobs.":"A thread reaches the real agent where it runs"+(a.home==="mac"?"; the Mac has to be on.":"."))}</p>
+   <span class="sf-sub">How it works</span><dl><dt>Kind</dt><dd>${esc({assistant:"Assistant, answers in real time",engine:"Engine, runs on a schedule",agent:"Agent, works with files and tools",routine:"Routine, runs by itself",skill:"Skill, used by other agents"}[a.kind]||a.kind||"Agent")}</dd><dt>Runs</dt><dd>${esc(homeOf(a))}</dd><dt>Model</dt><dd>${esc(a.model||(a.home==="page"?"chosen by Claude for this page":"not recorded"))}</dd><dt>Schedule</dt><dd>${esc(a.schedule||"when asked")}</dd>${a.definition?`<dt>Definition</dt><dd>${esc(a.definition)}</dd>`:""}<dt>Hands to</dt><dd>${a.handsTo.length?a.handsTo.map(link).join(", "):"nobody, the work comes to you"}</dd><dt>Reports to</dt><dd>${a.reportsTo?link(a.reportsTo):"you"}</dd><dt>Last activity</dt><dd>${esc(lastOf(a))}</dd>${a.id==="engine"&&a.note?`<dt>Last run</dt><dd>${esc(clip(a.note,200))}</dd>`:""}</dl>
+   <span class="sf-sub">Skills</span>${tags(a.skills)}<span class="sf-sub">Tools</span>${tags(a.tools)}<span class="sf-sub">What it reads</span>${tags(a.knowledge)}<span class="sf-sub">Where it writes</span>${tags(a.writes)}
+   <span class="sf-sub">Your brief for it</span>${a.brief?`<div class="sf-brief">${esc(a.brief)}</div>`:`<p>Nothing written. A brief is your standing instruction: it goes into every Talk here and into every thread you start with it.</p>`}<div class="acts"><button class="btn line sm" data-sf-brief="${esc(a.id)}">${a.brief?"Edit the brief":"Write a brief"}</button></div>
+   <span class="sf-sub">Its notes in the Library</span>${notes.map(k=>`<div class="sf-li"><b>${esc(k.title||"Note")}</b><small>${esc(clip(k.body||"",120))}</small></div>`).join("")||`<p>No notes yet. Notes are knowledge you give this agent: they travel with every Talk here.</p>`}<div class="acts"><button class="btn line sm" data-sf-note="${esc(a.id)}">Add a note for this agent</button></div>
+   <span class="sf-sub">Recent conversations</span>${chs.map(c=>`<button class="sf-li" data-sf-chat="${esc(c.id)}"><b>${esc(c.title||"Conversation")}</b><small>${(c.messages||[]).length} messages</small></button>`).join("")||`<p>None yet.</p>`}
+   ${ths.length?`<span class="sf-sub">Threads</span>${ths.map(m=>`<button class="sf-li" data-sf-th="${esc(m.id)}"><b>${esc(m.title||"Thread")}</b><small>${esc(MB.threads.stateOf(m)[1])}</small></button>`).join("")}`:""}
+   <div class="k-acts" style="margin-top:20px"><button class="btn line sm" data-sf-edit="${esc(a.id)}">Edit</button>${a.builtin?"":`<button class="btn line sm" data-sf-pause="${esc(a.id)}">${a.status==="paused"?"Resume":"Pause"}</button><button class="k-del" data-sf-remove="${esc(a.id)}">Remove</button>`}</div>`)}
+/* the two built-in ones are only stored once she edits them */
+function save(id,patch){const cur=S.get("agents",id);if(cur)return S.set("agents",id,patch);const b=builtins().find(x=>x.id===id);if(!b)return null;return S.add("agents",{name:b.name,role:b.role,kind:b.kind,home:b.home,hq:b.hq,status:"active",source:"built-in",...patch},id)}
+function edit(id){const a=id?get(id):null,isNew=!a,A=all(),envs=(MB.threads&&MB.threads.envs&&MB.threads.envs())||[];
+  const f=[{k:"name",label:"Name",type:"text",value:a?a.name:"",required:true},{k:"role",label:"Role, in one sentence",type:"text",value:a?a.role||"":""}];
+  if(!a||!a.builtin){f.push({k:"kind",label:"Kind",type:"select",half:true,value:a?a.kind:"agent",options:[["agent","Agent"],["routine","Routine"],["skill","Skill"]]},{k:"home",label:"Runs",type:"select",half:true,value:a?a.home:"mac",options:[["mac","On my Mac"],["cloud","In the cloud"]]},{k:"hq",label:"HQ",type:"text",half:true,value:a?a.hq||"":"",placeholder:"For example Luma Maison HQ"},{k:"business",label:"Business",type:"select",half:true,value:a?a.business||"":"",options:[["","None"],...S.businesses().map(b=>[b.id,b.title])]});
+    if(envs.length)f.push({k:"env",label:"Where its threads start",type:"select",value:a?a.env||"":"",options:[["","Choose each time"],...envs.map(e=>[e.environment_id,(e.kind==="bridge"?"On your Mac: "+(String(e.name||"").split(":")[1]||e.name):"In the cloud: "+e.name)])]});
+    f.push({k:"definition",label:"Definition file",type:"text",value:a?a.definition||"":"",placeholder:".claude/agents/name.md"})}
+  f.push({k:"model",label:"Model",type:"text",half:true,value:a?a.model||"":"",placeholder:"if you know it"},{k:"schedule",label:"Schedule",type:"text",half:true,value:a?a.schedule||"":"",placeholder:"if it runs by itself"},
+    {k:"skills",label:"Skills, one per line",type:"textarea",value:a?a.skills.join("\n"):""},{k:"tools",label:"Tools, one per line",type:"textarea",value:a?a.tools.join("\n"):""},{k:"knowledge",label:"What it reads, one per line",type:"textarea",value:a?a.knowledge.join("\n"):""},{k:"writes",label:"Where it writes, one per line",type:"textarea",value:a?a.writes.join("\n"):""},
+    {k:"handsTo",label:"Hands work to (names, comma separated)",type:"text",value:a?a.handsTo.map(nameOf).join(", "):""},{k:"reportsTo",label:"Reports to",type:"select",value:a&&a.reportsTo&&find(a.reportsTo)?find(a.reportsTo).id:"",options:[["","You"],...A.filter(x=>!a||x.id!==a.id).map(x=>[x.id,x.name])]});
+  KForm.open({kicker:"Staff",title:isNew?"Add an agent":"Edit "+a.name,note:isNew?"This writes the agent's profile into My Brain. It does not create anything on your Mac; it records who works for you and how.":"",fields:f,submit:isNew?"Add":"Save",
+    onSave(v){const others=A.filter(x=>!a||x.id!==a.id),hands=lines(v.handsTo).map(n=>{const t=others.find(x=>x.name.toLowerCase()===n.toLowerCase());return t?t.id:n});
+      const p={name:v.name.slice(0,80),role:v.role.slice(0,300),model:v.model||null,schedule:v.schedule||null,skills:lines(v.skills),tools:lines(v.tools),knowledge:lines(v.knowledge),writes:lines(v.writes),handsTo:hands,reportsTo:v.reportsTo||null};
+      if(!a||!a.builtin){Object.assign(p,{kind:v.kind,home:v.home,hq:v.hq||"No HQ",business:v.business||null,definition:v.definition||null});if("env"in v){const e=envs.find(x=>x.environment_id===v.env);p.env=v.env||null;p.envName=e?(e.kind==="bridge"?"On your Mac: "+(String(e.name||"").split(":")[1]||e.name):"In the cloud: "+e.name):(v.home==="mac"?null:null)}}
+      if(isNew){const n=S.add("agents",{...p,brief:"",status:"active",source:"owner",order:others.filter(x=>x.hq===p.hq).length+1});toast("Added to the staff.");setTimeout(()=>profile(n.id),250)}else{save(a.id,p);toast("Saved.");setTimeout(()=>profile(a.id),250)}}})}
+function talkTo(id){const a=get(id);if(!a)return;MB.closePeek();MB.chat.talk(a.id)}
+function threadWith(id){const a=get(id);if(!a||!MB.threads)return;MB.threads.form("Work as "+a.name+(a.definition?" ("+a.definition+")":"")+". ",{env:a.env||null,agent:a.id,biz:a.business||null})}
+
+document.addEventListener("click",e=>{const t=e.target;let el;
+  if((el=t.closest("[data-sf-open]"))){profile(el.dataset.sfOpen);return}
+  if((el=t.closest("[data-sf-talk]"))){talkTo(el.dataset.sfTalk);return}
+  if((el=t.closest("[data-sf-thread]"))){threadWith(el.dataset.sfThread);return}
+  if((el=t.closest("[data-sf-edit]"))){edit(el.dataset.sfEdit);return}
+  if((el=t.closest("[data-sf-chat]"))){MB.closePeek();MB.chat.openChat(el.dataset.sfChat);return}
+  if((el=t.closest("[data-sf-th]"))){MB.closePeek();MB.threads.open(el.dataset.sfTh);return}
+  if((el=t.closest("[data-sf-brief]"))){const a=get(el.dataset.sfBrief);if(!a)return;KForm.open({kicker:a.name,title:"Your brief",note:"Your standing instruction for "+a.name+". It goes into every Talk here and into every thread you start with it.",fields:[{k:"brief",label:"Brief",type:"textarea",value:a.brief||"",placeholder:"What it should always do, never do, and ask you about"}],onSave(v){save(a.id,{brief:v.brief.slice(0,6000)});toast("Brief saved.");setTimeout(()=>profile(a.id),250)}});return}
+  if((el=t.closest("[data-sf-note]"))){const a=get(el.dataset.sfNote);if(!a)return;KForm.open({kicker:a.name,title:"A note for this agent",fields:[{k:"title",label:"Title",type:"text",value:"",required:true},{k:"body",label:"What it should know",type:"textarea",value:"",required:true}],onSave(v){S.add("knowledge",{title:v.title.slice(0,120),kind:"note",stage:"processed",agent:a.id,business:a.business||null,body:v.body.slice(0,20000),day:S.today(),tags:["staff"]});toast("Saved. It is in the Library and travels with this agent.");setTimeout(()=>profile(a.id),250)}});return}
+  if((el=t.closest("[data-sf-pause]"))){const a=get(el.dataset.sfPause);if(a){S.set("agents",a.id,{status:a.status==="paused"?"active":"paused"});toast(a.status==="paused"?a.name+" is active again.":a.name+" is paused here. This does not stop anything on your Mac.");setTimeout(()=>profile(a.id),120)}return}
+  if((el=t.closest("[data-sf-remove]"))){const a=get(el.dataset.sfRemove);if(a&&!a.builtin){S.remove("agents",a.id);MB.closePeek();toast(a.name+" was removed from the staff list. Nothing was deleted on your Mac.")}return}
+  if((el=t.closest("[data-sf]"))){const a=el.dataset.sf;if(a==="add"){if(MB.threads&&MB.threads.loadEnvs&&S.mode==="live"&&!MB.threads.envs()&&(MB.ui.threadsUsed||S.all("missions",m=>m.session,true).length))MB.threads.loadEnvs().then(()=>edit(null));else edit(null)}else if(a==="job"){MB.closePeek();const i=MB.$("#say");i.value="job: ";i.focus()}return}});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".sf-map .nd[data-sf-open]")){e.preventDefault();profile(e.target.dataset.sfOpen)}});
+let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(root&&root.isConnected)draw()},200)});
+
+ROOM.staff={mount(el){root=el;draw()},
+  refresh(){if(!root||!root.isConnected)return;const f=document.activeElement;if(f&&root.contains(f)&&/INPUT|TEXTAREA|SELECT/.test(f.tagName))return;draw()},
+  ask(q,n){let m;if((m=n.match(/^(?:open|show|profile of)\s+(.+)/))){const a=find(m[1]);if(a){profile(a.id);return true}}if(/^add (an? )?agent/.test(n)){edit(null);return true}return false}};
+})();
+</script>

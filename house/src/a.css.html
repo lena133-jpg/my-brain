@@ -36,7 +36,8 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;str
 #mark{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
 #mark b{font-family:var(--fl);font-weight:700;font-stretch:var(--lst);font-size:13px;letter-spacing:.34em}
 #mark i{font-family:var(--fl);font-style:normal;font-weight:500;font-stretch:100%;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mocha)}
-#doors{display:flex;gap:28px}
+#doors{display:flex;gap:24px}
+@media (max-width:1400px){#doors{gap:17px}.door{letter-spacing:.12em}#mark i{display:none}}
 .door{position:relative;padding:22px 0;font-family:var(--fl);font-weight:var(--lw);font-stretch:var(--lst);font-size:11px;letter-spacing:var(--lls);text-transform:uppercase;color:var(--mocha);transition:color .3s}
 .door::after{content:"";position:absolute;left:0;right:0;bottom:14px;height:1.5px;background:var(--esp);transform:scaleX(0);transition:transform .45s var(--out)}
 .door:hover,.door[aria-current="true"]{color:var(--esp)}.door:hover::after,.door[aria-current="true"]::after{transform:scaleX(1)}
@@ -366,7 +367,7 @@ main{max-width:1440px;margin:0 auto;padding:20px var(--gxr) 0 var(--gx)}
 
 /* ---------- widths ---------- */
 @media (max-width:1240px){.hero{grid-template-columns:minmax(0,1fr) 360px;}.h-c{width:360px;height:360px}.h-r{grid-column:1/-1;border-left:0;border-top:1px solid var(--hair-d);padding:20px 0 0;flex-direction:row;gap:40px}.h-r>div{flex:1;min-width:0}
-  #doors{gap:18px}.two{grid-template-columns:minmax(0,1fr) 380px;gap:32px}.band{grid-template-columns:1fr 1fr}.bzr{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 64px 130px 24px}.bzr .spk{display:none}}
+  #doors{gap:13px}.two{grid-template-columns:minmax(0,1fr) 380px;gap:32px}.band{grid-template-columns:1fr 1fr}.bzr{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 64px 130px 24px}.bzr .spk{display:none}}
 @media (max-width:860px){
   :root{--gx:max(16px,env(safe-area-inset-left,0px));--gxr:max(16px,env(safe-area-inset-right,0px))}
   #bar{grid-template-columns:1fr auto;height:56px}#doors,#tools .tool{display:none}#mark i{display:none}
