@@ -1,0 +1,185 @@
+<script>
+/* ---------- Store: the one place that reads and writes My Brain data ----------
+   live   = the artifact database is connected; every change is written through
+   sample = no database (signed out, preview, tests); an in-memory sample week, nothing is saved
+   Shapes follow schema/core-schema (days YYYY-MM-DD, clock times in minutes since midnight). */
+window.Store=(()=>{
+const COLS=["items","tasks","blocks","routines","habits","habitlog","ledger","content","inbox","knowledge","decisions","missions","policies","meta"];
+const D={};COLS.forEach(c=>D[c]=new Map());
+let db=null,mode="boot",lastError=null;const subs=[],seeds=[],chain={};
+const SAMPLE_NOW=new Date(2026,11,15,9,41,0);let t0=Date.now();
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const now=()=>mode==="live"?new Date():new Date(SAMPLE_NOW.getTime()+(Date.now()-t0));
+const today=()=>iso(now());
+const nowMin=()=>{const d=now();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const dow=s=>(parse(s).getDay()+6)%7+1;                       /* 1 = Monday .. 7 = Sunday */
+const weekOf=s=>{const m=addDays(s,1-dow(s));return[0,1,2,3,4,5,6].map(i=>addDays(m,i))};
+const diff=(a,b)=>Math.round((parse(a)-parse(b))/864e5);       /* a minus b in days */
+const DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MNL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const hm=m=>Math.floor(m/60)+":"+pad(Math.round(m)%60);
+const dur=m=>{m=Math.round(m);return m<60?m+" min":(m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h")};
+const eur=n=>(n<0?"\u2212":"")+Math.abs(Math.round(n)).toLocaleString("en-GB")+" \u20AC";
+const dayLabel=(s,long)=>{const d=diff(s,today());if(d===0)return"today";if(d===1)return"tomorrow";if(d===-1)return"yesterday";const p=parse(s);return DN[dow(s)-1]+" "+p.getDate()+" "+MN[p.getMonth()]+(long||p.getFullYear()!==now().getFullYear()?" "+p.getFullYear():"")};
+const rid=p=>p+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,8).padEnd(6,"0");
+const slug=t=>(String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"item")+"-"+Math.random().toString(36).slice(2,6).padEnd(4,"0");
+const PRE={tasks:"t",blocks:"b",routines:"r",habits:"h",ledger:"l",content:"c",inbox:"in",knowledge:"k",decisions:"d",missions:"m",policies:"p"};
+
+/* ---- change notification (coalesced) ---- */
+let pend=false;function emit(){if(pend)return;pend=true;setTimeout(()=>{pend=false;subs.forEach(f=>{try{f()}catch(e){console.error(e)}})},0)}
+const on=f=>{subs.push(f)};
+
+/* ---- reading ---- */
+const gone=x=>!!(x.archived||x.status==="archived"||x.status==="cancelled"||x.status==="discarded");
+const get=(c,id)=>{const x=D[c].get(id);return x?{id,...x}:null};
+const all=(c,pred,withGone)=>{const out=[];D[c].forEach((x,id)=>{if(!withGone&&gone(x))return;const o={id,...x};if(!pred||pred(o))out.push(o)});return out};
+const meta=k=>D.meta.get(k)||{};
+
+/* ---- writing: optimistic in memory, then one write at a time per document ---- */
+const isMap=v=>v&&typeof v==="object"&&!Array.isArray(v);
+function strip(d){for(const k in d){const v=d[k];if(isMap(v))for(const kk in v)if(v[kk]===null)delete v[kk]}return d}
+function push(c,id,fn){if(mode!=="live")return Promise.resolve();const k=c+"/"+id;chain[k]=(chain[k]||Promise.resolve()).then(()=>fn(db.doc(k))).then(()=>{if(lastError){lastError=null;emit()}}).catch(e=>{lastError=e;console.error("save failed",k,e);emit()});return chain[k]}
+function clean(o){const r={};for(const k in o)if(o[k]!==undefined&&k!=="id"&&k!=="virtual")r[k]=o[k];return r}
+function add(c,data,id){id=id||(c==="items"?slug(data.title):rid(PRE[c]||c[0]));const t=new Date().toISOString(),doc=clean({created:t,updated:t,by:"me",...data});D[c].set(id,doc);push(c,id,r=>r.set(doc));emit();return{id,...doc}}
+function set(c,id,patch){const cur=D[c].get(id);if(!cur){if(c==="meta"||c==="habitlog")return add(c,patch,id);return null}const p=clean({...patch,updated:new Date().toISOString()}),remote={...p};
+  /* the database merges nested maps on update, so a key dropped from a map has to be sent as null to disappear */
+  for(const k in p){const v=p[k],o=cur[k];if(isMap(v)&&isMap(o)){const m={...v};for(const kk in o)if(!(kk in v))m[kk]=null;remote[k]=m}}
+  Object.assign(cur,p);push(c,id,r=>r.update(remote));emit();return{id,...cur}}
+function remove(c,id){const cur=D[c].get(id);if(!cur)return;const p={archived:true};if(c==="items")p.status="archived";if(c==="tasks")p.status="cancelled";if(c==="inbox")p.status="discarded";return set(c,id,p)}
+
+/* ---- settings ---- */
+const planner=()=>({start:540,end:1080,cap:360,gap:0,weekCap:1800,...meta("planner")});
+const money=()=>({goal:0,budgets:{},...meta("money")});
+
+/* ---- calendar ---- */
+function blocksOn(day){const real=all("blocks",b=>b.day===day),out=real.filter(b=>!b.skipped);
+  all("routines",r=>!r.off&&r.start!=null&&(r.days||[]).includes(dow(day))).forEach(r=>{if(!real.some(b=>b.src&&b.src.t==="routine"&&b.src.id===r.id))out.push({id:"r:"+r.id+":"+day,virtual:true,day,start:r.start,dur:r.dur||30,title:r.title,kind:r.kind||"life",fixed:true,src:{t:"routine",id:r.id}})});
+  return out.sort((a,b)=>(a.allDay?-1:a.start)-(b.allDay?-1:b.start))}
+function realize(b,patch){if(!b.virtual)return set("blocks",b.id,patch);const{id,virtual,...d}=b;return add("blocks",{...d,...patch})}
+const workMin=day=>blocksOn(day).filter(b=>b.kind==="work"&&!b.allDay).reduce((a,b)=>a+(b.dur||30),0);
+const overlap=(a,b)=>!a.allDay&&!b.allDay&&a.start<b.start+(b.dur||30)&&b.start<a.start+(a.dur||30);
+function clashes(day){const bs=blocksOn(day).filter(b=>!b.done&&b.kind!=="rest"),out=[];for(let i=0;i<bs.length;i++)for(let j=i+1;j<bs.length;j++)if(overlap(bs[i],bs[j]))out.push([bs[i],bs[j]]);return out}
+function findSlot(day,len,from,skipId){const p=planner(),bs=blocksOn(day).filter(b=>!b.allDay&&b.id!==skipId);let s=Math.max(p.start,from||0);if(day===today())s=Math.max(s,Math.ceil((nowMin()+10)/30)*30);
+  for(;s+len<=p.end;s+=15)if(!bs.some(b=>s<b.start+(b.dur||30)&&b.start<s+len))return s;return null}
+function freeMin(day){const p=planner(),bs=blocksOn(day).filter(b=>!b.allDay&&b.kind!=="rest");let f=0;const from=day===today()?Math.max(p.start,Math.ceil(nowMin()/15)*15):p.start;
+  for(let t=from;t<p.end;t+=15)if(!bs.some(b=>b.start<=t&&b.start+(b.dur||30)>t))f+=15;return f}
+
+/* ---- tasks ---- */
+const openTasks=()=>all("tasks",t=>!t.done);
+const blockOf=t=>all("blocks",b=>b.src&&b.src.t==="task"&&b.src.id===t.id&&!b.skipped).sort((a,b)=>a.day<b.day?-1:1)[0]||null;
+const blockedBy=t=>(t.after||[]).map(id=>get("tasks",id)).filter(x=>x&&!x.done&&!gone(x));
+function schedule(taskId,day,start){const t=get("tasks",taskId);if(!t)return null;const len=t.est||30,p=planner();let d=day||today(),s=null;
+  for(let i=0;i<14;i++){const dd=day||addDays(today(),i);if(day||workMin(dd)+len<=p.cap){s=start!=null?start:findSlot(dd,len);if(s!=null){d=dd;break}}if(day)break}
+  if(s==null)return null;const old=blockOf(t);if(old)set("blocks",old.id,{archived:true});
+  const b=add("blocks",{day:d,start:s,dur:len,title:t.title,kind:"work",role:t.role||(len>=90?"deep":"short"),src:{t:"task",id:t.id},item:t.item||null});set("tasks",t.id,{day:d});return b}
+function setDone(c,id,done){const at=done?new Date().toISOString():null;
+  if(c==="tasks"){set("tasks",id,{done,doneAt:at});all("blocks",b=>b.src&&b.src.t==="task"&&b.src.id===id).forEach(b=>set("blocks",b.id,{done,doneAt:at}))}
+  else{const b=typeof id==="string"?(get("blocks",id)||blocksOn(id.split(":")[2]||today()).find(x=>x.id===id)):id;if(!b)return;const r=realize(b,{done,doneAt:at});if(b.src&&b.src.t==="task")set("tasks",b.src.id,{done,doneAt:at});return r}}
+
+/* ---- businesses ---- */
+const businesses=()=>all("items",i=>i.type==="business").sort((a,b)=>({focus:0,maintain:1,frozen:2}[a.mode||"maintain"]-{focus:0,maintain:1,frozen:2}[b.mode||"maintain"])||(a.order||0)-(b.order||0)||a.title.localeCompare(b.title));
+const projects=biz=>all("items",i=>i.type==="project"&&(!biz||i.parent===biz));
+const bizOf=id=>{let i=get("items",id);while(i&&i.type!=="business"&&i.parent)i=get("items",i.parent);return i&&i.type==="business"?i:null};
+function income(bizId,month){month=month||today().slice(0,7);return all("ledger",l=>l.amount>0&&l.day.slice(0,7)===month&&(!bizId||l.business===bizId)).reduce((a,l)=>a+l.amount,0)}
+const spending=month=>{month=month||today().slice(0,7);return all("ledger",l=>l.amount<0&&l.day.slice(0,7)===month).reduce((a,l)=>a-l.amount,0)};
+const months=n=>{const d=now(),out=[];for(let i=n-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);out.push(x.getFullYear()+"-"+pad(x.getMonth()+1))}return out};
+function nextMilestone(biz){let best=null;[get("items",biz),...projects(biz)].filter(Boolean).forEach(p=>(p.milestones||[]).forEach((m,i)=>{if(!m.done&&m.day&&(!best||m.day<best.day))best={...m,project:p.id,projectTitle:p.title,i}}));return best}
+/* the signal of a business and the reason behind it: [level need|soon|ok|asleep, text] */
+function signal(biz){const b=get("items",biz);if(!b)return["ok",""];if(b.mode==="frozen")return["asleep","asleep on purpose"];const td=today(),ids=[biz,...projects(biz).map(p=>p.id)];
+  const ts=openTasks().filter(t=>ids.includes(t.item)),over=ts.filter(t=>t.due&&t.due<td),ms=nextMilestone(biz),m=months(3).map(x=>income(biz,x));
+  if(ms&&ms.day<td)return["need","milestone overdue: "+ms.t];if(ms&&ms.day===td)return["need","milestone today: "+ms.t];
+  if(over.length)return["need",over.length===1?"overdue task: "+over[0].title:over.length+" overdue tasks"];
+  if(ms&&diff(ms.day,td)===1)return["soon","milestone tomorrow: "+ms.t];
+  const due=ts.filter(t=>t.due&&diff(t.due,td)<=1&&!blockOf(t));if(due.length)return["soon",due.length===1?"due "+dayLabel(due[0].due)+", no slot: "+due[0].title:due.length+" tasks due with no slot"];
+  if(m[0]>0&&m[1]<m[0]&&td.slice(8)>="20"&&m[2]<m[1])return["soon","income down for a second month"];
+  if(ms)return["ok","next milestone "+dayLabel(ms.day)+": "+ms.t];return["ok",ts.length?"nothing needed today":"no open tasks"]}
+
+/* ---- the ranked list of what needs her ---- */
+function queue(){const td=today(),out=[];
+  all("decisions",d=>d.status==="pending").forEach(d=>out.push({id:"d:"+d.id,kind:"dec",sev:"today",tag:"Decision",t:d.title,why:d.why||"",ref:d,room:"service"}));
+  openTasks().filter(t=>t.due&&t.due<td&&!blockOf(t)).sort((a,b)=>a.due<b.due?-1:1).forEach(t=>out.push({id:"t:"+t.id,kind:"sched",sev:"today",tag:"Overdue since "+dayLabel(t.due),t:t.title,why:"Takes "+dur(t.est||30)+"."+(blockedBy(t).length?" Waits on: "+blockedBy(t)[0].title+".":""),ref:t,room:"salon"}));
+  for(let i=0;i<7;i++){const d=addDays(td,i);clashes(d).forEach(([a,b])=>{const mv=a.fixed&&!b.fixed?b:b.fixed&&!a.fixed?a:null;out.push({id:"c:"+a.id+":"+b.id,kind:"fix",sev:i===0?"today":"soon",tag:"Clash "+(i===0?"today":"on "+dayLabel(d)),t:a.title+" clashes with "+b.title,why:"Both at "+hm(Math.max(a.start,b.start))+". "+(mv?"\u201c"+mv.title+"\u201d can move.":"Both are fixed, one has to give."),ref:{a,b,mv,day:d},room:"salon"})})}
+  openTasks().filter(t=>t.due&&t.due>=td&&diff(t.due,td)<=1&&!blockOf(t)&&!blockedBy(t).length).forEach(t=>out.push({id:"t:"+t.id,kind:"sched",sev:t.due===td?"today":"soon",tag:"Due "+dayLabel(t.due),t:t.title,why:"No slot in the calendar yet. Takes "+dur(t.est||30)+".",ref:t,room:"salon"}));
+  return out}
+function fixClash(q){const{a,b,mv,day}=q.ref;if(!mv)return null;const other=mv===a?b:a,s=findSlot(day,mv.dur||30,other.start+(other.dur||30),mv.id);if(s==null)return null;realize(mv,{start:s});return s}
+function decide(id,key,note){const d=get("decisions",id);if(!d)return;set("decisions",id,{status:key==="reject"?"rejected":"approved",answer:{key,note:note||null,at:new Date().toISOString()}});if(d.mission){const m=get("missions",d.mission);if(m&&m.status==="waiting_decision")set("missions",d.mission,{status:mode==="sample"?"done":"queued",finished:mode==="sample"?new Date().toISOString():null})}}
+
+/* ---- habits and trips ---- */
+const habits=day=>{day=day||today();const log=(D.habitlog.get(day)||{}).done||{};return all("habits",h=>!h.off).sort((a,b)=>(a.order||0)-(b.order||0)).map(h=>({id:h.id,title:h.title,done:!!log[h.id]}))};
+function toggleHabit(id,day){day=day||today();const cur=D.habitlog.get(day),done={...((cur||{}).done||{})};if(done[id])delete done[id];else done[id]=true;if(cur)set("habitlog",day,{done});else add("habitlog",{done},day);return!!done[id]}
+const nextTrip=()=>all("items",i=>i.type==="trip"&&i.day>=today()).sort((a,b)=>a.day<b.day?-1:1)[0]||null;
+
+/* ---- boot ---- */
+function seedSample(){COLS.forEach(c=>D[c].clear());const put=(c,id,data)=>D[c].set(id,{created:"2026-12-01T08:00:00.000Z",updated:"2026-12-14T08:00:00.000Z",by:"me",...data});seeds.forEach(f=>{try{f(put)}catch(e){console.error(e)}})}
+function resetSample(){if(mode!=="sample")return;t0=Date.now();seedSample();emit()}
+async function init(){let got=null;
+  try{if(window.claude&&window.claude.use)got=await Promise.race([window.claude.use("db"),new Promise(r=>setTimeout(()=>r(null),9000))])}catch(e){got=null}
+  if(!got){mode="sample";seedSample();return mode}
+  db=got;let failed=false;
+  await Promise.all(COLS.map(c=>new Promise(res=>{let first=true;const t=setTimeout(()=>{failed=true;res()},10000);
+    try{db.collection(c).onSnapshot(snap=>{const m=D[c];if(first)m.clear();snap.docChanges().forEach(ch=>{if(ch.type==="removed")m.delete(ch.doc.id);else m.set(ch.doc.id,strip(JSON.parse(JSON.stringify(ch.doc.data()||{}))))});if(first){first=false;clearTimeout(t);res()}else emit()},err=>{lastError=err;failed=true;clearTimeout(t);res()})}catch(e){failed=true;clearTimeout(t);res()}})));
+  if(failed&&!COLS.some(c=>D[c].size)){mode="sample";db=null;seedSample();return mode}
+  mode="live";return mode}
+
+return{COLS,get mode(){return mode},get error(){return lastError},init,on,emit,sample:f=>seeds.push(f),resetSample,
+  now,today,nowMin,addDays,dow,weekOf,diff,iso,parse,DN,MN,MNL,hm,dur,eur,dayLabel,rid,
+  get,all,meta,add,set,remove,gone,planner,money,
+  blocksOn,realize,workMin,clashes,findSlot,freeMin,overlap,
+  openTasks,blockOf,blockedBy,schedule,setDone,
+  businesses,projects,bizOf,income,spending,months,nextMilestone,signal,
+  queue,fixClash,decide,habits,toggleHabit,nextTrip};
+})();
+
+/* ---------- core sample week (14 to 20 December 2026). Only used when no database is connected. ---------- */
+Store.sample(put=>{
+  const D=d=>"2026-12-"+d,ms=(t,day,done)=>({t,day,done:!!done});
+  [["luma","Luma Maison","focus",350,1],["linua","Linua","focus",20,2],["melune","Melune","maintain",330,3],["farfound","Farfound","maintain",200,4],["brand","Personal Brand","maintain",40,5],["coloring","Coloring Books","frozen",120,6],["merch","Merch on Demand","frozen",260,7],["capcut","CapCut Kit","frozen",290,8]]
+    .forEach(([id,title,mode,hue,order])=>put("items",id,{title,type:"business",status:mode==="frozen"?"paused":"live",mode,hue,order}));
+  put("items","her-blueprint",{title:"Her Blueprint",type:"project",status:"building",parent:"luma",next:"Finish the sales page",milestones:[ms("Offer outline",D("08"),1),ms("Competitor research",D("15"),1),ms("Sales page",D("15")),ms("Price and payment",D("16")),ms("Launch",D("17"))]});
+  put("items","new-planner",{title:"New planner",type:"project",status:"building",parent:"linua",next:"Approve the planner copy",milestones:[ms("Planner pages",D("10"),1),ms("Copy approved",D("15")),ms("Store previews",D("16")),ms("Bundle price",D("18")),ms("Listing live",D("21"))]});
+  put("items","melune-daily",{title:"Day-to-day",type:"project",status:"live",parent:"melune",next:"Update the store descriptions",milestones:[ms("New packaging",D("19"))]});
+  put("items","weekly-pins",{title:"Weekly pins",type:"project",status:"live",parent:"brand"});
+  put("items","site-upkeep",{title:"Site upkeep",type:"project",status:"live",parent:"farfound"});
+  put("items","vienna",{title:"Vienna",type:"trip",day:D("19"),summary:"One day, no laptop. Home by half past eight.",plan:[{at:496,t:"Train from the main station",note:"Seat by the window, coffee on board"},{at:630,t:"Kunsthistorisches Museum",note:"Two hours, the picture gallery first"},{at:810,t:"Coffee at Caf\u00e9 Central",note:"Cake counts as lunch"},{at:900,t:"Walk through the first district",note:"No plan, on purpose"},{at:1168,t:"Train home",note:"Arrives 20:34"}],pack:[{t:"Train tickets on the phone",done:true},{t:"Museum ticket, 10:30 slot",done:true},{t:"Comfortable shoes"},{t:"Power bank"},{t:"Book for the train"}]});
+  const T=(id,title,item,due,est,x)=>put("tasks",id,{title,item,due,est,done:false,doneAt:null,day:null,status:"open",...x});
+  T("t1","Finish the sales page","her-blueprint",D("15"),90,{day:D("15"),role:"deep"});
+  T("t2","Approve the planner copy","new-planner",D("15"),30,{day:D("15")});
+  T("t3","Reply to the accountant",null,D("14"),30);
+  T("t5","Update the Melune store descriptions","melune-daily",D("11"),60);
+  T("t4","Check the store previews","new-planner",D("16"),60);
+  T("t6","Pick 3 pins for this week","weekly-pins",D("16"),30);
+  T("t9","Call with the packaging supplier","melune-daily",D("16"),30,{day:D("16")});
+  T("t7","Pick three opening photos","her-blueprint",D("17"),60,{day:D("17")});
+  T("t13","Photo shoot","her-blueprint",D("17"),90,{day:D("17")});
+  T("t8","Set the price and payment","her-blueprint",D("17"),60,{after:["t1"]});
+  T("t12","Prepare the list email","her-blueprint",D("17"),60);
+  T("t10","Decide the bundle price","new-planner",D("18"),30);
+  T("t11","Add two product photos","melune-daily",null,60);
+  T("t14","Write the newsletter intro","site-upkeep",null,60);
+  T("t15","Emails and orders",null,D("14"),60,{done:true,doneAt:"2026-12-14T09:30:00.000Z",day:D("14")});
+  T("t16","Sales page outline","her-blueprint",D("14"),90,{done:true,doneAt:"2026-12-14T11:30:00.000Z",day:D("14")});
+  const B=(id,day,start,dur,title,kind,x)=>put("blocks",id,{day:D(day),start,dur,title,kind,done:false,...x});
+  B("b1","14",510,60,"Emails and orders","work",{done:true,src:{t:"task",id:"t15"}});B("b2","14",600,90,"Sales page outline","work",{done:true,src:{t:"task",id:"t16"},item:"her-blueprint",role:"deep"});B("b3","14",1020,60,"Gym","life",{fixed:true,done:true});
+  B("b4","15",450,60,"Slow morning","rest",{fixed:true,done:true,src:{t:"routine",id:"r-slow"}});
+  B("b5","15",570,90,"Finish the sales page","work",{role:"deep",src:{t:"task",id:"t1"},item:"her-blueprint"});B("b7","15",840,30,"Approve the planner copy","work",{role:"short",src:{t:"task",id:"t2"},item:"new-planner"});B("b8","15",1020,60,"Gym","life",{fixed:true});
+  B("b9","16",840,30,"Call with the packaging supplier","work",{fixed:true,with:"Packaging supplier",src:{t:"task",id:"t9"},item:"melune-daily"});B("b10","16",1080,60,"Yoga","life",{fixed:true});
+  B("b11","17",540,60,"Pick three opening photos","work",{src:{t:"task",id:"t7"},item:"her-blueprint"});B("b12","17",600,90,"Photo shoot","work",{src:{t:"task",id:"t13"},item:"her-blueprint"});B("b13","17",600,30,"Accountant call","work",{fixed:true,with:"Accountant"});
+  B("b14","18",480,60,"Gym","life",{fixed:true});B("b15","18",780,300,"Free afternoon","rest",{fixed:true});
+  B("b16","19",496,672,"Vienna, day trip","life",{fixed:true,src:{t:"trip",id:"vienna"}});B("b17","20",540,180,"Slow Sunday","rest",{fixed:true});
+  put("routines","r-slow",{title:"Slow morning",days:[1,2,3,4,5],start:450,dur:60,kind:"rest"});
+  put("routines","r-pilates",{title:"Pilates",days:[2,4],start:720,dur:45,kind:"life"});
+  ["Move","Water","Book","Sleep","Skin"].forEach((t,i)=>put("habits","h"+(i+1),{title:t,order:i}));
+  put("habitlog",D("14"),{done:{h1:true,h2:true,h4:true,h5:true}});put("habitlog",D("15"),{done:{h2:true,h5:true}});
+  const M=(id,title,status,x)=>put("missions",id,{title,goal:title,status,...x});
+  M("j5","Backup of all records","done",{at:3,t0:420,t1:438,plan:["Read 79 documents","Save to iCloud","Verify the counts"],fx:"Nothing gets lost.",room:"library",saved:25});
+  M("j6","Luma Maison competitors","done",{at:3,t0:474,t1:510,business:"luma",plan:["Find similar brands","Record prices and offers","Summarise in a report"],fx:"Groundwork for the Her Blueprint price.",room:"atelier",saved:90});
+  M("j1","Finance tool prices","waiting_decision",{at:3,t0:516,t1:558,plan:["Make a plan","Verify prices on 11 sites","Have a second agent check it","Decide on 9 unverified prices"],fx:"Thursday's money review.",room:"treasury",decision:"d1",saved:70});
+  M("j2","Plan for tomorrow","running",{at:2,t0:540,t1:720,plan:["Go through open tasks","Pick one big thing","Add three short ones and three for you","Save to the calendar"],fx:"Wednesday gets a finished draft of the day.",room:"salon"});
+  M("j3","Topics for next week","running",{at:0,t0:564,t1:780,business:"luma",plan:["Read what worked","Propose five topics","Draft the opening lines"],fx:"Luma Maison after launch.",room:"atelier"});
+  M("j4","Linua weekly review","queued",{at:-1,t0:960,t1:1020,business:"linua",plan:["Collect sales and visits","Compare with last week","Write three sentences"],fx:"Friday's review.",room:"atelier"});
+  put("decisions","d1",{title:"Nine prices couldn't be verified. What now?",why:"Lili, Etsy and Payhip wouldn't let me in. Without your yes I can't finish Thursday's money review.",mission:"j1",options:[{key:"mark",label:"Mark them as unverified",consequence:"Marked as unverified. I'll finish Thursday's review."},{key:"self",label:"I'll check them myself",consequence:"I'll leave links to the three sites in the Treasury."}],recommended:"mark",status:"pending"});
+  put("meta","planner",{start:540,end:1080,cap:360,gap:0,weekCap:1800});put("meta","money",{goal:2000,budgets:{}});put("meta","prefs",{planning_method:"3-3-3",language:"en"});
+});
+</script>

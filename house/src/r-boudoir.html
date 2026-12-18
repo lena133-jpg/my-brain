@@ -1,0 +1,309 @@
+<style>
+/* Boudoir: the softest room. Habit rings in the opening panel, a week grid beside arch-shaped movement days, a blush sleep chart, slow time with a one-line journal, the Vienna ticket with a list to tick. */
+.rm-boudoir .bd-rings{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,1.6vw,22px)}
+.rm-boudoir .bd-ring{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--taupe);transform:translateY(calc(var(--y) * 1px));transition:color .3s}
+.rm-boudoir .bd-ring svg{width:clamp(54px,6.4vw,92px);height:auto;overflow:visible;transition:transform .5s var(--spring)}
+.rm-boudoir .bd-ring:hover svg{transform:scale(1.06)}
+.rm-boudoir .bd-ring circle{fill:none;stroke-width:3}
+.rm-boudoir .bd-ring .t{stroke:rgba(250,246,241,.16)}
+.rm-boudoir .bd-ring .p{stroke:var(--blush);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .8s var(--out)}
+.rm-boudoir .bd-ring .f{fill:var(--blush);stroke:none;transform:scale(0);transform-origin:50% 50%;transition:transform .5s var(--spring) .15s}
+.rm-boudoir .bd-ring .c{stroke:var(--esp);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;opacity:0;transition:stroke-dashoffset .4s .35s,opacity .1s .3s}
+.rm-boudoir .bd-ring[aria-pressed="true"]{color:var(--ivory)}
+.rm-boudoir .bd-ring[aria-pressed="true"] .p{stroke-dashoffset:0}
+.rm-boudoir .bd-ring[aria-pressed="true"] .f{transform:scale(1)}
+.rm-boudoir .bd-ring[aria-pressed="true"] .c{stroke-dashoffset:0;opacity:1}
+.rm-boudoir .bd-ring span{font-family:var(--fl);font-weight:var(--lw);font-stretch:var(--lst);font-size:10px;letter-spacing:var(--lls);text-transform:uppercase}
+.rm-boudoir .bd-rsum{text-align:center;margin-top:30px;color:var(--taupe);font-size:14px}
+.rm-boudoir .bd-rsum b{display:block;font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:calc(56px * var(--dk));line-height:1;color:var(--ivory);margin-bottom:8px}
+
+.rm-boudoir .bd-two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:start}
+.rm-boudoir .bd-h3{font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;letter-spacing:var(--dls);font-size:calc(26px * var(--dk));line-height:1;margin:6px 0 16px}
+.rm-boudoir .bd-cap{color:var(--mocha);display:block}
+
+/* week grid */
+.rm-boudoir .bd-grid{width:100%;border-collapse:collapse}
+.rm-boudoir .bd-grid th{font-family:var(--fl);font-weight:var(--lw);font-stretch:var(--lst);font-size:10px;letter-spacing:var(--lls);text-transform:uppercase;color:var(--mocha);padding:0 0 10px;text-align:center;border-bottom:1px solid var(--esp)}
+.rm-boudoir .bd-grid th.now{color:var(--esp)}
+.rm-boudoir .bd-grid th:first-child,.rm-boudoir .bd-grid td:first-child{text-align:left}.rm-boudoir .bd-grid td:first-child{font-weight:700;font-size:14.5px}
+.rm-boudoir .bd-grid td{padding:10px 0;border-bottom:1px solid var(--hair);text-align:center}
+.rm-boudoir .bd-grid td.now{background:var(--cream)}
+.rm-boudoir .bd-grid i{display:inline-block;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--taupe);vertical-align:middle;transition:background .35s,border-color .35s,transform .45s var(--spring)}
+.rm-boudoir .bd-grid i.on{background:var(--esp);border-color:var(--esp)}
+.rm-boudoir .bd-grid i.miss{border-style:solid;border-color:var(--hair);background:transparent}
+.rm-boudoir .bd-grid i.fut{border-style:dashed}
+.rm-boudoir .bd-grid button i{border-color:var(--esp)}
+.rm-boudoir .bd-grid button:hover i{transform:scale(1.18)}
+.rm-boudoir .bd-grid button i.on{background:var(--rose);border-color:var(--rose)}
+.rm-boudoir .bd-grid .stk{text-align:right;font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:24px;line-height:1;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.rm-boudoir .bd-grid .stk small{font-family:var(--ft);font-weight:400;font-stretch:100%;font-size:11.5px;color:var(--mocha);margin-left:5px}
+.rm-boudoir.fresh .bd-grid i{animation:bd-pop .5s var(--spring) both;animation-delay:calc(.9s + var(--i,0) * .025s)}
+@keyframes bd-pop{from{transform:scale(0);opacity:0}}
+
+/* movement week: seven arches */
+.rm-boudoir .bd-move{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.rm-boudoir .bd-day{position:relative;width:100%;border-radius:999px 999px 10px 10px;background:var(--cream);padding:26px 4px 12px;min-height:168px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;transition:transform .45s var(--out),background .3s}
+.rm-boudoir .bd-day:hover{transform:translateY(-6px)}
+.rm-boudoir .bd-day.now{background:var(--blush)}
+.rm-boudoir .bd-day.rest{background:transparent;border:1px dashed var(--taupe)}
+.rm-boudoir .bd-day.done{background:var(--esp);color:var(--ivory)}
+.rm-boudoir .bd-day .lab{color:var(--mocha)}.rm-boudoir .bd-day.done .lab{color:var(--brass)}
+.rm-boudoir .bd-day b{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:24px;line-height:1}
+.rm-boudoir .bd-day p{margin:auto 0 0;font-size:12px;line-height:1.3;font-weight:600}
+.rm-boudoir .bd-day small{font-size:11px;color:var(--mocha);font-variant-numeric:tabular-nums}.rm-boudoir .bd-day.done small{color:var(--taupe)}
+.rm-boudoir .bd-mnote{margin:14px 0 0;font-size:13.5px;color:var(--mocha)}
+
+/* sleep */
+.rm-boudoir .bd-sleep{background:var(--blush);border-radius:28px 28px 28px 4px;padding:28px 30px 26px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:36px;align-items:end}
+.rm-boudoir .bd-sleep .big{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:calc(64px * var(--dk));line-height:1;margin:12px 0 8px;white-space:nowrap}
+.rm-boudoir .bd-sleep p{margin:0;font-size:13.5px;color:var(--cocoa)}
+.rm-boudoir .bd-sleep dl{margin:18px 0 0;display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--esp);font-size:13.5px}
+.rm-boudoir .bd-sleep dt,.rm-boudoir .bd-sleep dd{margin:0;padding:8px 0;border-bottom:1px solid rgba(27,18,16,.14)}.rm-boudoir .bd-sleep dd{font-weight:700;text-align:right}
+.rm-boudoir .bd-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;height:200px;align-items:end;position:relative;border-bottom:1px solid var(--esp);margin-bottom:24px}
+.rm-boudoir .bd-chart::before{content:"8 h";position:absolute;left:0;right:0;bottom:calc(8 / 9 * 100%);pointer-events:none;border-top:1px dashed rgba(27,18,16,.35);font-size:10.5px;color:var(--cocoa);text-align:right;line-height:0;padding-top:0;transform:translateY(-1px)}
+.rm-boudoir .bd-bar{position:relative;height:100%;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.rm-boudoir .bd-bar i{display:block;width:100%;max-width:46px;min-height:2px;height:calc(var(--h) * 100%);background:var(--esp);border-radius:999px 999px 0 0;transform-origin:bottom;transition:background .3s}
+.rm-boudoir .bd-bar:hover i{background:var(--burg)}
+.rm-boudoir .bd-bar em{position:absolute;bottom:calc(var(--e) * 100%);left:50%;width:12px;height:12px;margin:0 0 -6px -6px;border-radius:50%;background:var(--ivory);border:2.5px solid var(--rose);z-index:1}
+.rm-boudoir .bd-bar b{position:absolute;top:calc(100% - var(--h) * 100% - 20px);left:0;right:0;text-align:center;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .25s}
+.rm-boudoir .bd-bar:hover b{opacity:1}
+.rm-boudoir .bd-bar span{position:absolute;left:0;right:0;bottom:-22px;text-align:center;font-size:11px;font-weight:600;color:var(--cocoa)}
+.rm-boudoir.fresh .bd-bar i{animation:grow .9s var(--out) both;animation-delay:calc(1s + var(--i) * .07s)}
+.rm-boudoir.fresh .bd-bar em{animation:fade .5s both;animation-delay:calc(1.5s + var(--i) * .07s)}
+.rm-boudoir .bd-leg{display:flex;gap:18px;font-size:12px;color:var(--cocoa);margin-top:6px}
+.rm-boudoir .bd-leg i{display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--esp);border-radius:2px;vertical-align:-1px}
+.rm-boudoir .bd-leg i.e{border-radius:50%;background:var(--ivory);border:2.5px solid var(--rose)}
+
+/* slow time */
+.rm-boudoir .bd-slow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:18px 0;border-top:1px solid var(--esp)}
+.rm-boudoir .bd-slow:last-of-type{border-bottom:1px solid var(--hair)}
+.rm-boudoir .bd-slow .n{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:calc(40px * var(--dk));line-height:1;min-width:150px;white-space:nowrap}
+.rm-boudoir .bd-slow h4{margin:0 0 3px;font-size:16px}.rm-boudoir .bd-slow p{margin:0;font-size:13.5px;color:var(--mocha)}
+.rm-boudoir .bd-eves{display:flex;gap:8px;margin-top:10px}
+.rm-boudoir .bd-eves span{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--esp);display:grid;place-items:center;font-size:10.5px;font-weight:700}
+.rm-boudoir .bd-eves span.b{background:var(--esp);color:var(--ivory)}
+.rm-boudoir .bd-eves span.now{box-shadow:0 0 0 4px var(--blush)}
+.rm-boudoir .bd-jr{border-left:1px solid var(--esp);padding-left:40px}
+.rm-boudoir .bd-jf{display:flex;gap:8px;margin-bottom:8px}
+.rm-boudoir .bd-jf input{flex:1;min-width:0;height:46px;border:0;border-bottom:1.5px solid var(--esp);background:transparent;font-size:16px;outline:none;padding:0 2px;border-radius:0}
+.rm-boudoir .bd-jf input::placeholder{color:var(--taupe)}
+.rm-boudoir .bd-jf input:focus{border-bottom-color:var(--burg)}
+.rm-boudoir .bd-jl{list-style:none;margin:10px 0 0;padding:0}
+.rm-boudoir .bd-jl li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid var(--hair);font-size:15px;line-height:1.4}
+.rm-boudoir .bd-jl li.new{animation:rise .6s var(--out)}
+.rm-boudoir .bd-jl .lab{color:var(--mocha);padding-top:4px;white-space:nowrap}
+
+/* Vienna */
+.rm-boudoir .bd-trip{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);background:var(--cream);border-radius:18px;overflow:hidden;-webkit-mask:radial-gradient(circle 12px at 62.5% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 12px at 62.5% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 12px at 62.5% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 12px at 62.5% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.rm-boudoir .bd-tm{padding:30px 34px 28px}
+.rm-boudoir .bd-city{font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;letter-spacing:var(--dls);font-size:calc(clamp(56px,7vw,104px) * var(--dk));line-height:.86;margin:10px 0 8px}
+.rm-boudoir .bd-tm>p{margin:0 0 22px;color:var(--mocha);font-size:14.5px}
+.rm-boudoir .bd-it{list-style:none;margin:0;padding:0;position:relative}
+.rm-boudoir .bd-it::before{content:"";position:absolute;left:79px;top:10px;bottom:10px;width:1.5px;background:var(--esp)}
+.rm-boudoir .bd-it li{display:grid;grid-template-columns:62px 18px minmax(0,1fr);gap:8px;align-items:baseline;padding:9px 0}
+.rm-boudoir .bd-it time{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:24px;line-height:1;font-variant-numeric:lining-nums tabular-nums;text-align:right}
+.rm-boudoir .bd-it i{width:11px;height:11px;border-radius:50%;background:var(--cream);border:2px solid var(--esp);justify-self:center;position:relative;z-index:1;align-self:center}
+.rm-boudoir .bd-it li.end i{background:var(--esp)}
+.rm-boudoir .bd-it b{font-size:15px}.rm-boudoir .bd-it small{display:block;font-size:12.5px;color:var(--mocha)}
+.rm-boudoir .bd-ts{border-left:1.5px dashed var(--taupe);padding:30px 28px 28px}
+.rm-boudoir .bd-cd{display:flex;align-items:baseline;gap:10px;margin:8px 0 18px}
+.rm-boudoir .bd-cd b{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:calc(64px * var(--dk));line-height:.9}
+.rm-boudoir .bd-ck{list-style:none;margin:0;padding:0}
+.rm-boudoir .bd-ck li{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;border-bottom:1px solid var(--hair);transition:padding .3s var(--out)}
+.rm-boudoir .bd-ck li:hover{padding-left:6px}
+.rm-boudoir .bd-ck button{padding:10px 0;font-size:14.5px;transition:color .3s;min-width:0}
+.rm-boudoir .bd-ck .tx{width:100%}
+.rm-boudoir .bd-ck button i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--esp);display:grid;place-items:center;transition:background .3s}
+.rm-boudoir .bd-ck button svg{width:11px;height:11px;stroke:var(--ivory);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .35s .1s}
+.rm-boudoir .bd-ck .tk[aria-pressed="true"]+.tx{color:var(--taupe);text-decoration:line-through}
+.rm-boudoir .bd-ck button[aria-pressed="true"] i{background:var(--esp)}.rm-boudoir .bd-ck button[aria-pressed="true"] svg{stroke-dashoffset:0}
+.rm-boudoir .bd-wish{border:1px solid var(--esp);border-radius:4px;padding:24px 26px 14px}
+.rm-boudoir .bd-wish .bd-ck li:last-child{border-bottom:0}
+.rm-boudoir .bd-wish small{color:var(--mocha);font-size:12.5px;display:block}
+.rm-boudoir .bd-three{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.rm-boudoir .bd-foot{margin:36px 0 0;font-size:12px;color:var(--mocha);text-align:center}
+
+@media (max-width:1100px){.rm-boudoir .bd-two,.rm-boudoir .bd-three{grid-template-columns:minmax(0,1fr);gap:36px}.rm-boudoir .bd-jr{border-left:0;padding-left:0}.rm-boudoir .bd-rings{padding:10px 0 0}}
+@media (max-width:860px){
+  .rm-boudoir .bd-ring svg{width:52px}.rm-boudoir .bd-ring span{font-size:9px;letter-spacing:.08em}.rm-boudoir .bd-rsum{margin-top:22px}.rm-boudoir .bd-rsum b{font-size:44px}
+  .rm-boudoir .bd-grid i{width:19px;height:19px}.rm-boudoir .bd-grid td:first-child{font-size:13.5px}.rm-boudoir .bd-grid .stk{font-size:20px}.rm-boudoir .bd-grid .stk small{display:none}
+  .rm-boudoir .bd-move{grid-template-columns:repeat(7,minmax(74px,1fr))}
+  .rm-boudoir .bd-sleep{grid-template-columns:minmax(0,1fr);padding:24px 20px;gap:26px}.rm-boudoir .bd-chart{height:160px;gap:6px}
+  .rm-boudoir .bd-slow{grid-template-columns:minmax(0,1fr);gap:6px}.rm-boudoir .bd-slow .n{font-size:34px}
+  .rm-boudoir .bd-trip{grid-template-columns:minmax(0,1fr);-webkit-mask:none;mask:none}.rm-boudoir .bd-tm{padding:24px 20px}.rm-boudoir .bd-ts{border-left:0;border-top:1.5px dashed var(--taupe);padding:22px 20px}
+  .rm-boudoir .bd-jl li{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* functional additions */
+.rm-boudoir .bd-link{font-size:inherit;color:var(--esp);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.rm-boudoir .bd-hn{font-weight:700;font-size:inherit;text-align:left;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color .3s}
+.rm-boudoir .bd-hn:hover{text-decoration-color:var(--esp)}
+.rm-boudoir .bd-grid button i.past:not(.on){border-color:var(--hair)}
+.rm-boudoir .bd-grid button i.past.on{background:var(--esp);border-color:var(--esp)}
+.rm-boudoir .bd-hempty{text-align:center;color:var(--taupe);display:grid;gap:12px;justify-items:center;padding:10px 0}
+.rm-boudoir .bd-hempty b{font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;font-size:calc(34px * var(--dk));line-height:1;color:var(--ivory)}
+.rm-boudoir .bd-hempty p{margin:0;max-width:34ch;font-size:14px}
+.rm-boudoir .bd-jt{text-align:left;font-size:15px;line-height:1.4}.rm-boudoir .bd-jt:hover{color:var(--burg)}
+.rm-boudoir .bd-jl li.none{color:var(--mocha)}
+.rm-boudoir .bd-stop{text-align:left;min-width:0}.rm-boudoir .bd-stop:hover b{color:var(--burg)}.rm-boudoir .bd-stop b{transition:color .3s}
+.rm-boudoir .bd-city.long{font-size:calc(clamp(38px,4.6vw,68px) * var(--dk));overflow-wrap:anywhere}
+.rm-boudoir .bd-cd b{white-space:nowrap}
+.rm-boudoir .bd-add{display:flex;gap:8px;margin-top:12px}
+.rm-boudoir .bd-add input{flex:1;min-width:0;height:36px;border:0;border-bottom:1px solid var(--esp);background:transparent;font-size:14px;outline:none;border-radius:0;padding:0 2px}
+.rm-boudoir .bd-add input::placeholder{color:var(--taupe)}.rm-boudoir .bd-add input:focus{border-bottom-color:var(--burg)}
+.rm-boudoir .bd-wish{padding-bottom:22px}
+.rm-boudoir .bd-leg{flex-wrap:wrap}
+</style>
+<script>
+(()=>{const {ROOM,esc,rhero,toast,Store}=MB,S=Store;
+const ui=()=>MB.ui.boudoir||(MB.ui.boudoir={});
+const chk='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.4 2.4 4.6-5.2"/></svg>';
+const now=()=>new Date().toISOString();
+let root=null;
+
+/* ---------- sample content (only used when no database is connected) ---------- */
+Store.sample(put=>{const D=d=>"2026-12-"+String(d).padStart(2,"0");
+  for(let d=1;d<=13;d++){const done={};if(d>=11)done.h1=true;if(d>=2)done.h2=true;if(d>=12)done.h4=true;if(d>=5)done.h5=true;const x={done};
+    const i=d-8;if(i>=0){x.sleep=[432,390,468,486,420,504][i];x.energy=[3,2,4,4,3,5][i]}put("habitlog",D(d),x)}
+  put("habitlog",D(14),{done:{h1:true,h2:true,h4:true,h5:true},sleep:444,energy:4});
+  [[14,"Walked before work. The morning was mine and the day followed."],[13,"Slept until I woke up. Made soup. Nothing else."],[12,"Said no to one thing and felt lighter."]].forEach(([d,t],i)=>put("knowledge","k-j"+i,{title:t.slice(0,60),kind:"journal",day:D(d),body:t,created:D(d)+"T20:00:00.000Z"}));
+  [["Massage","booked for the 22nd",true],["One day with no screen","not yet",false],["New pilates socks","in the basket",false],["Sunday with a book","every week",true]].forEach(([t,n,done],i)=>put("knowledge","k-w"+i,{title:t,note:n,done,kind:"wish",month:"2026-12",order:i}));
+  put("blocks","b-walk",{day:D(14),start:450,dur:40,title:"Walk",kind:"life",fixed:true,done:true});
+});
+
+/* ---------- derived ---------- */
+const td=()=>S.today(),week=()=>S.weekOf(td());
+const logOf=day=>S.get("habitlog",day)||{};
+const doneOn=(h,day)=>!!((logOf(day).done||{})[h]);
+function streak(h){let d=td(),n=0;if(!doneOn(h,d))d=S.addDays(d,-1);while(n<400&&doneOn(h,d)){n++;d=S.addDays(d,-1)}return n}
+const lifeOn=day=>S.blocksOn(day).filter(b=>b.kind==="life");
+const sleepDays=()=>{const t=td(),end=logOf(t).sleep!=null||logOf(t).energy!=null?t:S.addDays(t,-1);return[6,5,4,3,2,1,0].map(i=>S.addDays(end,-i))};
+const journal=()=>S.all("knowledge",k=>k.kind==="journal").sort((a,b)=>(b.day||"").localeCompare(a.day||"")||(b.created||"").localeCompare(a.created||""));
+const wishes=()=>{const m=td().slice(0,7);return S.all("knowledge",k=>k.kind==="wish"&&(k.month||m)===m).sort((a,b)=>(a.order||0)-(b.order||0)||(a.created||"").localeCompare(b.created||""))};
+const span=()=>{const w=week(),a=S.parse(w[0]),b=S.parse(w[6]);return a.getMonth()===b.getMonth()?a.getDate()+" to "+b.getDate()+" "+S.MNL[b.getMonth()]:a.getDate()+" "+S.MN[a.getMonth()]+" to "+b.getDate()+" "+S.MN[b.getMonth()]};
+const hrs=m=>{m=Math.round(m);return Math.floor(m/60)+" h"+(m%60?" "+String(m%60).padStart(2,"0"):"")};
+const plural=(n,w)=>n+" "+w+(n===1?"":"s");
+
+/* ---------- pieces ---------- */
+function best(){let b=null;S.habits().forEach(h=>{const n=streak(h.id);if(!b||n>b.n)b={n,t:h.title}});return b}
+function stats(){const b=best(),f=S.freeMin(td()),t=S.nextTrip();
+  return[[b&&b.n?plural(b.n,"day"):"0 days",b&&b.n?"longest streak, "+esc(b.t.toLowerCase()):"no streak yet"],[S.dur(f),"free today"],t?[String(Math.max(0,S.diff(t.day,td()))),"days to "+esc(t.title)]:["0","trips planned"]]}
+function sub(){const n=lifeOn(td()).filter(b=>!b.done).length,f=S.freeMin(td());
+  return(n?(n===1?"One thing":n===2?"Two things":n+" things")+" for the body today":"Nothing booked for the body today")+(f>0?" and "+S.dur(f)+" of free time left.":". The working day is full.")+" Evenings stay yours."}
+function ringsHTML(){const hs=S.habits();if(!hs.length)return `<div class="bd-hempty"><b>No habits yet</b><p>Add the few things you want to do for yourself every day. They show here and on Today.</p><button class="btn pri sm" data-bd-habadd>Add a habit</button></div>`;
+  const n=hs.length,mid=(n-1)/2;
+  return `<div class="bd-rings">${hs.map((h,i)=>`<button class="bd-ring" data-bd-hab="${esc(h.id)}|${td()}" aria-pressed="${h.done}" aria-label="${esc(h.title)}" style="--y:${Math.round(-22*(1-Math.pow(mid?Math.abs(i-mid)/mid:0,2)))}"><svg viewBox="0 0 80 80"><circle class="t" cx="40" cy="40" r="36"/><circle class="f" cx="40" cy="40" r="29"/><circle class="p" cx="40" cy="40" r="36" pathLength="1"/><path class="c" d="M29 41l8 8 15-17" fill="none"/></svg><span>${esc(h.title)}</span></button>`).join("")}</div>
+  <div class="bd-rsum"><b id="bd-n">${hs.filter(h=>h.done).length} of ${n}</b>habits today. Tap a ring to tick it.</div>`}
+function gridHTML(){const hs=S.habits(),w=week(),t=td();if(!hs.length)return `<div class="k-empty"><b>Nothing to track</b>A habit is one small thing a day. The week grid and the streaks build themselves from your ticks.<button class="btn ink sm" data-bd-habadd>Add a habit</button></div>`;
+  return `<div class="k-scroll"><table class="bd-grid"><thead><tr><th>Habit</th>${w.map((d,i)=>`<th class="${d===t?"now":""}">${S.DN[i].slice(0,2)}</th>`).join("")}<th style="text-align:right">Streak</th></tr></thead><tbody>${hs.map((h,r)=>{const s=streak(h.id);return `<tr><td><button class="bd-hn" data-bd-habedit="${esc(h.id)}" aria-label="Edit ${esc(h.title)}">${esc(h.title)}</button></td>${w.map((d,c)=>{const k=r*7+c,on=doneOn(h.id,d);
+    if(d>t)return `<td><i class="fut" style="--i:${k}"></i></td>`;
+    return `<td class="${d===t?"now":""}"><button data-bd-hab="${esc(h.id)}|${d}" aria-pressed="${on}" aria-label="${esc(h.title)} ${S.dayLabel(d)}"><i class="${on?"on":d<t?"miss":""} ${d<t?"past":""}" style="--i:${k}"></i></button></td>`}).join("")}<td class="stk" data-bd-stk="${esc(h.id)}">${s}<small>${s===1?"day":"days"}</small></td></tr>`}).join("")}</tbody></table></div>
+  <p class="bd-mnote"><button class="bd-link" data-bd-habadd>Add a habit</button> Tap a name to rename, move or retire it.</p>`}
+function moveHTML(){const w=week(),t=td();let ses=0,rest=0;
+  const cells=w.map((d,i)=>{const bs=lifeOn(d);ses+=bs.length;if(!bs.length)rest++;const all=bs.length&&bs.every(b=>b.done);
+    return `<button class="bd-day ${!bs.length?"rest":all?"done":""} ${d===t&&!all&&bs.length?"now":""}" data-bd-move="${d}" data-in style="--i:${i+4}" aria-label="${S.DN[i]} ${bs.length?esc(bs.map(b=>b.title).join(", ")):"rest"}. Add a session"><span class="lab">${S.DN[i].slice(0,2)}</span><b>${S.parse(d).getDate()}</b><p>${bs.length?esc(bs.map(b=>b.title).join(", ")):"Rest"}</p><small>${bs.length?bs.map(b=>b.allDay?"all day":S.hm(b.start)).join(", "):"&nbsp;"}</small></button>`}).join("");
+  return `<span class="lab bd-cap" data-in style="--i:2">Movement, ${span()}</span><h3 class="bd-h3" data-in style="--i:3">${ses?plural(ses,"session")+", "+(rest?plural(rest,"rest day"):"no rest day"):"Nothing planned for the body"}</h3><div class="k-scroll"><div class="bd-move">${cells}</div></div>
+  <p class="bd-mnote">${ses?"Body blocks are fixed. Work moves around them, never over them. Tap a day to add one.":"Tap a day to add a session. It lands in the calendar as a fixed block."}</p>`}
+function sleepHTML(){const ds=sleepDays(),rows=ds.map(d=>({d,...logOf(d)})),sl=rows.filter(r=>r.sleep!=null),en=rows.filter(r=>r.energy!=null),t=td(),hasT=logOf(t).sleep!=null;
+  if(!sl.length&&!en.length)return `<div class="k-empty" data-in style="--i:2"><b>No nights logged</b>Write down how long you slept and how the day felt, one number each. After a few days the chart shows whether slow evenings pay off.<button class="btn ink sm" data-bd-sleep="${t}">Log last night</button></div>`;
+  const avg=sl.reduce((a,r)=>a+r.sleep,0)/(sl.length||1),bestN=sl.reduce((a,r)=>!a||r.sleep>a.sleep?r:a,null),e=en.reduce((a,r)=>a+r.energy,0)/(en.length||1);
+  return `<div class="bd-sleep" data-in style="--i:2"><div><span class="lab">Past seven nights</span><div class="big">${sl.length?hrs(avg):"no data"}</div><p>Average sleep over ${plural(sl.length,"logged night")}.${S.mode==="sample"?' <span class="k-badge">sample</span>':""}</p>
+    <dl><dt>Longest night</dt><dd>${bestN?S.dur(bestN.sleep):"not logged"}</dd><dt>Nights over 7 h</dt><dd>${sl.filter(r=>r.sleep>=420).length} of ${sl.length}</dd><dt>Energy, average</dt><dd>${en.length?e.toFixed(1)+" of 5":"not logged"}</dd></dl>
+    <button class="btn ink sm" style="margin-top:16px" data-bd-sleep="${t}">${hasT?"Edit last night":"Log last night"}</button></div>
+    <div><div class="bd-chart">${rows.map((r,i)=>`<button class="bd-bar" data-bd-sleep="${r.d}" aria-label="${S.dayLabel(r.d)}: ${r.sleep!=null?S.dur(r.sleep):"not logged"}" style="--h:${(Math.min(540,r.sleep||0)/540).toFixed(3)};--e:${((r.energy||0)/5*.9).toFixed(3)};--i:${i}"><b>${r.sleep!=null?S.dur(r.sleep):""}</b><i></i>${r.energy!=null?"<em></em>":""}<span>${S.DN[S.dow(r.d)-1].slice(0,2)}</span></button>`).join("")}</div>
+    <div class="bd-leg"><span><i></i>hours slept</span><span><i class="e"></i>energy, 1 to 5</span><span>Tap a bar to correct it.</span></div></div></div>`}
+function slowHTML(){const t=td(),w=week(),f=S.freeMin(t);
+  let nx=null;for(const d of w.filter(d=>d>=t)){const b=S.blocksOn(d).find(b=>b.kind==="rest"&&!b.allDay&&(d>t||b.start+(b.dur||30)>S.nowMin()));if(b){nx={b,d};break}}
+  const tr=S.blocksOn(t).filter(b=>b.kind==="rest"&&!b.allDay)[0],show=nx||(tr?{b:tr,d:t}:null);
+  const rep=show&&show.b.src&&show.b.src.t==="routine"?S.get("routines",show.b.src.id):null;
+  const busy=w.map(d=>S.blocksOn(d).filter(b=>b.kind!=="rest"&&!b.skipped&&(b.allDay?false:b.start+(b.dur||30)>1080))),nb=busy.filter(x=>x.length).length;
+  const why=busy.map((x,i)=>x.length?S.DN[i]+" has "+x[0].title:null).filter(Boolean);
+  return `<div class="bd-slow" data-in style="--i:1"><div class="n">${show?S.hm(show.b.start):"none"}</div><div><h4>${show?esc(show.b.title):"Nothing protected yet"}</h4><p>${show?"Protected until "+S.hm(show.b.start+(show.b.dur||30))+(rep?", "+(rep.days||[]).length+" days a week":show.d===t?", today":", "+S.dayLabel(show.d))+". The house plans nothing here.":"Protected time is a block nobody gets to book, including you on a busy day."} <button class="bd-link" data-bd-prot>Protect a time</button></p></div></div>
+    <div class="bd-slow" data-in style="--i:2"><div class="n" id="bd-free">${S.dur(f)}</div><div><h4>Free today</h4><p>${f>0?"Inside working hours, after work and body. I would leave it that way.":"The working day is full. Tomorrow starts fresh."}</p></div></div>
+    <div class="bd-slow" data-in style="--i:3"><div class="n">${7-nb} of 7</div><div><h4>Evenings kept free</h4><p>Nothing after 18:00 unless you put it there.${why.length?" "+esc(why.join(", "))+".":" Every evening this week is yours."}</p>
+      <div class="bd-eves">${w.map((d,i)=>`<span class="${busy[i].length?"b":""} ${d===t?"now":""}">${S.DN[i].slice(0,2)}</span>`).join("")}</div></div></div>`}
+const jl=j=>`<li><span class="lab">${esc(j.day?S.dayLabel(j.day):"")}</span><button class="bd-jt" data-bd-jedit="${esc(j.id)}" aria-label="Edit this line">${esc(j.body||j.title||"")}</button></li>`;
+function journalHTML(){const js=journal();return js.length?js.slice(0,ui().jall?999:6).map(jl).join("")+(js.length>6&&!ui().jall?`<li class="more"><span></span><button class="bd-link" data-bd-jall>Show all ${js.length} lines</button></li>`:""):`<li class="none"><span></span><span>No lines yet. One sentence about today is enough.</span></li>`}
+function ckHTML(list,key){return `<ul class="bd-ck">${list.map((p,i)=>`<li><button class="tk" data-bd-ck="${key}:${esc(p.id!=null?p.id:i)}" aria-pressed="${!!p.done}" aria-label="${p.done?"Untick":"Tick"} ${esc(p.t)}"><i>${chk}</i></button><button class="tx" data-bd-ckedit="${key}:${esc(p.id!=null?p.id:i)}"><span>${esc(p.t)}${p.note?`<small>${esc(p.note)}</small>`:""}</span></button></li>`).join("")}</ul>`}
+const addForm=(key,ph)=>`<form class="bd-add" data-bd-addf="${key}" autocomplete="off"><input type="text" maxlength="120" placeholder="${ph}" aria-label="${ph}"><button class="btn line sm">Add</button></form>`;
+function tripHTML(){const t=S.nextTrip();if(!t)return `<div class="k-empty" data-in style="--i:1"><b>No trip planned</b>A day away gets its own itinerary and packing list here, and a block in the calendar so nothing is booked over it.<button class="btn ink sm" data-bd-tripadd>Plan a trip</button></div>`;
+  const plan=[...(t.plan||[])].map((p,i)=>({...p,i})).sort((a,b)=>(a.at||0)-(b.at||0)),pack=(t.pack||[]).map((p,i)=>({...p,id:i})),left=pack.filter(p=>!p.done).length,d=S.diff(t.day,td()),p=S.parse(t.day);
+  return `<div class="bd-trip" data-in style="--i:1"><div class="bd-tm"><span class="lab bd-cap">${["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][S.dow(t.day)-1]} ${p.getDate()} ${S.MNL[p.getMonth()]}</span><div class="bd-city ${t.title.length>9?"long":""}">${esc(t.title)}</div><p>${esc(t.summary||"")} <button class="bd-link" data-bd-tripedit>Edit the trip</button></p>
+    ${plan.length?`<ol class="bd-it">${plan.map((s,k)=>`<li class="${k===plan.length-1&&plan.length>1?"end":""}"><time>${S.hm(s.at||0)}</time><i></i><button class="bd-stop" data-bd-stop="${s.i}"><b>${esc(s.t)}</b>${s.note?`<small>${esc(s.note)}</small>`:""}</button></li>`).join("")}</ol>`:`<p class="k-note">No stops yet. Add the train, the one thing you want to see, and the way home.</p>`}
+    <button class="btn line sm" style="margin-top:14px" data-bd-stop="new">Add a stop</button></div>
+   <div class="bd-ts"><span class="lab bd-cap">${d>0?"Leaves in":"Leaves"}</span><div class="bd-cd"><b>${d>0?d:"today"}</b>${d>0?`<span class="lab">${d===1?"day":"days"}</span>`:""}</div><span class="lab bd-cap" id="bd-pk">${pack.length?(left?left+" still to pack":"All packed"):"Packing list"}</span>${ckHTML(pack,"pack")}${addForm("pack","Add to the list")}</div></div>`}
+function wishHTML(){const ws=wishes().map(w=>({id:w.id,t:w.title,note:w.note,done:w.done}));return `<span class="lab bd-cap">${S.MNL[S.parse(td()).getMonth()]}</span><h3 class="bd-h3">For me this month</h3>${ws.length?ckHTML(ws,"wish"):`<p class="k-note" style="margin:0 0 10px">Nothing on the list. One small thing that is only for you.</p>`}${addForm("wish","Add something for you")}`}
+
+/* ---------- painting: sections are rebuilt one by one, never the one being typed in ---------- */
+const PARTS={"bd-v":ringsHTML,"bd-grid":gridHTML,"bd-movew":moveHTML,"bd-sleepw":sleepHTML,"bd-sloww":slowHTML,"bd-jl":journalHTML,"bd-tripw":tripHTML,"bd-wishw":wishHTML};
+let sig="";
+function paint(force){if(!root)return;const a=document.activeElement,hs=S.habits(),ns=hs.map(h=>h.id+h.title).join("|")+week()[0];
+  for(const id in PARTS){const el=root.querySelector("#"+id);if(!el)continue;if(!force&&a&&el.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName))continue;
+    if(!force&&(id==="bd-v"||id==="bd-grid")&&ns===sig&&hs.length){patchHab(el);continue}el.innerHTML=PARTS[id]()}
+  sig=ns;const st=stats();root.querySelectorAll(".rh-st div").forEach((d,i)=>{if(st[i]){d.querySelector("b").textContent=st[i][0];d.querySelector("span").innerHTML=st[i][1]}});const s=root.querySelector(".rh-s");if(s)s.textContent=sub()}
+function patchHab(el){el.querySelectorAll("[data-bd-hab]").forEach(b=>{const[h,d]=b.dataset.bdHab.split("|"),on=doneOn(h,d);b.setAttribute("aria-pressed",String(on));const i=b.querySelector("i");if(i){i.classList.toggle("on",on);i.classList.toggle("miss",!on&&d<td())}});
+  el.querySelectorAll("[data-bd-stk]").forEach(s=>{const n=streak(s.dataset.bdStk);s.innerHTML=`${n}<small>${n===1?"day":"days"}</small>`});const n=el.querySelector("#bd-n");if(n){const hs=S.habits();n.textContent=hs.filter(h=>h.done).length+" of "+hs.length}}
+function draw(){
+  root.innerHTML=rhero({kicker:"Boudoir",note:S.mode==="sample"?"sample data":"yours",title:["Slow is","<em>the plan.</em>"],sub:esc(sub()),stats:stats(),visual:`<div id="bd-v"></div>`})+
+  `<section class="sec"><div class="sh"><div><span class="lab">Body and habits</span><h2 class="dis">This <em>week</em></h2></div><p>Tick today or catch up on a past day. It is the same list as on Today.</p></div>
+    <div class="bd-two"><div data-in style="--i:1" id="bd-grid"></div><div id="bd-movew"></div></div></section>
+  <section class="sec"><div class="sh"><div><span class="lab">Rest</span><h2 class="dis">Sleep and <em>energy</em></h2></div><p>Dots are how the day felt, bars are how long the night was.</p></div><div id="bd-sleepw"></div></section>
+  <section class="sec"><div class="sh"><div><span class="lab">Protected</span><h2 class="dis">Slow <em>time</em></h2></div><p>The parts of the week nobody gets to book, including you on a busy day.</p></div>
+    <div class="bd-two"><div id="bd-sloww"></div><div class="bd-jr" data-in style="--i:3"><span class="lab bd-cap">One line a day</span><h3 class="bd-h3">Journal</h3>
+      <form class="bd-jf" data-bd-jf autocomplete="off"><input id="bd-ji" type="text" maxlength="200" placeholder="Today in one line" aria-label="Today in one line"><button class="btn ink sm" style="height:46px">Keep</button></form>
+      <ul class="bd-jl" id="bd-jl"></ul></div></div></section>
+  <section class="sec"><div class="sh"><div><span class="lab">Next trip</span><h2 class="dis">Away for a <em>day</em></h2></div><p>Itinerary and list live here. Today only shows the countdown.</p></div>
+    <div class="bd-three"><div id="bd-tripw"></div><div class="bd-wish" data-in style="--i:3" id="bd-wishw"></div></div></section>
+  <p class="bd-foot">${S.mode==="sample"?"Sample mode. Not connected to your data, nothing is saved.":"Everything here is saved to your My Brain."}</p>`;sig="";paint(true)}
+
+/* ---------- editors ---------- */
+function habitForm(id){const h=id?S.get("habits",id):null,n=S.habits().length;
+  MB.form({kicker:"Habit",title:h?"Edit habit":"New habit",note:"One small thing a day. Keep the list short enough to finish.",fields:[{k:"title",label:"Name",value:h?h.title:"",required:true,placeholder:"Water"},{k:"order",label:"Position in the list",type:"number",value:h?(h.order||0)+1:n+1,min:1,step:1}],
+    onSave(v){const d={title:v.title.slice(0,40),order:(v.order||n+1)-1-(h?.5*Math.sign(((h.order||0)+1)-(v.order||0)):0)};if(h)S.set("habits",id,d);else S.add("habits",{...d,off:false});
+      S.all("habits",x=>!x.off).sort((a,b)=>(a.order||0)-(b.order||0)).forEach((x,i)=>{if(x.order!==i)S.set("habits",x.id,{order:i})})},
+    remove:h?{label:"Retire this habit",on(){S.set("habits",id,{off:true});toast("Retired. Its history stays.")}}:null})}
+function moveForm(day){MB.form({kicker:"Body",title:"Add a session",note:"It goes into the calendar as a fixed block. Work moves around it.",fields:[{k:"title",label:"What",value:"",required:true,placeholder:"Pilates"},{k:"day",label:"Day",type:"date",value:day,required:true,half:true},{k:"start",label:"Starts",type:"time",value:1020,required:true,half:true},{k:"dur",label:"Minutes",type:"number",value:60,min:5,step:5}],
+    onSave(v){S.add("blocks",{day:v.day,start:v.start,dur:v.dur||60,title:v.title.slice(0,160),kind:"life",fixed:true,done:false});toast("Added to "+S.dayLabel(v.day)+" at "+S.hm(v.start)+".")}})}
+function protForm(){MB.form({kicker:"Slow time",title:"Protect a time",note:"A protected block is rest. Planning never fills it.",fields:[{k:"title",label:"Name",value:"",required:true,placeholder:"Slow morning"},{k:"rep",label:"Repeats",type:"select",value:"once",options:[["once","Only on one day"],["wd","Every weekday"],["all","Every day"]]},{k:"day",label:"Day, if only once",type:"date",value:td()},{k:"start",label:"Starts",type:"time",value:450,required:true,half:true},{k:"dur",label:"Minutes",type:"number",value:60,min:5,step:5,half:true}],
+    onSave(v){if(v.rep==="once"){if(!v.day)return"Pick the day.";S.add("blocks",{day:v.day,start:v.start,dur:v.dur||60,title:v.title.slice(0,160),kind:"rest",fixed:true,done:false})}else S.add("routines",{title:v.title.slice(0,100),days:v.rep==="wd"?[1,2,3,4,5]:[1,2,3,4,5,6,7],start:v.start,dur:v.dur||60,kind:"rest",off:false});toast("Protected.")}})}
+function sleepForm(day){const l=logOf(day);MB.form({kicker:"Rest",title:day===td()?"Last night":"Night before "+S.dayLabel(day),note:"The night that ended that morning, and how the day felt.",fields:[{k:"day",label:"Morning of",type:"date",value:day,required:true},{k:"h",label:"Hours slept",type:"number",value:l.sleep!=null?Math.round(l.sleep/15)/4:"",step:.25,min:0,half:true,placeholder:"7.5"},{k:"e",label:"Energy that day",type:"select",value:l.energy==null?"":l.energy,half:true,options:[["","Not yet"],[1,"1, empty"],[2,"2, low"],[3,"3, fine"],[4,"4, good"],[5,"5, bright"]]}],
+    onSave(v){if(v.day>td())return"That morning has not happened yet.";if(v.h!=null&&(v.h<0||v.h>16))return"Hours between 0 and 16.";if(v.h==null&&v.e==="")return"Give me the hours or the energy.";S.set("habitlog",v.day,{sleep:v.h==null?null:Math.round(v.h*60),energy:v.e===""?null:+v.e});toast("Logged.")},
+    remove:l.sleep!=null||l.energy!=null?{label:"Clear this night",on(){S.set("habitlog",day,{sleep:null,energy:null})}}:null})}
+function journalForm(id){const j=S.get("knowledge",id);if(!j)return;MB.form({kicker:"Journal",title:"Edit the line",fields:[{k:"body",label:"The line",type:"textarea",value:j.body||j.title,required:true},{k:"day",label:"Day",type:"date",value:j.day||td(),required:true}],onSave(v){S.set("knowledge",id,{body:v.body.slice(0,400),title:v.body.slice(0,60),day:v.day})},remove:{label:"Remove this line",on(){S.remove("knowledge",id)}}})}
+function addLine(t){t=t.trim();if(!t)return false;S.add("knowledge",{title:t.slice(0,60),kind:"journal",stage:"raw",day:td(),body:t.slice(0,400)});toast(S.mode==="sample"?"Kept for today. Sample mode, nothing is saved.":"Kept for today.");return true}
+function tripBlock(t){return S.all("blocks",b=>b.src&&b.src.t==="trip"&&b.src.id===t.id)[0]}
+function tripForm(isNew){const t=isNew?null:S.nextTrip();MB.form({kicker:"Trip",title:t?"Edit the trip":"Plan a trip",note:t?"":"It also gets a block in the calendar for that day.",fields:[{k:"title",label:"Where",value:t?t.title:"",required:true,placeholder:"Vienna"},{k:"day",label:"Day",type:"date",value:t?t.day:S.addDays(td(),7),required:true},{k:"summary",label:"In one sentence",value:t?t.summary||"":"",placeholder:"One day, no laptop."}],
+    onSave(v){if(t){S.set("items",t.id,{title:v.title.slice(0,120),day:v.day,summary:v.summary});const b=tripBlock(t);if(b)S.set("blocks",b.id,{day:v.day,title:v.title.slice(0,120)+", trip"})}
+      else{const n=S.add("items",{title:v.title.slice(0,120),type:"trip",status:"live",day:v.day,summary:v.summary,plan:[],pack:[]});S.add("blocks",{day:v.day,start:480,dur:720,allDay:true,title:v.title.slice(0,120)+", trip",kind:"life",fixed:true,done:false,src:{t:"trip",id:n.id}});toast("Planned. The day is blocked in the calendar.")}},
+    remove:t?{label:"Cancel this trip",on(){const b=tripBlock(t);if(b)S.remove("blocks",b.id);S.remove("items",t.id);toast("The trip is off and the day is free again.")}}:null})}
+function stopForm(i){const t=S.nextTrip();if(!t)return;const plan=[...(t.plan||[])],s=i==="new"?null:plan[+i];MB.form({kicker:t.title,title:s?"Edit the stop":"Add a stop",fields:[{k:"at",label:"Time",type:"time",value:s?s.at:600,required:true},{k:"t",label:"What",value:s?s.t:"",required:true,placeholder:"Train from the main station"},{k:"note",label:"Note",value:s?s.note||"":""}],
+    onSave(v){const x={at:v.at,t:v.t.slice(0,120),note:v.note.slice(0,200)};if(s)plan[+i]=x;else plan.push(x);S.set("items",t.id,{plan})},remove:s?{label:"Remove this stop",on(){plan.splice(+i,1);S.set("items",t.id,{plan})}}:null})}
+function lineForm(key,id){if(key==="pack"){const t=S.nextTrip();if(!t)return;const pack=(t.pack||[]).map(p=>({...p})),p=pack[+id];if(!p)return;MB.form({kicker:"Packing list",title:"Edit the item",fields:[{k:"t",label:"Item",value:p.t,required:true}],onSave(v){p.t=v.t.slice(0,120);S.set("items",t.id,{pack})},remove:{label:"Remove from the list",on(){pack.splice(+id,1);S.set("items",t.id,{pack})}}})}
+  else{const w=S.get("knowledge",id);if(!w)return;MB.form({kicker:"For me",title:"Edit",fields:[{k:"title",label:"What",value:w.title,required:true},{k:"note",label:"Note",value:w.note||"",placeholder:"booked for the 22nd"}],onSave(v){S.set("knowledge",id,{title:v.title.slice(0,120),note:v.note.slice(0,120)})},remove:{label:"Take it off the list",on(){S.remove("knowledge",id)}}})}}
+function tick(key,id){if(key==="pack"){const t=S.nextTrip();if(!t)return;const pack=(t.pack||[]).map(p=>({...p}));if(!pack[+id])return;pack[+id].done=!pack[+id].done;S.set("items",t.id,{pack})}else{const w=S.get("knowledge",id);if(w)S.set("knowledge",id,{done:!w.done})}}
+
+ROOM.boudoir={mount(el){root=el;draw();
+    el.addEventListener("click",e=>{let b;const t=e.target;
+      if((b=t.closest("[data-bd-hab]"))){const[h,d]=b.dataset.bdHab.split("|");S.toggleHabit(h,d);patchHab(root);const hs=S.habits();if(d===td()&&hs.length&&hs.every(x=>x.done))toast(hs.length===1?"Done for today.":"All "+hs.length+". That is the whole list for today.");return}
+      if(t.closest("[data-bd-habadd]")){habitForm(null);return}
+      if((b=t.closest("[data-bd-habedit]"))){habitForm(b.dataset.bdHabedit);return}
+      if((b=t.closest("[data-bd-move]"))){moveForm(b.dataset.bdMove);return}
+      if((b=t.closest("[data-bd-sleep]"))){sleepForm(b.dataset.bdSleep);return}
+      if(t.closest("[data-bd-prot]")){protForm();return}
+      if((b=t.closest("[data-bd-jedit]"))){journalForm(b.dataset.bdJedit);return}
+      if(t.closest("[data-bd-jall]")){ui().jall=true;paint();return}
+      if(t.closest("[data-bd-tripadd]")){tripForm(true);return}
+      if(t.closest("[data-bd-tripedit]")){tripForm(false);return}
+      if((b=t.closest("[data-bd-stop]"))){stopForm(b.dataset.bdStop);return}
+      if((b=t.closest("[data-bd-ck]"))){const[k,id]=b.dataset.bdCk.split(":");tick(k,id);return}
+      if((b=t.closest("[data-bd-ckedit]"))){const[k,id]=b.dataset.bdCkedit.split(":");lineForm(k,id);return}});
+    el.addEventListener("submit",e=>{let f;
+      if(e.target.closest("[data-bd-jf]")){e.preventDefault();const i=root.querySelector("#bd-ji");if(addLine(i.value)){i.value="";i.blur()}return}
+      if((f=e.target.closest("[data-bd-addf]"))){e.preventDefault();const i=f.querySelector("input"),v=i.value.trim();if(!v)return;i.value="";i.blur();
+        if(f.dataset.bdAddf==="pack"){const t=S.nextTrip();if(t)S.set("items",t.id,{pack:[...(t.pack||[]),{t:v.slice(0,120),done:false}]})}
+        else S.add("knowledge",{title:v.slice(0,120),kind:"wish",note:"",done:false,month:td().slice(0,7),order:wishes().length})}})},
+  refresh(){if(!root||!root.isConnected)return;paint()},
+  ask(q,n){const m=n.match(/^(journal|line):/);if(m)return addLine(q.slice(q.indexOf(":")+1))||(toast("Give me the line after the colon."),true);
+    if(/^(tick|done) /.test(n)){const h=S.habits().find(h=>n.includes(h.title.toLowerCase()));if(h){if(!h.done)S.toggleHabit(h.id);toast(h.title+" ticked for today.");return true}}
+    return false}};
+})();
+</script>

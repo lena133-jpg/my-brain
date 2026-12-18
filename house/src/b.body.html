@@ -1,0 +1,419 @@
+<div id="app">
+  <div id="demo" aria-label="Status"></div>
+  <header id="bar">
+    <div id="mark"><b>MY BRAIN</b><i>House of Her</i></div>
+    <nav id="doors" aria-label="Rooms"></nav>
+    <div id="tools"></div>
+  </header>
+  <main>
+    <section class="hero grain" id="hero" aria-label="Today">
+      <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="glow" aria-hidden="true"></div>
+      <div class="h-l" id="hl"></div>
+      <div class="h-c"><svg id="dial" viewBox="0 0 400 400" role="img" aria-label="Day dial from 7:00 to 21:00"></svg><div class="dc" id="dc"></div>
+        <div class="dleg"><span><i style="--c:#FAF6F1"></i>work</span><span><i style="--c:#E3A4AE"></i>body</span><span><i style="--c:#B8935A"></i>house at work</span></div></div>
+      <div class="h-r" id="hr"></div>
+    </section>
+
+    <div class="two">
+      <section class="sec" aria-label="Waiting for you">
+        <div class="sh"><div><span class="lab">Needs you</span><h2 class="dis">Waiting for <em>you</em></h2></div><p id="qsum"></p></div>
+        <div id="queue"></div>
+      </section>
+      <section class="sec" aria-label="Day">
+        <button id="strip" aria-label="Expand the day"></button><span class="striph">Tap the strip to expand the day.</span>
+        <div class="rail" id="rail">
+          <div class="cap"><span class="lab">Day, 7:00 to 21:00</span><b id="railsum"></b></div>
+          <div class="rl-h"><span class="lab">you</span><span class="lab">house</span></div>
+          <div id="rl"></div>
+          <p class="rfoot">Drag a block to another time. Fixed things don't move. <button data-add="block" class="radd">Add a block</button></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="sec" aria-label="Businesses today">
+      <div class="sh"><div><span class="lab">Where things are moving</span><h2 class="dis">Businesses <em>today</em></h2></div><p>Every signal has a reason. Tap a row to see the next three steps.</p></div>
+      <div id="biz"></div>
+    </section>
+
+    <section class="sec" aria-label="Context">
+      <div class="sh"><div><span class="lab">The rest of the picture</span><h2 class="dis">At a <em>glance</em></h2></div></div>
+      <div class="band" id="band"></div>
+    </section>
+    <p class="honest" id="honest"></p>
+  </main>
+  <section id="place"></section>
+</div>
+
+<div id="cmd"><div id="sug"></div><form autocomplete="off"><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h9M9 5l4 4-4 4"/></svg><input id="say" type="text" placeholder="Tell the house what you need" aria-label="Tell the house what you need" enterkeyhint="send"><button class="go" aria-label="Send"><svg class="ic" viewBox="0 0 18 18"><path d="M9 14V4M5 8l4-4 4 4"/></svg></button></form></div>
+<div id="toast" role="status"></div>
+<div id="scrim"></div><div id="peekw"><aside id="peek" role="dialog" aria-label="Preview"></aside></div>
+<div id="focus" role="dialog" aria-label="Focus"></div>
+<div id="curtain" aria-hidden="true"><b></b></div>
+<div id="tip"></div>
+<div id="boot" aria-hidden="true"><b>My Brain</b></div>
+
+<nav id="tabbar" aria-label="Main"></nav>
+<div id="roomsheet"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const I={search:'<circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/>',plus:'<path d="M9 3v12M3 9h12"/>',cal:'<rect x="2.5" y="4" width="13" height="11.5" rx="2"/><path d="M2.5 8h13M6 2.5v3M12 2.5v3"/>',tasks:'<path d="M3 5l1.5 1.5L7 4M3 10l1.5 1.5L7 9M10 5.5h5M10 10.5h5M3 15h12"/>',arrow:'<path d="M3 9h11M10 5l4 4-4 4"/>',check:'<path d="M3.5 9.5l3.5 3.5 7.5-8"/>',pin:'<path d="M9 2.5a3 3 0 0 1 3 3c0 2.2-3 5.5-3 5.5S6 7.700 6 5.500a3 3 0 0 1 3-3zM9 11v4.500"/>',bell:'<path d="M4.500 13V8.500a4.500 4.500 0 0 1 9 0V13M3 13h12M7.500 15.500h3"/>',moon:'<path d="M14 10.500A6 6 0 0 1 7.500 4a6 6 0 1 0 6.500 6.500z"/>',clock:'<circle cx="9" cy="9" r="6.500"/><path d="M9 5.500V9l2.500 1.500"/>',chev:'<path d="M7 4l5 5-5 5"/>',x:'<path d="M4.500 4.500l9 9M13.500 4.500l-9 9"/>',door:'<path d="M4.500 15.500V6a4.500 4.500 0 0 1 9 0v9.500M3 15.500h12M11 10.500v.500"/>',spark:'<path d="M9 2.500v4M9 11.500v4M2.500 9h4M11.500 9h4"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 18 18" aria-hidden="true">${I[n]}</svg>`;
+
+/* ---------- data comes from Store (d.store.html); this file holds no data of its own ---------- */
+const St=Store,hm=St.hm,dur=St.dur,eur=St.eur;
+const ROOMS=[["today","Today"],["salon","Salon"],["atelier","Atelier"],["treasury","Treasury"],["service","Back Office"],["boudoir","Boudoir"],["library","Library"]];
+const U={room:null,openBiz:null,qopen:null,showAll:false,fresh:null};
+const KC={work:"w",life:"b",rest:"v"};
+const cap=()=>St.planner().cap;
+const todayBlocks=()=>St.blocksOn(St.today()).filter(b=>!b.allDay);
+const evById=id=>todayBlocks().find(b=>b.id===id)||St.get("blocks",id);
+const endOf=b=>b.start+(b.dur||30);
+const curB=()=>{const n=St.nowMin();return todayBlocks().find(b=>!b.done&&b.start<=n&&endOf(b)>n)};
+const nextB=()=>{const n=St.nowMin();return todayBlocks().find(b=>!b.done&&b.start>n)};
+const workLeft=()=>todayBlocks().filter(b=>b.kind==="work"&&!b.done);
+function bigThing(){const w=workLeft();return w.find(b=>b.role==="deep")||[...w].sort((a,b)=>(b.dur||30)-(a.dur||30))[0]||null}
+const itemName=id=>{const i=id&&St.get("items",id);return i?i.title:""};
+const itemOpts=()=>{const o=[["","None"]];St.businesses().forEach(b=>{o.push([b.id,b.title]);St.projects(b.id).forEach(p=>o.push([p.id,b.title+" / "+p.title]))});return o};
+const plural=(n,w)=>n+" "+w+(n===1?"":"s");
+const list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+const ago=m=>{const a=m.status;return a==="running"?"run":a==="waiting_decision"?"need":a==="done"?"done":a==="stopped"?"stop":"q"};
+const steps=m=>(m.plan||[]).map(p=>typeof p==="string"?p:(p&&p.step)||"");
+const missions=()=>St.all("missions",m=>m.status!=="stopped");
+const doneToday=m=>m.status==="done"&&(m.finished?St.iso(new Date(m.finished))===St.today():St.mode==="sample");
+const todaysMissions=()=>missions().filter(m=>m.status!=="done"||doneToday(m));
+const laneOf=m=>typeof m.t0==="number"&&typeof m.t1==="number";
+/* rooms register themselves here: ROOM.id={mount(el),refresh(),ask(q,n)} */
+const ROOM={};
+function rhero(o){const lines=o.title.map((l,i)=>`<span class="ln"><span style="--i:${i}">${l}</span></span>`).join("");
+  return `<section class="rhero grain"><div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="rh-l"><div class="rh-k lab"><span>${o.kicker}</span><i></i><b>${o.note||"sample data"}</b></div><h1 class="rh-t">${lines}</h1><p class="rh-s">${o.sub}</p><div class="rh-st">${(o.stats||[]).map(s=>`<div><b class="${s[2]?"hot":""}">${s[0]}</b><span class="lab">${s[1]}</span></div>`).join("")}</div></div><div class="rh-v">${o.visual||""}</div></section>`}
+
+/* ---------- top bar ---------- */
+function dotFor(id,q,ms){if(id==="today")return null;if(q.some(x=>x.room===id&&x.sev==="today"))return"var(--burg)";if(id==="service"&&ms.some(m=>m.status==="running"))return"var(--rose)";if(ms.some(m=>m.status==="running"&&m.room===id))return"var(--rose)";return null}
+function drawBar(){const q=St.queue(),ms=missions();$("#doors").innerHTML=ROOMS.map(([id,n])=>{const c=dotFor(id,q,ms);return `<button class="door" data-room="${id}" aria-current="${id===(U.room||"today")}">${n}<s class="${c?"":"off"}" style="--c:${c||"transparent"}"></s></button>`}).join("");
+  $("#tools").innerHTML=[["search","Search","find"],["plus","Add  N","add"],["cal","Calendar  K","cal"],["tasks","Tasks  T","tasks"]].map(t=>`<button class="tool" data-tool="${t[2]}" data-tip="${t[1]}" aria-label="${t[1]}">${ic(t[0])}</button>`).join("")+`<span id="mono" aria-hidden="true">m</span>`;
+  $("#tabbar").innerHTML=[["door","Today","home"],["cal","Calendar","cal"],["plus","","add"],["search","Search","find"],["tasks","Rooms","rooms"]].map((t,i)=>`<button data-tab="${t[2]}" ${i===(U.room?4:0)?'aria-current="true"':""} aria-label="${t[1]||"Add"}">${i===2?`<span class="add">${ic("plus")}</span>`:ic(t[0])+t[1]}</button>`).join("");
+  $("#roomsheet").innerHTML=`<span class="lab" style="color:var(--brass)">Rooms</span>`+ROOMS.map(r=>`<button data-room="${r[0]}">${r[1]}</button>`).join("");
+  drawStrip()}
+function drawStrip(){const d=$("#demo");root.dataset.mode=St.mode;
+  if(St.mode==="sample")d.innerHTML=`<b>SAMPLE MODE</b><span>Not connected to your data. Nothing is saved.</span><div><button data-reset>Reset sample</button></div>`;
+  else if(St.error){d.innerHTML=`<b>NOT SAVED</b><span>The last change could not be saved. Check the connection and try again.</span>`;d.classList.add("err")}
+  else{d.innerHTML="";d.classList.remove("err")}
+  root.classList.toggle("nostrip",St.mode!=="sample"&&!St.error);const hn=$("#honest");if(hn)hn.textContent=St.mode==="sample"?"Sample mode. This is a sample week, not your data, and nothing is saved.":""}
+
+/* ---------- hero ---------- */
+function wrap(title,max){const out=[];let l="";String(title).split(/\s+/).filter(Boolean).forEach(w=>{if(l&&(l+" "+w).length>max){out.push(l);l=w}else l=l?l+" "+w:w});if(l)out.push(l);return out}
+function statement(){const td=St.today(),bs=todayBlocks(),work=bs.filter(b=>b.kind==="work"),left=work.filter(b=>!b.done),wm=St.workMin(td),c=cap(),q=St.queue(),late=St.nowMin()>=18*60;
+  if(left.length>1&&wm>c&&left.reduce((a,b)=>a+(b.dur||30),0)>0){const mv=overMovable();
+    return{cls:"long",lines:["Today holds",`<em>${esc(dur(wm-c))}</em>`,"too many."],why:`Capacity is ${dur(c)} and ${dur(wm)} of work is planned.${mv.length?" I'd move "+list(mv.map(b=>"\u201c"+b.title+"\u201d"))+" to a day with room.":" Everything left is fixed, so something has to give."}`,pri:mv.length?[mv.length===1?"Move it to another day":"Move "+(mv.length===2?"two":mv.length)+" to another day","over"]:["See the day","rail"],sec:["I'll choose myself","rail"],chips:[[dur(wm),"planned"],[dur(c),"capacity"],[String(mv.length),mv.length===1?"thing to move":"things to move"]]}}
+  if(work.length&&!left.length||late&&bs.length){const dn=bs.filter(b=>b.done).length,n=q.length,jd=todaysMissions().filter(m=>m.status==="done").length;
+    return{eve:true,cls:left.length?"long":"",lines:left.length?["The day","is <em>closing.</em>",plural(left.length,"thing")+" left."]:n?["Done.",`<em>${plural(n,"thing")}</em>`,"can wait."]:["Done.","<em>The evening</em>","is yours."],
+      why:left.length?`${list(left.slice(0,2).map(b=>"\u201c"+b.title+"\u201d"))} ${left.length===1?"is":"are"} still open. Move ${left.length===1?"it":"them"} or let ${left.length===1?"it":"them"} go.`:work.length?`${list(work.slice(0,2).map(b=>"\u201c"+b.title+"\u201d"))}${work.length>2?" and more":""} ${work.length===1?"is":"are"} done.${n?" What is in the queue is not urgent tonight.":" Nothing is waiting for you."}`:"Nothing was planned as work today.",
+      pri:["See tomorrow","salon"],sec:["Close the day","close"],chips:[[dn+" of "+bs.length,"blocks done"],...(jd?[[String(jd),jd===1?"thing the house did":"things the house did"]]:[])]}}
+  const big=bigThing();
+  if(!big){const due=St.openTasks().filter(t=>t.due&&t.due<=td&&!St.blockOf(t)).length;
+    return{cls:"",lines:["A <em>clear</em>","day."],why:due?`Nothing is on the calendar yet, and ${plural(due,"task")} ${due===1?"is":"are"} due. I can put ${due===1?"it":"them"} into the free hours.`:bs.length?"No work is planned today. Add a task, or leave it that way.":"Nothing is planned for today. Add a task or put a block on the day.",pri:due?["Plan my day","plan"]:["Add a task","addtask"],sec:["Plan a block","addblock"],chips:[[dur(St.freeMin(td)),"free today"]]}}
+  const tl=big.title.length,ls=wrap(big.title,tl<=22?11:tl<=40?15:20),biz=St.bizOf(big.item),proj=big.item&&St.get("items",big.item),ms=biz&&St.nextMilestone(biz.id),tid=big.src&&big.src.t==="task"?big.src.id:null,waits=tid?St.openTasks().filter(t=>(t.after||[]).includes(tid)):[];
+  let why=ms?`${ms.projectTitle||biz.title}: the milestone \u201c${ms.t}\u201d is ${ms.day<td?"overdue since "+St.dayLabel(ms.day):St.dayLabel(ms.day)}.`:biz?`For ${biz.title}${proj&&proj.id!==biz.id?", "+proj.title:""}.`:"The biggest block of work today.";
+  if(waits.length)why+=` ${list(waits.slice(0,3).map(t=>"\u201c"+t.title+"\u201d"))} ${waits.length===1?"waits":"wait"} on it.`;
+  const chips=[];if(biz)chips.push([biz.title,proj&&proj.id!==biz.id?proj.title:""]);if(ms)chips.push(["milestone",St.dayLabel(ms.day)]);chips.push([hm(big.start)+" to "+hm(endOf(big)),""]);
+  return{cls:ls.length>2||big.title.length>26?"long":"",lines:[...ls.slice(0,3).map((l,i)=>`<em>${esc(l)}${i===2&&ls.length>3?"\u2026":""}</em>`),"first."],why,pri:["Start focus, "+dur(big.dur||30),"focus"],sec:["Not today, move it","skip"],chips}}
+function overMovable(){return workLeft().filter(b=>!b.fixed&&!b.with).sort((a,b)=>(a.dur||30)-(b.dur||30)).slice(0,2)}
+function moveLater(b){const len=b.dur||30;for(let i=1;i<=14;i++){const d=St.addDays(St.today(),i);if(St.workMin(d)+len>cap())continue;const s=St.findSlot(d,len);if(s==null)continue;St.realize(b,{day:d,start:s});if(b.src&&b.src.t==="task")St.set("tasks",b.src.id,{day:d});return d}return null}
+function drawHero(){const st=statement(),n=St.now(),td=St.today();$("#hero").classList.toggle("eve",!!st.eve);
+  $("#hl").innerHTML=`<div class="h-date lab"><span>${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][n.getDay()]} ${n.getDate()} ${St.MNL[n.getMonth()]}</span><i></i><b id="clk">${hm(St.nowMin())}</b>${St.mode==="sample"?"<span>sample day</span>":""}</div>
+   <h1 class="state dis ${st.cls}">${st.lines.map((l,i)=>`<span class="ln"><span style="--i:${i}">${l}</span></span>`).join("")}</h1>
+   <p class="why">${esc(st.why)}</p>
+   <div class="h-act"><button class="btn pri" id="pri" data-act="${st.pri[1]}">${esc(st.pri[0])}${ic("arrow")}</button><button class="btn gho" data-act="${st.sec[1]}">${esc(st.sec[0])}</button></div>
+   <div class="chips">${st.chips.map(c=>`<span class="chip"><b>${esc(c[0])}</b>${c[1]?" "+esc(c[1]):""}</span>`).join("")}</div>`;
+  const ms=todaysMissions(),dn=ms.filter(m=>m.status==="done"),run=ms.filter(m=>m.status==="running"),need=ms.filter(m=>m.status==="waiting_decision"),qd=ms.filter(m=>m.status==="queued"||m.status==="planned"),free=St.freeMin(td),over=St.workMin(td)-cap(),brief=[];
+  if(dn.length)brief.push(["check",`Since midnight I finished ${list(dn.slice(0,2).map(m=>"\u201c"+m.title+"\u201d"))}${dn.length>2?" and "+(dn.length-2)+" more":""}.`,"job:"+dn[0].id]);
+  if(need.length)brief.push(["bell",`${need.length===1?"\u201c"+need[0].title+"\u201d":plural(need.length,"job")} stopped and ${need.length===1?"needs":"need"} your yes.`,"job:"+need[0].id]);
+  else if(run.length){const s=steps(run[0]);brief.push(["clock",`\u201c${run[0].title}\u201d is ${s.length?"at step "+((run[0].at||0)+1)+" of "+s.length:"running"}.`,"job:"+run[0].id])}
+  else if(qd.length)brief.push(["clock",`${plural(qd.length,"job")} ${qd.length===1?"waits":"wait"} in the queue for the house.`,"job:"+qd[0].id]);
+  brief.push(st.eve?["moon",St.queue().length?"What is in the queue can wait until tomorrow.":"Nothing is waiting. The evening is yours.","rail"]:over>0?["spark",`Today is ${dur(over)} over capacity. I'd move something.`,"rail"]:["spark",free?`You have ${dur(free)} free today. I'd leave it that way.`:"There is no free time left in today's working hours.","rail"]);
+  const live=[...need,...run,...qd].slice(0,3),none=!missions().length;
+  $("#hr").innerHTML=`<div><span class="lab">${st.eve?"Evening summary":"Brief"}</span><h3>${st.eve?"The house reports":"From the house"}</h3>${none?`<p class="hnote">The house is not connected yet <span class="k-badge plan">planned</span>. This brief will carry what it did overnight. Until then it shows only your own day.</p>`:""}${brief.map(b=>`<button class="bf" data-peek="${esc(b[2])}">${ic(b[0])}<span>${esc(b[1])}</span></button>`).join("")}</div>
+   <div><span class="lab">House at work</span><h3 id="jobh">${none?"Not connected":(run.length?run.length+" running, ":need.length?"":"Nothing running, ")+(need.length?need.length+" waiting, ":"")+dn.length+" done"}</h3><div id="jobl">${live.map(jobRow).join("")||`<p class="hnote">${none?"Jobs you give the house are saved and wait in the Back Office.":"Nothing is running right now."} <button data-room="service" class="hlink">Open the Back Office</button></p>`}</div></div>`}
+function jobRow(m){const s=steps(m),k=ago(m),at=Math.max(0,m.at||0),p=k==="need"?1:s.length?Math.max(.06,at/s.length):.06;return `<button class="jb" data-peek="job:${esc(m.id)}"><svg class="ring ${k==="need"?"need":""}" viewBox="0 0 30 30"><circle class="t" cx="15" cy="15" r="12"/><circle class="p" cx="15" cy="15" r="12" pathLength="1" style="--p:${p}"/></svg><span><b>${esc(m.title)}</b><small>${k==="need"?"stopped, waiting for you":k==="q"?(m.paused?"paused by you":"queued"):esc(s[at]||"running")}</small></span><em class="tn">${k==="run"&&s.length?"step "+(at+1)+" of "+s.length:""}</em></button>`}
+
+/* ---------- dial (hours 7 to 21; data is in minutes) ---------- */
+const T0=7,T1=21,CX=200,CY=204,RO=160,RI=138;
+const ang=t=>-135+(Math.max(T0,Math.min(T1,t))-T0)/(T1-T0)*270;
+const pt=(r,t)=>{const a=ang(t)*Math.PI/180;return[(CX+r*Math.sin(a)).toFixed(2),(CY-r*Math.cos(a)).toFixed(2)]};
+const arc=(r,a,b)=>{const p=pt(r,a),q=pt(r,b);return `M${p[0]} ${p[1]}A${r} ${r} 0 ${ang(b)-ang(a)>180?1:0} 1 ${q[0]} ${q[1]}`};
+const jobTip=m=>{const k=ago(m),s=steps(m);return k==="run"?(s.length?"step "+((m.at||0)+1)+" of "+s.length:"running"):k==="need"?"waiting for you":k==="q"?(m.paused?"paused by you":laneOf(m)?"starts "+hm(m.t0):"queued"):"done"+(laneOf(m)?" "+hm(m.t1):"")};
+function drawDial(pulseId){let h=`<circle class="bez2" cx="${CX}" cy="${CY}" r="118"/><circle class="bez" cx="${CX}" cy="${CY}" r="118"/><path class="trk" d="${arc(RO,T0,T1)}"/><path class="trk" d="${arc(RI,T0,T1)}" style="opacity:.6"/>`;
+  for(let t=T0;t<=T1+.01;t+=.25){const whole=Math.abs(t%1)<.01,half=Math.abs(t%.5)<.01,a=pt(172,t),b=pt(whole?182:half?178:175,t);h+=`<line class="tick ${whole?"h":half?"":"q"}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`}
+  for(let t=T0;t<=T1;t+=2){const p=pt(194,t);h+=`<text x="${p[0]}" y="${p[1]}">${t}</text>`}
+  todayBlocks().forEach((e,i)=>{const a=Math.max(T0,e.start/60),b=Math.min(T1,endOf(e)/60);if(b-a<.08)return;h+=`<path class="seg ${KC[e.kind]||"w"} ${e.done?"dn":""}" pathLength="1" d="${arc(RO,a+.03,b-.03)}" style="--i:${i}" data-peek="ev:${esc(e.id)}" data-tip="${esc(e.title)}|${hm(e.start)} to ${hm(endOf(e))}"/>`});
+  todaysMissions().filter(laneOf).forEach((m,i)=>{const k=ago(m),cls=k==="q"?"q":k==="need"?"need":k==="done"?"dn":"",a=Math.max(T0,m.t0/60),b=Math.min(T1,Math.max(m.t1/60,a+.15));h+=`<path class="job ${cls}" pathLength="1" d="${arc(RI,a,b)}" style="--i:${i+3}" data-peek="job:${esc(m.id)}" data-tip="${esc(m.title)}|${esc(jobTip(m))}"/>`;
+    if(k==="run")h+=`<path class="run" pathLength="1" d="${arc(RI,a,b)}"/>`;if(m.id===pulseId)h+=`<path class="pulse" d="${arc(RI,a,b)}"/>`});
+  h+=`<g id="hand" style="--a:${ang(St.nowMin()/60)}deg"><line x1="200" y1="86" x2="200" y2="20"/><circle cx="200" cy="20" r="3.5"/></g>`;
+  $("#dial").innerHTML=h;drawCenter()}
+function drawCenter(){const c=curB(),n=nextB(),bs=todayBlocks(),late=St.nowMin()>=18*60,f=St.freeMin(St.today());$("#dc").innerHTML=`<b class="num">${hm(St.nowMin())}</b><span class="lab">${c?"in a block until "+hm(endOf(c)):n?"free until "+hm(n.start):late&&bs.length?"the day is behind you":"free"}</span><small>${late?"the evening is yours":f?dur(f)+" still free today":"no free time left today"}</small>`}
+
+/* ---------- queue ---------- */
+const QBTN={dec:"Decide",sched:"Schedule",fix:"Suggest a fix"};
+function fixText(q){const{a,b,mv,day}=q.ref;if(!mv)return null;const o=mv===a?b:a,s=St.findSlot(day,mv.dur||30,endOf(o),mv.id);return s==null?null:`I'll move \u201c${mv.title}\u201d to ${hm(s)} and \u201c${o.title}\u201d stays.`}
+function qRow(q,i){const open=U.qopen===q.id;let opt="";
+  if(open&&q.kind==="dec"){const os=q.ref.options||[];opt=`<div class="qopt">${os.length?os.map((o,k)=>`<button class="btn ${o.key===q.ref.recommended||(!q.ref.recommended&&!k)?"ink":"line"} sm" data-qr="${esc(q.id)}" data-k="${esc(o.key)}">${esc(o.label)}</button>`).join(""):`<button class="btn ink sm" data-qr="${esc(q.id)}" data-k="approve">Approve</button><button class="btn line sm" data-qr="${esc(q.id)}" data-k="reject">Reject</button>`}</div>`}
+  if(open&&q.kind==="fix"){const t=fixText(q);opt=`<div class="qopt"><p style="flex-basis:100%;color:var(--esp);font-weight:600;margin:0 0 4px">${esc(t||"Both are fixed, or there is no room after it that day. Open the Salon and choose which one gives.")}</p>${t?`<button class="btn ink sm" data-qr="${esc(q.id)}">Agree</button>`:`<button class="btn ink sm" data-room="salon">Open the Salon</button>`}<button class="btn line sm" data-qc="${esc(q.id)}">Leave it</button></div>`}
+  return `<div class="qr ${i>1?"fold":""}" data-q="${esc(q.id)}" style="--i:${i}"><div><div class="qi" style="--sev:${q.sev==="today"?"var(--burg)":"var(--rose)"}"><span class="n">${String(i+1).padStart(2,"0")}</span><div><span class="tag">${esc(q.tag)}</span><h4>${esc(q.t)}</h4><p>${esc(q.why)}</p></div><button class="btn ${q.sev==="today"?"ink":"line"} sm" data-qa="${esc(q.id)}">${QBTN[q.kind]}</button>${opt}</div></div></div>`}
+function drawQueue(){const all=St.queue(),n=all.length,t=all.filter(q=>q.sev==="today").length,shown=U.showAll?all:all.slice(0,4),more=n-shown.length;
+  $("#qsum").innerHTML=n?`<b class="tn" id="qn">${n}</b> ${n===1?"thing":"things"}, ${t?"<b>"+t+"</b> for today":"none urgent today"}. Ranked by urgency.`:"The queue is empty.";
+  $("#queue").innerHTML=n?shown.map(qRow).join("")+(more?`<button class="qmore" data-more>and ${more} less urgent<span>show</span></button>`:`<div style="border-top:1px solid var(--hair)"></div>`)
+   :`<div class="qempty"><p class="dis">Nothing is waiting for you.</p><p>${St.openTasks().length?"No decision, nothing overdue, no clash in the next seven days.":"Decisions, overdue tasks and calendar clashes will show up here."}</p></div>`}
+function resolve(id,op){const el=$$(".qr").find(x=>x.dataset.q===id);if(el)el.classList.add("out");U.qopen=null;setTimeout(()=>{const msg=op();if(msg)toast(msg)},reduce?0:420)}
+function schedTask(t,dayOnly){const b=dayOnly?(St.workMin(St.today())+(t.est||30)<=cap()?St.schedule(t.id,St.today()):null):St.schedule(t.id);if(b)U.fresh=b.id;return b}
+
+/* ---------- day rail ---------- */
+const PX=40,Y=m=>(m/60-T0)*PX;
+function drawRail(){const td=St.today(),es=todayBlocks().filter(e=>endOf(e)>T0*60&&e.start<T1*60),now=St.nowMin(),P=St.planner();let me="",ho="",gaps="";
+  es.forEach((e,i)=>{const len=e.dur||30,biz=St.bizOf(e.item);me+=`<div class="rb ${KC[e.kind]||"w"} ${e.done?"dn":""} ${U.fresh===e.id?"new":""} ${len<60?"s":""}" data-ev="${esc(e.id)}" style="--i:${i};top:${Y(Math.max(e.start,T0*60))+1}px;height:${Math.max(18,len/60*PX-2)}px" tabindex="0" role="button" aria-label="${esc(e.title)}, ${hm(e.start)}"><b>${esc(e.title)}</b><small class="tn">${len<60?hm(e.start):hm(e.start)+" to "+hm(endOf(e))+(biz?", "+esc(biz.title):"")}</small>${e.fixed?`<svg class="pin ic" viewBox="0 0 18 18">${I.pin}</svg>`:""}</div>`});U.fresh=null;
+  const fit=St.queue().filter(q=>q.kind==="sched").map(q=>q.ref);let used=0,prev=Math.max(P.start,Math.ceil(now/5)*5);
+  [...es.filter(e=>endOf(e)>prev),{start:P.end,dur:0}].forEach(e=>{const g=e.start-prev;if(g>=45){const f=g>=90&&fit[used]&&(fit[used].est||30)<=g?fit[used++]:null;gaps+=`<div class="gap" style="top:${Y(prev)+(g/60*PX)/2-9}px"><i>free ${dur(g)}</i>${f?"<br>fits: "+esc(f.title.toLowerCase()):""}</div>`}prev=Math.max(prev,endOf(e))});
+  todaysMissions().filter(laneOf).forEach((m,i)=>{const k=ago(m);ho+=`<button class="rj ${k==="run"?"run":k==="q"?"q":k==="need"?"need":"dn"}" data-peek="job:${esc(m.id)}" style="--i:${i+4};top:${Y(Math.max(m.t0,T0*60))}px;height:${Math.max(30,(m.t1-m.t0)/60*PX)}px"><b>${esc(m.title)}</b>${esc(jobTip(m))}</button>`});
+  const inDay=now>=T0*60&&now<=T1*60;
+  $("#rl").innerHTML=`<div class="grid"></div><div class="hrs">${Array.from({length:8},(_,i)=>`<span style="top:${i*2*PX}px">${T0+i*2}</span>`).join("")}</div><div class="ln-me" id="lme">${gaps}${me}${es.length?"":`<p class="rempty">Nothing on the day yet.</p>`}</div><div class="ln-ho">${ho}</div>${inDay?`<div id="nowl" style="top:${Y(now)}px"><span>${hm(now)}</span></div>`:""}`;
+  const w=St.workMin(td);$("#railsum").textContent=`${dur(w)} work of ${dur(P.cap)}`;
+  let seg="",p=T0*60;es.forEach(e=>{const a=Math.max(e.start,p),b=Math.min(endOf(e),T1*60);if(b<=a)return;if(a>p)seg+=`<i class="v" style="--f:${(a-p)/60}"></i>`;seg+=`<i style="--f:${(b-a)/60};--c:${e.kind==="work"?"var(--esp)":e.kind==="life"?"var(--rose)":"var(--taupe)"}"></i>`;p=b});if(p<T1*60)seg+=`<i class="v" style="--f:${(T1*60-p)/60}"></i>`;$("#strip").innerHTML=seg}
+let drag=null;
+document.addEventListener("pointerdown",e=>{const b=e.target.closest(".rb");if(!b||!b.closest("#rl"))return;const o=evById(b.dataset.ev);if(!o)return;
+  drag={o,el:b,y0:e.clientY,s0:o.start,ns:o.start,moved:false,locked:!!(o.fixed||o.kind==="rest"||o.done||o.with)};try{b.setPointerCapture(e.pointerId)}catch(x){}});
+document.addEventListener("pointermove",e=>{if(!drag)return;const dy=e.clientY-drag.y0;if(!drag.moved&&Math.abs(dy)<6)return;
+  if(drag.locked){if(!drag.moved){drag.moved=true;drag.el.classList.remove("shake");void drag.el.offsetWidth;drag.el.classList.add("shake");toast(drag.o.done?"This is already done.":"This one is fixed. It stays put and work moves around it.")}return}
+  drag.moved=true;const len=drag.o.dur||30,ns=Math.max(T0*60,Math.min(T1*60-len,Math.round((drag.s0+dy/PX*60)/30)*30));drag.el.classList.add("drag");drag.el.style.top=(Y(drag.s0)+dy)+"px";
+  let g=$("#lme .ghost");if(!g){g=document.createElement("div");g.className="ghost";$("#lme").appendChild(g)}g.style.top=Y(ns)+"px";g.style.height=len/60*PX+"px";g.dataset.t=hm(ns)+" to "+hm(ns+len);drag.ns=ns});
+document.addEventListener("pointerup",()=>{if(!drag)return;const d=drag;drag=null;if(!d.moved){openPeek("ev:"+d.o.id);return}if(d.locked)return;
+  if(d.ns===d.s0){drawRail();return}const len=d.o.dur||30,clash=todayBlocks().find(x=>x.id!==d.o.id&&x.start<d.ns+len&&d.ns<endOf(x));St.realize(d.o,{start:d.ns});drawToday();
+  toast(clash?`\u201c${d.o.title}\u201d now overlaps \u201c${clash.title}\u201d. ${clash.kind==="rest"||clash.fixed?"That time is fixed, try another slot.":"It shows up in the queue as a clash."}`:`Moved to ${hm(d.ns)}. ${dur(St.freeMin(St.today()))} of free time left today.`)});
+document.addEventListener("pointercancel",()=>{if(drag){drag=null;drawRail()}});
+
+/* ---------- businesses ---------- */
+function spark(a){const mx=Math.max(1,...a)*1.1,w=170,h=46,pts=a.map((v,i)=>[(i/(a.length-1)*w).toFixed(1),(h-4-v/mx*(h-8)).toFixed(1)]),d=pts.map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join(""),l=pts[pts.length-1];return `<svg class="spk" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path class="ar" d="${d}L${w} ${h}L0 ${h}Z"/><path class="lnn" pathLength="1" d="${d}"/><circle cx="${l[0]}" cy="${l[1]}" r="3" fill="#1B1210"/></svg>`}
+const bizTasks=id=>{const ids=[id,...St.projects(id).map(p=>p.id)];return St.openTasks().filter(t=>ids.includes(t.item)).sort((a,b)=>(a.due||"9")<(b.due||"9")?-1:1)};
+const taskWhen=t=>{const b=St.blockOf(t);if(b)return St.dayLabel(b.day)+" "+hm(b.start);if(St.blockedBy(t).length)return"waiting on "+St.blockedBy(t)[0].title.toLowerCase();return t.due?(t.due<St.today()?"overdue":"due "+St.dayLabel(t.due))+", no slot yet":"no deadline"};
+function drawBiz(){const all=St.businesses(),td=St.today(),mo=St.months(6),prevName=St.MNL[St.parse(mo[4]+"-01").getMonth()];
+  if(!all.length){$("#biz").innerHTML=`<div class="k-empty"><b>No businesses yet</b><span>Each business or income stream gets a row here with its signal, next milestone and this month's income.</span><button class="btn ink sm" data-add="business">Add a business</button></div>`;return}
+  const sig=all.map(b=>[b,St.signal(b.id)]),rows=sig.filter(([b,s])=>b.mode!=="frozen"&&(b.mode==="focus"||s[0]==="need"||s[0]==="soon")),quiet=sig.filter(([b])=>b.mode!=="frozen"&&!rows.some(r=>r[0].id===b.id)).map(x=>x[0].title),asleep=all.filter(b=>b.mode==="frozen").map(b=>b.title);
+  $("#biz").innerHTML=rows.map(([b,s])=>{const inc=mo.map(m=>St.income(b.id,m)),m=inc[4]>0?Math.round((inc[5]-inc[4])/inc[4]*100):null,need=s[0]==="need",ms=St.nextMilestone(b.id),d=ms?St.diff(ms.day,td):null,pr=ms?ms.projectTitle:(St.projects(b.id)[0]||{}).title||"",ts=bizTasks(b.id).slice(0,3);
+   return `<div class="bz ${U.openBiz===b.id?"open":""}" data-bz="${esc(b.id)}"><button class="bzr" aria-expanded="${U.openBiz===b.id}"><span class="nm">${esc(b.title)}<small>${esc(pr&&pr!==b.title?pr:b.mode==="focus"?"in focus":"on maintenance")}</small></span>
+   <span><span class="pill" style="--pc:${need?"var(--burg)":"var(--blush)"};--pt:${need?"var(--ivory)":"var(--esp)"}">${esc(s[1])}</span></span>
+   <span class="cd">${ms?`<svg viewBox="0 0 56 56"><circle class="t" cx="28" cy="28" r="24"/><circle class="p" cx="28" cy="28" r="24" pathLength="1" style="--p:${Math.max(.05,Math.min(1,1-d/7))}"/></svg><b class="tn">${Math.abs(d)}</b><small>${d<0?(d===-1?"day":"days")+" overdue":d===0?"milestone today":d===1?"day to milestone":"days to milestone"}</small>`:`<svg viewBox="0 0 56 56"><circle class="t" cx="28" cy="28" r="24"/></svg><b class="tn">\u2013</b><small>no milestone</small>`}</span>
+   <span class="inc"><b class="num" data-count="${inc[5]}" data-eur>${eur(inc[5])}</b><small style="color:${m!=null&&m<0?"var(--burg)":"var(--mocha)"}">${m!=null?(m>0?"+":"")+m+"% vs "+prevName:"this month"}</small></span>${spark(inc)}<span class="chev">${ic("chev")}</span></button>
+   <div class="bzx"><div><div class="bzt">${ts.length?ts.map(t=>`<button data-peek="task:${esc(t.id)}">${esc(t.title)}<small>${esc(taskWhen(t))}</small></button>`).join(""):`<button data-add="task" data-item="${esc(b.id)}">No open tasks<small>add one</small></button>`}</div></div></div></div>`}).join("")
+   +(quiet.length||asleep.length?`<p class="bzrest">${quiet.length?esc(list(quiet))+(quiet.length===1?" needs":" need")+" nothing today. ":""}${asleep.length?esc(list(asleep))+(asleep.length===1?" is":" are")+" asleep.":""}</p>`:"")}
+
+/* ---------- context band ---------- */
+function paceInfo(){const n=St.now(),dim=new Date(n.getFullYear(),n.getMonth()+1,0).getDate(),day=n.getDate(),g=St.money().goal||0,inc=St.income(),need=g*day/dim;return{dim,day,g,inc,need,left:dim-day,ahead:inc-need}}
+function drawBand(){const td=St.today(),P=St.planner(),wd=St.weekOf(td),wk=wd.map(d=>St.workMin(d)),DN=["Mo","Tu","We","Th","Fr","Sa","Su"],sum=wk.reduce((a,b)=>a+b,0),ti=wd.indexOf(td),hs=St.habits(),hd=hs.filter(h=>h.done).length,pc=paceInfo(),mn=St.MNL[St.now().getMonth()],
+   over=wd.filter((d,i)=>wk[i]>P.cap).map(d=>["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][St.dow(d)-1]),life=todayBlocks().filter(b=>b.kind==="life"),trip=St.nextTrip(),h1=x=>Math.round(x/6)/10;
+  const money=pc.g?`<button class="pc money grain" data-peek="money"><span class="lab">Money, ${mn}</span><b class="num" data-count="${pc.inc}" data-eur>${eur(pc.inc)}</b><small>of ${eur(pc.g)}. ${pc.ahead>=0?"You're ahead of pace":"You're behind pace"}: ${eur(pc.need)} ${pc.ahead>=0?"was enough":"was the mark"} by the ${pc.day}${[,"st","nd","rd"][pc.day%10>3||Math.floor(pc.day/10)===1?0:pc.day%10]||"th"}.</small><span class="pace" style="--w:${Math.min(100,pc.inc/pc.g*100)}%;--t:${pc.day/pc.dim*100}%"><i></i><b></b></span><small>${St.mode==="sample"?"sample figures":"from the Treasury"}</small></button>`
+   :`<div class="pc money grain"><span class="lab">Money, ${mn}</span><b class="num" data-count="${pc.inc}" data-eur>${eur(pc.inc)}</b><small>${pc.inc?"so far this month.":"No income entered this month."} No monthly goal is set.</small><span style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn gho sm" data-add="goal">Set a goal</button><button class="btn gho sm" data-add="entry">Add an entry</button></span></div>`;
+  const wkCard=`<div class="pc week"><span class="lab">Week, work against capacity</span><p class="big tn">${h1(sum)} of ${h1(P.weekCap)} h</p><small>${over.length?esc(list(over))+(over.length===1?" is":" are")+" over capacity.":sum?"No day is overloaded.":"Nothing is planned this week yet."}</small><div class="wb">${wk.map((v,i)=>`<div style="--cap:${i<5?"62%":"0%"}"><i style="--i:${i};--h:${Math.min(100,v/P.cap*62)}%;--c:${v>P.cap?"var(--burg)":i===ti?"var(--mocha)":"var(--esp)"}"></i><span>${DN[i]}</span></div>`).join("")}</div><div style="height:20px"></div></div>`;
+  const me=hs.length?`<div class="pc me"><span class="lab">Me, today</span><p class="big tn" id="hn">${hd} of ${hs.length}</p><small>habits.${life.length?" "+esc(list(life.slice(0,2).map((b,i)=>(i?b.title.toLowerCase():b.title)+" at "+hm(b.start))))+".":""}</small><div class="hd">${hs.map(h=>`<button data-hab="${esc(h.id)}" data-n="${esc(h.title)}" aria-pressed="${h.done}" aria-label="${esc(h.title)}"><svg viewBox="0 0 18 18">${I.check}</svg></button>`).join("")}</div><div style="height:16px"></div></div>`
+   :`<div class="pc me"><span class="lab">Me, today</span><p class="big tn">0 habits</p><small>Small daily things for you: water, a walk, a page of a book.</small><span style="margin:auto 0 6px"><button class="btn line sm" data-add="habit">Add a habit</button></span></div>`;
+  let tc;if(trip){const pl=(trip.plan||[]).filter(x=>typeof x.at==="number").sort((a,b)=>a.at-b.at),d=St.diff(trip.day,td),p=St.parse(trip.day);
+    tc=`<button class="pc trip" data-peek="trip:${esc(trip.id)}"><span class="m"><span class="lab">Next trip</span><b class="city">${esc(trip.title)}</b><span style="font-size:13px;color:var(--mocha)">${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][p.getDay()]} ${p.getDate()} ${St.MNL[p.getMonth()]}</span>${pl.length?`<span class="rw"><span><span class="lab">depart</span><b class="tn">${hm(pl[0].at)}</b></span>${pl.length>1?`<span><span class="lab">return</span><b class="tn">${hm(pl[pl.length-1].at)}</b></span>`:""}</span>`:""}</span><span class="st"><b class="num">${d}</b><span class="lab">${d===1?"day":"days"}</span></span></button>`}
+  else tc=`<div class="pc trip"><span class="m"><span class="lab">Next trip</span><b class="city" style="font-size:calc(30px * var(--dk))">None planned</b><span style="font-size:13px;color:var(--mocha)">A day away belongs to the plan too.</span><span class="rw"><button class="btn line sm" data-room="boudoir">Plan one in the Boudoir</button></span></span><span class="st"><b class="num">\u2013</b><span class="lab">days</span></span></div>`;
+  $("#band").innerHTML=money+wkCard+me+tc}
+
+/* ---------- peek ---------- */
+function openPeek(key){const type=key.split(":")[0],id=key.slice(type.length+1);let h="";const td=St.today();
+  if(type==="ev"){const e=evById(id);if(!e)return;const biz=St.bizOf(e.item),it=e.item&&St.get("items",e.item),big=bigThing();h=`<span class="lab">${e.kind==="work"?"Work":e.kind==="life"?"Body and life":"Protected"}</span><h3>${esc(e.title)}</h3><p>${big&&big.id===e.id?"The main thing of the day.":e.virtual?"A routine. It repeats on its days and work moves around it.":e.fixed||e.with?"Fixed time. When room is needed, work moves around it.":e.kind==="rest"?"Protected time. The house suggests nothing here.":"Flexible. Drag it on the rail to move it."}</p>
+    <dl><dt>When</dt><dd class="tn">${e.day&&e.day!==td?esc(St.dayLabel(e.day))+", ":""}${hm(e.start)} to ${hm(endOf(e))}</dd><dt>Duration</dt><dd>${dur(e.dur||30)}</dd>${biz?`<dt>Business</dt><dd>${esc(biz.title)}</dd>`:""}${it&&it.type==="project"?`<dt>Project</dt><dd>${esc(it.title)}</dd>`:""}${e.with?`<dt>With</dt><dd>${esc(e.with)}</dd>`:""}${e.place?`<dt>Place</dt><dd>${esc(e.place)}</dd>`:""}<dt>Type</dt><dd>${e.virtual?"routine":e.fixed?"fixed":e.kind==="rest"?"protected":"flexible"}</dd><dt>Status</dt><dd>${e.done?"done":"to do"}</dd></dl>${e.note?`<p>${esc(e.note)}</p>`:""}
+    <div class="acts">${e.kind==="work"&&!e.done&&e.day===td?`<button class="btn ink sm" data-pact="focus:${esc(e.id)}">Focus</button>`:""}<button class="btn line sm" data-pact="${e.done?"undone":"done"}:${esc(e.id)}">${e.done?"Not done":"Done"}</button><button class="btn line sm" data-pact="edit:${esc(e.id)}">Edit</button>${e.virtual?`<button class="btn line sm" data-pact="skip:${esc(e.id)}">Skip today</button>`:`<button class="k-del" data-pact="rm:${esc(e.id)}">Remove</button>`}</div>`}
+  else if(type==="job"){const j=St.get("missions",id);if(!j)return;const k=ago(j),s=steps(j),at=j.at||0;h=`<span class="lab">The house at work</span><h3>${esc(j.title)}</h3><p>${k==="need"?"Stopped, waiting for your decision.":k==="run"?"Running without you.":k==="q"?(j.paused?"Paused by you. Resume it in the Back Office.":laneOf(j)?"Queued, starts "+hm(j.t0)+".":"Queued. It waits for the house."):"Done. The result is in the Library."}${St.mode==="live"&&k==="q"?' <span class="k-badge plan">planned</span> The engine is not connected yet.':""}</p>
+    ${s.length?`<ol>${s.map((x,i)=>`<li class="${k==="done"||i<at?"ok":i===at&&k!=="q"?"now":""}"><i></i><span>${esc(x)}</span></li>`).join("")}</ol>`:""}<dl>${j.goal&&j.goal!==j.title?`<dt>Goal</dt><dd>${esc(j.goal)}</dd>`:""}${j.fx?`<dt>Feeds into</dt><dd>${esc(j.fx)}</dd>`:""}${laneOf(j)?`<dt>When</dt><dd class="tn">${hm(j.t0)} to ${hm(j.t1)}</dd>`:""}</dl>
+    <div class="acts">${k==="need"?`<button class="btn ink sm" data-pact="queue">Decide in the queue</button>`:""}<button class="btn line sm" data-room="service">Open in the Back Office</button></div>`}
+  else if(type==="biz"){const b=St.get("items",id);if(!b)return;const s=St.signal(id),ms=St.nextMilestone(id),mo=St.months(2),ts=bizTasks(id).slice(0,5);h=`<span class="lab">Business</span><h3>${esc(b.title)}</h3><p>${esc(s[1])}.</p><dl><dt>State</dt><dd>${b.mode==="focus"?"in focus":b.mode==="frozen"?"asleep":"on maintenance"}</dd><dt>This month</dt><dd class="tn">${eur(St.income(id,mo[1]))}</dd><dt>Last month</dt><dd class="tn">${eur(St.income(id,mo[0]))}</dd>${ms?`<dt>Milestone</dt><dd>${esc(ms.t)}, ${esc(St.dayLabel(ms.day))}</dd>`:""}</dl>${ts.length?`<ol>${ts.map(t=>`<li><i></i><span>${esc(t.title)}, ${esc(taskWhen(t))}</span></li>`).join("")}</ol>`:""}<div class="acts"><button class="btn ink sm" data-room="atelier">Open in the Atelier</button><button class="btn line sm" data-add="task" data-item="${esc(id)}">Add a task</button></div>`}
+  else if(type==="task"){const t=St.get("tasks",id);if(!t)return;const b=St.blockOf(t),biz=St.bizOf(t.item),it=t.item&&St.get("items",t.item),bl=St.blockedBy(t);h=`<span class="lab">Task</span><h3>${esc(t.title)}</h3><p>${t.done?"Done.":bl.length?"Waits on \u201c"+esc(bl[0].title)+"\u201d.":b?"On the calendar.":"Not on the calendar yet."}</p><dl>${biz?`<dt>Business</dt><dd>${esc(biz.title)}</dd>`:""}${it&&it.type==="project"?`<dt>Project</dt><dd>${esc(it.title)}</dd>`:""}<dt>Due</dt><dd>${t.due?esc(St.dayLabel(t.due)):"no deadline"}</dd><dt>Estimate</dt><dd>${dur(t.est||30)}</dd><dt>Planned</dt><dd class="tn">${b?esc(St.dayLabel(b.day))+" "+hm(b.start):"no slot"}</dd></dl>
+    <div class="acts">${!t.done&&!b?`<button class="btn ink sm" data-pact="sched:${esc(t.id)}">Schedule</button>`:""}<button class="btn line sm" data-pact="${t.done?"tundone":"tdone"}:${esc(t.id)}">${t.done?"Not done":"Done"}</button><button class="btn line sm" data-pact="tedit:${esc(t.id)}">Edit</button><button class="k-del" data-pact="trm:${esc(t.id)}">Remove</button></div>`}
+  else if(type==="money"){const p=paceInfo(),rem=Math.max(0,p.g-p.inc);h=`<span class="lab">Goal</span><h3>${eur(p.g)} for ${St.MNL[St.now().getMonth()]}</h3><p>${St.mode==="sample"?"Sample figures. ":""}As of today you're ${eur(Math.abs(p.ahead))} ${p.ahead>=0?"ahead of":"behind"} pace.</p><dl><dt>So far</dt><dd class="tn">${eur(p.inc)}</dd><dt>Remaining</dt><dd class="tn">${eur(rem)}</dd><dt>Time left</dt><dd>${plural(p.left,"day")}</dd><dt>Needed per day</dt><dd class="tn">${p.left?eur(Math.ceil(rem/p.left)):eur(rem)}</dd></dl><div class="acts"><button class="btn ink sm" data-room="treasury">Open the Treasury</button><button class="btn line sm" data-add="entry">Add an entry</button><button class="btn line sm" data-add="goal">Change the goal</button></div>`}
+  else if(type==="trip"){const t=St.get("items",id)||St.nextTrip();if(!t)return;const pl=(t.plan||[]).filter(x=>x&&x.t);h=`<span class="lab">Trip</span><h3>${esc(t.title)}</h3><p>${esc(St.dayLabel(t.day,true))}${t.summary?". "+esc(t.summary):"."}</p>${pl.length?`<ol>${pl.map(x=>`<li><i></i><span>${typeof x.at==="number"?hm(x.at)+" ":""}${esc(x.t)}</span></li>`).join("")}</ol>`:""}<div class="acts"><button class="btn ink sm" data-room="boudoir">Open in the Boudoir</button></div>`}
+  else if(key==="rail"){$("#rail").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});return}else return;
+  peekHTML(h)}
+function peekHTML(h){$("#peek").innerHTML=`<button class="x" data-close aria-label="Close">${ic("x")}</button>`+h;$("#peekw").classList.add("on");$("#scrim").classList.add("on");setTimeout(()=>{const x=$("#peek .x");if(x)x.focus()},80)}
+function closePeek(){$("#peekw").classList.remove("on");$("#scrim").classList.remove("on")}
+
+/* ---------- editors (KForm in the side door) ---------- */
+const ESTS=[[10,"10 min"],[15,"15 min"],[30,"30 min"],[45,"45 min"],[60,"1 h"],[90,"1 h 30 min"],[120,"2 h"],[180,"3 h"]];
+function editTask(t,preset){t=t||null;const p=preset||{};KForm.open({kicker:t?"Edit task":"New task",title:t?t.title:"Task",fields:[{k:"title",label:"What",value:t?t.title:p.title||"",required:true,placeholder:"What needs doing"},{k:"item",label:"Business or project",type:"select",options:itemOpts(),value:t?t.item||"":p.item||""},{k:"due",label:"Due",type:"date",value:t?t.due||"":p.due||"",half:true},{k:"est",label:"Estimate",type:"select",options:ESTS,value:t?t.est||30:p.est||30,half:true},...(t?[]:[{k:"now",label:"Put it on the calendar now, on the first day with room",type:"check",value:false}])],submit:t?"Save":"Add the task",
+  onSave(v){const d={title:v.title,item:v.item||null,due:v.due,est:+v.est};if(t){St.set("tasks",t.id,d);const b=St.blockOf(t);if(b)St.set("blocks",b.id,{title:d.title,dur:d.est,item:d.item});toast("Saved.")}else{const n=St.add("tasks",{...d,done:false,doneAt:null,day:null,status:"open"});if(v.now){const b=schedTask(n);toast(b?`Added and scheduled for ${St.dayLabel(b.day)} at ${hm(b.start)}.`:"Added. I found no free slot in the next two weeks.")}else toast("Added."+(d.due?"":" It has no deadline, so it will not chase you."))}},
+  remove:t?{label:"Remove",on(){St.remove("tasks",t.id);const b=St.blockOf(t);if(b)St.remove("blocks",b.id);toast("Removed.")}}:null})}
+function editBlock(b,preset){b=b||null;const p=preset||{},td=St.today(),def=b?b.start:(p.start!=null?p.start:St.findSlot(td,60)||St.planner().start);
+  KForm.open({kicker:b?(b.virtual?"Routine, this day only":"Edit block"):"New block",title:b?b.title:"Block",note:b&&b.virtual?"Changes apply to this day. The routine itself is edited in the Salon.":"",fields:[{k:"title",label:"What",value:b?b.title:p.title||"",required:true,placeholder:"What goes on the calendar"},{k:"day",label:"Day",type:"date",value:b?b.day:p.day||td,required:true,half:true},{k:"start",label:"Start",type:"time",value:def,required:true,half:true},{k:"dur",label:"Duration",type:"select",options:[...ESTS,[240,"4 h"],[480,"8 h"]],value:b?b.dur||30:p.dur||60,half:true},{k:"kind",label:"Kind",type:"select",options:[["work","Work"],["life","Body and life"],["rest","Protected, free"]],value:b?b.kind||"work":p.kind||"work",half:true},{k:"item",label:"Business or project",type:"select",options:itemOpts(),value:b?b.item||"":p.item||""},{k:"with",label:"With (other people)",value:b?b.with||"":"",placeholder:"Leave empty if it is only you"},{k:"fixed",label:"Fixed time. Planning never moves it.",type:"check",value:b?!!b.fixed:false}],submit:b?"Save":"Add the block",
+  onSave(v){const d={title:v.title,day:v.day,start:v.start,dur:+v.dur,kind:v.kind,item:v.item||null,with:v.with||null,fixed:v.fixed};if(b){St.realize(b,d);if(b.src&&b.src.t==="task")St.set("tasks",b.src.id,{day:d.day})}else{const n=St.add("blocks",{...d,done:false});U.fresh=n.id}toast(b?"Saved.":`On the calendar, ${St.dayLabel(d.day)} at ${hm(d.start)}.`)},
+  remove:b&&!b.virtual?{label:"Remove",on(){rmBlock(b)}}:null})}
+function rmBlock(b){if(b.virtual){St.realize(b,{skipped:true});toast("Skipped for this day.");return}St.remove("blocks",b.id);if(b.src&&b.src.t==="task")St.set("tasks",b.src.id,{day:null});toast(b.src&&b.src.t==="task"?"Off the calendar. The task stays open.":"Removed.")}
+function addBusiness(){KForm.open({kicker:"New business",title:"Business",fields:[{k:"title",label:"Name",required:true,placeholder:"Business or income stream"},{k:"mode",label:"State",type:"select",options:[["maintain","On maintenance: only what is due"],["focus","In focus: gets the working hours"],["frozen","Asleep: nothing is shown or planned"]],value:"maintain"},{k:"summary",label:"One line about it",value:"",placeholder:"What it sells, to whom"}],submit:"Add the business",
+  onSave(v){if(v.mode==="focus"&&St.businesses().filter(b=>b.mode==="focus").length>=2)return"Two businesses are already in focus. Add this one on maintenance, or step one back in the Atelier first.";St.add("items",{title:v.title,type:"business",status:v.mode==="frozen"?"paused":"live",mode:v.mode,summary:v.summary||"",hue:Math.round(Math.random()*360),order:St.businesses().length+1});toast("Added. Its projects and milestones live in the Atelier.")}})}
+function addEntry(){KForm.open({kicker:"Money",title:"Entry",fields:[{k:"sign",label:"Kind",type:"select",options:[["1","Income"],["-1","Spending"]],value:"1",half:true},{k:"amount",label:"Amount in euros",type:"number",required:true,min:0,step:"0.01",half:true},{k:"what",label:"What",required:true,placeholder:"Three planner orders"},{k:"day",label:"Day",type:"date",value:St.today(),required:true,half:true},{k:"business",label:"Business",type:"select",options:[["","None"],...St.businesses().map(b=>[b.id,b.title])],value:"",half:true},{k:"category",label:"Category (for spending)",value:"",placeholder:"Tools, ads, fees"}],submit:"Add the entry",
+  onSave(v){if(!(v.amount>0))return"The amount has to be more than zero.";St.add("ledger",{day:v.day,amount:Math.round(v.amount*100)/100*(+v.sign),what:v.what,business:v.business||null,category:v.category||null});toast((+v.sign>0?"Income":"Spending")+" of "+eur(v.amount)+" entered.")}})}
+function setGoal(){const m=St.money();KForm.open({kicker:"Money",title:"Monthly goal",note:"The income you aim for each month. The pace line on Today is measured against it.",fields:[{k:"goal",label:"Goal in euros",type:"number",value:m.goal||"",required:true,min:0,step:"1"}],submit:"Save the goal",onSave(v){if(!(v.goal>=0))return"Give a number.";St.set("meta","money",{goal:Math.round(v.goal)});toast(v.goal?"Goal set to "+eur(v.goal)+" a month.":"Goal cleared.")}})}
+function addHabit(){KForm.open({kicker:"For you",title:"Habit",note:"One small thing a day. You tick it on Today or in the Boudoir.",fields:[{k:"title",label:"Name",required:true,placeholder:"Water, walk, book"}],submit:"Add the habit",onSave(v){St.add("habits",{title:v.title.slice(0,24),order:St.all("habits").length});toast("Added.")}})}
+function addNote(kind){KForm.open({kicker:kind==="idea"?"New idea":"New note",title:kind==="idea"?"Idea":"Note",fields:kind==="idea"?[{k:"text",label:"The idea",type:"textarea",required:true,placeholder:"Write it down before it goes"}]:[{k:"title",label:"Title",required:true},{k:"body",label:"Text",type:"textarea",value:""},{k:"business",label:"Business",type:"select",options:[["","None"],...St.businesses().map(b=>[b.id,b.title])],value:""}],submit:"Keep it",
+  onSave(v){if(kind==="idea"){St.add("inbox",{text:v.text,kind:"text",status:"new"});toast("Kept. It waits in the ideas inbox in the Library.")}else{St.add("knowledge",{title:v.title,kind:"note",stage:"raw",body:v.body||"",business:v.business||null,day:St.today()});toast("Noted. It is on the shelf in the Library.")}}})}
+function addMenu(){peekHTML(`<span class="lab">Add</span><h3>What is it?</h3><p>Everything you add is ${St.mode==="sample"?"kept only until you reload, because this is sample mode":"saved to My Brain"}.</p><div class="addm">${[["task","Task","Something to do, with a deadline or without"],["block","Block","A time on the calendar"],["note","Note","Goes on the shelf in the Library"],["idea","Idea","Goes to the ideas inbox to be sorted later"],["entry","Income or spending","One line in the Treasury"],["business","Business","A business or income stream"],["habit","Habit","A small daily thing for you"]].map(a=>`<button data-add="${a[0]}"><b>${a[1]}</b><small>${a[2]}</small>${ic("chev")}</button>`).join("")}</div>`)}
+function addWhat(k,el){const item=el&&el.dataset.item||"";if(k==="task")editTask(null,{item});else if(k==="block")editBlock(null);else if(k==="note"||k==="idea")addNote(k);else if(k==="entry")addEntry();else if(k==="business")addBusiness();else if(k==="habit")addHabit();else if(k==="goal")setGoal()}
+
+/* ---------- search ---------- */
+function openSearch(){peekHTML(`<span class="lab">Search</span><h3>Find it</h3><form class="k-form" onsubmit="return false"><label>Tasks, blocks, businesses, projects, notes<input id="findq" type="text" autocomplete="off" placeholder="Type at least two letters"></label></form><div id="findr" class="addm"></div>`);setTimeout(()=>{const i=$("#findq");if(i)i.focus()},140)}
+function runSearch(q){q=q.trim().toLowerCase();const out=[],r=$("#findr");if(!r)return;if(q.length<2){r.innerHTML="";return}const hit=s=>s&&String(s).toLowerCase().includes(q);
+  St.all("tasks",t=>hit(t.title)).slice(0,8).forEach(t=>out.push([`data-peek="task:${esc(t.id)}"`,t.title,"Task, "+(t.done?"done":taskWhen(t))]));
+  St.all("blocks",b=>hit(b.title)&&b.day>=St.today()).sort((a,b)=>a.day<b.day?-1:1).slice(0,6).forEach(b=>out.push([`data-peek="ev:${esc(b.id)}"`,b.title,"Block, "+St.dayLabel(b.day)+" "+hm(b.start)]));
+  St.all("items",i=>hit(i.title)||hit(i.summary)).slice(0,8).forEach(i=>out.push([i.type==="business"?`data-peek="biz:${esc(i.id)}"`:`data-room="${i.type==="trip"?"boudoir":"atelier"}"`,i.title,i.type.charAt(0).toUpperCase()+i.type.slice(1)]));
+  St.all("knowledge",k=>hit(k.title)||hit(k.body)).slice(0,8).forEach(k=>out.push([`data-room="library"`,k.title,(k.kind||"note").charAt(0).toUpperCase()+(k.kind||"note").slice(1)+", in the Library"]));
+  St.all("inbox",k=>k.status!=="processed"&&hit(k.text)).slice(0,4).forEach(k=>out.push([`data-room="library"`,k.text.slice(0,60),"Idea, in the Library inbox"]));
+  r.innerHTML=out.length?out.map(o=>`<button ${o[0]}><b>${esc(o[1])}</b><small>${esc(o[2])}</small>${ic("chev")}</button>`).join(""):`<p class="k-note">Nothing matches \u201c${esc(q)}\u201d.</p>`}
+
+/* ---------- focus mode ---------- */
+let F=null;
+function openFocus(evId){const e=(evId&&evById(evId))||bigThing();if(!e)return;closePeek();const r=$("#hero").getBoundingClientRect(),f=$("#focus");
+  f.style.setProperty("--ft",Math.max(0,r.top)+"px");f.style.setProperty("--fl",r.left+"px");f.style.setProperty("--fr",(innerWidth-r.right)+"px");f.style.setProperty("--fb",Math.max(0,innerHeight-r.bottom)+"px");
+  const sec=Math.round((e.dur||30)*60);F={b:e,total:sec,left:sec,run:false};
+  f.innerHTML=`<div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="in"><span class="lab">Focus</span><h2><em>${esc(e.title)}</em></h2><div class="tm"><svg viewBox="0 0 200 200"><circle class="t" cx="100" cy="100" r="94"/><circle class="p" id="tmp" cx="100" cy="100" r="94" pathLength="1"/></svg><b id="tmt"></b></div><div class="acts"><button class="btn pri" data-f="toggle" id="ftog">Start</button><button class="btn gho" data-f="done">${ic("check")}Done</button><button class="btn gho" data-f="x">That's enough</button></div><p style="margin:14px 0 0;font-size:13px;color:var(--taupe)">Everything else can wait.</p></div>`;
+  void f.offsetWidth;f.classList.add("on");tickF();setTimeout(()=>{const b=$("#ftog");if(b)b.focus()},300)}
+function tickF(){if(!F)return;const m=Math.floor(F.left/60),s=F.left%60;$("#tmt").textContent=m+":"+String(s).padStart(2,"0");$("#tmp").style.setProperty("--o",1-F.left/F.total)}
+function closeFocus(done){if(!F)return;const b=F.b;F=null;$("#focus").classList.remove("on");if(done){St.setDone("blocks",b,true);drawToday();toast("Done. \u201c"+b.title+"\u201d is behind you.")}}
+
+/* ---------- rooms and curtain ---------- */
+function roomRefresh(){const R=U.room&&ROOM[U.room];if(R&&R.refresh&&$("#place .rm"))try{R.refresh()}catch(err){console.error(err)}}
+function go(id){const name=(ROOMS.find(r=>r[0]===id)||[])[1];if(!name||(U.room||"today")===id)return;closePeek();$("#roomsheet").classList.remove("on");const c=$("#curtain");c.querySelector("b").textContent=name;c.classList.remove("up");void c.offsetWidth;c.classList.add("up");
+  setTimeout(()=>{U.room=id==="today"?null:id;$("#app").classList.toggle("room",!!U.room);
+    const R=U.room&&ROOM[U.room],pl=$("#place");pl.classList.toggle("live",!!R);
+    if(R){pl.innerHTML=`<div class="rm rm-${id} fresh"></div>`;const el=pl.firstChild;try{R.mount(el)}catch(err){console.error(err);el.textContent="This room failed to open."}setTimeout(()=>el.classList.remove("fresh"),reduce?0:2400)}
+    else if(U.room)pl.innerHTML=`<div><div class="arch grain"><div class="aura" aria-hidden="true"><i></i><i></i></div><span class="lab">Room</span><b>${name}</b><p>This room is not built yet.</p></div><div><button class="btn ink" data-room="today">Back to Today${ic("arrow")}</button></div></div>`;
+    else pl.innerHTML="";
+    drawBar();scrollTo(0,0);if(!U.room)enter()},reduce?0:540);setTimeout(()=>c.classList.remove("up"),1300)}
+
+/* ---------- command pill ---------- */
+let tT=0;function toast(t){const el=$("#toast");el.innerHTML=`<span class="lab">House</span>${esc(t)}`;el.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>el.classList.remove("on"),5200)}
+const SUG=["Plan my day","What's waiting for me?","task: call the bank tomorrow 30m"];
+$("#sug").innerHTML=SUG.map(s=>`<button type="button" data-sug="${esc(s)}">${esc(s)}</button>`).join("");
+const WD=["mon","tue","wed","thu","fri","sat","sun"];
+function parseTask(t){let due=null,est=null,m;
+  if((m=t.match(/\s(\d+(?:[.,]\d)?)\s?(min|m|h|hr|hours?)$/i))){const v=parseFloat(m[1].replace(",","."));est=/^h/i.test(m[2])?Math.round(v*60):Math.round(v);t=t.slice(0,m.index).trim()}
+  if((m=t.match(/\s(?:by |on |due )?(today|tomorrow|mon|tue|wed|thu|fri|sat|sun)(?:day|sday|nesday|rsday|urday)?$/i))){const k=m[1].toLowerCase(),td=St.today();if(k==="today")due=td;else if(k==="tomorrow")due=St.addDays(td,1);else{let d=(WD.indexOf(k)+1-St.dow(td)+7)%7;due=St.addDays(td,d||7)}t=t.slice(0,m.index).trim()}
+  if(est==null&&(m=t.match(/\s(\d+(?:[.,]\d)?)\s?(min|m|h|hr|hours?)$/i))){const v=parseFloat(m[1].replace(",","."));est=/^h/i.test(m[2])?Math.round(v*60):Math.round(v);t=t.slice(0,m.index).trim()}
+  return{title:t,due,est:est?Math.max(5,Math.min(480,est)):30}}
+const findTask=key=>{key=key.replace(/^(the|my) /,"").replace(/[.?!]+$/,"");return St.openTasks().find(t=>t.title.toLowerCase().includes(key))};
+function planDay(){const td=St.today(),cand=St.openTasks().filter(t=>t.due&&t.due<=St.addDays(td,1)&&!St.blockOf(t)&&!St.blockedBy(t).length).sort((a,b)=>a.due<b.due?-1:1),ok=[],no=[];
+  cand.forEach(t=>{(schedTask(t,true)?ok:no).push(t)});
+  if(!cand.length){const big=bigThing();return big?`Today is already planned: \u201c${big.title}\u201d from ${hm(big.start)}. ${dur(St.freeMin(td))} stays free.`:"Nothing is due today or tomorrow, so there is nothing to place. The day is yours."}
+  return (ok.length?`On today's calendar now: ${list(ok.map(t=>"\u201c"+t.title+"\u201d"))}.`:"Nothing fits into today.")+(no.length?` ${plural(no.length,"task")} did not fit within ${dur(cap())} of work: ${list(no.map(t=>"\u201c"+t.title+"\u201d"))}.`:"")+` ${dur(St.freeMin(td))} of free time left.`}
+function ask(q){q=q.trim();if(!q)return;const n=q.toLowerCase().replace(/[\u2019`]/g,"'");$("#say").value="";$("#say").blur();$("#cmd").classList.remove("on");let m;
+  {const R=U.room&&ROOM[U.room];if(R&&R.ask){let done=false;try{done=R.ask(q,n)}catch(err){console.error(err)}if(done)return}}
+  if((m=n.match(/^(task|note|idea):/))){const t=q.slice(q.indexOf(":")+1).trim();if(!t){toast("Give me the text after the colon.");return}
+    if(m[1]==="task"){const p=parseTask(t);St.add("tasks",{title:p.title.charAt(0).toUpperCase()+p.title.slice(1),item:null,due:p.due,est:p.est,done:false,doneAt:null,day:null,status:"open"});toast(`Task added${p.due?", due "+St.dayLabel(p.due):", no deadline"}, ${dur(p.est)}.`)}
+    else if(m[1]==="note"){St.add("knowledge",{title:t.slice(0,80),kind:"note",stage:"raw",body:t.length>80?t:"",day:St.today()});toast("Noted. It is on the shelf in the Library.")}
+    else{St.add("inbox",{text:t,kind:"text",status:"new"});toast("Kept. It waits in the ideas inbox in the Library.")}return}
+  if((m=n.match(/^move (.+?) to (\d{1,2})(?:[:.](\d\d))?\b/))){const key=m[1].replace(/^(the|my) /,""),e=todayBlocks().find(x=>x.title.toLowerCase().includes(key));
+    if(!e){toast("I can't find that on today's rail.");return}
+    if(e.fixed||e.kind==="rest"||e.done||e.with){toast(e.done?"This is already done.":"This one is fixed. It stays put and work moves around it.");return}
+    const len=e.dur||30,ns=Math.max(T0*60,Math.min(T1*60-len,+m[2]*60+(+(m[3]||0)))),clash=todayBlocks().find(x=>x.id!==e.id&&x.start<ns+len&&ns<endOf(x));St.realize(e,{start:ns});
+    toast(clash?`Moved to ${hm(ns)}, but it now overlaps \u201c${clash.title}\u201d.`:`Moved to ${hm(ns)}. ${dur(St.freeMin(St.today()))} of free time left today.`);return}
+  if(/^move /.test(n)){toast("Give me a time, for example: move the planner copy to 15:00.");return}
+  if(/what'?s waiting|waiting for me|needs me/.test(n)){const qq=St.queue();toast(qq.length?`${plural(qq.length,"thing")}. First: \u201c${qq[0].t}\u201d`:"Nothing. No decision, nothing overdue, no clash.");if(!U.room)$("#queue").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});return}
+  if(/^plan (?:my |the )?(day|today)\b/.test(n)){toast(planDay());return}
+  if(/^plan (?:my |the )?week\b/.test(n)){const P=St.planner(),wd=St.weekOf(St.today()),wk=wd.map(d=>St.workMin(d)),sum=wk.reduce((a,b)=>a+b,0),ov=wd.filter((d,i)=>wk[i]>P.cap);toast(`The week holds ${dur(sum)} of ${dur(P.weekCap)} of work. ${ov.length?list(ov.map(d=>St.dayLabel(d)))+(ov.length===1?" is":" are")+" over capacity.":"No day is overloaded."}`);return}
+  if((m=n.match(/^schedule (.+)/))){const t=findTask(m[1].replace(/ (for )?(today|now)$/,""));if(!t){toast("I can't find an open task by that name.");return}if(St.blockOf(t)){const b=St.blockOf(t);toast(`It is already on the calendar, ${St.dayLabel(b.day)} at ${hm(b.start)}.`);return}const b=schedTask(t);toast(b?`Scheduled for ${St.dayLabel(b.day)} at ${hm(b.start)}.`:"I found no free slot in the next two weeks.");return}
+  if((m=n.match(/^(?:done|finished|tick) (.+)/))){const t=findTask(m[1]);if(t){St.setDone("tasks",t.id,true);toast("Ticked off: "+t.title+".");return}}
+  const j=St.add("missions",{title:q.charAt(0).toUpperCase()+q.slice(1,80).replace(/[.?!]+$/,""),goal:q,status:"queued",source:{t:"user",id:null},room:"service"});drawDial(j.id);
+  toast(St.mode==="sample"?"Sample mode: noted as a queued job for the house. Nothing is saved and nothing runs on it.":"Saved for the house as a queued job. The engine is not connected yet, so nothing runs on it for now. It waits in the Back Office.")}
+
+/* ---------- counters, entrance, clock ---------- */
+function count(){$$("[data-count]").forEach(el=>{const to=+el.dataset.count,eurM=el.hasAttribute("data-eur");if(reduce||!to){return}const t0=performance.now(),d=1100;const f=now=>{const k=Math.min(1,(now-t0)/d),v=to*(1-Math.pow(1-k,3));el.textContent=eurM?eur(v):Math.round(v);if(k<1)requestAnimationFrame(f)};el.textContent=eurM?eur(0):"0";setTimeout(()=>requestAnimationFrame(f),900)})}
+function drawToday(){drawBar();drawHero();drawDial();drawQueue();drawRail();drawBiz();drawBand()}
+function drawAll(){drawToday();roomRefresh()}
+let sT=0;function enter(){clearTimeout(sT);root.classList.remove("in","settled");drawToday();void root.offsetWidth;root.classList.add("in");count();sT=setTimeout(()=>root.classList.add("settled"),reduce?0:2600)}
+let lastMin=-1,lastDay="";
+setInterval(()=>{if(St.mode==="boot")return;const now=St.nowMin(),c=$("#clk");if(c)c.textContent=hm(now);const hnd=$("#hand");if(hnd)hnd.style.setProperty("--a",ang(now/60)+"deg");const nl=$("#nowl");if(nl){nl.style.top=Y(now)+"px";nl.firstChild.textContent=hm(now)}
+  const mi=Math.floor(now);if(mi!==lastMin){lastMin=mi;if(!U.room)drawCenter();if(St.today()!==lastDay){if(lastDay&&!U.room&&!drag)drawToday();lastDay=St.today()}}
+  if(F&&F.run){F.left=Math.max(0,F.left-1);tickF();if(!F.left)closeFocus(true)}},1000);
+/* any change in the data redraws what is on screen */
+St.on(()=>{if(St.mode==="boot")return;if(U.room){drawBar();roomRefresh()}else if(!drag){drawToday()}});
+
+/* ---------- events ---------- */
+addEventListener("scroll",()=>root.classList.toggle("dock",scrollY>140),{passive:true});
+document.addEventListener("input",e=>{if(e.target.id==="findq")runSearch(e.target.value)});
+document.addEventListener("click",e=>{const t=e.target;let el;
+  if(root.classList.contains("dock")&&t.closest("#cmd form")&&!$("#cmd").classList.contains("on")){e.preventDefault();$("#say").focus();return}
+  if(t.closest("[data-reset]")){St.resetSample();U.qopen=null;U.openBiz=null;U.showAll=false;MB.ui={};if(U.room){const R=ROOM[U.room],pl=$("#place .rm");if(R&&pl){try{R.mount(pl)}catch(err){console.error(err)}}}else enter();toast("The sample week is back to its start.");return}
+  if((el=t.closest("[data-room]"))){go(el.dataset.room);return}
+  if(t.closest("[data-close]")||t.id==="scrim"){closePeek();return}
+  if((el=t.closest("[data-add]"))){closePeek();addWhat(el.dataset.add,el);return}
+  if((el=t.closest("[data-pact]"))){const a=el.dataset.pact.split(":")[0],id=el.dataset.pact.slice(a.length+1);closePeek();
+    if(a==="focus")openFocus(id);
+    else if(a==="done"||a==="undone"){const o=evById(id);if(o){St.setDone("blocks",o,a==="done");toast(a==="done"?"Ticked off.":"Open again.")}}
+    else if(a==="edit"){const o=evById(id);if(o)editBlock(o)}
+    else if(a==="rm"||a==="skip"){const o=evById(id);if(o)rmBlock(o)}
+    else if(a==="sched"){const o=St.get("tasks",id);if(o){const b=schedTask(o);toast(b?`Scheduled for ${St.dayLabel(b.day)} at ${hm(b.start)}.`:"I found no free slot in the next two weeks.")}}
+    else if(a==="tdone"||a==="tundone"){St.setDone("tasks",id,a==="tdone");toast(a==="tdone"?"Ticked off.":"Open again.")}
+    else if(a==="tedit"){const o=St.get("tasks",id);if(o)editTask(o)}
+    else if(a==="trm"){const o=St.get("tasks",id);if(o){St.remove("tasks",id);const b=St.blockOf(o);if(b)St.remove("blocks",b.id);toast("Removed.")}}
+    else if(a==="queue"){if(U.room)go("today");else $("#queue").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})}return}
+  if((el=t.closest("[data-f]"))){const a=el.dataset.f;if(a==="toggle"){F.run=!F.run;el.textContent=F.run?"Pause":"Resume"}else closeFocus(a==="done");return}
+  if((el=t.closest("[data-act]"))){const a=el.dataset.act;
+    if(a==="focus")openFocus();
+    else if(a==="skip"){const o=bigThing();if(o){if(o.fixed||o.with){toast("This one is fixed. Change it in its details first.");return}const d=moveLater(o);toast(d?`Moved to ${St.dayLabel(d)}. Today is lighter.`:"I found no day with room in the next two weeks.")}}
+    else if(a==="over"){const mv=overMovable(),res=mv.map(b=>[b,moveLater(b)]).filter(x=>x[1]);toast(res.length?`${list(res.map(x=>"\u201c"+x[0].title+"\u201d"))} ${res.length===1?"goes":"go"} to ${list([...new Set(res.map(x=>St.dayLabel(x[1])))])}. ${dur(St.workMin(St.today()))} of work left today.`:"I found no day with room in the next two weeks.")}
+    else if(a==="plan")toast(planDay());
+    else if(a==="addtask")editTask(null);else if(a==="addblock")editBlock(null);
+    else if(a==="rail")$("#rail").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+    else if(a==="queue")$("#queue").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+    else if(a==="salon")go("salon");else if(a==="close")toast(St.queue().length?"The day is closed. What is in the queue waits until tomorrow. Good night.":"The day is closed. Good night.");return}
+  if((el=t.closest("[data-qa]"))){const q=St.queue().find(x=>x.id===el.dataset.qa);if(!q)return;if(q.kind==="sched")resolve(q.id,()=>{const b=schedTask(q.ref);return b?`Scheduled for ${St.dayLabel(b.day)} at ${hm(b.start)}.${b.day===St.today()?" "+dur(St.freeMin(St.today()))+" of free time left today.":""}`:"I found no free slot in the next two weeks."});else{U.qopen=U.qopen===q.id?null:q.id;drawQueue()}return}
+  if((el=t.closest("[data-qr]"))){const q=St.queue().find(x=>x.id===el.dataset.qr);if(!q)return;
+    if(q.kind==="dec"){const k=el.dataset.k,o=(q.ref.options||[]).find(x=>x.key===k);resolve(q.id,()=>{St.decide(q.ref.id,k);return(o&&o.consequence)||"Decided."})}
+    else resolve(q.id,()=>{const s=St.fixClash(q);return s!=null?`Done, \u201c${q.ref.mv.title}\u201d is now at ${hm(s)}.`:"There was no room to move it. Open the Salon to choose."});return}
+  if((el=t.closest("[data-qc]"))){U.qopen=null;drawQueue();return}
+  if(t.closest("[data-more]")){U.showAll=true;drawQueue();return}
+  if((el=t.closest("[data-hab]"))){St.toggleHabit(el.dataset.hab);return}
+  if((el=t.closest("#biz .bzr"))){const id=el.parentElement.dataset.bz;U.openBiz=U.openBiz===id?null:id;$$(".bz").forEach(b=>{const on=b.dataset.bz===U.openBiz;b.classList.toggle("open",on);b.querySelector(".bzr").setAttribute("aria-expanded",on)});return}
+  if((el=t.closest("[data-peek]"))){openPeek(el.dataset.peek);return}
+  if((el=t.closest("[data-sug]"))){ask(el.dataset.sug);return}
+  if((el=t.closest("[data-tool],[data-tab]"))){const a=el.dataset.tool||el.dataset.tab;if(a==="cal"||a==="tasks")go("salon");else if(a==="home")go("today");else if(a==="rooms")$("#roomsheet").classList.toggle("on");else if(a==="add")addMenu();else if(a==="find")openSearch();return}
+  if(t.id==="strip"||t.closest("#strip")){$("#rail").classList.toggle("open");return}
+  if(!t.closest("#cmd"))$("#cmd").classList.remove("on");if(!t.closest("#roomsheet"))$("#roomsheet").classList.remove("on")});
+$("#cmd form").addEventListener("submit",e=>{e.preventDefault();ask($("#say").value)});
+$("#say").addEventListener("focus",()=>{$("#cmd").classList.add("on");$("#toast").classList.remove("on")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(F)closeFocus(false);else if($("#peekw").classList.contains("on"))closePeek();else{$("#say").blur();$("#cmd").classList.remove("on")}return}
+  if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("rb")&&e.target.closest("#rl")){e.preventDefault();openPeek("ev:"+e.target.dataset.ev);return}
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")||e.metaKey||e.ctrlKey||e.altKey||F)return;
+  if(e.key==="/"){e.preventDefault();$("#say").focus()}else if(e.key.toLowerCase()==="n"){e.preventDefault();addMenu()}else if(e.key.toLowerCase()==="k"||e.key.toLowerCase()==="t")go("salon")});
+/* tooltip on the dial, cursor light and magnetic primary button */
+const tip=$("#tip");
+$("#dial").addEventListener("pointermove",e=>{const s=e.target.closest("[data-tip]");if(!s){tip.classList.remove("on");return}const [a,b]=s.dataset.tip.split("|");tip.innerHTML=`<b>${esc(a)}</b>${esc(b||"")}`;tip.style.left=e.clientX+"px";tip.style.top=(e.clientY-10)+"px";tip.classList.add("on")});
+$("#dial").addEventListener("pointerleave",()=>tip.classList.remove("on"));
+if(!reduce){$("#hero").addEventListener("pointermove",e=>{const r=$("#hero").getBoundingClientRect();$("#glow").style.transform=`translate(${e.clientX-r.left}px,${e.clientY-r.top}px)`;
+   const p=$("#pri");if(p){const b=p.getBoundingClientRect(),dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height/2);p.style.transform=Math.hypot(dx,dy)<120?`translate(${dx*.14}px,${dy*.2}px)`:""}});
+  $("#hero").addEventListener("pointerleave",()=>{const p=$("#pri");if(p)p.style.transform=""})}
+const MB=window.MB={ROOM,ROOMS,$,$$,esc,hm,dur,eur,ic,reduce,rhero,toast,go,ask,openPeek,peekHTML,closePeek,drawBar,roomRefresh,ui:{},Store,form:KForm.open,editTask,editBlock,addMenu,addEntry,addBusiness,addHabit,setGoal,
+  async boot(){root.classList.add("booting");let mode;try{mode=await St.init()}catch(err){console.error(err)}root.dataset.mode=St.mode;lastDay=St.today();root.classList.remove("booting");const b=$("#boot");if(b){b.classList.add("out");setTimeout(()=>b.remove(),700)}enter()}};
+})();
+</script>
+<style>
+/* integration pass: the floating command pill sat on top of content. A paper fade under it makes the overlap read as intended, and the idle pill is narrower. */
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:128px;pointer-events:none;z-index:29;background:linear-gradient(to top,#FAF6F1 30%,rgba(250,246,241,.86) 55%,rgba(250,246,241,0))}
+#cmd:not(:focus-within){width:min(340px,calc(100% - 32px))}
+@media (max-width:760px){body::after{height:150px;bottom:calc(56px + env(safe-area-inset-bottom,0px))}}
+</style>
+<style>.rail .cap b{word-spacing:.14em}
+/* once the page is scrolled the command pill folds into a round button in the corner, so it never sits on content */
+#cmd{transition:width .55s var(--out),left .55s var(--out),transform .45s var(--out),opacity .3s}
+body::after{transition:opacity .4s}
+:root.dock body::after{opacity:0}
+.dock #cmd:not(.on){left:calc(100% - var(--gxr) - 28px);width:56px}
+.dock #cmd:not(.on) form{padding:0 8px;gap:0;cursor:pointer}
+.dock #cmd:not(.on) form>svg{display:none}
+.dock #cmd:not(.on) input{width:0;flex:0 0 0;opacity:0;pointer-events:none}
+.dock #cmd:not(.on) .go{pointer-events:none}
+@media (max-width:860px){.dock #cmd:not(.on){left:50%;width:min(340px,calc(100% - 32px));transform:translate(-50%,170px);opacity:0;pointer-events:none}
+  .dock #cmd:not(.on) form{padding:0 8px 0 22px;gap:12px}.dock #cmd:not(.on) form>svg{display:block}.dock #cmd:not(.on) input{width:auto;flex:1;opacity:1}
+  :root.dock #app{padding-bottom:110px}}
+</style>
