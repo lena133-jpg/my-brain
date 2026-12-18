@@ -5,7 +5,7 @@ Artifact: https://claude.ai/artifact/U4UjH3NNM9fGyV8buFqXfU (private, capability
 The approved House of Her design wired to real data. Every room reads and writes through `Store` (`src/d.store.html`). With no database (signed out, tests) it runs an in-memory sample week and saves nothing.
 
 - `src/CONTRACT.md`: rules for every part and the collection shapes.
-- `build.sh`: concatenates `src/` into `my-brain-house.html`, the file that is published (with `capabilities: {db: {}}`).
+- `build.sh`: concatenates `src/` into `my-brain-house.html`, the file that is published (with `capabilities: {db: {}, sample: {}}`).
 - The old app (`app/`, artifact QV1td6TYvmxY8Pc79FGPdX) is untouched. Its items and blocks were copied into this artifact's database on 2026-12-18; nothing was changed in the old one.
 
 ## Schema additions on top of core schema v1 (all additive)

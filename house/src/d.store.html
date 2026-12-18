@@ -123,6 +123,11 @@ const habits=day=>{day=day||today();const log=(D.habitlog.get(day)||{}).done||{}
 function toggleHabit(id,day){day=day||today();const cur=D.habitlog.get(day),done={...((cur||{}).done||{})};if(done[id])delete done[id];else done[id]=true;if(cur)set("habitlog",day,{done});else add("habitlog",{done},day);return!!done[id]}
 const nextTrip=()=>all("items",i=>i.type==="trip"&&i.day>=today()).sort((a,b)=>a.day<b.day?-1:1)[0]||null;
 
+/* ---- memory: short facts every conversation and every engine run should know ---- */
+const memory=()=>{const f=meta("memory").facts;return Array.isArray(f)?f.filter(x=>x&&typeof x.text==="string"&&x.text.trim()):[]};
+function remember(text,source){const t=String(text||"").trim().replace(/\s+/g," ").slice(0,400);if(!t)return null;const f={text:t,at:new Date().toISOString(),source:source||"me"};set("meta","memory",{facts:[f,...memory().filter(x=>x.text!==t)].slice(0,200)});return f}
+function forget(at,text){set("meta","memory",{facts:memory().filter(x=>!(x.at===at&&x.text===text))})}
+
 /* ---- boot ---- */
 function seedSample(){COLS.forEach(c=>D[c].clear());const put=(c,id,data)=>D[c].set(id,{created:"2026-12-01T08:00:00.000Z",updated:"2026-12-14T08:00:00.000Z",by:"me",...data});seeds.forEach(f=>{try{f(put)}catch(e){console.error(e)}})}
 function resetSample(){if(mode!=="sample")return;t0=Date.now();seedSample();emit()}
@@ -135,7 +140,7 @@ async function init(){let got=null;
   if(failed&&!COLS.some(c=>D[c].size)){mode="sample";db=null;seedSample();return mode}
   mode="live";return mode}
 
-return{COLS,get mode(){return mode},get error(){return lastError},init,on,emit,sample:f=>seeds.push(f),resetSample,
+return{memory,remember,forget,COLS,get mode(){return mode},get error(){return lastError},init,on,emit,sample:f=>seeds.push(f),resetSample,
   now,today,nowMin,addDays,dow,weekOf,diff,iso,parse,DN,MN,MNL,hm,dur,eur,dayLabel,rid,
   get,all,meta,add,set,remove,gone,planner,money,
   blocksOn,realize,workMin,clashes,findSlot,freeMin,overlap,
@@ -197,6 +202,7 @@ Store.sample(put=>{
   put("waiting","hq-brand-day10",{biz:"brand",title:"Day 10 of 90: learning how to edit",detail:"Only a topic so far, no script.",kind:"write and film",rank:2,due:"2026-12-19",where:"Personal Brand calendar"});
   put("knowledge","brief-2026-12-15",{kind:"brief",day:"2026-12-15",title:"Brief for Tuesday",by:"engine",updated:"2026-12-15T07:02:00",lines:[{icon:"check",text:"Overnight I finished the backup and the competitor research for Luma Maison."},{icon:"bell",text:"\u201cFinance tool prices\u201d stopped at nine prices I could not verify. It needs your yes."},{icon:"clock",text:"Tomorrow\u2019s plan will be ready by lunch."},{icon:"spark",text:"After work you have 4 h 45 min free. I\u2019d leave it that way."}]});
   put("meta","engine",{lastTick:"2026-12-15T09:00:00",briefDay:"2026-12-15",note:"sample"});
+  put("meta","memory",{facts:[{text:"Pilates and the gym are never moved for work.",at:"2026-12-10T08:00:00.000Z",source:"me"},{text:"Luma Maison captions are written in English, warm and direct, short sentences.",at:"2026-12-08T08:00:00.000Z",source:"me"}]});
   put("meta","planner",{start:540,end:1080,cap:360,gap:0,weekCap:1800});put("meta","money",{goal:2000,budgets:{}});put("meta","prefs",{planning_method:"3-3-3",language:"en"});
 });
 </script>

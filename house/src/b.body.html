@@ -44,7 +44,7 @@
   <section id="place"></section>
 </div>
 
-<div id="cmd"><div id="sug"></div><form autocomplete="off"><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h9M9 5l4 4-4 4"/></svg><input id="say" type="text" placeholder="Tell the house what you need" aria-label="Tell the house what you need" enterkeyhint="send"><button class="go" aria-label="Send"><svg class="ic" viewBox="0 0 18 18"><path d="M9 14V4M5 8l4-4 4 4"/></svg></button></form></div>
+<div id="cmd"><div id="sug"></div><form autocomplete="off"><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h9M9 5l4 4-4 4"/></svg><input id="say" type="text" placeholder="Ask the house or give it a command" aria-label="Ask the house or give it a command" enterkeyhint="send"><button class="go" aria-label="Send"><svg class="ic" viewBox="0 0 18 18"><path d="M9 14V4M5 8l4-4 4 4"/></svg></button></form></div>
 <div id="toast" role="status"></div>
 <div id="scrim"></div><div id="peekw"><aside id="peek" role="dialog" aria-label="Preview"></aside></div>
 <div id="focus" role="dialog" aria-label="Focus"></div>
@@ -312,7 +312,7 @@ function go(id){const name=(ROOMS.find(r=>r[0]===id)||[])[1];if(!name||(U.room||
 
 /* ---------- command pill ---------- */
 let tT=0;function toast(t){const el=$("#toast");el.innerHTML=`<span class="lab">House</span>${esc(t)}`;el.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>el.classList.remove("on"),5200)}
-const SUG=["Plan my day","What's waiting for me?","task: call the bank tomorrow 30m"];
+const SUG=["What should I do first today?","Write a 30 second reel script for my next post","Plan my day","task: call the bank tomorrow 30m"];
 $("#sug").innerHTML=SUG.map(s=>`<button type="button" data-sug="${esc(s)}">${esc(s)}</button>`).join("");
 const WD=["mon","tue","wed","thu","fri","sat","sun"];
 function parseTask(t){let due=null,est=null,m;
@@ -342,8 +342,13 @@ function ask(q){q=q.trim();if(!q)return;const n=q.toLowerCase().replace(/[\u2019
   if(/^plan (?:my |the )?week\b/.test(n)){const P=St.planner(),wd=St.weekOf(St.today()),wk=wd.map(d=>St.workMin(d)),sum=wk.reduce((a,b)=>a+b,0),ov=wd.filter((d,i)=>wk[i]>P.cap);toast(`The week holds ${dur(sum)} of ${dur(P.weekCap)} of work. ${ov.length?list(ov.map(d=>St.dayLabel(d)))+(ov.length===1?" is":" are")+" over capacity.":"No day is overloaded."}`);return}
   if((m=n.match(/^schedule (.+)/))){const t=findTask(m[1].replace(/ (for )?(today|now)$/,""));if(!t){toast("I can't find an open task by that name.");return}if(St.blockOf(t)){const b=St.blockOf(t);toast(`It is already on the calendar, ${St.dayLabel(b.day)} at ${hm(b.start)}.`);return}const b=schedTask(t);toast(b?`Scheduled for ${St.dayLabel(b.day)} at ${hm(b.start)}.`:"I found no free slot in the next two weeks.");return}
   if((m=n.match(/^(?:done|finished|tick) (.+)/))){const t=findTask(m[1]);if(t){St.setDone("tasks",t.id,true);toast("Ticked off: "+t.title+".");return}}
-  const j=St.add("missions",{title:q.charAt(0).toUpperCase()+q.slice(1,80).replace(/[.?!]+$/,""),goal:q,status:"queued",source:{t:"user",id:null},room:"service"});drawDial(j.id);
-  toast(St.mode==="sample"?"Sample mode: noted as a queued job for the house. Nothing is saved and nothing runs on it.":"Saved for the house as a queued job. The engine is not connected yet, so nothing runs on it for now. It waits in the Back Office.")}
+  if((m=n.match(/^remember:?\s+/))){const t=q.slice(m[0].length).trim();if(!t){toast("Tell me what to remember.");return}St.remember(t,"me");toast("Remembered. Every conversation here and the engine will know it.");return}
+  if((m=n.match(/^(job|research):/))){const t=q.slice(q.indexOf(":")+1).trim();if(!t){toast("Give me the job after the colon.");return}queueJob(t);return}
+  /* everything else is a question or a request for Claude, answered in real time */
+  if(MB.chat){MB.chat.send(q);return}
+  queueJob(q)}
+function queueJob(q){const j=St.add("missions",{title:(q.charAt(0).toUpperCase()+q.slice(1,80)).replace(/[.?!]+$/,""),goal:q,status:"queued",source:{t:"user",id:null},room:"service",plan:[]});drawDial(j.id);drawBar();
+  toast(St.mode==="sample"?"Sample mode: noted as a queued job for the house. Nothing is saved and nothing runs on it.":"Saved for the house as a job. The engine picks it up at its next hourly run and files the result in the Library.")}
 
 /* ---------- counters, entrance, clock ---------- */
 function count(){$$("[data-count]").forEach(el=>{const to=+el.dataset.count,eurM=el.hasAttribute("data-eur");if(reduce||!to){return}const t0=performance.now(),d=1100;const f=now=>{const k=Math.min(1,(now-t0)/d),v=to*(1-Math.pow(1-k,3));el.textContent=eurM?eur(v):Math.round(v);if(k<1)requestAnimationFrame(f)};el.textContent=eurM?eur(0):"0";setTimeout(()=>requestAnimationFrame(f),900)})}
@@ -415,7 +420,7 @@ $("#dial").addEventListener("pointerleave",()=>tip.classList.remove("on"));
 if(!reduce){$("#hero").addEventListener("pointermove",e=>{const r=$("#hero").getBoundingClientRect();$("#glow").style.transform=`translate(${e.clientX-r.left}px,${e.clientY-r.top}px)`;
    const p=$("#pri");if(p){const b=p.getBoundingClientRect(),dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height/2);p.style.transform=Math.hypot(dx,dy)<120?`translate(${dx*.14}px,${dy*.2}px)`:""}});
   $("#hero").addEventListener("pointerleave",()=>{const p=$("#pri");if(p)p.style.transform=""})}
-const MB=window.MB={ROOM,ROOMS,$,$$,esc,hm,dur,eur,ic,reduce,rhero,toast,go,ask,openPeek,peekHTML,closePeek,drawBar,roomRefresh,ui:{},Store,form:KForm.open,editTask,editBlock,addMenu,addEntry,addBusiness,addHabit,setGoal,
+const MB=window.MB={get room(){return U.room||"today"},queueJob,ROOM,ROOMS,$,$$,esc,hm,dur,eur,ic,reduce,rhero,toast,go,ask,openPeek,peekHTML,closePeek,drawBar,roomRefresh,ui:{},Store,form:KForm.open,editTask,editBlock,addMenu,addEntry,addBusiness,addHabit,setGoal,
   async boot(){root.classList.add("booting");let mode;try{mode=await St.init()}catch(err){console.error(err)}root.dataset.mode=St.mode;lastDay=St.today();root.classList.remove("booting");const b=$("#boot");if(b){b.classList.add("out");setTimeout(()=>b.remove(),700)}enter()}};
 })();
 </script>

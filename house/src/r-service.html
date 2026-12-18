@@ -132,6 +132,13 @@
 .rm-service .sv-rule .sv-sw{cursor:pointer;display:block}
 .rm-service .sv-gempty{color:var(--taupe);font-size:14px;max-width:34ch;margin-left:auto}
 .rm-service .sv-real.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rm-service .sv-mem{border-top:1px solid var(--esp)}
+.rm-service .sv-mem>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 18px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--hair);font-size:14.5px}
+.rm-service .sv-mem>div span{overflow-wrap:anywhere}
+.rm-service .sv-mem small{font-size:12px;color:var(--mocha);white-space:nowrap}
+.rm-service .sv-mem button{font-size:12.5px;color:var(--mocha);text-decoration:underline;text-underline-offset:3px}
+.rm-service .sv-memh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+@media (max-width:860px){.rm-service .sv-mem>div{grid-template-columns:minmax(0,1fr) auto}.rm-service .sv-mem>div span{grid-column:1/-1}}
 @media (max-width:860px){.rm-service .sv-real.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>
@@ -190,7 +197,7 @@ function rules(){const ps=Store.all("policies").sort((a,b)=>(a.order||0)-(b.orde
   if(!ps.length)return `<div class="k-empty" data-in style="margin-top:18px"><b>No rules yet</b><span>Rules are the lines the house may not cross: what it never moves, when it must ask, when it stays quiet.</span><div class="k-acts"><button class="btn ink sm" data-sv-starter>Add the seven starter rules</button><button class="btn line sm" data-sv-rule-new>Write my own</button></div></div>`;
   return `<div class="sv-rules">${ps.map((p,i)=>`<div class="sv-rule" aria-checked="${!p.off}" data-in style="--i:${Math.min(i,10)}"><button data-sv-rule-edit="${esc(p.id)}" aria-label="Edit rule: ${esc(p.title)}"><b>${esc(p.title)}</b><small>${esc(p.note||"")}</small></button><button class="sv-sw" role="switch" aria-checked="${!p.off}" aria-label="${esc(p.title)}" data-sv-rule="${esc(p.id)}"></button></div>`).join("")}</div>
    <p class="k-note" style="margin:12px 0 0">Rules are saved. The planner already keeps fixed blocks in place and respects the daily limit when it schedules. The rest are instructions the engine reads at each run. <button class="btn line sm" style="margin-left:8px" data-sv-rule-new>Add a rule</button></p>`}
-function draw(){const s=ui(),ms=missions(),c=k=>ms.filter(m=>kind(m)===k).length,nNeed=pending().length,saved=weekSaved(),run=c("run"),q=c("q"),log=doneLog(),live=Store.mode==="live";
+function draw(){const s=ui(),mem=Store.memory(),ms=missions(),c=k=>ms.filter(m=>kind(m)===k).length,nNeed=pending().length,saved=weekSaved(),run=c("run"),q=c("q"),log=doneLog(),live=Store.mode==="live";
   const inp=root.querySelector("#sv-say");if(inp)s.draft=inp.value;
   if(s.open===null&&!s.touched){const n=ms.find(m=>kind(m)==="need");if(n)s.open=n.id}
   const tick=Store.engine().lastTick,nHq=Store.hqOpen().length;
@@ -216,11 +223,17 @@ function draw(){const s=ui(),ms=missions(),c=k=>ms.filter(m=>kind(m)===k).length
     <div class="k-scroll"><table class="k-tbl sv-log"><thead><tr><th>When</th><th>Job</th><th>Result</th><th class="r">Saved you</th></tr></thead><tbody>${log.slice(0,30).map(x=>`<tr><td>${x.fd?esc(x.fd===Store.today()?"Today":Store.DN[Store.dow(x.fd)-1]+" "+(+x.fd.slice(8))+" "+Store.MN[+x.fd.slice(5,7)-1]):""}${x.min!=null?" "+hm(x.min):""}</td><td><b>${esc(x.m.title||"Job")}</b></td><td>${esc(x.m.result||x.m.fx||"")}</td><td class="r">${x.m.saved?dur(+x.m.saved):""}</td></tr>`).join("")}</tbody></table></div></div>`
     :`<div class="k-empty" data-in><b>Nothing finished yet</b><span>When the house finishes a job, it is listed here with what came out of it and the time it saved you.</span></div>`}</section>
 
+  <section class="sec" id="sv-mem"><div class="sh"><div><span class="lab">Shared memory</span><h2 class="dis">What the house <em>knows</em></h2></div><p>Short facts that every conversation here and every engine run reads first. Correct the house once, and it stays corrected.</p></div>
+   ${mem.length?`<div class="sv-mem">${mem.map((f,i)=>`<div data-in style="--i:${Math.min(i,10)}"><span>${esc(f.text)}</span><small>${esc(memWhen(f))}</small><button data-sv-mem-del="${i}" aria-label="Forget: ${esc(f.text)}">Forget</button></div>`).join("")}</div>`:`<div class="k-empty" data-in><b>Nothing yet</b><span>For example: which projects are paused, how you like captions written, what must never be moved. You can also type <b style="all:unset;font-weight:700">remember: ...</b> in the line at the bottom of any room.</span></div>`}
+   <div class="sv-memh"><button class="btn ink sm" data-sv-mem-add>Add a fact</button><span class="k-note">${mem.length} of 200. Other Claude chats and your HQs do not read this list, and the house does not read them.</span></div></section>
+
   <section class="sec"><div class="sh"><div><span class="lab">No pretending</span><h2 class="dis">What is <em>real</em> here</h2></div><p>${live?"Your data is saved. The engine runs hourly in the cloud; what it cannot do is listed on the right.":"Sample mode: no database is connected, so nothing you do here is saved."}</p></div>
-   <div class="sv-real two" data-in><div><span class="lab">${live?"Saved in your database":"Works, and is saved once a database is connected"}</span><h3>Functional</h3><ul><li>Tasks and the calendar</li><li>Businesses, projects and milestones</li><li>Money in and out, goal and budgets</li><li>Habits, notes and ideas</li><li>Standing rules and your decisions</li><li>Job requests, kept in the queue</li></ul></div>
-    <div><span class="lab">Runs hourly in the cloud, 6:00 to 22:00</span><h3>The engine</h3><ul><li>Research and writing jobs you give the house</li><li>The morning brief on Today</li><li>A plan for tomorrow, waiting for your yes in the Salon</li><li>The mirror of what waits in your HQs, and your answers back</li></ul><span class="lab" style="display:block;margin-top:16px">Not connected yet</span><ul><li>Imports from your bank and stores</li><li>Notifications when a job needs you</li><li>Anything that publishes, sends or spends</li></ul></div></div></section>
-  <p class="honest">${live?"Jobs, rules and decisions are saved in your database. No agent is connected, so nothing runs on its own yet.":"Sample mode. The house's jobs are sample data and nothing is saved."}</p>`}
+   <div class="sv-real two" data-in><div><span class="lab">${live?"Saved in your database":"Works, and is saved once a database is connected"}</span><h3>Functional</h3><ul><li>Tasks and the calendar</li><li>Businesses, projects and milestones</li><li>Money in and out, goal and budgets</li><li>Habits, notes and ideas</li><li>Standing rules and your decisions</li><li>Job requests, kept in the queue</li></ul><span class="lab" style="display:block;margin-top:16px">Real time, when you allow it</span><ul><li>Ask the house: Claude answers in the page from your data and the shared memory</li><li>It can add tasks, blocks, notes and content pieces when you ask</li><li>It cannot see your other chats or HQ files, and it cannot browse</li></ul></div>
+    <div><span class="lab">Runs hourly in the cloud, 6:00 to 22:00</span><h3>The engine</h3><ul><li>Longer jobs and web research you give the house</li><li>The morning brief on Today</li><li>A plan for tomorrow, waiting for your yes in the Salon</li><li>The mirror of what waits in your HQs, and your answers back</li></ul><span class="lab" style="display:block;margin-top:16px">Not connected yet</span><ul><li>Imports from your bank and stores</li><li>Notifications when a job needs you</li><li>Anything that publishes, sends or spends</li></ul></div></div></section>
+  <p class="honest">${live?"Jobs, rules, decisions and the shared memory are saved in your database. The engine works through queued jobs once an hour; Ask the house answers in real time.":"Sample mode. The house's jobs are sample data and nothing is saved."}</p>`}
 function keep(){const y=scrollY;draw();scrollTo(0,y)}
+function memWhen(f){const d=new Date(f.at);if(isNaN(d))return"";const day=Store.iso(d);return(day===Store.today()?"today":Store.dayLabel(day))+(f.source==="chat"?", from a conversation":f.source==="engine"?", from the engine":"")}
+function memForm(){MB.form({kicker:"Shared memory",title:"Add a fact",note:"One short sentence the house should always know.",fields:[{k:"text",label:"The fact",type:"textarea",value:"",placeholder:"For example: The 90 day challenge is switched off. Do not plan or mention it.",required:true}],submit:"Remember",onSave(v){if(!Store.remember(v.text,"me"))return"Write the fact first.";toast("Remembered.")}})}
 function tickLabel(iso){const d=new Date(iso);if(isNaN(d))return"";const day=Store.iso(d);return(day===Store.today()?"today":Store.dayLabel(day))+" at "+hm(d.getHours()*60+d.getMinutes())}
 function openResult(id){const k=Store.get("knowledge",id);if(!k)return;const src=Array.isArray(k.sources)?k.sources.filter(x=>x&&typeof x.url==="string"&&/^https:\/\//.test(x.url)):[];
   MB.peekHTML(`<span class="lab">Result from the house</span><h3>${esc(k.title||"Result")}</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere;color:var(--esp)">${esc(k.body||"No text was filed with this result.")}</p>${src.length?`<p class="k-note">Sources</p><ol>${src.map(x=>`<li><i></i><span><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title||x.url)}</a></span></li>`).join("")}</ol>`:""}<div class="acts"><button class="btn line sm" data-room="library">Open the Library</button></div>`)}
@@ -235,6 +248,8 @@ ROOM.service={mount(el){root=el;draw();
    el.addEventListener("click",e=>{const t=e.target;let b;
     if((b=t.closest("[data-sv-dec]"))){const d=Store.get("decisions",b.dataset.svDec),o=d&&(d.options||[]).find(x=>x.key===b.dataset.k);Store.decide(b.dataset.svDec,b.dataset.k);MB.drawBar();toast(o&&o.consequence?o.consequence:b.dataset.k==="reject"?"Rejected. Nothing is done.":"Approved.");return}
     if((b=t.closest("[data-sv-pause]"))){pause(b.dataset.svPause);return}
+    if(t.closest("[data-sv-mem-add]")){memForm();return}
+    if((b=t.closest("[data-sv-mem-del]"))){const f=Store.memory()[+b.dataset.svMemDel];if(f){Store.forget(f.at,f.text);toast("Forgotten.")}return}
     if((b=t.closest("[data-sv-res]"))){openResult(b.dataset.svRes);return}
     if(t.closest("[data-sv-hq]")){MB.ui.today=MB.ui.today||{};MB.go("today");return}
     if((b=t.closest("[data-sv-edit]"))){jobForm(b.dataset.svEdit);return}
