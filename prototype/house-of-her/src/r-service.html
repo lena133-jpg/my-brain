@@ -1,0 +1,208 @@
+<style>
+/* Service: the house at work. Hero with the day's job timeline, approvals, the job board, a composer, standing rules, the log, and an honest panel about what is real. */
+.rm-service .sv-gantt{width:100%;max-width:500px;margin-left:auto;display:block;overflow:visible}
+.rm-service .sv-gantt text{font-family:var(--ft);font-size:12px;fill:var(--ivory);font-weight:600;paint-order:stroke;stroke:#2B1D1A;stroke-width:5px;stroke-linejoin:round}
+.rm-service .sv-gantt text.h{stroke:none;font-family:var(--fl);font-size:10px;font-weight:600;letter-spacing:.08em;fill:var(--taupe)}
+.rm-service .sv-gantt text.s{font-weight:400;fill:var(--taupe);font-size:11px}
+.rm-service .sv-gantt .gl{stroke:rgba(250,246,241,.1);stroke-width:1}
+.rm-service .sv-gantt .now{stroke:var(--blush);stroke-width:1.5}
+.rm-service .sv-gantt rect.b{transform-box:fill-box;transform-origin:left;cursor:pointer}
+.rm-service .sv-gantt rect.done{fill:var(--brass)}
+.rm-service .sv-gantt rect.run{fill:var(--blush)}
+.rm-service .sv-gantt rect.need{fill:var(--rose);stroke:var(--ivory);stroke-width:1.5}
+.rm-service .sv-gantt rect.q,.rm-service .sv-gantt rect.hold{fill:none;stroke:var(--taupe);stroke-width:1.2;stroke-dasharray:3 4}
+.rm-service .sv-gantt rect.run{animation:sv-breathe 2.4s ease-in-out infinite}
+@keyframes sv-breathe{50%{opacity:.62}}
+@keyframes sv-growx{from{transform:scaleX(0)}}
+@keyframes sv-spin{to{transform:rotate(360deg)}}
+.rm-service.fresh .sv-gantt rect.b{animation:sv-growx .9s var(--out) both;animation-delay:calc(.7s + var(--i) * .1s)}
+.rm-service.fresh .sv-gantt text{animation:fade .6s both;animation-delay:calc(.8s + var(--i,0) * .1s)}
+/* approvals */
+.rm-service .sv-appr{border-top:1px solid var(--esp)}
+.rm-service .sv-ar{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:20px 0 20px 22px;border-bottom:1px solid var(--hair)}
+.rm-service .sv-ar::before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:4px;border-radius:2px;background:var(--burg)}
+.rm-service .sv-ar .lab{color:var(--burg);display:block;margin-bottom:6px}
+.rm-service .sv-ar h4{margin:0 0 4px;font-size:18px;font-weight:700;line-height:1.25}
+.rm-service .sv-ar p{margin:0;font-size:14px;color:var(--mocha);max-width:60ch}
+.rm-service .sv-acts{display:flex;flex-wrap:wrap;gap:8px}
+.rm-service .sv-clear{padding:18px 0;font-size:14px;color:var(--mocha);border-bottom:1px solid var(--hair);margin:0}
+/* jobs */
+.rm-service .sv-jh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.rm-service .sv-jobs{border-top:1px solid var(--esp)}
+.rm-service .sv-job{border-bottom:1px solid var(--hair)}
+.rm-service .sv-jr{display:grid;grid-template-columns:44px minmax(0,1.5fr) minmax(0,1fr) 110px 24px;gap:18px;align-items:center;width:100%;padding:16px 10px 16px 0;transition:background .3s,padding .35s var(--out)}
+.rm-service .sv-jr:hover{background:var(--cream);padding-left:12px}
+.rm-service .sv-ring{width:40px;height:40px;transform:rotate(-90deg)}
+.rm-service .sv-ring circle{fill:none;stroke-width:3.5}
+.rm-service .sv-ring .t{stroke:var(--hair)}
+.rm-service .sv-ring .p{stroke:var(--esp);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p));transition:stroke-dashoffset .8s var(--out)}
+.rm-service .sv-job.need .sv-ring .p{stroke:var(--burg)}
+.rm-service .sv-job.run .sv-ring .p{stroke:var(--rose)}
+.rm-service .sv-job.run .sv-ringw{animation:sv-spin 6s linear infinite}
+.rm-service .sv-ringw{display:grid;place-items:center;width:40px;height:40px}
+.rm-service .sv-jr b{display:block;font-size:17px;font-weight:700;line-height:1.25}
+.rm-service .sv-jr small{display:block;font-size:13px;color:var(--mocha);margin-top:3px}
+.rm-service .sv-jr .fx{font-size:13px;color:var(--mocha)}
+.rm-service .sv-jr .fx span{display:block;color:var(--esp);font-weight:600}
+.rm-service .sv-state{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;white-space:nowrap}
+.rm-service .sv-job.need .sv-state{color:var(--burg)}
+.rm-service .sv-jr .chev{transition:transform .4s var(--out)}
+.rm-service .sv-job.open .sv-jr .chev{transform:rotate(90deg)}
+.rm-service .sv-jd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--io)}
+.rm-service .sv-job.open .sv-jd{grid-template-rows:1fr}
+.rm-service .sv-jd>div{overflow:hidden}
+.rm-service .sv-jdi{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px 32px;padding:4px 0 22px 62px}
+.rm-service .sv-steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.rm-service .sv-steps li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:7px 0;font-size:14px;color:var(--mocha)}
+.rm-service .sv-steps li i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--taupe);margin-top:3px}
+.rm-service .sv-steps li.ok{color:var(--esp)}
+.rm-service .sv-steps li.ok i{background:var(--esp);border-color:var(--esp)}
+.rm-service .sv-steps li.now{color:var(--esp);font-weight:700}
+.rm-service .sv-steps li.now i{border-color:var(--burg);box-shadow:0 0 0 4px rgba(110,30,43,.15)}
+.rm-service .sv-jdi dl{margin:0;display:grid;grid-template-columns:90px 1fr;align-content:start}
+.rm-service .sv-jdi dt,.rm-service .sv-jdi dd{margin:0;padding:8px 0;border-bottom:1px solid var(--hair);font-size:13px}
+.rm-service .sv-jdi dt{color:var(--mocha)}.rm-service .sv-jdi dd{font-weight:600}
+.rm-service .sv-jdi .sv-acts{grid-column:1/-1;margin-top:4px}
+.rm-service .sv-none{padding:18px 0;font-size:14px;color:var(--mocha);margin:0}
+/* composer and rules */
+.rm-service .sv-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.rm-service .sv-comp{background:var(--esp);color:var(--ivory);border-radius:28px 28px 4px 28px;padding:28px 28px 24px;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 24px 44px -26px rgba(27,18,16,.6)}
+.rm-service .sv-comp .lab{color:var(--brass)}
+.rm-service .sv-comp h3{font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;font-size:40px;line-height:.95;margin:8px 0 16px}
+.rm-service .sv-comp h3 em{font-style:normal;color:var(--blush)}
+.rm-service .sv-comp form{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--blush);padding-bottom:8px}
+.rm-service .sv-comp input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ivory);font-size:17px;padding:8px 0}
+.rm-service .sv-comp input::placeholder{color:var(--taupe)}
+.rm-service .sv-comp form button{width:42px;height:42px;border-radius:50%;background:var(--blush);color:var(--esp);display:grid;place-items:center;flex:none;transition:transform .35s var(--spring)}
+.rm-service .sv-comp form button:hover{transform:scale(1.08)}
+.rm-service .sv-sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.rm-service .sv-sug button{font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid var(--hair-d);color:rgba(250,246,241,.85);transition:background .3s,color .3s}
+.rm-service .sv-sug button:hover{background:var(--ivory);color:var(--esp)}
+.rm-service .sv-comp p{font-size:12.5px;color:var(--taupe);margin:16px 0 0}
+.rm-service .sv-comp .k-badge{border-color:var(--taupe);color:var(--taupe)}
+.rm-service .sv-rules{border-top:1px solid var(--esp)}
+.rm-service .sv-rule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;padding:14px 0;border-bottom:1px solid var(--hair);transition:opacity .3s}
+.rm-service .sv-rule b{display:block;font-size:15px;font-weight:700}
+.rm-service .sv-rule small{display:block;font-size:13px;color:var(--mocha);margin-top:2px}
+.rm-service .sv-rule[aria-checked="false"] b,.rm-service .sv-rule[aria-checked="false"] small{opacity:.5}
+.rm-service .sv-sw{width:46px;height:26px;border-radius:13px;border:1px solid var(--esp);position:relative;transition:background .35s}
+.rm-service .sv-sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--esp);transition:transform .4s var(--spring),background .35s}
+.rm-service .sv-rule[aria-checked="true"] .sv-sw{background:var(--esp)}
+.rm-service .sv-rule[aria-checked="true"] .sv-sw::after{transform:translateX(20px);background:var(--blush)}
+/* log */
+.rm-service .sv-logw{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start}
+.rm-service .sv-logw>*{min-width:0}
+.rm-service .sv-how{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--esp)}
+.rm-service .sv-how li{padding:14px 14px 0 0;font-size:13.5px;color:var(--mocha)}
+.rm-service .sv-how li b{display:block;font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:30px;line-height:1;color:var(--esp);margin-bottom:6px}
+.rm-service .sv-saved{background:var(--blush);border-radius:999px 999px 20px 20px;padding:56px 24px 28px;text-align:center}
+.rm-service .sv-saved .lab{color:var(--burg);display:block}
+.rm-service .sv-saved .num{display:block;font-size:64px;margin:10px 0 6px}
+.rm-service .sv-saved p{margin:0;font-size:13px;color:var(--mocha)}
+.rm-service .sv-log td:first-child{color:var(--mocha);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rm-service .sv-log td b{font-weight:600}
+/* honesty */
+.rm-service .sv-real{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--esp);border-radius:4px 28px 28px 28px;overflow:hidden}
+.rm-service .sv-real>div{padding:24px 24px 22px;border-left:1px solid var(--hair)}
+.rm-service .sv-real>div:first-child{border-left:0;background:var(--cream)}
+.rm-service .sv-real h3{font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;font-size:30px;line-height:1;margin:8px 0 12px}
+.rm-service .sv-real .lab{color:var(--mocha)}
+.rm-service .sv-real ul{margin:0;padding:0;list-style:none}
+.rm-service .sv-real li{padding:8px 0;border-top:1px solid var(--hair);font-size:14px}
+@media (max-width:1100px){.rm-service .sv-gantt{margin:0 auto}.rm-service .sv-two{grid-template-columns:minmax(0,1fr);gap:36px}.rm-service .sv-jr{grid-template-columns:44px minmax(0,1fr) 110px 24px}.rm-service .sv-jr .fx{display:none}}
+@media (max-width:860px){
+  .rm-service .sv-ar{grid-template-columns:minmax(0,1fr)}
+  .rm-service .sv-jr{grid-template-columns:40px minmax(0,1fr) 20px;gap:12px;padding:14px 0}
+  .rm-service .sv-jr .sv-ringw{grid-column:1;grid-row:1/3}
+  .rm-service .sv-jr>span:nth-child(2){grid-column:2;grid-row:1}
+  .rm-service .sv-jr .sv-state{grid-column:2;grid-row:2;margin-top:-6px}
+  .rm-service .sv-jr .chev{grid-column:3;grid-row:1/3}
+  .rm-service .sv-jdi{grid-template-columns:minmax(0,1fr);padding-left:0;gap:14px}
+  .rm-service .sv-how{grid-template-columns:1fr 1fr}
+  .rm-service .sv-comp{padding:24px 20px 20px}.rm-service .sv-comp h3{font-size:34px}
+  .rm-service .sv-logw{grid-template-columns:minmax(0,1fr);gap:24px}
+  .rm-service .sv-saved{border-radius:28px;padding:26px 20px}
+  .rm-service .sv-log{min-width:500px}
+  .rm-service .sv-real{grid-template-columns:minmax(0,1fr)}
+  .rm-service .sv-real>div{border-left:0;border-top:1px solid var(--hair)}
+  .rm-service .sv-real>div:first-child{border-top:0}
+}
+</style>
+<script>
+(()=>{const {ROOM,BIZ,esc,hm,dur,eur,ic,rhero,toast,peekHTML,$,$$}=MB;
+const RULES=[["Never schedule over Pilates or the gym","Body blocks are fixed. Work moves around them.",1],["Six hours of work a day, at most","Anything beyond that is offered for another day.",1],["Three, three, three","One big thing, three short ones, three for you.",1],["Two businesses in focus, no more","Luma Maison and Linua now. The rest is maintained or asleep.",1],["Ask before spending money","Any purchase or paid plan waits for your yes.",1],["Quiet after 19:00","No questions in the evening unless something breaks.",1],["Publish without asking","Posts and emails go out on their own once drafted.",0]];
+const LOG=[["Tue 8:35","Finance tool prices","Checked 21 prices, stopped for your decision",70],["Tue 7:55","Luma Maison competitors","Report with prices and offers, filed in the Library",90],["Tue 7:00","Backup of all records","79 documents saved and counted",25],["Mon 18:10","Receipts for the accountant","14 receipts named and filed",35],["Mon 9:05","Plan for Monday","Draft of the day from open tasks",15],["Sun 20:00","Weekly review draft","Three sentences per business",45],["Sat 10:30","Notes sorted","23 loose notes moved into the Library",30]];
+const st=()=>MB.S.service||(MB.S.service={f:"all",open:"j1",rules:RULES.map(r=>r[2]),draft:""});
+const kind=j=>j.paused?"hold":j.s;
+const label=j=>j.paused?"paused":j.s==="need"?"needs you":j.s==="run"?"running":j.s==="q"?"queued":"done";
+const prog=j=>j.s==="done"?1:j.s==="need"?1:j.s==="q"&&!j.paused?0:Math.max(.04,Math.max(0,j.at)/j.steps.length);
+let root=null;
+function gantt(){const S=MB.S,js=[...S.jobs].sort((a,b)=>a.t0-b.t0),W=360,RH=38,H=js.length*RH+34,x=t=>8+(Math.max(7,Math.min(21,t))-7)/14*344;let h="";
+  for(let t=7;t<=21;t+=2)h+=`<line class="gl" x1="${x(t)}" x2="${x(t)}" y1="18" y2="${H-4}"/><text class="h" x="${x(t)}" y="10" text-anchor="middle">${t}</text>`;
+  h+=`<line class="now" x1="${x(S.now)}" x2="${x(S.now)}" y1="16" y2="${H-2}"/><text class="h" x="${x(S.now)+5}" y="${H-2}" style="fill:var(--blush)">now ${hm(S.now)}</text>`;
+  js.forEach((j,i)=>{const y=26+i*RH,a=x(j.t0),w=Math.max(10,x(j.t1)-a),right=a>190;
+    h+=`<text style="--i:${i}" x="${right?a+w:a}" y="${y+9}" text-anchor="${right?"end":"start"}">${esc(j.t.length>30?j.t.slice(0,29)+"\u2026":j.t)}</text><rect class="b ${kind(j)}" style="--i:${i}" x="${a.toFixed(1)}" y="${y+15}" width="${w.toFixed(1)}" height="12" rx="6" data-peek="job:${j.id}"><title>${esc(j.t)}, ${hm(j.t0)} to ${hm(j.t1)}, ${label(j)}</title></rect>`});
+
+  return `<svg class="sv-gantt" viewBox="0 0 ${W} ${H}" role="img" aria-label="Timeline of the house's jobs today, 7:00 to 21:00">${h}</svg>`}
+function approvals(){const S=MB.S,list=S.queue.filter(q=>q.job||q.kind==="dec");
+  if(!list.length)return `<p class="sv-clear" data-in>Nothing is waiting for your yes. The house keeps going on its own.</p>`;
+  return list.map((q,i)=>{const j=MB.jobById(q.job);return `<div class="sv-ar" data-in style="--i:${i}"><div><span class="lab">${esc(q.tag)}${j?", job stopped at step "+j.steps.length+" of "+j.steps.length:""}</span><h4>${esc(q.t)}</h4><p>${esc(q.why)}</p></div><div class="sv-acts">${(q.opts||["Approve"]).map((o,k)=>`<button class="btn ${k?"line":"ink"} sm" data-sv-dec="${q.id}:${k}">${esc(o)}</button>`).join("")}</div></div>`}).join("")}
+function jobs(){const S=MB.S,s=st(),order={need:0,run:1,hold:2,q:3,done:4},list=[...S.jobs].filter(j=>s.f==="all"||kind(j)===s.f||(s.f==="q"&&kind(j)==="hold")).sort((a,b)=>order[kind(a)]-order[kind(b)]||a.t0-b.t0);
+  if(!list.length)return `<p class="sv-none">No jobs in this state right now.</p>`;
+  return list.map((j,i)=>{const k=kind(j),open=s.open===j.id;return `<div class="sv-job ${k} ${open?"open":""}" data-in style="--i:${i}">
+    <button class="sv-jr" data-sv-open="${j.id}" aria-expanded="${open}"><span class="sv-ringw"><svg class="sv-ring" viewBox="0 0 40 40"><circle class="t" cx="20" cy="20" r="17"/><circle class="p" cx="20" cy="20" r="17" pathLength="1" style="--p:${prog(j)}"/></svg></span>
+     <span><b>${esc(j.t)}</b><small>${k==="done"?"finished "+hm(j.t1):k==="need"?"stopped, waiting for you":k==="hold"?"paused by you":k==="q"?"starts "+hm(j.t0):"step "+(j.at+1)+" of "+j.steps.length+": "+esc(j.steps[Math.min(j.at,j.steps.length-1)])}</small></span>
+     <span class="fx">feeds into<span>${esc(j.fx)}</span></span><span class="sv-state"><span class="k-dot" style="--c:${k==="need"?"var(--burg)":k==="run"?"var(--rose)":k==="done"?"var(--esp)":"var(--taupe)"}"></span>${label(j)}</span>${ic("chev").replace('class="ic"','class="ic chev"')}</button>
+    <div class="sv-jd"><div><div class="sv-jdi"><ol class="sv-steps">${j.steps.map((t,n)=>`<li class="${j.s==="done"||n<j.at?"ok":n===j.at&&(j.s==="run"||j.s==="need")?"now":""}"><i></i><span>${esc(t)}</span></li>`).join("")}</ol>
+      <dl><dt>When</dt><dd class="tn">${hm(j.t0)} to ${hm(j.t1)}</dd><dt>Feeds into</dt><dd>${esc(j.fx)}</dd><dt>Room</dt><dd>${esc((MB.ROOMS.find(r=>r[0]===j.room)||["","Back Office"])[1])}</dd></dl>
+      <div class="sv-acts">${k==="run"?`<button class="btn line sm" data-sv-pause="${j.id}">Pause</button>`:""}${k==="hold"?`<button class="btn ink sm" data-sv-pause="${j.id}">Resume</button>`:""}${k==="need"?`<button class="btn ink sm" data-sv-top>Decide above</button>`:""}${k==="done"?`<button class="btn line sm" data-sv-result="${j.id}">Open the result</button> <span class="k-badge">simulated</span>`:""}${j.room&&j.room!=="service"?`<button class="btn line sm" data-room="${j.room}">Go to the room</button>`:""}</div></div></div></div></div>`}).join("")}
+function draw(){const S=MB.S,s=st(),c=k=>S.jobs.filter(j=>kind(j)===k).length,nNeed=S.queue.filter(q=>q.job||q.kind==="dec").length,saved=LOG.reduce((a,l)=>a+l[3],0);
+  const inp=root.querySelector("#sv-say");if(inp)s.draft=inp.value;
+  const run=c("run");
+  root.innerHTML=rhero({kicker:"Back Office",title:[run?"The house":"All quiet","<em>"+(run?"is working.":"downstairs.")+"</em>"],sub:run?`${run} ${run===1?"job is":"jobs are"} running without you. ${nNeed?"One stopped and needs your yes.":"Nothing needs your yes."} You can pause anything.`:"Nothing is running right now. Give the house a job below.",
+    stats:[[String(run),"running"],[String(nNeed),nNeed===1?"needs you":"need you",nNeed>0],[String(c("done")),"done today"],[dur(saved/60),"saved this week"]],visual:gantt()})+
+  `<section class="sec" id="sv-top"><div class="sh"><div><span class="lab">Needs you</span><h2 class="dis">Waiting for <em>your yes</em></h2></div><p>The house stops here and asks. It never guesses on money or on things it could not check.</p></div><div class="sv-appr">${approvals()}</div></section>
+
+  <section class="sec"><div class="sv-jh"><div class="sh" style="margin:0"><div><span class="lab">Today, 7:00 to 21:00</span><h2 class="dis">Every <em>job</em></h2></div></div>
+    <div class="k-tabs" role="group" aria-label="Filter jobs">${[["all","All "+S.jobs.length],["run","Running"],["need","Needs you"],["q","Queued"],["done","Done"]].map(t=>`<button data-sv-f="${t[0]}" aria-pressed="${s.f===t[0]}">${t[1]}</button>`).join("")}</div></div>
+   <div class="sv-jobs">${jobs()}</div><p class="k-note" style="margin:12px 0 0">Job progress is <span class="k-badge">simulated</span> A job you send yourself moves through its four steps on a timer.</p></section>
+
+  <section class="sec"><div class="sv-two">
+    <div><div class="sv-comp grain" data-in><span class="lab">New job</span><h3>Give the house <em>a job</em></h3>
+      <form data-sv-form><input id="sv-say" type="text" autocomplete="off" placeholder="For example: compare three planner printers" aria-label="Describe a job for the house" value="${esc(s.draft)}"><button aria-label="Send the job"><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 14V4M5 8l4-4 4 4"/></svg></button></form>
+      <div class="sv-sug">${["Find out what Linua's competitors sell","Draft five pin titles for Her Blueprint","Summarise this week's Melune orders"].map(t=>`<button type="button" data-sv-sug="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+      <p>Same path as the command pill at the bottom. <span class="k-badge">simulated</span> The house breaks it into four steps but does no real work here.</p></div>
+      <ol class="sv-how" data-in style="--i:2"><li><b>01</b>Breaks the brief into steps</li><li><b>02</b>Gathers the material</li><li><b>03</b>Does the work</li><li><b>04</b>A second agent checks it</li></ol><p class="k-note" style="margin:14px 0 0">Then it comes back: either done, or stopped with one question for you.</p></div>
+    <div><div class="sh"><div><span class="lab">How the house behaves</span><h2 class="dis">Standing <em>rules</em></h2></div></div>
+      <div class="sv-rules">${RULES.map((r,i)=>`<button class="sv-rule" role="switch" aria-checked="${!!s.rules[i]}" data-sv-rule="${i}" data-in style="--i:${i}"><span><b>${r[0]}</b><small>${r[1]}</small></span><span class="sv-sw" aria-hidden="true"></span></button>`).join("")}</div>
+      <p class="k-note" style="margin:12px 0 0">Switches work and reset with the Day switch. <span class="k-badge">simulated</span> Only the first rule is actually enforced in this prototype, on Today's rail.</p></div></div></section>
+
+  <section class="sec"><div class="sh"><div><span class="lab">What it did without you</span><h2 class="dis">The <em>log</em></h2></div><p>Saturday to this morning. Time saved is an estimate of how long each thing would have taken you.</p></div>
+   <div class="sv-logw"><div class="sv-saved" data-in><span class="lab">Saved this week</span><b class="num">${dur(saved/60)}</b><p>${LOG.length} finished jobs. Sample estimate.</p></div>
+    <div class="k-scroll"><table class="k-tbl sv-log"><thead><tr><th>When</th><th>Job</th><th>Result</th><th class="r">Saved you</th></tr></thead><tbody>${LOG.map(l=>`<tr><td>${l[0]}</td><td><b>${l[1]}</b></td><td>${l[2]}</td><td class="r">${dur(l[3]/60)}</td></tr>`).join("")}</tbody></table></div></div></section>
+
+  <section class="sec"><div class="sh"><div><span class="lab">No pretending</span><h2 class="dis">What is <em>real</em> here</h2></div><p>This is a design prototype. Nothing is connected to an AI engine, a database or your real My Brain.</p></div>
+   <div class="sv-real" data-in><div><span class="lab">Works in this prototype</span><h3>Functional</h3><ul><li>Decisions and approvals, shared with Today</li><li>Scheduling a task into today's rail</li><li>Dragging and moving blocks on Today</li><li>Focus timer</li><li>Filters, switches, pause and resume</li><li>Sending a job from here or the pill</li></ul></div>
+    <div><span class="lab">Looks alive, is scripted</span><h3>Simulated</h3><ul><li>Every figure, job, log line and price</li><li>The house's replies and suggestions</li><li>Job progress, which runs on a timer</li><li>Results "filed in the Library"</li><li>Time saved</li></ul></div>
+    <div><span class="lab">Needs the real backend</span><h3>Planned</h3><ul><li>Real agents doing the work</li><li>Saving anything between visits</li><li>Your real tasks, calendar and money</li><li>Rules that are enforced everywhere</li><li>Notifications when a job needs you</li></ul></div></div></section>
+  <p class="honest">Prototype. The house's jobs are sample data and its progress is simulated. Nothing is saved.</p>`}
+function decide(id,k){const S=MB.S,q=S.queue.find(x=>x.id===id);if(!q)return;const j=MB.jobById(q.job);if(j){j.s="done";j.at=j.steps.length}S.queue=S.queue.filter(x=>x.id!==id);MB.drawBar();keep();toast(q.id==="q1"?(k?"I'll leave links to the three sites in the Treasury.":"Marked as unverified. I'll finish Thursday's review."):"Done. The job carries on.")}
+function keep(){const y=scrollY;draw();scrollTo(0,y)}
+function pause(id){const j=MB.jobById(id);if(!j)return;if(j.paused){delete j.paused;j.s="run";if(/^w/.test(j.id))setTimeout(()=>MB.step(j.id),4200);toast("Resumed: "+j.t+".")}else if(j.s==="run"){j.paused=true;j.s="q";toast("Paused: "+j.t+". It keeps its place and waits for you.")}MB.drawBar();keep()}
+ROOM.service={mount(el){root=el;draw();
+   el.addEventListener("click",e=>{const t=e.target;let b;
+    if((b=t.closest("[data-sv-dec]"))){const [id,k]=b.dataset.svDec.split(":");decide(id,+k);return}
+    if((b=t.closest("[data-sv-pause]"))){pause(b.dataset.svPause);return}
+    if(t.closest("[data-sv-top]")){$("#sv-top").scrollIntoView({behavior:MB.reduce?"auto":"smooth",block:"start"});return}
+    if((b=t.closest("[data-sv-result]"))){const j=MB.jobById(b.dataset.svResult);toast("In the full build this opens the result of \u201c"+(j?j.t:"the job")+"\u201d in the Library. Here there is no real result.");return}
+    if((b=t.closest("[data-sv-open]"))){const s=st(),id=b.dataset.svOpen;s.open=s.open===id?null:id;$$(".rm-service .sv-job").forEach(x=>{const on=x.querySelector("[data-sv-open]").dataset.svOpen===s.open;x.classList.toggle("open",on);x.querySelector(".sv-jr").setAttribute("aria-expanded",on)});return}
+    if((b=t.closest("[data-sv-f]"))){st().f=b.dataset.svF;keep();return}
+    if((b=t.closest("[data-sv-rule]"))){const s=st(),i=+b.dataset.svRule;s.rules[i]=s.rules[i]?0:1;b.setAttribute("aria-checked",String(!!s.rules[i]));toast(s.rules[i]?"Rule on: "+RULES[i][0].toLowerCase()+".":"Rule off. In this prototype nothing else changes.");return}
+    if((b=t.closest("[data-sv-sug]"))){const s=st();s.draft="";const i=$("#sv-say");if(i)i.value="";s.f="all";MB.ask(b.dataset.svSug);return}});
+   el.addEventListener("submit",e=>{if(!e.target.closest("[data-sv-form]"))return;e.preventDefault();const i=$("#sv-say"),v=i.value.trim();if(!v){toast("Tell me what the job is, in one sentence.");return}i.value="";st().draft="";st().f="all";MB.ask(v)})},
+  refresh(){if(root&&root.isConnected)keep()},
+  ask(q,n){if(/^pause /.test(n)||/^resume /.test(n)){const key=n.replace(/^(pause|resume) (the )?/,""),j=MB.S.jobs.find(x=>x.t.toLowerCase().includes(key)&&(x.s==="run"||x.paused));if(!j){toast("I can't find a running job by that name.");return true}pause(j.id);return true}
+    if(/what('?s| is) running|status/.test(n)){const r=MB.S.jobs.filter(j=>j.s==="run"&&!j.paused);toast(r.length?r.length+" running: "+r.map(j=>j.t).join(", ")+".":"Nothing is running right now.");return true}
+    return false}};
+})();
+</script>

@@ -1,0 +1,223 @@
+<style>
+.rm-atelier{min-width:0}
+.rm-atelier .btn:not(#_){margin-top:0}
+/* ---------- Atelier: businesses, projects, tasks, content. Every selector starts with .rm-atelier ---------- */
+.rm-atelier .at-ch{width:100%;height:auto;overflow:visible;display:block}
+.rm-atelier .at-ch .g{stroke:rgba(250,246,241,.12);stroke-width:1}
+.rm-atelier .at-ch text{font-family:var(--fl);font-size:10px;letter-spacing:.12em;text-transform:uppercase;fill:var(--taupe)}
+.rm-atelier .at-ch .ln{fill:none;stroke:var(--c);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.rm-atelier .at-ch .nm{font-family:var(--ft);font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;fill:var(--ivory)}
+.rm-atelier .at-ch .vl{font-family:var(--fd);font-stretch:62%;font-weight:700;font-size:19px;letter-spacing:0;fill:var(--c)}
+.rm-atelier.fresh .at-ch .ln{animation:at-draw 1.3s var(--out) both;animation-delay:calc(.7s + var(--i) * .15s)}
+.rm-atelier.fresh .at-ch .end{animation:fade .6s both;animation-delay:calc(1.7s + var(--i) * .15s)}
+@keyframes at-draw{from{stroke-dashoffset:1}}
+.rm-atelier .at-chn{margin:10px 0 0;font-size:13px;color:var(--taupe)}
+
+/* portfolio */
+.rm-atelier .at-grp{display:flex;align-items:baseline;gap:14px;padding:22px 0 10px;color:var(--mocha)}
+.rm-atelier .at-grp:first-child{padding-top:0}
+.rm-atelier .at-grp b{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:20px;color:var(--esp);line-height:1}
+.rm-atelier .at-grp i{flex:1;height:1px;background:var(--esp)}
+.rm-atelier .at-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) 150px auto;gap:10px 24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--hair);transition:background .3s,padding .35s var(--out)}
+.rm-atelier .at-row:hover{background:var(--cream);padding-left:12px;padding-right:12px}
+.rm-atelier .at-row.moved{animation:at-in .7s var(--out) both}
+@keyframes at-in{from{opacity:0;transform:translateY(-14px);background:var(--blush)}}
+.rm-atelier .at-nm{display:block;width:100%}
+.rm-atelier .at-nm b{display:block;font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;letter-spacing:var(--dls);font-size:36px;line-height:1}
+.rm-atelier .at-nm small{font-size:13px;color:var(--mocha)}
+.rm-atelier .at-row.frozen .at-nm b{color:var(--taupe);font-size:26px}
+.rm-atelier .at-row.maintain .at-nm b{font-size:30px}
+.rm-atelier .at-sg .pill{margin-bottom:6px}
+.rm-atelier .at-sg p{margin:0;font-size:13.5px;color:var(--mocha);max-width:52ch}
+.rm-atelier .at-in{text-align:right}
+.rm-atelier .at-in b{display:block;font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:30px;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.rm-atelier .at-in small{font-size:12.5px;color:var(--mocha);font-weight:600}
+.rm-atelier .at-in small.dn{color:var(--burg)}
+.rm-atelier .at-acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;min-width:190px}
+.rm-atelier .at-rule{margin:14px 0 0;font-size:13px;color:var(--mocha)}
+
+/* focus projects */
+.rm-atelier .at-fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.rm-atelier .at-pj{position:relative;padding:28px 30px 28px;min-width:0;display:flex;flex-direction:column;transition:transform .5s var(--out)}
+.rm-atelier .at-pj:hover{transform:translateY(-4px)}
+.rm-atelier .at-pj:nth-child(1){background:var(--esp);color:var(--ivory);border-radius:28px 28px 4px 28px;box-shadow:0 24px 44px -26px rgba(27,18,16,.6);--ln:rgba(250,246,241,.22);--mut:var(--taupe);--dot:var(--blush);--k:var(--brass)}
+.rm-atelier .at-pj:nth-child(2){background:var(--cream);border-radius:4px 28px 28px 28px;--ln:rgba(27,18,16,.2);--mut:var(--mocha);--dot:var(--esp);--k:var(--mocha)}
+.rm-atelier .at-pj .lab{color:var(--k)}
+.rm-atelier .at-pj h3{font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;font-size:44px;line-height:.9;margin:8px 0 4px}
+.rm-atelier .at-pj>p{margin:0;font-size:14px;color:var(--mut)}
+.rm-atelier .at-pjh{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.rm-atelier .at-cd{text-align:right;flex:none}
+.rm-atelier .at-cd b{display:block;font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:56px;line-height:.85}
+.rm-atelier .at-cd span{color:var(--mut)}
+.rm-atelier .at-tl{list-style:none;margin:26px 0 22px;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.rm-atelier .at-tl li{position:relative;padding-top:22px;font-size:12.5px;line-height:1.25;padding-right:8px;color:var(--mut)}
+.rm-atelier .at-tl li::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:var(--ln)}
+.rm-atelier .at-tl li.ok::before{background:var(--dot)}
+.rm-atelier .at-tl li:last-child::before{display:none}
+.rm-atelier .at-tl li i{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;border:2px solid var(--dot);background:var(--bg,transparent)}
+.rm-atelier .at-pj:nth-child(1) .at-tl li i{--bg:var(--esp)}
+.rm-atelier .at-pj:nth-child(2) .at-tl li i{--bg:var(--cream)}
+.rm-atelier .at-tl li.ok i{background:var(--dot)}
+.rm-atelier .at-tl li.now i{background:var(--rose);border-color:var(--rose);box-shadow:0 0 0 5px rgba(227,164,174,.3)}
+.rm-atelier .at-tl li b{display:block;font-weight:600;color:inherit}
+.rm-atelier .at-pj:nth-child(1) .at-tl li.ok b,.rm-atelier .at-pj:nth-child(1) .at-tl li.now b{color:var(--ivory)}
+.rm-atelier .at-pj:nth-child(2) .at-tl li.ok b,.rm-atelier .at-pj:nth-child(2) .at-tl li.now b{color:var(--esp)}
+.rm-atelier.fresh .at-tl li{animation:rise .6s var(--out) both;animation-delay:calc(1s + var(--i) * .09s)}
+.rm-atelier .at-nx{list-style:none;margin:0 0 20px;padding:0;border-top:1px solid var(--ln)}
+.rm-atelier .at-nx li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:14px;align-items:baseline}
+.rm-atelier .at-nx li span:first-child{font-family:var(--fd);font-stretch:62%;font-weight:700;font-size:18px;color:var(--mut)}
+.rm-atelier .at-nx li b{font-weight:600}
+.rm-atelier .at-nx li em{font-style:normal;font-size:12.5px;color:var(--mut);white-space:nowrap}
+.rm-atelier .at-pj .at-pa{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.rm-atelier .at-pj:nth-child(1) .btn.line{border-color:var(--hair-d);color:var(--ivory);--fill:rgba(250,246,241,.12)}
+.rm-atelier .at-none{border:1px dashed var(--taupe);border-radius:28px;padding:28px 30px;color:var(--mocha);display:flex;flex-direction:column;gap:8px;justify-content:center;min-height:200px}
+.rm-atelier .at-none b{font-family:var(--fd);font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:30px;color:var(--esp);line-height:1}
+
+/* tasks and jobs */
+.rm-atelier .at-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:start}
+.rm-atelier .at-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.rm-atelier .at-tabs button{height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--hair);font-size:13px;font-weight:600;color:var(--mocha);transition:background .3s,color .3s}
+.rm-atelier .at-tabs button[aria-pressed="true"]{background:var(--esp);color:var(--ivory);border-color:var(--esp)}
+.rm-atelier .at-tabs button span{opacity:.6;margin-left:6px;font-variant-numeric:tabular-nums}
+.rm-atelier .at-tk{list-style:none;margin:0;padding:0;border-top:1px solid var(--esp)}
+.rm-atelier .at-tk li{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.rm-atelier .at-tk b{font-weight:600;display:block}
+.rm-atelier .at-tk small{color:var(--mocha);font-size:12.5px}
+.rm-atelier .at-tk li.done b{text-decoration:line-through;color:var(--mocha)}
+.rm-atelier .at-tk em{font-style:normal;font-size:13px;color:var(--mocha);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rm-atelier .at-tk .st{font-size:13px;font-weight:600;white-space:nowrap;display:inline-flex;gap:7px;align-items:center}
+.rm-atelier .at-tk .st.over{color:var(--burg)}
+.rm-atelier .at-ck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--esp);display:grid;place-items:center;color:transparent;transition:background .3s,color .3s,transform .3s var(--spring)}
+.rm-atelier .at-ck:hover{transform:scale(1.12)}
+.rm-atelier .at-ck[aria-pressed="true"]{background:var(--esp);color:var(--blush)}
+.rm-atelier .at-ck svg{width:12px;height:12px}
+.rm-atelier .at-jobs{background:var(--esp);color:var(--ivory);border-radius:120px 120px 20px 20px;padding:56px 26px 22px;position:relative;overflow:hidden}
+.rm-atelier .at-jobs>.lab{display:block;text-align:center;color:var(--brass)}
+.rm-atelier .at-jobs h3{font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;font-size:30px;line-height:1;margin:6px 0 18px;text-align:center}
+.rm-atelier .at-jobs .jb{text-align:left}
+.rm-atelier .at-jobs p{margin:14px 0 0;font-size:12.5px;color:var(--taupe);text-align:center}
+
+/* content pipeline */
+.rm-atelier .at-pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--esp)}
+.rm-atelier .at-col{padding:16px 18px 18px 0;border-right:1px solid var(--hair);min-width:0}
+.rm-atelier .at-col+.at-col{padding-left:18px}
+.rm-atelier .at-col:last-child{border-right:0;padding-right:0}
+.rm-atelier .at-colh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.rm-atelier .at-colh b{font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;font-size:24px;line-height:1}
+.rm-atelier .at-colh span{font-family:var(--fd);font-stretch:62%;font-weight:700;font-size:24px;color:var(--taupe)}
+.rm-atelier .at-it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-top:1px solid var(--hair);align-items:center}
+.rm-atelier .at-it.moved{animation:at-slide .6s var(--out) both}
+@keyframes at-slide{from{opacity:0;transform:translateX(-26px)}}
+.rm-atelier .at-it b{font-size:14px;font-weight:600;line-height:1.3;grid-column:1}
+.rm-atelier .at-it small{grid-column:1;font-size:12.5px;color:var(--mocha)}
+.rm-atelier .at-it small i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px}
+.rm-atelier .at-fw{grid-column:2;grid-row:1/3;width:34px;height:34px;border-radius:50%;border:1px solid var(--esp);display:grid;place-items:center;transition:background .3s,color .3s,transform .35s var(--spring)}
+.rm-atelier .at-fw:hover{background:var(--esp);color:var(--blush);transform:translateX(3px)}
+.rm-atelier .at-col.pub .at-it b{color:var(--mocha)}
+.rm-atelier .at-hj{display:block;width:100%;margin-top:4px;padding:12px 0 0;border-top:1px dashed var(--brass);font-size:12.5px;color:var(--mocha)}
+.rm-atelier .at-hj b{display:block;color:var(--esp);font-size:13.5px}
+.rm-atelier .at-foot{margin:36px 0 0;font-size:12px;color:var(--mocha);text-align:center}
+.rm-atelier .at-shb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:1240px){.rm-atelier .at-row{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 110px}.rm-atelier .at-acts{grid-column:1/-1;justify-content:flex-start}.rm-atelier .at-fx{gap:20px}.rm-atelier .at-pj h3{font-size:36px}}
+@media (max-width:1100px){.rm-atelier .at-two{grid-template-columns:minmax(0,1fr);gap:36px}.rm-atelier .at-fx{grid-template-columns:minmax(0,1fr)}.rm-atelier .at-pipe{grid-template-columns:1fr 1fr}.rm-atelier .at-col:nth-child(2){border-right:0}.rm-atelier .at-col:nth-child(3){padding-left:0}.rm-atelier .at-col:nth-child(n+3){border-top:1px solid var(--esp)}}
+@media (max-width:860px){
+  .rm-atelier .at-row{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px}.rm-atelier .at-sg{grid-column:1/-1;grid-row:2}.rm-atelier .at-in{grid-column:2;grid-row:1}.rm-atelier .at-row:hover{padding-left:0;padding-right:0}
+  .rm-atelier .at-nm b{font-size:30px}.rm-atelier .at-row.maintain .at-nm b{font-size:26px}.rm-atelier .at-row.frozen .at-nm b{font-size:22px}.rm-atelier .at-in b{font-size:24px}
+  .rm-atelier .at-sg .pill{font-size:12px;white-space:normal}
+  .rm-atelier .at-pj{padding:22px 20px}.rm-atelier .at-cd b{font-size:44px}.rm-atelier .at-cd .lab{display:block;max-width:92px;margin-left:auto}.rm-atelier .at-pj h3{font-size:34px}
+  .rm-atelier .at-tl{grid-auto-flow:row;margin:20px 0 18px}
+  .rm-atelier .at-tl li{padding:0 0 14px 24px}.rm-atelier .at-tl li::before{left:5px;right:auto;top:6px;bottom:-6px;width:2px;height:auto}.rm-atelier .at-tl li i{top:2px}
+  .rm-atelier .at-tl li b{display:inline;margin-right:6px}
+  .rm-atelier .at-tk li{grid-template-columns:30px minmax(0,1fr) auto}.rm-atelier .at-tk em{display:none}
+  .rm-atelier .at-pipe{grid-template-columns:minmax(0,1fr)}.rm-atelier .at-col,.rm-atelier .at-col+.at-col{padding:16px 0;border-right:0}.rm-atelier .at-col+.at-col{border-top:1px solid var(--esp)}
+  .rm-atelier .at-jobs{border-radius:60px 60px 20px 20px;padding-top:40px}
+  .rm-atelier .at-shb{justify-content:flex-start}
+}
+</style>
+<script>
+(()=>{const {ROOM,BIZ,esc,hm,dur,eur,ic,rhero,toast,peekHTML}=MB;
+const CK='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2l2.4 2.4 4.6-5"/></svg>';
+const B={
+ luma:{t:"Luma Maison",proj:"Her Blueprint",why:"The sales page is today's big thing. Price, payment and the launch posts all wait on it.",ms:[["Offer outline","8 Dec",1],["Competitor research","today, by the house",1],["Sales page","today",2],["Price and payment","Wed 16",0],["Launch","Thu 17",0]],days:2,goal:"launch"},
+ linua:{t:"Linua",proj:"New planner",why:"The store previews are due tomorrow and have no slot in the calendar yet.",ms:[["Planner pages","10 Dec",1],["Copy approved","today 14:00",2],["Store previews","Wed 16",0],["Bundle price","Fri 18",0],["Listing live","Mon 21",0]],days:1,goal:"store previews"},
+ melune:{t:"Melune",proj:"Day-to-day",why:"The store descriptions are overdue since Friday and December is 10% under November.",ms:[["Supplier shortlist","9 Dec",1],["Supplier call","Wed 16",0],["New packaging","Sat 19",0]],days:4,goal:"new packaging",steps:null},
+ farfound:{t:"Farfound",proj:"Site upkeep",inc:0,sig:["ok","nothing needed this week"],why:"The site is live. No sale in December so far and no task has a deadline.",steps:[["Write the newsletter intro","no deadline"]]},
+ brand:{t:"Personal Brand",proj:"Weekly pins",inc:95,sig:["soon","three pins to pick by tomorrow"],why:"The drafts are ready, they only need choosing. Half an hour.",steps:[["Pick 3 pins for this week","Wed"]]},
+ color:{t:"Coloring Books",proj:"No open project",inc:0,sig:["off","asleep on purpose"],why:"Frozen. No tasks, no reminders, nothing shown on Today."},
+ merch:{t:"Merch on Demand",proj:"No open project",inc:0,sig:["off","asleep on purpose"],why:"Frozen. The listings stay up, nobody works on them."},
+ capcut:{t:"CapCut Kit",proj:"No open project",inc:0,sig:["off","asleep on purpose"],why:"Frozen. Wake it when one focus slot is free."}};
+const ORDER=["luma","linua","melune","farfound","brand","color","merch","capcut"],MON=["Jul","Aug","Sep","Oct","Nov","Dec"];
+const inc=id=>BIZ[id]?BIZ[id].inc[5]:B[id].inc,sig=id=>BIZ[id]?BIZ[id].sig:B[id].sig;
+const st=()=>MB.S.atelier||(MB.S.atelier={status:{luma:"focus",linua:"focus",melune:"maintain",farfound:"maintain",brand:"maintain",color:"frozen",merch:"frozen",capcut:"frozen"},tab:"luma",moved:null,pm:null,
+ pipe:[{id:"c1",t:"Five mistakes in a first digital product",biz:"luma",ch:"Instagram carousel",g:0},{id:"c2",t:"Planner page walkthrough",biz:"linua",ch:"Pinterest video",g:0},{id:"c3",t:"Packaging, before and after",biz:"melune",ch:"Instagram post",g:0},
+  {id:"c4",t:"Her Blueprint launch post",biz:"luma",ch:"Instagram post",g:1},{id:"c5",t:"Launch email to the list",biz:"luma",ch:"Email",g:1},{id:"c6",t:"Three pins for this week",biz:"brand",ch:"Pinterest",g:1},
+  {id:"c7",t:"Countdown story",biz:"luma",ch:"Instagram story, Thu 9:00",g:2},{id:"c8",t:"Store preview teaser",biz:"linua",ch:"Pinterest, Wed 18:00",g:2},
+  {id:"c9",t:"Why I plan in 3-3-3",biz:"brand",ch:"Instagram, Mon 14 Dec",g:3},{id:"c10",t:"Behind the planner",biz:"linua",ch:"Pinterest, Sun 13 Dec",g:3}]});
+const COL={luma:"var(--rose)",linua:"var(--brass)",melune:"var(--mauve)",brand:"var(--esp)",farfound:"var(--taupe)"};
+let root=null;
+const focus=()=>ORDER.filter(id=>st().status[id]==="focus");
+function chart(){const W=560,H=250,L=8,R=150,T=14,Bm=30,mx=700,x=i=>L+i/5*(W-L-R),y=v=>T+(1-v/mx)*(H-T-Bm);
+  const lines=[["luma","#F4D6D9"],["linua","#B8935A"],["melune","#CFA9B6"]];
+  return `<svg class="at-ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Income per month, July to December, for Luma Maison, Linua and Melune">${[0,350,700].map(v=>`<line class="g" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/>`).join("")}
+  ${MON.map((m,i)=>`<text x="${x(i)}" y="${H-8}" text-anchor="${i===0?"start":i===5?"end":"middle"}">${m}</text>`).join("")}
+  ${lines.map(([id,c],k)=>{const a=BIZ[id].inc,d=a.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join("");return `<path class="ln" pathLength="1" style="--c:${c};--i:${k}" d="${d}"/><g class="end" style="--c:${c};--i:${k}"><circle cx="${x(5)}" cy="${y(a[5])}" r="4.5" fill="${c}"/><text class="vl" x="${x(5)+14}" y="${y(a[5])+2}">${eur(a[5])}</text><text class="nm" x="${x(5)+14}" y="${y(a[5])+17}">${BIZ[id].t}</text></g>`}).join("")}</svg><p class="at-chn">Income per month, July to December. Sample figures. Farfound (0 €) and Personal Brand (95 €) have no history in this sample.</p>`}
+function pill(id){const s=sig(id),k=st().status[id];if(k==="frozen")return `<span class="pill" style="--pc:transparent;--pt:var(--taupe);border:1px dashed var(--taupe)">asleep on purpose</span>`;
+  const c=s[0]==="need"?["var(--burg)","var(--ivory)"]:s[0]==="soon"?["var(--blush)","var(--esp)"]:["var(--cream)","var(--mocha)"];return `<span class="pill" style="--pc:${c[0]};--pt:${c[1]}">${esc(s[1])}</span>`}
+function row(id){const s=st(),k=s.status[id],v=inc(id),b=BIZ[id],m=b?Math.round((b.inc[5]-b.inc[4])/b.inc[4]*100):null;
+  const acts=k==="focus"?`<button class="btn line sm" data-at-set="${id}:maintain">Step back</button>`:k==="maintain"?`<button class="btn ink sm" data-at-set="${id}:focus">Focus</button><button class="btn line sm" data-at-set="${id}:frozen">Freeze</button>`:`<button class="btn line sm" data-at-set="${id}:maintain">Wake</button>`;
+  return `<div class="at-row ${k} ${s.moved===id?"moved":""}"><button class="at-nm" ${b?`data-peek="biz:${id}"`:`data-at-peek="${id}"`}><b>${B[id].t}</b><small>${B[id].proj}</small></button><div class="at-sg">${pill(id)}<p>${k==="frozen"&&(B[id].sig||[])[0]!=="off"?"Frozen by you. No tasks, no reminders, nothing shown on Today.":B[id].why}</p></div><div class="at-in"><b>${eur(v)}</b><small class="${m!=null&&m<0?"dn":""}">${m!=null?(m>0?"+":"")+m+"% vs November":"December"}</small></div><div class="at-acts">${acts}</div></div>`}
+function portfolio(){const s=st(),g=k=>ORDER.filter(id=>s.status[id]===k),f=g("focus"),m=g("maintain"),z=g("frozen");
+  const grp=(n,c,list)=>`<div class="at-grp lab"><span>${n}</span><b>${c}</b><i></i></div>${list.length?list.map(row).join(""):`<p class="k-note" style="padding:10px 0 4px">Nothing here.</p>`}`;
+  return grp("In focus",f.length+" of 2",f)+grp("On maintenance",m.length,m)+grp("Asleep",z.length,z)+`<p class="at-rule">Rule: at most two businesses in focus. Maintenance means only what is due. Asleep means the house shows nothing and plans nothing.</p>`}
+function project(id){const b=B[id],steps=BIZ[id]?BIZ[id].tasks:(b.steps||[]);
+  if(!b.ms)return `<div class="at-pj"><span class="lab">Project</span><h3>${b.t}</h3><p>${b.proj}. No milestones are set for this business yet. <span class="k-badge plan">planned</span></p><ol class="at-nx" style="margin-top:22px">${steps.length?steps.map((x,i)=>`<li><span>${i+1}</span><b>${esc(x[0])}</b><em>${esc(x[1])}</em></li>`).join(""):`<li><span>1</span><b>Set a first milestone</b><em>when you are ready</em></li>`}</ol><div class="at-pa"><button class="btn line sm" data-at-set="${id}:maintain">Step back</button></div></div>`;
+  return `<div class="at-pj"><div class="at-pjh"><div><span class="lab">${b.t}</span><h3>${b.proj}</h3></div><div class="at-cd"><b>${b.days}</b><span class="lab">${b.days===1?"day":"days"} to ${b.goal}</span></div></div><p>${b.why}</p>
+   <ol class="at-tl">${b.ms.map((m,i)=>`<li class="${m[2]===1?"ok":m[2]===2?"now":""}" style="--i:${i}"><i></i><b>${m[0]}</b>${m[1]}</li>`).join("")}</ol>
+   <span class="lab">Next three steps</span><ol class="at-nx" style="margin-top:10px">${steps.map((x,i)=>`<li><span>${i+1}</span><b>${esc(x[0])}</b><em>${esc(x[1])}</em></li>`).join("")}</ol>
+   <div class="at-pa">${BIZ[id]?`<button class="btn line sm" data-peek="biz:${id}">Details</button>`:""}<button class="btn line sm" data-room="salon">Plan in the Salon</button></div></div>`}
+function projects(){const f=focus();let h=f.map(project).join("");for(let i=f.length;i<2;i++)h+=`<div class="at-none"><span class="lab">Free focus slot</span><b>Room for one more</b><span>Move a business from maintenance into focus, or leave the slot empty on purpose.</span></div>`;return `<div class="at-fx">${h}</div>`}
+function tstat(t){if(t.done)return["done","done","var(--taupe)"];const S=MB.S,e=(t.ev&&MB.evById(t.ev))||S.ev.find(x=>x.t===t.t||(t.alt&&x.t===t.alt));if(e&&e.done)return["done","done","var(--taupe)"];if(e)return["sched","Tue "+hm(e.s),"var(--esp)"];if(t.slot)return["sched",["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][t.slot.d]+" "+hm(t.slot.s),"var(--esp)"];if(t.over)return["over","overdue","var(--burg)"];if(t.wait)return["wait","waiting","var(--taupe)"];return["none","no slot","var(--rose)"]}
+function tasks(){const s=st(),all=MB.tasks?MB.tasks():[],ids=ORDER.filter(id=>all.some(t=>t.biz===id));if(!ids.includes(s.tab))s.tab=ids[0];const list=all.filter(t=>t.biz===s.tab);
+  return `<div class="at-tabs" role="group" aria-label="Business">${ids.map(id=>`<button data-at-tab="${id}" aria-pressed="${s.tab===id}">${B[id].t}<span>${all.filter(t=>t.biz===id&&tstat(t)[0]!=="done").length}</span></button>`).join("")}</div>
+  <ul class="at-tk">${list.map(t=>{const [k,l,c]=tstat(t);return `<li class="${k==="done"?"done":""}"><button class="at-ck" data-at-tick="${t.id}" aria-pressed="${k==="done"}" aria-label="${k==="done"?"Mark as not done":"Mark as done"}: ${esc(t.t)}">${CK}</button><span><b>${esc(t.t)}</b><small>${t.proj}, due ${t.due}${t.wait?", "+t.wait:""}</small></span><em>${dur(t.h)}</em><span class="st ${k==="over"?"over":""}"><i class="k-dot" style="--c:${c}"></i>${l}</span></li>`}).join("")}</ul>
+  <p class="k-note" style="margin-top:12px">The same list as in the Salon. Ticking here ticks it there. <button data-room="salon" style="text-decoration:underline;font-weight:600">Schedule them in the Salon</button></p>`}
+function jobs(){const js=MB.S.jobs.filter(j=>j.room==="atelier"),run=js.filter(j=>j.s==="run").length;
+  return `<div class="at-jobs grain"><span class="lab">The house at work here</span><h3>${run} running, ${js.filter(j=>j.s==="done").length} done</h3>${js.map(j=>{const p=j.s==="done"?1:Math.max(.06,Math.max(0,j.at)/j.steps.length);return `<button class="jb" data-peek="job:${j.id}"><svg class="ring" viewBox="0 0 30 30" style="--p:${p.toFixed(3)}" aria-hidden="true"><circle class="t" cx="15" cy="15" r="12" pathLength="1"/><circle class="p" cx="15" cy="15" r="12" pathLength="1"/></svg><span><b>${esc(j.t)}</b><small>${j.s==="done"?"done "+hm(j.t1):j.s==="run"?esc(j.steps[Math.min(j.at,j.steps.length-1)]):"starts "+hm(j.t0)}</small></span><em>${j.s==="run"?`step ${j.at+1} of ${j.steps.length}`:j.s==="q"?"queued":""}</em></button>`}).join("")}<p>Simulated. No agent is connected in this prototype.</p></div>`}
+function pipeline(){const s=st(),cols=[["Ideas",""],["Drafted",""],["Scheduled",""],["Published","pub"]],j=MB.jobById("j3");
+  return `<div class="at-pipe">${cols.map(([n,c],g)=>{const it=s.pipe.filter(p=>p.g===g);return `<div class="at-col ${c}"><div class="at-colh"><b>${n}</b><span>${it.length}</span></div>${it.map(p=>`<div class="at-it ${s.pm===p.id?"moved":""}"><b>${esc(p.t)}</b><small><i style="--c:${COL[p.biz]}"></i>${B[p.biz].t}, ${p.ch}</small>${g<3?`<button class="at-fw" data-at-fw="${p.id}" aria-label="Move ${esc(p.t)} to ${cols[g+1][0]}">${ic("arrow")}</button>`:""}</div>`).join("")}${g===0&&j&&j.s!=="done"?`<button class="at-hj" data-peek="job:j3"><b>Five topics for next week</b>${j.s==="run"?`The house is on step ${j.at+1} of ${j.steps.length}. They land here when it finishes.`:"Queued by the house."}</button>`:""}</div>`}).join("")}</div>`}
+function draw(){const s=st(),S=MB.S,f=focus(),total=ORDER.reduce((a,id)=>a+inc(id),0),need=ORDER.filter(id=>s.status[id]!=="frozen"&&sig(id)[0]==="need").length,rest=8-f.length;
+  const keep=root.querySelector(".rhero")?scrollY:null;
+  const names=f.map(id=>B[id].t);
+  root.innerHTML=rhero({kicker:"Atelier",title:[f.length===2?"Two in focus.":f.length===1?"One in focus.":"Nothing in focus.","<em>The rest waits.</em>"],
+    sub:f.length?`${names.join(" and ")} ${f.length>1?"get":"gets"} your working hours this week. The other ${rest} are on maintenance or asleep, on purpose.`:"No business has your focus right now. Pick up to two.",
+    stats:[[eur(total),"December, all businesses"],[f.length+" of 2","focus slots used"],["2","milestones this week"],[String(need),"need you",need>0]],visual:chart()})
+  +`<section class="sec" data-in><div class="sh"><div><span class="lab">Eight businesses, three states</span><h2 class="dis">The <em>portfolio</em></h2></div><p>Every signal carries its reason. Tap a name for details.</p></div>${portfolio()}</section>
+   <section class="sec" data-in style="--i:2"><div class="sh"><div><span class="lab">Where the hours go</span><h2 class="dis">In <em>focus</em></h2></div><p>Milestones and the next three steps for the businesses in focus.</p></div>${projects()}</section>
+   <section class="sec" data-in style="--i:4"><div class="at-two"><div><div class="sh"><div><span class="lab">By business</span><h2 class="dis">Tasks</h2></div></div>${tasks()}</div><div style="padding-top:8px">${jobs()}</div></div></section>
+   <section class="sec" data-in style="--i:6"><div class="sh"><div><span class="lab">From idea to posted</span><h2 class="dis">Content <em>pipeline</em></h2></div><div class="at-shb"><span class="k-badge">simulated</span><span class="k-note">The arrow moves a piece one stage. Nothing is posted anywhere.</span></div></div>${pipeline()}</section>
+   <p class="at-foot">Prototype. Sample data, nothing is saved. Focus, freeze and wake, task ticks and the pipeline work on this sample; publishing and the house's jobs are simulated.</p>`;
+  s.moved=null;s.pm=null;if(keep!=null)scrollTo(0,keep)}
+function setStatus(id,to,quiet){const s=st(),from=s.status[id];if(!B[id]||from===to)return false;
+  if(to==="focus"){const f=focus();if(f.length>=2){toast(`Focus is full: ${f.map(x=>B[x].t).join(" and ")}. One of them has to step back first.`);
+      peekHTML(`<span class="lab">Focus is full</span><h3>Which one steps back?</h3><p>At most two businesses hold your focus. To bring ${B[id].t} in, one of the current two moves to maintenance. Nothing is deleted.</p><div class="acts" id="at-swap">${f.map(x=>`<button class="btn ink sm" data-atx="${x}:${id}">${B[x].t} steps back</button>`).join("")}<button class="btn line sm" data-close>Keep it as it is</button></div><p style="margin-top:16px"><span class="k-badge">simulated</span> Nothing is saved in this prototype.</p>`);
+      const w=document.getElementById("at-swap");if(w)w.addEventListener("click",e=>{const b=e.target.closest("[data-atx]");if(!b)return;const [out,inn]=b.dataset.atx.split(":");MB.closePeek();s.status[out]="maintain";s.status[inn]="focus";s.moved=inn;draw();toast(`${B[inn].t} is in focus. ${B[out].t} moves to maintenance: only what is due.`)});
+      return false}}
+  if(from==="frozen"&&to==="focus"){s.status[id]="maintain"}
+  s.status[id]=to;s.moved=id;draw();
+  if(!quiet)toast(to==="focus"?`${B[id].t} is in focus. Its tasks now come first in the plan.`:to==="frozen"?`${B[id].t} is asleep. No tasks, no reminders, nothing on Today.`:from==="focus"?`${B[id].t} steps back to maintenance. One focus slot is free.`:`${B[id].t} is awake, on maintenance: only what is due.`);return true}
+function onClick(e){const t=e.target,s=st();let el;
+  if((el=t.closest("[data-at-set]"))){const [id,to]=el.dataset.atSet.split(":");setStatus(id,to);return}
+  if((el=t.closest("[data-at-tab]"))){s.tab=el.dataset.atTab;draw();return}
+  if((el=t.closest("[data-at-tick]"))){const k=MB.tasks().find(x=>x.id===el.dataset.atTick);if(!k)return;const S=MB.S,ev=(k.ev&&MB.evById(k.ev))||S.ev.find(x=>x.t===k.t||(k.alt&&x.t===k.alt)),now=!(k.done||(ev&&ev.done));k.done=now;if(ev){ev.done=now;if(now)ev.big=false}if(now&&k.qid){S.queue=S.queue.filter(q=>q.id!==k.qid);S.more=S.more.filter(q=>q.id!==k.qid)}MB.drawBar();draw();toast(now?"Ticked off.":"Back on the list.");return}
+  if((el=t.closest("[data-at-fw]"))){const p=s.pipe.find(x=>x.id===el.dataset.atFw);if(!p||p.g>2)return;p.g++;s.pm=p.id;draw();toast(["","Marked as drafted.","Marked as scheduled. In this prototype nothing is queued anywhere.","Marked as published. In this prototype nothing was posted."][p.g]);return}
+  if((el=t.closest("[data-at-peek]"))){const id=el.dataset.atPeek,b=B[id];peekHTML(`<span class="lab">Business</span><h3>${b.t}</h3><p>${b.why}</p><dl><dt>State</dt><dd>${s.status[id]==="frozen"?"asleep":s.status[id]==="focus"?"in focus":"maintenance"}</dd><dt>Project</dt><dd>${b.proj}</dd><dt>December</dt><dd class="tn">${eur(inc(id))}</dd><dt>History</dt><dd>none in this sample</dd></dl>${b.steps?`<ol>${b.steps.map(x=>`<li><i></i><span>${esc(x[0])}, ${esc(x[1])}</span></li>`).join("")}</ol>`:""}`);return}}
+ROOM.atelier={mount(el){root=el;draw();el.addEventListener("click",onClick)},
+  refresh(){if(root&&root.isConnected)draw()},
+  ask(q,n){const m=n.match(/^(freeze|wake(?: up)?|focus(?: on)?|step back(?: from)?|unfreeze) (.+)/);if(!m)return false;const key=m[2].replace(/^(the|my) /,"").replace(/[.?!]+$/,""),id=ORDER.find(x=>B[x].t.toLowerCase().includes(key));
+    if(!id){toast("I don't know a business by that name.");return true}
+    const a=m[1],to=a==="freeze"?"frozen":a.startsWith("focus")?"focus":"maintain";
+    if(to==="frozen"&&st().status[id]==="focus"){st().status[id]="maintain"}
+    if(st().status[id]===to){toast(`${B[id].t} is already ${to==="frozen"?"asleep":to==="focus"?"in focus":"on maintenance"}.`);return true}
+    setStatus(id,to);return true}};
+})();
+</script>

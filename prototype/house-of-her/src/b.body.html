@@ -1,0 +1,329 @@
+<div id="app">
+  <div id="demo" aria-label="Demo switches"><b>PROTOTYPE</b><span>sample data, the house's replies are simulated, nothing is saved</span><div><span>Day</span><button data-day="normal" aria-pressed="true">Normal</button><button data-day="over">Overloaded</button><button data-day="eve">Evening</button></div></div>
+  <header id="bar">
+    <div id="mark"><b>MY BRAIN</b><i>House of Her</i></div>
+    <nav id="doors" aria-label="Rooms"></nav>
+    <div id="tools"></div>
+  </header>
+  <main>
+    <section class="hero grain" id="hero" aria-label="Today">
+      <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="glow" aria-hidden="true"></div>
+      <div class="h-l" id="hl"></div>
+      <div class="h-c"><svg id="dial" viewBox="0 0 400 400" role="img" aria-label="Day dial from 7:00 to 21:00"></svg><div class="dc" id="dc"></div>
+        <div class="dleg"><span><i style="--c:#FAF6F1"></i>work</span><span><i style="--c:#E3A4AE"></i>body</span><span><i style="--c:#B8935A"></i>house at work</span></div></div>
+      <div class="h-r" id="hr"></div>
+    </section>
+
+    <div class="two">
+      <section class="sec" aria-label="Waiting for you">
+        <div class="sh"><div><span class="lab">Needs you</span><h2 class="dis">Waiting for <em>you</em></h2></div><p id="qsum"></p></div>
+        <div id="queue"></div>
+      </section>
+      <section class="sec" aria-label="Day">
+        <button id="strip" aria-label="Expand the day"></button><span class="striph">Tap the strip to expand the day.</span>
+        <div class="rail" id="rail">
+          <div class="cap"><span class="lab">Day, 7:00 to 21:00</span><b id="railsum"></b></div>
+          <div class="rl-h"><span class="lab">you</span><span class="lab">house</span></div>
+          <div id="rl"></div>
+          <p class="rfoot">Drag a block to another time. Fixed things don't move.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="sec" aria-label="Businesses today">
+      <div class="sh"><div><span class="lab">Where things are moving</span><h2 class="dis">Businesses <em>today</em></h2></div><p>Every signal has a reason. Tap a row to see the next three steps.</p></div>
+      <div id="biz"></div>
+    </section>
+
+    <section class="sec" aria-label="Context">
+      <div class="sh"><div><span class="lab">The rest of the picture</span><h2 class="dis">At a <em>glance</em></h2></div></div>
+      <div class="band" id="band"></div>
+    </section>
+    <p class="honest">Prototype. Sample data, the house's replies are simulated, nothing is saved.</p>
+  </main>
+  <section id="place"></section>
+</div>
+
+<div id="cmd"><div id="sug"></div><form autocomplete="off"><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h9M9 5l4 4-4 4"/></svg><input id="say" type="text" placeholder="Tell the house what you need" aria-label="Tell the house what you need" enterkeyhint="send"><button class="go" aria-label="Send"><svg class="ic" viewBox="0 0 18 18"><path d="M9 14V4M5 8l4-4 4 4"/></svg></button></form></div>
+<div id="toast" role="status"></div>
+<div id="scrim"></div><div id="peekw"><aside id="peek" role="dialog" aria-label="Preview"></aside></div>
+<div id="focus" role="dialog" aria-label="Focus"></div>
+<div id="curtain" aria-hidden="true"><b></b></div>
+<div id="tip"></div>
+
+<nav id="tabbar" aria-label="Main"></nav>
+<div id="roomsheet"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hm=t=>Math.floor(t+1e-6)+":"+String(Math.round((t%1)*60)%60).padStart(2,"0");
+const dur=h=>{const m=Math.round(h*60);return m<60?m+" min":(m%60?Math.floor(m/60)+" h "+m%60+" min":m/60+" h")};
+const eur=n=>Math.round(n).toLocaleString("en-GB")+" €";
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const I={search:'<circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/>',plus:'<path d="M9 3v12M3 9h12"/>',cal:'<rect x="2.5" y="4" width="13" height="11.5" rx="2"/><path d="M2.5 8h13M6 2.5v3M12 2.5v3"/>',tasks:'<path d="M3 5l1.5 1.5L7 4M3 10l1.5 1.5L7 9M10 5.5h5M10 10.5h5M3 15h12"/>',arrow:'<path d="M3 9h11M10 5l4 4-4 4"/>',check:'<path d="M3.5 9.5l3.5 3.5 7.5-8"/>',pin:'<path d="M9 2.5a3 3 0 0 1 3 3c0 2.2-3 5.5-3 5.5S6 7.700 6 5.500a3 3 0 0 1 3-3zM9 11v4.500"/>',bell:'<path d="M4.500 13V8.500a4.500 4.500 0 0 1 9 0V13M3 13h12M7.500 15.500h3"/>',moon:'<path d="M14 10.500A6 6 0 0 1 7.500 4a6 6 0 1 0 6.500 6.500z"/>',clock:'<circle cx="9" cy="9" r="6.500"/><path d="M9 5.500V9l2.500 1.500"/>',chev:'<path d="M7 4l5 5-5 5"/>',x:'<path d="M4.500 4.500l9 9M13.500 4.500l-9 9"/>',door:'<path d="M4.500 15.500V6a4.500 4.500 0 0 1 9 0v9.500M3 15.500h12M11 10.500v.500"/>',spark:'<path d="M9 2.500v4M9 11.500v4M2.500 9h4M11.500 9h4"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 18 18" aria-hidden="true">${I[n]}</svg>`;
+
+/* ---------- sample data: Tuesday 15 December 2026 ---------- */
+const ROOMS=[["today","Today"],["salon","Salon"],["atelier","Atelier"],["treasury","Treasury"],["service","Back Office"],["boudoir","Boudoir"],["library","Library"]];
+const BIZ={luma:{t:"Luma Maison",proj:"Her Blueprint",inc:[310,280,420,390,520,640],sig:["need","milestone today: sales page done"],ms:["Sales page",0],tasks:[["Finish the sales page","today 9:30"],["Pick three opening photos","Thu 9:00"],["Set the price and payment","waiting on the page"]]},
+ linua:{t:"Linua",proj:"New planner",inc:[180,240,260,300,350,410],sig:["soon","milestone tomorrow: store previews"],ms:["Previews",1],tasks:[["Approve the planner copy","today 14:00"],["Check the store previews","no slot yet"],["Decide the bundle price","Fri"]]},
+ melune:{t:"Melune",proj:"Day-to-day",inc:[220,190,210,170,200,180],sig:["need","overdue task, income down for a second month"],ms:["New packaging",4],tasks:[["Update the store descriptions","overdue"],["Call with the packaging supplier","Wed 14:00"],["Add two product photos","no deadline"]]}};
+const BASE=()=>({now:9+41/60,day:"normal",
+ ev:[{id:"e4",s:7.5,e:8.5,t:"Slow morning",c:"v",done:true},{id:"e5",s:9.5,e:11,t:"Finish the sales page",c:"w",biz:"luma",big:true},{id:"e6",s:12,e:12.75,t:"Pilates",c:"b",fixed:true},{id:"e7",s:14,e:14.5,t:"Approve the planner copy",c:"w",biz:"linua"},{id:"e8",s:17,e:18,t:"Gym",c:"b",fixed:true}],
+ jobs:[{id:"j5",t:"Backup of all records",s:"done",t0:7,t1:7.3,at:3,steps:["Read 79 documents","Save to iCloud","Verify the counts"],fx:"Nothing gets lost.",room:"library"},
+  {id:"j6",t:"Luma Maison competitors",s:"done",t0:7.9,t1:8.5,at:3,steps:["Find similar brands","Record prices and offers","Summarise in a report"],fx:"Groundwork for the Her Blueprint price.",room:"atelier"},
+  {id:"j1",t:"Finance tool prices",s:"need",t0:8.6,t1:9.3,at:3,steps:["Make a plan","Verify prices on 11 sites","Have a second agent check it","Decide on 9 unverified prices"],fx:"Thursday's money review.",room:"treasury"},
+  {id:"j2",t:"Plan for tomorrow",s:"run",t0:9,t1:12,at:2,steps:["Go through open tasks","Pick one big thing","Add three short ones and three for you","Save to the calendar"],fx:"Wednesday gets a finished draft of the day.",room:"salon"},
+  {id:"j3",t:"Topics for next week",s:"run",t0:9.4,t1:13,at:0,steps:["Read what worked","Propose five topics","Draft the opening lines"],fx:"Luma Maison after launch.",room:"atelier"},
+  {id:"j4",t:"Linua weekly review",s:"q",t0:16,t1:17,at:-1,steps:["Collect sales and visits","Compare with last week","Write three sentences"],fx:"Friday's review.",room:"atelier"}],
+ queue:[{id:"q1",sev:"today",tag:"Decision",t:"Nine prices couldn't be verified. What now?",why:"Lili, Etsy and Payhip wouldn't let me in. Without your yes I can't finish Thursday's money review.",kind:"dec",btn:"Decide",opts:["Mark them as unverified","I'll check them myself"],job:"j1",room:"treasury"},
+  {id:"q2",sev:"today",tag:"Overdue since Monday",t:"Reply to the accountant",why:"Takes a quarter of an hour. Today it fits right after the sales page.",kind:"sched",btn:"Schedule today",task:{t:"Reply to the accountant",h:.5,c:"w"},room:"treasury"},
+  {id:"q3",sev:"soon",tag:"Clash on Thursday",t:"The photo shoot clashes with the accountant call",why:"Both are at 10:00. The call is fixed, the photos can move.",kind:"fix",btn:"Suggest a fix",fix:"I'll move the photos to 10:30 and the call stays. Thursday still fits within six hours.",room:"salon"},
+  {id:"q4",sev:"soon",tag:"Due tomorrow",t:"Check the store previews",why:"Linua has a milestone tomorrow and this task has no slot in the calendar.",kind:"sched",btn:"Schedule today",task:{t:"Check the store previews",h:1,c:"w",biz:"linua"},room:"atelier"}],
+ more:[{id:"q5",sev:"soon",tag:"Overdue",t:"Update the Melune store descriptions",why:"An hour of work, low priority.",kind:"sched",btn:"Schedule today",task:{t:"Melune store descriptions",h:1,c:"w",biz:"melune"},room:"atelier"},
+  {id:"q6",sev:"soon",tag:"Due tomorrow",t:"Pick 3 pins for this week",why:"The drafts are ready, they only need choosing.",kind:"sched",btn:"Schedule today",task:{t:"Pick 3 pins",h:.5,c:"w"},room:"atelier"},
+  {id:"q7",sev:"soon",tag:"Waiting on another task",t:"Set the price and payment",why:"Unlocks once the sales page is written.",kind:"fix",btn:"Understood",fix:"I'll schedule it as soon as the page is done.",room:"atelier"}],
+ showMore:false,week:[2.5,null,.5,3,0,0,0],habits:[["Move",0],["Water",1],["Book",0],["Sleep",0],["Skin",1]],income:1325,goal:2000,uid:0});
+let S=BASE(),settled=false;
+/* rooms register themselves here: ROOM.id={mount(el),refresh(),ask(q,n)} */
+const ROOM={};
+function rhero(o){const lines=o.title.map((l,i)=>`<span class="ln"><span style="--i:${i}">${l}</span></span>`).join("");
+  return `<section class="rhero grain"><div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="rh-l"><div class="rh-k lab"><span>${o.kicker}</span><i></i><b>${o.note||"sample data"}</b></div><h1 class="rh-t">${lines}</h1><p class="rh-s">${o.sub}</p><div class="rh-st">${(o.stats||[]).map(s=>`<div><b class="${s[2]?"hot":""}">${s[0]}</b><span class="lab">${s[1]}</span></div>`).join("")}</div></div><div class="rh-v">${o.visual||""}</div></section>`}
+const evById=id=>S.ev.find(e=>e.id===id),jobById=id=>S.jobs.find(j=>j.id===id);
+const sorted=()=>[...S.ev].sort((a,b)=>a.s-b.s);
+const workToday=()=>S.ev.filter(e=>e.c==="w").reduce((a,e)=>a+e.e-e.s,0);
+const cur=()=>S.ev.find(e=>!e.done&&e.s<=S.now&&e.e>S.now);
+const nextEv=()=>sorted().find(e=>!e.done&&e.s>S.now);
+function freeLeft(){let f=0;for(let t=Math.ceil(S.now*4)/4;t<18;t+=.25)if(!S.ev.some(e=>e.s<=t&&e.e>t))f+=.25;return f}
+function findSlot(len){for(let s=Math.max(9,Math.ceil(S.now*2)/2+.5);s+len<=18;s+=.5)if(!S.ev.some(e=>s<e.e&&e.s<s+len))return s;return null}
+
+/* ---------- top bar ---------- */
+function dotFor(id){const need=[...S.queue].some(q=>q.room===id&&q.sev==="today");if(need)return"var(--burg)";if(id==="service"&&S.jobs.some(j=>j.s==="run"))return"var(--rose)";if(S.jobs.some(j=>j.s==="run"&&j.room===id))return"var(--rose)";return null}
+function drawBar(){$("#doors").innerHTML=ROOMS.map(([id,n])=>{const c=dotFor(id);return `<button class="door" data-room="${id}" aria-current="${id===(S.room||"today")}">${n}<s class="${c?"":"off"}" style="--c:${c||"transparent"}"></s></button>`}).join("");
+  $("#tools").innerHTML=[["search","Search  /","find"],["plus","Add  N","add"],["cal","Calendar  K","cal"],["tasks","Tasks  T","tasks"]].map(t=>`<button class="tool" data-tool="${t[2]}" data-tip="${t[1]}" aria-label="${t[1]}">${ic(t[0])}</button>`).join("")+`<span id="mono" aria-hidden="true">m</span>`;
+  $("#tabbar").innerHTML=[["door","Today","home"],["cal","Calendar","cal"],["plus","","add"],["search","Search","find"],["tasks","Rooms","rooms"]].map((t,i)=>`<button data-tab="${t[2]}" ${i===(S.room?4:0)?'aria-current="true"':""} aria-label="${t[1]||"Add"}">${i===2?`<span class="add">${ic("plus")}</span>`:ic(t[0])+t[1]}</button>`).join("");
+  $("#roomsheet").innerHTML=`<span class="lab" style="color:var(--brass)">Rooms</span>`+ROOMS.map(r=>`<button data-room="${r[0]}">${r[1]}</button>`).join("")}
+
+/* ---------- hero ---------- */
+function statement(){
+  if(S.day==="over"&&!S.fixedOver)return{cls:"long",lines:["Today holds","<em>two hours</em>","too many."],why:"Capacity is six hours and eight are planned. I'd move the store previews and the Melune descriptions to Thursday, where there is room.",pri:["Move two things to Thursday","over"],sec:["I'll choose myself","rail"],chips:[["8 h","planned"],["6 h","capacity"],["2","things to move"]]};
+  if(S.day==="eve")return{cls:"",lines:["Done.","<em>Three things</em>","can wait."],why:"The sales page is written and the copy approved. Tomorrow is ready and the evening is yours.",pri:["See tomorrow","salon"],sec:["Close the day","close"],chips:[["5 of 5","blocks done"],["6","things the house did"],["tomorrow","ready"]]};
+  const c=S.ev.find(e=>e.big&&!e.done);
+  if(!c)return{cls:"long",lines:["The big thing","is <em>done.</em>","The rest can wait."],why:"The sales page is written. Nothing is urgent today, and what remains is in the queue below.",pri:["See what's left","queue"],sec:["Plan tomorrow","salon"],chips:[["Luma Maison","milestone met"]]};
+  return{cls:"",lines:["<em>Sales</em>","<em>page</em>","first."],why:"Her Blueprint launches on Thursday. Price, payment and posts are all waiting on it.",pri:["Start focus, 90 min","focus"],sec:["Not today, move it","skip"],chips:[["Luma Maison","Her Blueprint"],["milestone","today"],[hm(c.s)+" to "+hm(c.e),""]]}}
+function drawHero(){const st=statement();$("#hero").classList.toggle("eve",S.day==="eve");
+  $("#hl").innerHTML=`<div class="h-date lab"><span>Tuesday 15 December</span><i></i><b id="clk">${hm(S.now)}</b><span>sample day</span></div>
+   <h1 class="state dis ${st.cls}">${st.lines.map((l,i)=>`<span class="ln"><span style="--i:${i}">${l}</span></span>`).join("")}</h1>
+   <p class="why">${st.why}</p>
+   <div class="h-act"><button class="btn pri" id="pri" data-act="${st.pri[1]}">${st.pri[0]}${ic("arrow")}</button><button class="btn gho" data-act="${st.sec[1]}">${st.sec[0]}</button></div>
+   <div class="chips">${st.chips.map(c=>`<span class="chip"><b>${c[0]}</b>${c[1]?" "+c[1]:""}</span>`).join("")}</div>`;
+  const eve=S.day==="eve";
+  const brief=eve?[["check","The sales page and the copy are done. Good work.","ev:e5"],["bell","Tomorrow's plan is saved: one big thing and three short ones.","job:j2"],["moon","Three things in the queue can wait until tomorrow. Nothing is urgent tonight.","rail"]]
+   :[["check","Overnight I finished the backup and the competitor research.","job:j6"],["clock","Tomorrow's plan will be ready by lunch.","job:j2"],["spark",S.day==="over"?"Today is full. I'd move two things.":"After work you have "+dur(freeLeft())+" free. I'd leave it that way.","rail"]];
+  const live=S.jobs.filter(j=>j.s==="run"||j.s==="need").slice(0,3);
+  $("#hr").innerHTML=`<div><span class="lab">${eve?"Evening summary":"Morning brief"}</span><h3>${eve?"The house reports":"From the house, 7:02"}</h3>${brief.map(b=>`<button class="bf" data-peek="${b[2]}">${ic(b[0])}<span>${b[1]}</span></button>`).join("")}</div>
+   <div><span class="lab">House at work</span><h3 id="jobh">${(r=>r?r+" running, ":"All finished, ")(S.jobs.filter(j=>j.s==="run").length)}${S.jobs.filter(j=>j.s==="done").length} done</h3><div id="jobl">${live.map(jobRow).join("")||`<p style="margin:0;font-size:13.5px;color:var(--taupe)">Nothing running. The house is off duty.</p>`}</div></div>`}
+function jobRow(j){const p=j.s==="need"?1:Math.max(.06,Math.max(0,j.at)/j.steps.length);return `<button class="jb" data-peek="job:${j.id}"><svg class="ring ${j.s==="need"?"need":""}" viewBox="0 0 30 30"><circle class="t" cx="15" cy="15" r="12"/><circle class="p" cx="15" cy="15" r="12" pathLength="1" style="--p:${p}"/></svg><span><b>${esc(j.t)}</b><small>${j.s==="need"?"stopped, waiting for you":esc(j.steps[Math.max(0,j.at)]||"")}</small></span><em class="tn">${j.s==="need"?"":"step "+(j.at+1)+" of "+j.steps.length}</em></button>`}
+
+/* ---------- dial ---------- */
+const T0=7,T1=21,CX=200,CY=204,RO=160,RI=138;
+const ang=t=>-135+(Math.max(T0,Math.min(T1,t))-T0)/(T1-T0)*270;
+const pt=(r,t)=>{const a=ang(t)*Math.PI/180;return[(CX+r*Math.sin(a)).toFixed(2),(CY-r*Math.cos(a)).toFixed(2)]};
+const arc=(r,a,b)=>{const p=pt(r,a),q=pt(r,b);return `M${p[0]} ${p[1]}A${r} ${r} 0 ${ang(b)-ang(a)>180?1:0} 1 ${q[0]} ${q[1]}`};
+function drawDial(pulseId){let h=`<circle class="bez2" cx="${CX}" cy="${CY}" r="118"/><circle class="bez" cx="${CX}" cy="${CY}" r="118"/><path class="trk" d="${arc(RO,T0,T1)}"/><path class="trk" d="${arc(RI,T0,T1)}" style="opacity:.6"/>`;
+  for(let t=T0;t<=T1+.01;t+=.25){const whole=Math.abs(t%1)<.01,half=Math.abs(t%.5)<.01,a=pt(172,t),b=pt(whole?182:half?178:175,t);h+=`<line class="tick ${whole?"h":half?"":"q"}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`}
+  for(let t=T0;t<=T1;t+=2){const p=pt(194,t);h+=`<text x="${p[0]}" y="${p[1]}">${t}</text>`}
+  sorted().forEach((e,i)=>{h+=`<path class="seg ${e.c} ${e.done?"dn":""}" pathLength="1" d="${arc(RO,e.s+.03,e.e-.03)}" style="--i:${i}" data-peek="ev:${e.id}" data-tip="${esc(e.t)}|${hm(e.s)} to ${hm(e.e)}"/>`});
+  S.jobs.forEach((j,i)=>{const cls=j.s==="q"?"q":j.s==="need"?"need":j.s==="done"?"dn":"";h+=`<path class="job ${cls}" pathLength="1" d="${arc(RI,j.t0,j.t1)}" style="--i:${i+3}" data-peek="job:${j.id}" data-tip="${esc(j.t)}|${j.s==="run"?"step "+(j.at+1)+" of "+j.steps.length:j.s==="need"?"waiting for you":j.s==="q"?"starts "+hm(j.t0):"done "+hm(j.t1)}"/>`;
+    if(j.s==="run")h+=`<path class="run" pathLength="1" d="${arc(RI,j.t0,j.t1)}"/>`;if(j.id===pulseId)h+=`<path class="pulse" d="${arc(RI,j.t0,j.t1)}"/>`});
+  h+=`<g id="hand" style="--a:${ang(S.now)}deg"><line x1="200" y1="86" x2="200" y2="20"/><circle cx="200" cy="20" r="3.5"/></g>`;
+  $("#dial").innerHTML=h;drawCenter()}
+function drawCenter(){const c=cur(),n=nextEv();$("#dc").innerHTML=`<b class="num">${hm(S.now)}</b><span class="lab">${S.day==="eve"?"the day is behind you":c?"in a block until "+hm(c.e):n?"free until "+hm(n.s):"free"}</span><small>${S.day==="eve"?"the evening is yours":dur(freeLeft())+" still free today"}</small>`}
+
+/* ---------- queue ---------- */
+function qRow(q,i){return `<div class="qr ${i>1?"fold":""}" data-q="${q.id}" style="--i:${i}"><div><div class="qi" style="--sev:${q.sev==="today"?"var(--burg)":"var(--rose)"}"><span class="n">${String(i+1).padStart(2,"0")}</span><div><span class="tag">${esc(q.tag)}</span><h4>${esc(q.t)}</h4><p>${esc(q.why)}</p></div><button class="btn ${q.sev==="today"?"ink":"line"} sm" data-qa="${q.id}">${esc(q.btn)}</button>${q.open?`<div class="qopt">${q.kind==="dec"?q.opts.map((o,k)=>`<button class="btn ${k?"line":"ink"} sm" data-qr="${q.id}" data-k="${k}">${esc(o)}</button>`).join(""):`<p style="flex-basis:100%;color:var(--esp);font-weight:600;margin:0 0 4px">${esc(q.fix)}</p><button class="btn ink sm" data-qr="${q.id}">Agree</button><button class="btn line sm" data-qc="${q.id}">Leave it</button>`}</div>`:""}</div></div></div>`}
+function drawQueue(){const n=S.queue.length,t=S.queue.filter(q=>q.sev==="today").length;
+  $("#qsum").innerHTML=n?`<b class="tn" id="qn">${n}</b> ${n===1?"thing":"things"}, ${t?"<b>"+t+"</b> for today":"none urgent today"}. Ranked by urgency.`:"The queue is empty.";
+  $("#queue").innerHTML=n?S.queue.map(qRow).join("")+(S.more.length?`<button class="qmore" data-more>and ${S.more.length} less urgent<span>show</span></button>`:`<div style="border-top:1px solid var(--hair)"></div>`)
+   :`<div class="qempty"><p class="dis">Nothing waiting.</p><p>Everything else runs without you. Go and get a coffee.</p></div>`}
+function resolve(id,msg){const el=$(`.qr[data-q="${id}"]`);if(el)el.classList.add("out");setTimeout(()=>{S.queue=S.queue.filter(q=>q.id!==id);drawQueue();drawBar();drawHero()},reduce?0:520);if(msg)toast(msg)}
+function addEvent(task,s){const e={id:"x"+(++S.uid),s,e:s+task.h,t:task.t,c:task.c||"w",biz:task.biz,fresh:true};S.ev.push(e);return e}
+
+/* ---------- day rail ---------- */
+const PX=40;
+function drawRail(){const es=sorted();let me="",ho="",gaps="";
+  es.forEach((e,i)=>{me+=`<div class="rb ${e.c} ${e.done?"dn":""} ${e.fresh?"new":""} ${e.e-e.s<1?"s":""}" data-ev="${e.id}" style="--i:${i};top:${(e.s-T0)*PX+1}px;height:${(e.e-e.s)*PX-2}px" tabindex="0" role="button" aria-label="${esc(e.t)}, ${hm(e.s)}"><b>${esc(e.t)}</b><small class="tn">${e.e-e.s<1?hm(e.s):hm(e.s)+" to "+hm(e.e)+(e.biz?", "+BIZ[e.biz].t:"")}</small>${e.fixed?`<svg class="pin ic" viewBox="0 0 18 18">${I.pin}</svg>`:""}</div>`;delete e.fresh});
+  const fit=[...S.queue,...S.more].filter(q=>q.task&&!q.done);let used=0,prev=Math.max(9,S.now);
+  [...es.filter(e=>e.e>prev),{s:18,e:18}].forEach(e=>{const g=e.s-prev;if(g>=.75){const f=g>=1.5&&fit[used]&&fit[used].task.h<=g?fit[used++]:null;gaps+=`<div class="gap" style="top:${(prev-T0)*PX+(g*PX)/2-9}px"><i>free ${dur(g)}</i>${f&&g>=1.5?"<br>fits: "+esc(f.task.t.toLowerCase()):""}</div>`}prev=Math.max(prev,e.e)});
+  S.jobs.forEach((j,i)=>{ho+=`<button class="rj ${j.s==="run"?"run":j.s==="q"?"q":j.s==="need"?"need":"dn"}" data-peek="job:${j.id}" style="--i:${i+4};top:${(j.t0-T0)*PX}px;height:${Math.max(30,(j.t1-j.t0)*PX)}px"><b>${esc(j.t)}</b>${j.s==="run"?"step "+(j.at+1)+" of "+j.steps.length:j.s==="need"?"waiting for you":j.s==="q"?(j.paused?"paused by you":"starts "+hm(j.t0)):"done "+hm(j.t1)}</button>`});
+  $("#rl").innerHTML=`<div class="grid"></div><div class="hrs">${Array.from({length:8},(_,i)=>`<span style="top:${i*2*PX}px">${T0+i*2}</span>`).join("")}</div><div class="ln-me" id="lme">${gaps}${me}</div><div class="ln-ho">${ho}</div><div id="nowl" style="top:${(S.now-T0)*PX}px"><span>${hm(S.now)}</span></div>`;
+  const w=workToday();$("#railsum").textContent=`${dur(w)} work of 6 h`;
+  let seg="",p=T0;es.forEach(e=>{if(e.s>p)seg+=`<i class="v" style="--f:${e.s-p}"></i>`;seg+=`<i style="--f:${e.e-e.s};--c:${e.c==="w"?"var(--esp)":e.c==="b"?"var(--rose)":"var(--taupe)"}"></i>`;p=e.e});if(p<T1)seg+=`<i class="v" style="--f:${T1-p}"></i>`;$("#strip").innerHTML=seg}
+let drag=null;
+document.addEventListener("pointerdown",e=>{const b=e.target.closest(".rb");if(!b)return;const o=evById(b.dataset.ev);if(!o)return;
+  drag={o,el:b,y0:e.clientY,s0:o.s,moved:false,locked:o.fixed||o.c==="v"||o.done};try{b.setPointerCapture(e.pointerId)}catch(x){}});
+document.addEventListener("pointermove",e=>{if(!drag)return;const dy=e.clientY-drag.y0;if(!drag.moved&&Math.abs(dy)<6)return;
+  if(drag.locked){if(!drag.moved){drag.moved=true;drag.el.classList.remove("shake");void drag.el.offsetWidth;drag.el.classList.add("shake");toast(drag.o.done?"This is already done.":"This one is fixed. It stays put and work moves around it.")}return}
+  drag.moved=true;const len=drag.o.e-drag.o.s,ns=Math.max(T0,Math.min(T1-len,Math.round((drag.s0+dy/PX)*2)/2));drag.el.classList.add("drag");drag.el.style.top=((drag.s0-T0)*PX+dy)+"px";
+  let g=$("#lme .ghost");if(!g){g=document.createElement("div");g.className="ghost";$("#lme").appendChild(g)}g.style.top=(ns-T0)*PX+"px";g.style.height=len*PX+"px";g.dataset.t=hm(ns)+" to "+hm(ns+len);
+  if(ns!==drag.o.s){drag.o.s=ns;drag.o.e=ns+len;drawDial()}});
+document.addEventListener("pointerup",()=>{if(!drag)return;const d=drag;drag=null;if(!d.moved){openPeek("ev:"+d.o.id);return}if(d.locked)return;
+  const clash=S.ev.find(x=>x.id!==d.o.id&&x.s<d.o.e&&d.o.s<x.e);drawRail();drawDial();drawHero();if(clash)toast(`“${d.o.t}” now overlaps “${clash.t}”. ${clash.c==="v"||clash.fixed?"That time is fixed, try another slot.":"Shall I rearrange it?"}`);else toast(`Moved to ${hm(d.o.s)}. ${dur(freeLeft())} of free time left today.`)});
+
+/* ---------- businesses ---------- */
+function spark(a){const mx=700,w=170,h=46,pts=a.map((v,i)=>[(i/(a.length-1)*w).toFixed(1),(h-4-v/mx*(h-8)).toFixed(1)]),d=pts.map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join("");return `<svg class="spk" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path class="ar" d="${d}L${w} ${h}L0 ${h}Z"/><path class="lnn" pathLength="1" d="${d}"/><circle cx="${pts[5][0]}" cy="${pts[5][1]}" r="3" fill="#1B1210"/></svg>`}
+function drawBiz(){$("#biz").innerHTML=Object.entries(BIZ).map(([id,b])=>{const m=Math.round((b.inc[5]-b.inc[4])/b.inc[4]*100),need=b.sig[0]==="need",d=b.ms[1];
+  return `<div class="bz ${S.openBiz===id?"open":""}" data-bz="${id}"><button class="bzr" aria-expanded="${S.openBiz===id}"><span class="nm">${esc(b.t)}<small>${esc(b.proj)}</small></span>
+   <span><span class="pill" style="--pc:${need?"var(--burg)":"var(--blush)"};--pt:${need?"var(--ivory)":"var(--esp)"}">${esc(b.sig[1])}</span></span>
+   <span class="cd"><svg viewBox="0 0 56 56"><circle class="t" cx="28" cy="28" r="24"/><circle class="p" cx="28" cy="28" r="24" pathLength="1" style="--p:${Math.max(.05,1-d/7)}"/></svg><b class="tn">${d}</b><small>${d===0?"milestone today":d===1?"day to milestone":"days to milestone"}</small></span>
+   <span class="inc"><b class="num" data-count="${b.inc[5]}" data-eur>${eur(b.inc[5])}</b><small style="color:${m<0?"var(--burg)":"var(--mocha)"}">${m>0?"+":""}${m}% vs November</small></span>${spark(b.inc)}<span class="chev">${ic("chev")}</span></button>
+   <div class="bzx"><div><div class="bzt">${b.tasks.map(t=>`<button data-peek="biz:${id}">${esc(t[0])}<small>${esc(t[1])}</small></button>`).join("")}</div></div></div></div>`}).join("")+`<p class="bzrest">Farfound and Personal Brand need nothing today. Coloring Books, Merch on Demand and CapCut Kit are asleep.</p>`}
+
+/* ---------- context band ---------- */
+function drawBand(){const wk=S.week.map((v,i)=>i===1?workToday():v),DN=["Mo","Tu","We","Th","Fr","Sa","Su"],sum=wk.reduce((a,b)=>a+b,0),hd=S.habits.filter(h=>h[1]).length;
+  $("#band").innerHTML=`<button class="pc money grain" data-peek="money"><span class="lab">Money, December</span><b class="num" data-count="${S.income}" data-eur>${eur(S.income)}</b><small>of ${eur(S.goal)}. You're ahead of pace: 968 € was enough by the 15th.</small><span class="pace" style="--w:${S.income/S.goal*100}%;--t:${15/31*100}%"><i></i><b></b></span><small>sample figures</small></button>
+  <div class="pc week"><span class="lab">Week, work against capacity</span><p class="big tn">${sum} of 30 h</p><small>${wk[1]>6?"Tuesday is over capacity.":"No day is overloaded."}</small><div class="wb">${wk.map((v,i)=>`<div style="--cap:${i<5?"62%":"0%"}"><i style="--i:${i};--h:${Math.min(100,v/6*62)}%;--c:${v>6?"var(--burg)":i===1?"var(--mocha)":"var(--esp)"}"></i><span>${DN[i]}</span></div>`).join("")}</div><div style="height:20px"></div></div>
+  <div class="pc me"><span class="lab">Me, today</span><p class="big tn" id="hn">${hd} of 5</p><small>habits. Pilates at 12:00, gym at 17:00.</small><div class="hd">${S.habits.map((h,i)=>`<button data-hab="${i}" data-n="${h[0]}" aria-pressed="${!!h[1]}" aria-label="${h[0]}"><svg viewBox="0 0 18 18">${I.check}</svg></button>`).join("")}</div><div style="height:16px"></div></div>
+  <button class="pc trip" data-peek="trip"><span class="m"><span class="lab">Next trip</span><b class="city">Vienna</b><span style="font-size:13px;color:var(--mocha)">Saturday 19 December, day trip</span><span class="rw"><span><span class="lab">depart</span><b class="tn">8:16</b></span><span><span class="lab">return</span><b class="tn">19:28</b></span></span></span><span class="st"><b class="num">4</b><span class="lab">days</span></span></button>`}
+
+/* ---------- peek ---------- */
+function openPeek(key){const [type,id]=key.split(":");let h="";
+  if(type==="ev"){const e=evById(id);if(!e)return;h=`<span class="lab">${e.c==="w"?"Work":e.c==="b"?"Body":"Free"}</span><h3>${esc(e.t)}</h3><p>${e.big?"The main thing of the day. Thursday's launch depends on it.":e.fixed?"Fixed time. When room is needed, work moves around it.":e.c==="v"?"Protected time. The house suggests nothing here.":"Flexible task. Drag it to move it."}</p>
+    <dl><dt>When</dt><dd class="tn">${hm(e.s)} to ${hm(e.e)}</dd><dt>Duration</dt><dd>${dur(e.e-e.s)}</dd>${e.biz?`<dt>Business</dt><dd>${BIZ[e.biz].t}</dd><dt>Project</dt><dd>${BIZ[e.biz].proj}</dd>`:""}<dt>Type</dt><dd>${e.fixed?"fixed":e.c==="v"?"protected":"flexible"}</dd><dt>Status</dt><dd>${e.done?"done":"to do"}</dd></dl>
+    <div class="acts">${e.c==="w"&&!e.done?`<button class="btn ink sm" data-pact="focus:${e.id}">Focus</button>`:""}${!e.done&&e.c!=="v"?`<button class="btn line sm" data-pact="done:${e.id}">Done</button>`:""}</div>`}
+  else if(type==="job"){const j=jobById(id);if(!j)return;h=`<span class="lab">The house at work</span><h3>${esc(j.t)}</h3><p>${j.s==="need"?"Stopped, waiting for your decision.":j.s==="run"?"Running without you.":j.s==="q"?(j.paused?"Paused by you. Resume it in the Back Office.":"Queued, starts "+hm(j.t0)+"."):"Done. The result is in the Library."}</p>
+    <ol>${j.steps.map((s,i)=>`<li class="${j.s==="done"||i<j.at?"ok":i===j.at?"now":""}"><i></i><span>${esc(s)}</span></li>`).join("")}</ol><dl><dt>Feeds into</dt><dd>${esc(j.fx)}</dd><dt>When</dt><dd class="tn">${hm(j.t0)} to ${hm(j.t1)}</dd></dl>
+    <div class="acts">${j.s==="need"?`<button class="btn ink sm" data-pact="queue">Decide in the queue</button>`:""}<button class="btn line sm" data-room="service">Open in the Back Office</button></div>`}
+  else if(type==="biz"){const b=BIZ[id];h=`<span class="lab">Business</span><h3>${esc(b.t)}</h3><p>${esc(b.sig[1])}.</p><dl><dt>Project</dt><dd>${b.proj}</dd><dt>December</dt><dd class="tn">${eur(b.inc[5])}</dd><dt>November</dt><dd class="tn">${eur(b.inc[4])}</dd><dt>Milestone</dt><dd>${b.ms[0]}, ${b.ms[1]===0?"today":"in "+b.ms[1]+" d"}</dd></dl><ol>${b.tasks.map(t=>`<li><i></i><span>${esc(t[0])}, ${esc(t[1])}</span></li>`).join("")}</ol><div class="acts"><button class="btn ink sm" data-room="atelier">Open in the Atelier</button></div>`}
+  else if(type==="money")h=`<span class="lab">Goal</span><h3>2,000 € for December</h3><p>Sample figures. As of today you're 357 € ahead of pace.</p><dl><dt>So far</dt><dd class="tn">${eur(S.income)}</dd><dt>Remaining</dt><dd class="tn">${eur(S.goal-S.income)}</dd><dt>Time left</dt><dd>16 days</dd><dt>Needed per day</dt><dd class="tn">42 €</dd></dl><div class="acts"><button class="btn ink sm" data-room="treasury">Open the Treasury</button></div>`;
+  else if(type==="trip")h=`<span class="lab">Trip</span><h3>Vienna</h3><p>Saturday 19 December, day trip.</p><ol><li><i></i><span>8:16 train from the main station</span></li><li><i></i><span>Kunsthistorisches Museum</span></li><li><i></i><span>Coffee at Café Central</span></li><li><i></i><span>19:28 train home</span></li></ol><div class="acts"><button class="btn ink sm" data-room="boudoir">Open in the Boudoir</button></div>`;
+  else if(key==="rail"){$("#rail").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});return}else return;
+  $("#peek").innerHTML=`<button class="x" data-close aria-label="Close">${ic("x")}</button>`+h;$("#peekw").classList.add("on");$("#scrim").classList.add("on");setTimeout(()=>$("#peek .x").focus(),80)}
+function peekHTML(h){$("#peek").innerHTML=`<button class="x" data-close aria-label="Close">${ic("x")}</button>`+h;$("#peekw").classList.add("on");$("#scrim").classList.add("on");setTimeout(()=>{const x=$("#peek .x");if(x)x.focus()},80)}
+function closePeek(){$("#peekw").classList.remove("on");$("#scrim").classList.remove("on")}
+
+/* ---------- focus mode ---------- */
+let F=null;
+function openFocus(evId){const e=evById(evId)||S.ev.find(x=>x.big);if(!e)return;closePeek();const r=$("#hero").getBoundingClientRect(),f=$("#focus");
+  f.style.setProperty("--ft",Math.max(0,r.top)+"px");f.style.setProperty("--fl",r.left+"px");f.style.setProperty("--fr",(innerWidth-r.right)+"px");f.style.setProperty("--fb",Math.max(0,innerHeight-r.bottom)+"px");
+  F={id:e.id,total:Math.round((e.e-e.s)*3600),left:Math.round((e.e-e.s)*3600),run:false,int:0};
+  f.innerHTML=`<div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="in"><span class="lab">Focus</span><h2><em>${esc(e.t)}</em></h2><div class="tm"><svg viewBox="0 0 200 200"><circle class="t" cx="100" cy="100" r="94"/><circle class="p" id="tmp" cx="100" cy="100" r="94" pathLength="1"/></svg><b id="tmt"></b></div><div class="acts"><button class="btn pri" data-f="toggle" id="ftog">Start</button><button class="btn gho" data-f="done">${ic("check")}Done</button><button class="btn gho" data-f="x">That's enough</button></div><p style="margin:14px 0 0;font-size:13px;color:var(--taupe)">Everything else can wait. The house keeps working meanwhile.</p></div>`;
+  void f.offsetWidth;f.classList.add("on");tickF();setTimeout(()=>$("#ftog").focus(),300)}
+function tickF(){if(!F)return;const m=Math.floor(F.left/60),s=F.left%60;$("#tmt").textContent=m+":"+String(s).padStart(2,"0");$("#tmp").style.setProperty("--o",1-F.left/F.total)}
+function closeFocus(done){if(!F)return;clearInterval(F.int);const id=F.id;F=null;$("#focus").classList.remove("on");if(done){const e=evById(id);if(e){e.done=true;e.big=false}drawAll();toast("Done. The big thing of the day is behind you.")}}
+
+/* ---------- rooms and curtain ---------- */
+function go(id){const name=(ROOMS.find(r=>r[0]===id)||[])[1];if(!name||(S.room||"today")===id)return;closePeek();$("#roomsheet").classList.remove("on");const c=$("#curtain");c.querySelector("b").textContent=name;c.classList.remove("up");void c.offsetWidth;c.classList.add("up");
+  setTimeout(()=>{S.room=id==="today"?null:id;$("#app").classList.toggle("room",!!S.room);
+    const R=S.room&&ROOM[S.room],pl=$("#place");pl.classList.toggle("live",!!R);
+    if(R){pl.innerHTML=`<div class="rm rm-${id} fresh"></div>`;const el=pl.firstChild;try{R.mount(el)}catch(err){console.error(err);el.textContent="This room failed to open."}setTimeout(()=>el.classList.remove("fresh"),reduce?0:2400)}
+    else if(S.room)pl.innerHTML=`<div><div class="arch grain"><div class="aura" aria-hidden="true"><i></i><i></i></div><span class="lab">Room</span><b>${name}</b><p>This room arrives in the next step. Today comes first.</p></div><div><button class="btn ink" data-room="today">Back to Today${ic("arrow")}</button></div></div>`;
+    drawBar();scrollTo(0,0);if(!S.room)enter()},reduce?0:540);setTimeout(()=>c.classList.remove("up"),1300)}
+
+/* ---------- command pill ---------- */
+let tT=0;function toast(t){const el=$("#toast");el.innerHTML=`<span class="lab">House</span>${esc(t)}`;el.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>el.classList.remove("on"),5200)}
+const SUG=["Schedule the accountant for today","Free up my afternoon","Find out what Linua's competitors sell"];
+$("#sug").innerHTML=SUG.map(s=>`<button type="button" data-sug="${esc(s)}">${esc(s)}</button>`).join("");
+function ask(q){q=q.trim();if(!q)return;const n=q.toLowerCase().replace(/[\u2019`]/g,"'");$("#say").value="";$("#say").blur();$("#cmd").classList.remove("on");let m;
+  {const R=S.room&&ROOM[S.room];if(R&&R.ask){let done=false;try{done=R.ask(q,n)}catch(err){console.error(err)}if(done)return}}
+  if((m=n.match(/^(task|note|idea):/))){const t=q.slice(q.indexOf(":")+1).trim();
+    if(m[1]==="task"){const tt=t||"New task";S.more.push({id:"n"+(++S.uid),sev:"soon",tag:"New task",t:tt,why:"Written down just now. No slot in the calendar yet.",kind:"sched",btn:"Schedule today",task:{t:tt,h:.5,c:"w"},room:"salon"});drawQueue();toast("Noted. The task is waiting among the less urgent.")}
+    else if(!t)toast("Give me the text after the colon.");else{const L=ROOM.library;if(L&&L.add)L.add(m[1],t,m[1]==="idea");toast(m[1]==="note"?"Noted. It is on the shelf in the Library. Nothing is saved in the prototype.":"Kept. It is in the ideas inbox in the Library. Nothing is saved in the prototype.")}return}
+  if((m=n.match(/^move (.+?) to (\d{1,2})(?:[:.](\d\d))?\b/))){const key=m[1].replace(/^(the|my) /,""),e=S.ev.find(x=>x.t.toLowerCase().includes(key));
+    if(!e){toast("I can't find that on today's rail.");return}
+    if(e.fixed||e.c==="v"||e.done){toast(e.done?"This is already done.":"This one is fixed. It stays put and work moves around it.");return}
+    const len=e.e-e.s,ns=Math.max(T0,Math.min(T1-len,+m[2]+(+(m[3]||0))/60));e.s=ns;e.e=ns+len;const clash=S.ev.find(x=>x.id!==e.id&&x.s<e.e&&e.s<x.e);drawRail();drawDial();drawHero();
+    toast(clash?`Moved to ${hm(ns)}, but it now overlaps \u201c${clash.t}\u201d.`:`Moved to ${hm(ns)}. ${dur(freeLeft())} of free time left today.`);return}
+  if(/^move /.test(n)){toast("Give me a time, for example: move the planner copy to 15:00.");return}
+  if(/what'?s waiting|waiting for me|needs me/.test(n)){toast(S.queue.length?`${S.queue.length} ${S.queue.length===1?"thing":"things"}. First: \u201c${S.queue[0].t}\u201d`:"Nothing. Everything runs without you.");$("#queue").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});return}
+  if((m=n.match(/^plan (?:my |the )?(day|today|wednesday|tomorrow|week)/))){const k=m[1];
+    if(k==="week"){const wk=S.week.map((v,i)=>i===1?workToday():v),sum=wk.reduce((a,b)=>a+b,0);toast(`The week holds ${sum} of 30 hours of work. ${wk[1]>6?"Tuesday is over capacity.":"No day is overloaded."}`)}
+    else if(k==="day"||k==="today"){const big=S.ev.find(e=>e.big&&!e.done);toast(big?`Today is planned: ${big.t.toLowerCase()} from ${hm(big.s)}, then the short things. ${dur(freeLeft())} stays free.`:"Today's big thing is done. What remains is in the queue.");$("#rail").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})}
+    else{const j=jobById("j2");if(j&&j.s==="run"){toast(`Already on it. Wednesday's plan is at step ${j.at+1} of ${j.steps.length} and will be ready by lunch.`);drawDial("j2")}else toast("Wednesday is planned: one big thing, three short ones and three for you. It is waiting in the Salon.")}return}
+  if(/only have|just have/.test(n)){toast(/two|2/.test(n)?"With two hours: ninety minutes for the sales page, thirty for the planner copy. Everything else can wait until tomorrow.":"Then the sales page goes first. Everything that doesn't fit can wait until tomorrow.");return}
+  if(/protect/.test(n)){const e=S.ev.find(x=>x.fixed&&n.includes(x.t.toLowerCase()));toast(e?`${e.t} at ${hm(e.s)} is fixed. Work moves around it, never over it.`:"Tell me which block. Pilates and the gym are already fixed.");return}
+  if(/accountant|^schedule/.test(n)){const it=S.queue.find(x=>x.id==="q2");if(it){doSched(it)}else toast("The accountant is already scheduled.");return}
+  if(/free up|clear my/.test(n)){if(/friday/.test(n)){toast("Friday afternoon is already free. I'll keep it that way.");return}const e=evById("e7");if(e&&e.s>=13&&!e.done){e.s=11;e.e=11.5;drawRail();drawDial();drawHero();toast("I've moved the planner copy to 11:00. You're free from 12:45 until the gym.")}else toast("The afternoon is already free. I'm leaving it that way.");return}
+  const j={id:"w"+(++S.uid),t:q.charAt(0).toUpperCase()+q.slice(1,60).replace(/[.?!]+$/,""),s:"run",t0:Math.round(S.now*4)/4,t1:Math.round(S.now*4)/4+2,at:0,steps:["Break the brief into steps","Gather the material","Do the work","Have a second agent check it"],fx:"I'll file the result in the Library.",room:"service"};
+  S.jobs.push(j);drawDial(j.id);drawRail();drawHero();drawBar();roomRefresh();toast("On it. I've broken it into four steps. I'll come back when it's done or when I need your yes.");setTimeout(()=>step(j.id),4200)}
+function step(id){const j=jobById(id);if(!j||j.s!=="run")return;j.at++;if(j.at>=j.steps.length){j.s="done";j.t1=Math.max(j.t0+.3,Math.round(S.now*4)/4+.25);toast("Done: "+j.t+". The result is in the Library.")}drawDial();drawRail();drawHero();drawBar();roomRefresh();if(j.s==="run")setTimeout(()=>step(id),4200)}
+function doSched(it){const s=findSlot(it.task.h);if(s==null){toast("No room left today. I'll try tomorrow morning.");return}it.done=true;addEvent(it.task,s);drawRail();drawDial();const inMore=S.more.includes(it);if(inMore){S.more=S.more.filter(x=>x!==it);drawQueue();toast(`Scheduled for ${hm(s)}.`)}else resolve(it.id,`Scheduled for ${hm(s)}. ${dur(freeLeft())} of free time left today.`);drawBand()}
+
+/* ---------- counters, entrance, clock ---------- */
+function count(){$$("[data-count]").forEach(el=>{const to=+el.dataset.count,eurM=el.hasAttribute("data-eur");if(reduce){return}const t0=performance.now(),d=1100;const f=now=>{const k=Math.min(1,(now-t0)/d),v=to*(1-Math.pow(1-k,3));el.textContent=eurM?eur(v):Math.round(v);if(k<1)requestAnimationFrame(f)};el.textContent=eurM?eur(0):"0";setTimeout(()=>requestAnimationFrame(f),900)})}
+function roomRefresh(){const R=S.room&&ROOM[S.room];if(R&&R.refresh&&$("#place .rm"))try{R.refresh()}catch(err){console.error(err)}}
+function drawAll(){drawBar();drawHero();drawDial();drawQueue();drawRail();drawBiz();drawBand();roomRefresh()}
+let sT=0;function enter(){clearTimeout(sT);root.classList.remove("in","settled");drawAll();void root.offsetWidth;root.classList.add("in");count();sT=setTimeout(()=>root.classList.add("settled"),reduce?0:2600)}
+setInterval(()=>{if(S.day==="eve"&&S.now>20.9)return;S.now+=1/3600;const c=$("#clk");if(c)c.textContent=hm(S.now);const hnd=$("#hand");if(hnd)hnd.style.setProperty("--a",ang(S.now)+"deg");const nl=$("#nowl");if(nl){nl.style.top=(S.now-T0)*PX+"px";nl.firstChild.textContent=hm(S.now)}const n=$("#dc .num");if(n&&n.textContent!==hm(S.now))drawCenter();if(F&&F.run){F.left=Math.max(0,F.left-1);tickF();if(!F.left)closeFocus(true)}},1000);
+function setDay(k){S=BASE();S.day=k;if(k==="over"){S.ev.push({id:"o1",s:11,e:12,t:"Check the store previews",c:"w",biz:"linua"},{id:"o2",s:14.5,e:16,t:"Melune store descriptions",c:"w",biz:"melune"},{id:"o3",s:13,e:14,t:"Pick three opening photos",c:"w",biz:"luma"},{id:"o4",s:16,e:17,t:"Prepare the list email",c:"w",biz:"luma"},{id:"o5",s:8.5,e:9.5,t:"Emails and orders",c:"w",done:true},{id:"o6",s:18,e:18.5,t:"Reply to messages",c:"w"});S.queue=S.queue.filter(q=>q.id!=="q4")}
+  if(k==="eve"){S.now=18.6;S.ev.forEach(e=>{e.done=true;e.big=false});S.jobs.forEach(j=>{if(j.s==="run"){j.s="done";j.at=j.steps.length;j.t1=Math.min(j.t1,15)}if(j.s==="q"){j.s="done";j.at=j.steps.length}});const j1=jobById("j1");j1.s="done";j1.at=4;S.queue=[...S.queue.filter(q=>q.id==="q3"||q.id==="q4"),S.more[1]];S.more=[];S.queue.forEach(q=>q.sev="soon");S.habits=S.habits.map(h=>[h[0],h[0]==="Sleep"?0:1]);S.ev.push({id:"v1",s:11,e:11.5,t:"Reply to the accountant",c:"w",done:true});if(window.MB&&MB.tasks)MB.tasks().forEach(t=>{if(t.dd<=1)t.done=true})}
+  $$("#demo [data-day]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.day===k)));$("#app").classList.remove("room");enter()}
+
+/* ---------- events ---------- */
+addEventListener("scroll",()=>root.classList.toggle("dock",scrollY>140),{passive:true});
+document.addEventListener("click",e=>{const t=e.target;let el;
+  if(root.classList.contains("dock")&&t.closest("#cmd form")&&!$("#cmd").classList.contains("on")){e.preventDefault();$("#say").focus();return}
+  if((el=t.closest("#demo [data-type]"))){root.dataset.type=el.dataset.type;$$("#demo [data-type]").forEach(b=>b.setAttribute("aria-pressed",String(b===el)));enter();return}
+  if((el=t.closest("#demo [data-day]"))){setDay(el.dataset.day);return}
+  if((el=t.closest("[data-room]"))){go(el.dataset.room);return}
+  if(t.closest("[data-close]")||t.id==="scrim"){closePeek();return}
+  if((el=t.closest("[data-pact]"))){const [a,id]=el.dataset.pact.split(":");closePeek();if(a==="focus")openFocus(id);else if(a==="done"){const o=evById(id);if(o){o.done=true;o.big=false;drawAll();toast("Ticked off.")}}else if(a==="queue")$("#queue").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});return}
+  if((el=t.closest("[data-f]"))){const a=el.dataset.f;if(a==="toggle"){F.run=!F.run;el.textContent=F.run?"Pause":"Resume"}else closeFocus(a==="done");return}
+  if((el=t.closest("[data-act]"))){const a=el.dataset.act;
+    if(a==="focus")openFocus((S.ev.find(x=>x.big)||{}).id);
+    else if(a==="skip"){const o=S.ev.find(x=>x.big);if(o){o.big=false;o.s=15;o.e=16.5;drawAll();toast("Moved to 15:00. Today is lighter, but it leaves less room before Thursday's milestone.")}}
+    else if(a==="over"){S.ev=S.ev.filter(x=>x.id!=="o1"&&x.id!=="o2");S.fixedOver=true;drawAll();toast("The previews and the Melune descriptions go to Thursday. "+dur(workToday())+" of work left today, which fits.")}
+    else if(a==="rail")$("#rail").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+    else if(a==="queue")$("#queue").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+    else if(a==="salon")go("salon");else if(a==="close")toast("The day is closed. Good night. Tomorrow's plan is ready and waiting.");return}
+  if((el=t.closest("[data-qa]"))){const q=[...S.queue,...S.more].find(x=>x.id===el.dataset.qa);if(!q)return;if(q.kind==="sched")doSched(q);else{q.open=!q.open;drawQueue()}return}
+  if((el=t.closest("[data-qr]"))){const q=S.queue.find(x=>x.id===el.dataset.qr);if(!q)return;if(q.kind==="dec"){const j=jobById(q.job);if(j){j.s="done";j.at=j.steps.length}drawDial();drawRail();resolve(q.id,+el.dataset.k?"I'll leave links to the three sites in the Treasury.":"Marked as unverified. I'll finish Thursday's review.")}else resolve(q.id,"Done, the calendar is updated.");return}
+  if((el=t.closest("[data-qc]"))){const q=S.queue.find(x=>x.id===el.dataset.qc);if(q){q.open=false;drawQueue()}return}
+  if(t.closest("[data-more]")){S.queue.push(...S.more);S.more=[];drawQueue();return}
+  if((el=t.closest("[data-hab]"))){const h=S.habits[+el.dataset.hab];h[1]=h[1]?0:1;el.setAttribute("aria-pressed",String(!!h[1]));$("#hn").textContent=S.habits.filter(x=>x[1]).length+" of 5";return}
+  if((el=t.closest(".bzr"))){const id=el.parentElement.dataset.bz;S.openBiz=S.openBiz===id?null:id;$$(".bz").forEach(b=>{const on=b.dataset.bz===S.openBiz;b.classList.toggle("open",on);b.querySelector(".bzr").setAttribute("aria-expanded",on)});return}
+  if((el=t.closest("[data-peek]"))){openPeek(el.dataset.peek);return}
+  if((el=t.closest("[data-sug]"))){ask(el.dataset.sug);return}
+  if((el=t.closest("[data-tool],[data-tab]"))){const a=el.dataset.tool||el.dataset.tab;if(a==="cal"||a==="tasks")go("salon");else if(a==="home")go("today");else if(a==="rooms")$("#roomsheet").classList.toggle("on");else{const i=$("#say");i.value=a==="add"?"task: ":"";i.focus();if(a==="find")toast("Search across everything arrives with navigation. For now, ask the house.")}return}
+  if(t.id==="strip"||t.closest("#strip")){$("#rail").classList.toggle("open");return}
+  if(!t.closest("#cmd"))$("#cmd").classList.remove("on");if(!t.closest("#roomsheet"))$("#roomsheet").classList.remove("on")});
+$("#cmd form").addEventListener("submit",e=>{e.preventDefault();ask($("#say").value)});
+$("#say").addEventListener("focus",()=>{$("#cmd").classList.add("on");$("#toast").classList.remove("on")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(F)closeFocus(false);else if($("#peekw").classList.contains("on"))closePeek();else{$("#say").blur();$("#cmd").classList.remove("on")}return}
+  if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("rb")){e.preventDefault();openPeek("ev:"+e.target.dataset.ev);return}
+  if(/INPUT|TEXTAREA/.test(document.activeElement?.tagName||"")||e.metaKey||e.ctrlKey||e.altKey||F)return;
+  if(e.key==="/"){e.preventDefault();$("#say").focus()}else if(e.key.toLowerCase()==="n"){e.preventDefault();const i=$("#say");i.value="task: ";i.focus()}else if(e.key.toLowerCase()==="k"||e.key.toLowerCase()==="t")go("salon")});
+/* tooltip on the dial, cursor light and magnetic primary button */
+const tip=$("#tip");
+$("#dial").addEventListener("pointermove",e=>{const s=e.target.closest("[data-tip]");if(!s){tip.classList.remove("on");return}const [a,b]=s.dataset.tip.split("|");tip.innerHTML=`<b>${a}</b>${b}`;tip.style.left=e.clientX+"px";tip.style.top=(e.clientY-10)+"px";tip.classList.add("on")});
+$("#dial").addEventListener("pointerleave",()=>tip.classList.remove("on"));
+if(!reduce){$("#hero").addEventListener("pointermove",e=>{const r=$("#hero").getBoundingClientRect();$("#glow").style.transform=`translate(${e.clientX-r.left}px,${e.clientY-r.top}px)`;
+   const p=$("#pri");if(p){const b=p.getBoundingClientRect(),dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height/2);p.style.transform=Math.hypot(dx,dy)<120?`translate(${dx*.14}px,${dy*.2}px)`:""}});
+  $("#hero").addEventListener("pointerleave",()=>{const p=$("#pri");if(p)p.style.transform=""})}
+window.MB={get S(){return S},BIZ,ROOM,ROOMS,$,$$,esc,hm,dur,eur,ic,reduce,rhero,toast,go,ask,step,jobById,evById,sorted,workToday,freeLeft,findSlot,addEvent,openPeek,peekHTML,closePeek,drawBar,roomRefresh};
+enter();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{});
+})();
+</script>
+<style>
+/* integration pass: the floating command pill sat on top of content. A paper fade under it makes the overlap read as intended, and the idle pill is narrower. */
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:128px;pointer-events:none;z-index:29;background:linear-gradient(to top,#FAF6F1 30%,rgba(250,246,241,.86) 55%,rgba(250,246,241,0))}
+#cmd:not(:focus-within){width:min(340px,calc(100% - 32px))}
+@media (max-width:760px){body::after{height:150px;bottom:calc(56px + env(safe-area-inset-bottom,0px))}}
+</style>
+<style>.rail .cap b{word-spacing:.14em}
+/* once the page is scrolled the command pill folds into a round button in the corner, so it never sits on content */
+#cmd{transition:width .55s var(--out),left .55s var(--out),transform .45s var(--out),opacity .3s}
+body::after{transition:opacity .4s}
+:root.dock body::after{opacity:0}
+.dock #cmd:not(.on){left:calc(100% - var(--gxr) - 28px);width:56px}
+.dock #cmd:not(.on) form{padding:0 8px;gap:0;cursor:pointer}
+.dock #cmd:not(.on) form>svg{display:none}
+.dock #cmd:not(.on) input{width:0;flex:0 0 0;opacity:0;pointer-events:none}
+.dock #cmd:not(.on) .go{pointer-events:none}
+@media (max-width:860px){.dock #cmd:not(.on){left:50%;width:min(340px,calc(100% - 32px));transform:translate(-50%,170px);opacity:0;pointer-events:none}
+  .dock #cmd:not(.on) form{padding:0 8px 0 22px;gap:12px}.dock #cmd:not(.on) form>svg{display:block}.dock #cmd:not(.on) input{width:auto;flex:1;opacity:1}
+  :root.dock #app{padding-bottom:110px}}
+</style>

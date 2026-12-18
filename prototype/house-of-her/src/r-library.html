@@ -1,0 +1,181 @@
+<style>
+/* Library: search in the opening panel beside a shelf of pinned spines, then a dense catalogue (filters, sort, highlighted matches) next to the ideas inbox and the backup slip. */
+.rm-library .lb-find{position:relative;display:flex;align-items:center;gap:12px;height:60px;border-radius:999px;border:1px solid rgba(250,246,241,.28);padding:0 8px 0 22px;background:rgba(250,246,241,.06);transition:border-color .3s,background .3s}
+.rm-library .lb-find:focus-within{border-color:var(--blush);background:rgba(250,246,241,.1)}
+.rm-library .lb-find input{flex:1;min-width:0;height:100%;background:transparent;border:0;outline:0;color:var(--ivory);font-size:17px}
+.rm-library .lb-find input::placeholder{color:var(--taupe)}
+.rm-library .lb-find button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--taupe)}
+.rm-library .lb-find button:hover{color:var(--ivory)}
+.rm-library .lb-hint{margin:10px 0 0 22px;font-size:12.5px;color:var(--taupe);min-height:18px}
+.rm-library .lb-hint b{color:var(--blush)}
+.rm-library .lb-shelf{display:flex;align-items:flex-end;gap:8px;margin-top:26px;border-bottom:3px solid var(--brass);padding:0 6px;min-height:206px}
+.rm-library .lb-spine{position:relative;width:54px;height:calc(var(--h) * 1px);border-radius:5px 5px 0 0;background:var(--c);color:var(--k);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 0 10px;transform-origin:bottom center;transition:transform .5s var(--out);flex:none}
+.rm-library .lb-spine:hover{transform:translateY(-10px) rotate(-2deg)}
+.rm-library .lb-spine b{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;font-size:17px;letter-spacing:.01em;line-height:1;white-space:nowrap;overflow:hidden;max-height:calc(var(--h) * 1px - 52px);text-overflow:ellipsis}
+.rm-library .lb-spine span{font-family:var(--fl);font-weight:var(--lw);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.rm-library .lb-spine::before{content:"";width:22px;height:1.5px;background:currentColor;opacity:.5}
+.rm-library .lb-spine.lean{transform:rotate(7deg) translateX(6px)}.rm-library .lb-spine.lean:hover{transform:rotate(3deg) translateY(-8px)}
+.rm-library .lb-shelf .lb-cap{margin:0 0 14px auto;text-align:right;color:var(--taupe);font-size:12.5px;max-width:15ch;align-self:flex-end}
+.rm-library.fresh .lb-spine{animation:lb-up .8s var(--out) both;animation-delay:calc(.7s + var(--i) * .08s)}
+@keyframes lb-up{from{transform:translateY(100%);opacity:0}}
+
+.rm-library .lb-two{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:start}
+.rm-library .lb-bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.rm-library .lb-bar .k-tabs button span{opacity:.6;margin-left:5px;font-variant-numeric:tabular-nums}
+.rm-library .lb-sort{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mocha)}
+.rm-library .lb-sort button{font-weight:600;padding:6px 8px;border-bottom:1.5px solid transparent;color:var(--mocha)}
+.rm-library .lb-sort button[aria-pressed="true"]{color:var(--esp);border-bottom-color:var(--esp)}
+.rm-library .lb-row{position:relative;display:grid;grid-template-columns:108px minmax(0,1fr) 140px 96px 34px;gap:16px;align-items:center;width:100%;padding:16px 8px 16px 0;border-top:1px solid var(--esp);transition:background .3s,padding .35s var(--out)}
+.rm-library .lb-row:hover{background:var(--cream);padding-left:12px}
+.rm-library .lb-row .ty{display:flex;align-items:center;gap:8px;color:var(--mocha)}
+.rm-library .lb-row .ty i{width:10px;height:14px;background:var(--c);border-radius:1px;flex:none}
+.rm-library .lb-row h4{margin:0 0 3px;font-size:16.5px;font-weight:700;line-height:1.25}
+.rm-library .lb-row p{margin:0;font-size:13.5px;color:var(--mocha);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-library .lb-row mark{background:var(--blush);color:var(--esp);padding:0 2px;border-radius:2px}
+.rm-library .lb-row .use{font-size:13px;color:var(--cocoa)}
+.rm-library .lb-row .dt{font-size:13px;color:var(--mocha);text-align:right;font-variant-numeric:tabular-nums}
+.rm-library .lb-open{position:absolute;inset:0;z-index:0}
+.rm-library .lb-row>*:not(.lb-open){position:relative;z-index:1;pointer-events:none}
+.rm-library .lb-row>.lb-pin{pointer-events:auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--taupe);transition:color .3s,transform .4s var(--spring)}
+.rm-library .lb-pin svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.rm-library .lb-pin:hover{transform:scale(1.2);color:var(--esp)}
+.rm-library .lb-pin[aria-pressed="true"]{color:var(--esp)}.rm-library .lb-pin[aria-pressed="true"] svg{fill:var(--brass);stroke:var(--brass)}
+.rm-library .lb-row.new{animation:rise .6s var(--out)}
+.rm-library .lb-none{padding:44px 0;border-top:1px solid var(--esp);border-bottom:1px solid var(--hair);text-align:center;color:var(--mocha)}
+.rm-library .lb-none b{display:block;font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;font-size:calc(34px * var(--dk));line-height:1;color:var(--esp);margin-bottom:8px}
+.rm-library .lb-end{border-top:1px solid var(--hair);padding:14px 0 0;font-size:12.5px;color:var(--mocha)}
+
+/* ideas inbox */
+.rm-library .lb-inbox{background:var(--blush);border-radius:160px 160px 20px 20px;padding:54px 26px 22px}
+.rm-library .lb-inbox .hd{text-align:center;margin-bottom:18px;display:block}
+.rm-library .lb-inbox .hd b{display:block;font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:calc(52px * var(--dk));line-height:1;margin:8px 0 4px}
+.rm-library .lb-inbox .hd small{font-size:13px;color:var(--cocoa)}
+.rm-library .lb-idea{display:grid;grid-template-rows:1fr;transition:grid-template-rows .5s var(--io),opacity .35s,transform .5s var(--io)}
+.rm-library .lb-idea.out{grid-template-rows:0fr;opacity:0;transform:translateX(30px)}
+.rm-library .lb-idea>div{overflow:hidden}
+.rm-library .lb-idea .in{border-top:1px solid var(--esp);padding:14px 0 16px}
+.rm-library .lb-idea h4{margin:0 0 3px;font-size:15.5px;line-height:1.3}
+.rm-library .lb-idea p{margin:0 0 10px;font-size:13px;color:var(--cocoa)}
+.rm-library .lb-idea .acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rm-library .lb-idea .btn.sm{height:32px;padding:0 13px;font-size:12.5px}
+.rm-library .lb-idea .lb-x{display:inline-flex;align-items:center;height:32px;padding:0 8px;font-size:12.5px;font-weight:600;color:var(--cocoa);text-decoration:underline;text-underline-offset:3px}
+.rm-library .lb-empty{border-top:1px solid var(--esp);padding:16px 0 4px;font-size:13.5px;color:var(--cocoa);text-align:center}
+/* backup slip */
+.rm-library .lb-slip{margin-top:22px;border:1px solid var(--esp);border-radius:4px;padding:22px 24px 20px;position:relative}
+.rm-library .lb-slip .k-badge{position:absolute;right:16px;top:18px}
+.rm-library .lb-slip b.t{display:block;font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:calc(40px * var(--dk));line-height:1;margin:10px 0 4px}
+.rm-library .lb-slip p{margin:0 0 12px;font-size:13.5px;color:var(--mocha)}
+.rm-library .lb-slip dl{display:grid;grid-template-columns:1fr auto;margin:0 0 16px;border-top:1px solid var(--esp);font-size:13.5px}
+.rm-library .lb-slip dt,.rm-library .lb-slip dd{margin:0;padding:8px 0;border-bottom:1px solid var(--hair)}.rm-library .lb-slip dd{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.rm-library .lb-prog{height:4px;background:var(--hair);border-radius:2px;overflow:hidden;margin:0 0 14px;opacity:0;transition:opacity .3s}
+.rm-library .lb-prog.on{opacity:1}.rm-library .lb-prog i{display:block;height:100%;width:100%;background:var(--esp);transform:scaleX(0);transform-origin:left}
+.rm-library .lb-prog.on i{animation:lb-fill 1.6s var(--io) forwards}
+@keyframes lb-fill{to{transform:scaleX(1)}}
+.rm-library .lb-foot{margin:36px 0 0;font-size:12px;color:var(--mocha);text-align:center}
+
+@media (max-width:1180px){.rm-library .lb-two{grid-template-columns:minmax(0,1fr);gap:36px}.rm-library .lb-row{grid-template-columns:108px minmax(0,1fr) 96px 34px}.rm-library .lb-row .use{display:none}}
+@media (max-width:860px){
+  .rm-library .lb-find{height:52px;padding-left:18px}.rm-library .lb-find input{font-size:16px}
+  .rm-library .lb-shelf{min-height:170px;gap:6px}.rm-library .lb-spine{width:44px;height:calc(var(--h) * .8px)}.rm-library .lb-spine b{font-size:14.5px;max-height:calc(var(--h) * .8px - 48px)}.rm-library .lb-shelf .lb-cap{display:none}
+  .rm-library .lb-row{grid-template-columns:minmax(0,1fr) 34px;gap:4px 10px;padding:14px 0}.rm-library .lb-row:hover{padding-left:0}
+  .rm-library .lb-row .ty{grid-column:1;grid-row:1}.rm-library .lb-row .tx{grid-column:1;grid-row:2}.rm-library .lb-row .dt{grid-column:1;grid-row:3;text-align:left;font-size:12px}.rm-library .lb-row>.lb-pin{grid-column:2;grid-row:1/4}
+  .rm-library .lb-row p{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .rm-library .lb-bar{align-items:stretch;flex-direction:column;flex-wrap:nowrap}.rm-library .lb-bar>*{min-width:0}
+  .rm-library .lb-inbox{border-radius:120px 120px 20px 20px;padding:44px 20px 20px}
+}
+</style>
+<script>
+(()=>{const {ROOM,BIZ,esc,hm,ic,rhero,toast,peekHTML,$,$$}=MB;
+const TY={note:["Note","var(--esp)"],idea:["Idea","var(--rose)"],doc:["Document","var(--brass)"],report:["Report","var(--mocha)"]};
+const USE={luma:["Luma Maison","atelier"],linua:["Linua","atelier"],melune:["Melune","atelier"],money:["Treasury","treasury"],plan:["Salon","salon"],me:["Boudoir","boudoir"],house:["Back Office","service"]};
+/* ts: hours before the sample moment (Tue 15 Dec 9:41). Smaller is newer. */
+const SEED=()=>[
+ {id:"d1",ty:"doc",t:"Her Blueprint sales page, draft 3",d:"Mon 14 Dec",ts:17,use:"luma",pin:1,sp:"Sales page",x:"The opening is done, the offer section is half written. Still missing: price, payment link and three opening photos.\nHeadline in work: The plan for the woman who builds more than one thing.\nSections: who it is for, what is inside, how the week looks, the price, questions."},
+ {id:"n1",ty:"note",t:"Rule 3-3-3",d:"1 Dec",ts:340,use:"plan",pin:1,x:"One day holds three hours on one big thing, three short tasks and three things for me. Anything beyond that goes to another day.\nThe house plans every day against this rule and says so when a day breaks it."},
+ {id:"n2",ty:"note",t:"Her Blueprint: price thinking",d:"Sat 12 Dec",ts:68,use:"luma",pin:1,sp:"Price thinking",x:"Competitors sit between 19 and 49 €. A launch price for the first week, then the full price.\nDecide after the sales page is written, not before. The competitor report has the numbers."},
+ {id:"n3",ty:"note",t:"What the accountant needs each quarter",d:"Mon 14 Dec",ts:22,use:"money",pin:1,sp:"Accountant",x:"Invoices issued, invoices received, bank statement, platform payout reports from every store.\nShe asked on Monday for the November payouts. A reply takes a quarter of an hour."},
+ {id:"n4",ty:"note",t:"Packaging supplier call, questions",d:"Sun 13 Dec",ts:44,use:"melune",x:"Minimum order for the new box. Lead time before spring. Can the insert be printed in one colour. Price break at 500 pieces.\nCall is on Wednesday at 14:00."},
+ {id:"n5",ty:"note",t:"Vienna, things to see",d:"Thu 10 Dec",ts:118,use:"me",x:"Kunsthistorisches Museum, the picture gallery first. Coffee at Café Central. A walk through the first district with no plan.\nTrain out 8:16, train home 19:28."},
+ {id:"d2",ty:"doc",t:"Linua planner copy, v2",d:"Mon 14 Dec",ts:19,use:"linua",x:"Product description, three bullet points, the line under the title. Waiting for approval today at 14:00.\nOpen question: whether the bundle is mentioned on the page or only at checkout."},
+ {id:"d3",ty:"doc",t:"Brand voice, Luma Maison",d:"20 Nov",ts:600,use:"luma",pin:1,sp:"Brand voice",x:"Warm, direct, a little dry. Short sentences. No hype words, no exclamation marks.\nShe speaks to one woman, never to an audience."},
+ {id:"d4",ty:"doc",t:"December money review, template",d:"30 Nov",ts:370,use:"money",x:"Income by stream, costs by tool, what changed against November, one decision for next month.\nThursday's review fills this in once the finance tool prices are settled."},
+ {id:"r3",ty:"report",t:"Pinterest: what worked in November",d:"Sat 12 Dec",ts:70,use:"luma",x:"Sample report. Three pins carried most of the saves, all of them with a plain text overlay.\nRecommendation: repeat the format for three pins this week. The drafts are ready to choose from."},
+ {id:"r4",ty:"report",t:"Linua weekly review, week 50",d:"Fri 11 Dec",ts:90,use:"linua",x:"Sample report. Sales held, visits rose a little, the planner preview page was opened most.\nNext review is scheduled for today at 16:00."},
+ {id:"i4",ty:"idea",t:"Coloring book with a slow mornings theme",d:"28 Nov",ts:410,use:null,x:"Filed for later. Coloring Books is asleep right now, so this waits until the business wakes up."},
+ {id:"i1",ty:"idea",t:"Planner bundle with a habit tracker insert",d:"Mon 14 Dec",ts:15,use:"linua",inbox:1,x:"A printable insert sold together with the new planner. Could decide the bundle price on Friday."},
+ {id:"i2",ty:"idea",t:"Behind the scenes reel of the photo shoot",d:"Mon 14 Dec",ts:14,use:"luma",inbox:1,x:"Film ten seconds while shooting the opening photos on Thursday. Use it in launch week."},
+ {id:"i3",ty:"idea",t:"Gift guide email before Christmas",d:"Sun 13 Dec",ts:40,use:"melune",inbox:1,x:"One short email with three products. Would need to go out by Friday to make sense."}];
+const RB={j5:"79 documents were read, saved to iCloud and counted again. The counts match.\nNothing was changed in the originals.",j6:"Six similar brands, their prices and what each offer includes.\nPrices run from 19 to 49 €. Two of the six sell a bundle. This is the groundwork for the Her Blueprint price."};
+const st=()=>MB.S.library||(MB.S.library={q:"",f:"all",sort:"new",items:SEED(),uid:0,bk:null});
+let root=null;
+function reports(){return MB.S.jobs.filter(j=>j.s==="done").map(j=>({id:"job-"+j.id,ty:"report",t:j.t,d:"Today "+hm(j.t1),ts:Math.max(0,MB.S.now-j.t1),use:j.room==="library"?"house":({atelier:j.id==="j4"?"linua":"luma",treasury:"money",salon:"plan"}[j.room]||"house"),job:j.id,
+  x:(RB[j.id]||"The house finished this in "+j.steps.length+" steps: "+j.steps.join(", ").toLowerCase()+".")+"\nFeeds into: "+j.fx,pin:st().pins&&st().pins[j.id]}))}
+const all=()=>[...reports(),...st().items];
+function hi(text,q){const e=esc(text);if(!q)return e;const k=esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return e.replace(new RegExp("("+k+")","ig"),"<mark>$1</mark>")}
+function snip(x,q){const flat=x.replace(/\n/g," ");if(!q)return flat;const i=flat.toLowerCase().indexOf(q.toLowerCase());return i>40?"… "+flat.slice(i-30):flat}
+function match(it,q){if(!q)return true;const k=q.toLowerCase();return (it.t+" "+it.x+" "+TY[it.ty][0]+" "+(it.use?USE[it.use][0]:"")).toLowerCase().includes(k)}
+function list(){const s=st(),q=s.q.trim();let a=all().filter(it=>match(it,q));const counts={all:a.length};Object.keys(TY).forEach(k=>counts[k]=a.filter(i=>i.ty===k).length);
+  if(s.f!=="all")a=a.filter(i=>i.ty===s.f);
+  a.sort(s.sort==="new"?(x,y)=>x.ts-y.ts:s.sort==="type"?(x,y)=>x.ty.localeCompare(y.ty)||x.ts-y.ts:(x,y)=>x.t.localeCompare(y.t));return {a,counts,q}}
+const star='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>';
+function row(it,q,i){const u=it.use&&USE[it.use];return `<div class="lb-row ${it.fresh?"new":""}" data-in style="--i:${Math.min(i,10)+2}"><button class="lb-open" data-lb-open="${it.id}" aria-label="Open ${esc(it.t)}"></button>
+  <span class="ty lab" style="--c:${TY[it.ty][1]}"><i></i>${TY[it.ty][0]}</span><span class="tx"><h4>${hi(it.t,q)}</h4><p>${hi(snip(it.x,q),q)}</p></span><span class="use">${u?u[0]:"Unfiled"}</span><span class="dt">${it.d}</span>
+  <button class="lb-pin" data-lb-pin="${it.id}" aria-pressed="${!!it.pin}" aria-label="${it.pin?"Unpin":"Pin"}">${star}</button></div>`}
+function drawList(){const s=st(),{a,counts,q}=list(),box=root.querySelector("#lb-list");if(!box)return;
+  root.querySelector("#lb-tabs").innerHTML=[["all","All"],["note","Notes"],["idea","Ideas"],["doc","Documents"],["report","Reports"]].map(t=>`<button data-lb-f="${t[0]}" aria-pressed="${s.f===t[0]}">${t[1]}<span>${counts[t[0]]}</span></button>`).join("");
+  $$(".rm-library [data-lb-sort]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lbSort===s.sort)));
+  box.innerHTML=a.length?a.map((it,i)=>row(it,q,i)).join("")+`<p class="lb-end">${q?`${a.length} of ${all().length} items match.`:`${a.length} items shown.`} This is a sample shelf. The backup counts 79 records in the full archive.</p>`
+    :`<div class="lb-none"><b>Nothing found</b>No item mentions \u201c${esc(q)}\u201d. Try a business name, or clear the search.</div>`;
+  a.forEach(it=>{delete it.fresh});
+  const h=root.querySelector("#lb-hint");if(h)h.innerHTML=q?`<b>${counts.all}</b> ${counts.all===1?"match":"matches"} for \u201c${esc(q)}\u201d. Searching titles and full text.`:"Try: price, accountant, Vienna, Linua."}
+function shelf(){const C=[["var(--blush)","var(--esp)"],["var(--brass)","var(--esp)"],["var(--ivory)","var(--esp)"],["var(--rose)","var(--esp)"],["var(--mocha)","var(--ivory)"],["var(--cream)","var(--esp)"]],H=[190,164,178,150,186,160];
+  const p=all().filter(i=>i.pin);return p.length?p.slice(0,6).map((it,i)=>`<button class="lb-spine ${i===p.length-1&&p.length>2&&p.length<6?"lean":""}" data-lb-open="${it.id}" style="--h:${H[i%6]};--c:${C[i%6][0]};--k:${C[i%6][1]};--i:${i}" aria-label="Open ${esc(it.t)}"><b>${esc(it.sp||it.t.split(/[,:]/)[0])}</b><span>${TY[it.ty][0].slice(0,3)}</span></button>`).join("")+`<p class="lb-cap">Pinned. ${p.length} on the shelf.</p>`:`<p class="lb-cap" style="margin:0 auto 20px;max-width:none;text-align:center">Nothing pinned yet. Star an item to stand it here.</p>`}
+function inbox(){const a=st().items.filter(i=>i.inbox);return `<div class="hd"><span class="lab">Ideas inbox</span><b id="lb-in">${a.length}</b><small>${a.length?"waiting to be sorted. Decide once, then they stop circling.":"The inbox is empty."}</small></div>`+
+  (a.length?a.map(it=>`<div class="lb-idea" data-lb-idea="${it.id}"><div><div class="in"><h4>${esc(it.t)}</h4><p>${esc(it.x)}</p><div class="acts"><button class="btn ink sm" data-lb-tri="task:${it.id}">Make it a task</button><button class="btn line sm" data-lb-tri="note:${it.id}">File as note</button><button class="lb-x" data-lb-tri="drop:${it.id}">Discard</button></div></div></div></div>`).join(""):`<p class="lb-empty">Send one with <b>idea:</b> in the command line below.</p>`)}
+function slip(){const s=st();return `<span class="k-badge">simulated</span><span class="lab" style="color:var(--mocha)">Backup</span><b class="t">${s.bk||"7:18"}</b><p>${s.bk?"Just now, pretend run.":"Last backup, today."} All records copied and counted.</p>
+  <dl><dt>Documents</dt><dd>79</dd><dt>Counts verified</dt><dd>yes</dd><dt>Next run</dt><dd>tomorrow 7:00</dd></dl><div class="lb-prog" id="lb-prog"><i></i></div><button class="btn line sm" data-lb-bk>Back up now</button>`}
+function stats(){const a=all();return [[a.length,"items on the shelf"],[st().items.filter(i=>i.inbox).length,"ideas to sort",1],["7:18","last backup"]]}
+function syncStats(){const a=all(),e1=root.querySelector(".rh-st div:nth-child(1) b"),e2=root.querySelector(".rh-st div:nth-child(2) b");if(e1)e1.textContent=a.length;if(e2)e2.textContent=st().items.filter(i=>i.inbox).length}
+function draw(){const s=st();
+  root.innerHTML=rhero({kicker:"Library",title:["Everything","<em>written down.</em>"],sub:"Notes, ideas, documents and what the house brought back. Search it here, or ask the house to find it.",stats:stats(),
+    visual:`<form class="lb-find" data-lb-form role="search" autocomplete="off">${ic("search")}<input id="lb-q" type="search" placeholder="Search the library" aria-label="Search the library" value="${esc(s.q)}"><button type="button" data-lb-clear aria-label="Clear search">${ic("x")}</button></form><p class="lb-hint" id="lb-hint"></p><div class="lb-shelf" id="lb-shelf">${shelf()}</div>`})+
+  `<section class="sec"><div class="sh"><div><span class="lab">Catalogue</span><h2 class="dis">On the <em>shelf</em></h2></div><p>Tap a row to open it in the side door. The star stands it on the shelf above.</p></div>
+    <div class="lb-two"><div><div class="lb-bar"><div class="k-scroll"><div class="k-tabs" id="lb-tabs"></div></div><div class="lb-sort"><span>Sort</span><button data-lb-sort="new">Newest</button><button data-lb-sort="type">Type</button><button data-lb-sort="az">A to Z</button></div></div><div id="lb-list"></div></div>
+    <aside><div class="lb-inbox" id="lb-inbox" data-in style="--i:3">${inbox()}</div><div class="lb-slip" id="lb-slip" data-in style="--i:5">${slip()}</div></aside></div></section>
+  <p class="lb-foot">Prototype. Sample data, nothing is saved. New notes and ideas live only while this page is open.</p>`;drawList()}
+function openItem(id){const it=all().find(i=>i.id===id);if(!it)return;const u=it.use&&USE[it.use],words=it.x.split(/\s+/).length;
+  peekHTML(`<span class="lab">${TY[it.ty][0]}</span><h3>${esc(it.t)}</h3>${it.x.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")}
+   <dl><dt>Type</dt><dd>${TY[it.ty][0]}</dd><dt>Written</dt><dd>${esc(it.d)}</dd><dt>Used in</dt><dd>${u?u[0]:"Not filed anywhere"}</dd><dt>Length</dt><dd>${words} words, sample text</dd>${it.job?`<dt>Source</dt><dd>The house, simulated</dd>`:""}</dl>
+   <div class="acts">${u?`<button class="btn ink sm" data-room="${u[1]}">Open ${u[1]==="atelier"?"in the Atelier":u[1]==="service"?"in the Back Office":"the "+u[0]}</button>`:""}<button class="btn line sm" data-lb-pin="${it.id}" data-lb-close>${it.pin?"Take off the shelf":"Pin to the shelf"}</button></div>`)}
+function togglePin(id){const it=all().find(i=>i.id===id);if(!it)return;if(it.job){const s=st();s.pins=s.pins||{};s.pins[it.job]=!s.pins[it.job]}else it.pin=it.pin?0:1;
+  if(!root||!root.isConnected)return;root.querySelector("#lb-shelf").innerHTML=shelf();drawList()}
+function add(ty,t,inbox){const s=st(),it={id:"u"+(++s.uid),ty,t:(t.charAt(0).toUpperCase()+t.slice(1)).slice(0,90),d:"Today "+hm(MB.S.now),ts:-s.uid/100,use:null,x:ty==="idea"?"Written down just now. Not sorted yet.":"Written down just now. Not filed anywhere yet.",fresh:1,inbox:inbox?1:0};s.items.unshift(it);
+  if(root&&root.isConnected){if(inbox)root.querySelector("#lb-inbox").innerHTML=inboxHTML();drawList();syncStats()}return it}
+const inboxHTML=()=>inbox();
+function triage(k,id){const s=st(),it=s.items.find(i=>i.id===id);if(!it)return;const el=root.querySelector(`[data-lb-idea="${id}"]`);if(el)el.classList.add("out");
+  if(k==="task"){MB.S.more.push({id:"n"+(++MB.S.uid),sev:"soon",tag:"New task",t:it.t,why:"Came from an idea in the Library. No slot in the calendar yet.",kind:"sched",btn:"Schedule today",task:{t:it.t,h:.5,c:"w",biz:BIZ[it.use]?it.use:undefined},room:"salon"});s.items=s.items.filter(i=>i!==it);toast("Now a task. It waits among the less urgent on Today.")}
+  else if(k==="note"){it.inbox=0;it.ty="note";it.fresh=1;toast("Filed as a note. It stays on the shelf.")}
+  else{s.items=s.items.filter(i=>i!==it);toast("Discarded. One thing less to carry.")}
+  setTimeout(()=>{if(!root||!root.isConnected)return;root.querySelector("#lb-inbox").innerHTML=inbox();drawList();syncStats();MB.drawBar()},MB.reduce?0:480)}
+function search(q){const s=st();s.q=q;s.f="all";if(!root||!root.isConnected)return;const i=root.querySelector("#lb-q");if(i&&i.value!==q)i.value=q;drawList()}
+/* the side door sits outside the room, so its own buttons are caught here */
+document.addEventListener("click",e=>{const b=e.target.closest("#peek [data-lb-pin]");if(!b||MB.S.room!=="library")return;togglePin(b.dataset.lbPin);MB.closePeek();toast("The shelf is updated.")});
+ROOM.library={mount(el){root=el;draw();
+    el.addEventListener("input",e=>{if(e.target.id==="lb-q"){st().q=e.target.value;drawList()}});
+    el.addEventListener("submit",e=>{if(e.target.closest("[data-lb-form]")){e.preventDefault();root.querySelector("#lb-list").scrollIntoView({behavior:MB.reduce?"auto":"smooth",block:"start"})}});
+    el.addEventListener("click",e=>{let b;const t=e.target;
+      if((b=t.closest("[data-lb-pin]"))){togglePin(b.dataset.lbPin);return}
+      if((b=t.closest("[data-lb-open]"))){openItem(b.dataset.lbOpen);return}
+      if(t.closest("[data-lb-clear]")){search("");root.querySelector("#lb-q").focus();return}
+      if((b=t.closest("[data-lb-f]"))){st().f=b.dataset.lbF;drawList();return}
+      if((b=t.closest("[data-lb-sort]"))){st().sort=b.dataset.lbSort;drawList();return}
+      if((b=t.closest("[data-lb-tri]"))){const [k,id]=b.dataset.lbTri.split(":");triage(k,id);return}
+      if(t.closest("[data-lb-bk]")){const p=root.querySelector("#lb-prog");p.classList.remove("on");void p.offsetWidth;p.classList.add("on");setTimeout(()=>{st().bk=hm(MB.S.now);if(root.isConnected)root.querySelector("#lb-slip").innerHTML=slip();toast("Pretend backup done. In the prototype nothing is copied anywhere.")},MB.reduce?0:1700);return}})},
+  refresh(){if(!root||!root.isConnected)return;if(document.activeElement&&document.activeElement.id==="lb-q"){drawList();syncStats();return}const y=scrollY;draw();scrollTo(0,y)},
+  add,
+  ask(q,n){let m;
+    if((m=n.match(/^(note|idea):/))){const t=q.slice(q.indexOf(":")+1).trim();if(!t){toast("Give me the text after the colon.");return true}add(m[1],t,m[1]==="idea");toast(m[1]==="idea"?"Kept. It is in the ideas inbox, waiting to be sorted.":"Noted. It is on the shelf, newest first.");return true}
+    if((m=n.match(/^(?:find|search(?: for)?|look for|where is)\s+(.+)/))){const k=q.trim().slice(q.trim().length-m[1].length).replace(/[?.!]+$/,"");search(k);const c=list().counts.all;toast(c?`${c} ${c===1?"item mentions":"items mention"} \u201c${k}\u201d.`:`Nothing mentions \u201c${k}\u201d.`);root.querySelector("#lb-list").scrollIntoView({behavior:MB.reduce?"auto":"smooth",block:"start"});return true}
+    return false}};
+})();
+</script>

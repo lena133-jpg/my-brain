@@ -1,0 +1,300 @@
+<style>
+.rm-salon{min-width:0}
+.rm-salon .k-tabs{flex-wrap:wrap;border-radius:20px;max-width:100%}
+.rm-salon .btn:not(#_){margin-top:0}
+/* ---------- Salon: the planner. Every selector starts with .rm-salon ---------- */
+.rm-salon .sl-cap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:210px;position:relative;padding-top:26px}
+.rm-salon .sl-cap::before{content:"6 h a day";position:absolute;left:0;right:0;bottom:calc(19px + (100% - 70px) * .75);border-bottom:1px dashed rgba(184,147,90,.8);font-family:var(--fl);font-size:9.5px;letter-spacing:var(--lls);text-transform:uppercase;color:var(--brass);text-align:right;padding-bottom:4px;pointer-events:none}
+.rm-salon .sl-cb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;min-width:0}
+.rm-salon .sl-cb u{display:block;width:100%;max-width:54px;border-radius:10px 10px 2px 2px;background:rgba(250,246,241,.2);height:calc((100% - 44px) * var(--h));min-height:3px;transform-origin:bottom;text-decoration:none;transition:height .7s var(--out),background .3s}
+.rm-salon .sl-cb.now u{background:var(--blush)}
+.rm-salon .sl-cb.over u{background:var(--rose)}
+.rm-salon .sl-cb b{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:20px;line-height:1;color:var(--ivory)}
+.rm-salon .sl-cb span{color:var(--taupe)}
+.rm-salon .sl-cb.now span{color:var(--blush)}
+.rm-salon .sl-capn{margin:16px 0 0;font-size:13px;color:var(--taupe)}
+.rm-salon.fresh .sl-cb u{animation:sl-grow .9s var(--out) both;animation-delay:calc(.7s + var(--i) * .07s)}
+@keyframes sl-grow{from{transform:scaleY(0)}}
+
+.rm-salon .sl-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:flex-end}
+.rm-salon .sl-clash{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;border-left:4px solid var(--burg);padding:12px 0 12px 16px;margin-bottom:18px}
+.rm-salon .sl-clash b{display:block;font-size:15px}
+.rm-salon .sl-clash span{font-size:13.5px;color:var(--mocha)}
+.rm-salon .sl-clash .lab{color:var(--burg);display:block;margin-bottom:4px}
+
+/* week grid */
+.rm-salon .sl-wk{min-width:760px;border-top:1px solid var(--esp)}
+.rm-salon .sl-wh,.rm-salon .sl-wb{display:grid;grid-template-columns:40px repeat(7,minmax(0,1fr))}
+.rm-salon .sl-dh{display:block;width:100%;padding:12px 8px 10px;border-left:1px solid var(--hair);min-height:104px;transition:background .3s}
+.rm-salon .sl-dh:hover{background:var(--cream)}
+.rm-salon .sl-dh .lab{color:var(--mocha)}
+.rm-salon .sl-dh b{display:block;font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);font-size:34px;line-height:1;margin:4px 0 8px}
+.rm-salon .sl-dh.now{background:var(--esp);color:var(--ivory);border-radius:18px 18px 0 0}
+.rm-salon .sl-dh.now .lab{color:var(--blush)}
+.rm-salon .sl-dh i{display:block;height:4px;border-radius:2px;background:var(--hair);overflow:hidden}
+.rm-salon .sl-dh.now i{background:rgba(250,246,241,.2)}
+.rm-salon .sl-dh i u{display:block;height:100%;width:calc(var(--p) * 100%);background:var(--esp);border-radius:2px;transition:width .6s var(--out)}
+.rm-salon .sl-dh.now i u{background:var(--blush)}
+.rm-salon .sl-dh.over i u{background:var(--burg)}
+.rm-salon .sl-dh small{display:block;font-size:11.5px;color:var(--mocha);margin-top:5px;font-variant-numeric:tabular-nums}
+.rm-salon .sl-dh.now small{color:var(--taupe)}
+.rm-salon .sl-flag{display:block;margin-top:6px;font-size:11px;font-weight:600;line-height:1.2;color:var(--esp);padding-left:10px;position:relative}
+.rm-salon .sl-flag::before{content:"";position:absolute;left:0;top:3px;width:6px;height:6px;transform:rotate(45deg);background:var(--brass)}
+.rm-salon .sl-dh.now .sl-flag{color:var(--ivory)}
+.rm-salon .sl-wb{border-top:1px solid var(--esp);position:relative}
+.rm-salon .sl-hrs{position:relative;height:calc(14 * 40px)}
+.rm-salon .sl-hrs span{position:absolute;right:8px;transform:translateY(-50%);font-size:11px;color:var(--mocha);font-variant-numeric:tabular-nums}
+.rm-salon .sl-col{position:relative;height:calc(14 * 40px);border-left:1px solid var(--hair);background:repeating-linear-gradient(to bottom,transparent 0 79px,var(--hair) 79px 80px)}
+.rm-salon .sl-col.now{background-color:var(--cream)}
+.rm-salon .sl-col.we{background-color:rgba(241,233,224,.45)}
+.rm-salon .sl-ev{position:absolute;left:calc(3px + var(--l,0) * (100% - 6px));width:calc((100% - 6px) * var(--w,1) - 1px);border-radius:8px;padding:3px 8px;overflow:hidden;font-size:11.5px;line-height:1.25;background:var(--esp);color:var(--ivory);transition:transform .3s var(--out),box-shadow .3s;display:block;text-align:left}
+.rm-salon .sl-ev:hover{transform:translateY(-2px);box-shadow:0 10px 18px -10px rgba(27,18,16,.6);z-index:2}
+.rm-salon .sl-ev b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-salon .sl-ev span{display:block;opacity:.72;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-salon .sl-ev.c-b{background:var(--rose);color:var(--esp)}
+.rm-salon .sl-ev.c-v{background:transparent;color:var(--mocha);border:1px dashed var(--taupe)}
+.rm-salon .sl-ev.c-t{background:var(--caramel);color:var(--esp);border-radius:60px 60px 8px 8px;padding:22px 8px 8px;text-align:center}
+.rm-salon .sl-ev.done{opacity:.45}
+.rm-salon .sl-ev.done b{text-decoration:line-through}
+.rm-salon .sl-ev.clash{box-shadow:0 0 0 2px var(--ivory),0 0 0 4px var(--burg)}
+.rm-salon .sl-ev.new{animation:sl-pop .7s var(--spring) both}
+@keyframes sl-pop{from{transform:scale(.7);opacity:0}}
+.rm-salon .sl-ev.ghost{background:transparent;color:var(--esp);border:1.5px dashed var(--brass)}
+.rm-salon .sl-ev.ghost.c-b,.rm-salon .sl-ev.ghost.c-v{border-color:var(--rose)}
+.rm-salon .sl-now{position:absolute;left:0;right:0;height:0;border-top:2px solid var(--burg);z-index:3;pointer-events:none}
+.rm-salon .sl-now::before{content:"";position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--burg)}
+.rm-salon.fresh .sl-ev{animation:fade .6s both;animation-delay:calc(.9s + var(--i,0) * .03s)}
+.rm-salon .sl-leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:12px;color:var(--mocha)}
+.rm-salon .sl-leg span{display:inline-flex;gap:7px;align-items:center}
+.rm-salon .sl-leg i{width:14px;height:10px;border-radius:3px;background:var(--c);border:var(--b,0)}
+
+/* day view */
+.rm-salon .sl-days{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.rm-salon .sl-days button{height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--hair);font-size:13px;font-weight:600;color:var(--mocha);transition:background .3s,color .3s}
+.rm-salon .sl-days button[aria-pressed="true"]{background:var(--esp);color:var(--ivory);border-color:var(--esp)}
+.rm-salon .sl-ag{border-top:1px solid var(--esp)}
+.rm-salon .sl-ar{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;padding:16px 8px 16px 0;border-bottom:1px solid var(--hair);transition:background .3s,padding .35s var(--out)}
+.rm-salon .sl-ar:hover{background:var(--cream);padding-left:12px}
+.rm-salon .sl-ar time{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.rm-salon .sl-ar b{display:block;font-size:16px}
+.rm-salon .sl-ar small{font-size:13px;color:var(--mocha)}
+.rm-salon .sl-ar.done b{text-decoration:line-through;color:var(--mocha)}
+.rm-salon .sl-ty{font-family:var(--fl);font-weight:var(--lw);font-stretch:var(--lst);font-size:10px;letter-spacing:var(--lls);text-transform:uppercase;color:var(--mocha);display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.rm-salon .sl-empty{padding:26px 0;color:var(--mocha);border-bottom:1px solid var(--hair)}
+
+/* month */
+.rm-salon .sl-mo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--esp);border-left:1px solid var(--hair)}
+.rm-salon .sl-mh{padding:8px 10px;color:var(--mocha);border-right:1px solid var(--hair);border-bottom:1px solid var(--esp)}
+.rm-salon .sl-mc{min-height:104px;padding:8px 10px 10px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);display:flex;flex-direction:column;gap:4px;text-align:left;min-width:0;transition:background .3s}
+.rm-salon button.sl-mc:hover{background:var(--blush)}
+.rm-salon .sl-mc.wk{background:var(--cream)}
+.rm-salon .sl-mc.off{background:transparent}
+.rm-salon .sl-mc>b{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:22px;line-height:1;color:var(--esp)}
+.rm-salon .sl-mc.past>b{color:var(--taupe)}
+.rm-salon .sl-mc.now>b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--esp);color:var(--blush);margin:-4px 0 0 -6px}
+.rm-salon .sl-mk{font-size:11.5px;font-weight:600;line-height:1.2;padding-left:10px;position:relative;overflow-wrap:anywhere}
+.rm-salon .sl-mk::before{content:"";position:absolute;left:0;top:4px;width:6px;height:6px;background:var(--c,var(--brass));transform:rotate(45deg)}
+.rm-salon .sl-mk.trip::before{border-radius:50%;transform:none}
+.rm-salon .sl-mc small{margin-top:auto;font-size:11px;color:var(--mocha);font-variant-numeric:tabular-nums}
+
+/* 3-3-3 and the draft */
+.rm-salon .sl-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:start}
+.rm-salon .sl-333{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.9fr);gap:0;border-top:1px solid var(--esp)}
+.rm-salon .sl-3{padding:20px 22px 24px;min-width:0}
+.rm-salon .sl-3 .lab{color:var(--mocha);display:block;margin-bottom:12px}
+.rm-salon .sl-3.big{background:var(--esp);color:var(--ivory);border-radius:0 0 28px 4px;position:relative;overflow:hidden}
+.rm-salon .sl-3.big .lab{color:var(--brass)}
+.rm-salon .sl-3.big h3{font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;font-size:34px;line-height:.92;margin:0 0 10px}
+.rm-salon .sl-3.big p{margin:0;font-size:13.5px;color:var(--taupe)}
+.rm-salon .sl-3.big .pace{margin:22px 0 8px}
+.rm-salon .sl-3.you{background:var(--blush);border-radius:120px 120px 4px 4px;padding-top:44px;text-align:center}
+.rm-salon .sl-3 ol{list-style:none;margin:0;padding:0}
+.rm-salon .sl-3 li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--hair);font-size:14px;align-items:start}
+.rm-salon .sl-3.you li{display:block;border-color:rgba(27,18,16,.12)}
+.rm-salon .sl-3 li:first-child{border-top:0}
+.rm-salon .sl-3 li b{display:block;font-weight:600}
+.rm-salon .sl-3 li small{display:block;color:var(--mocha);font-size:12.5px;font-variant-numeric:tabular-nums}
+.rm-salon .sl-3 li.done b{text-decoration:line-through;color:var(--mocha)}
+.rm-salon .sl-3 li.open b{color:var(--mocha);font-weight:500}
+.rm-salon .sl-n{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:20px;line-height:1.1;color:var(--taupe)}
+.rm-salon .sl-dr{border:1px solid var(--esp);border-radius:4px 28px 28px 28px;padding:22px 24px 24px;position:relative;background:var(--ivory)}
+.rm-salon .sl-dr.ok{background:var(--cream);border-style:dashed}
+.rm-salon .sl-dr h3{font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;font-size:34px;line-height:.92;margin:8px 0 6px}
+.rm-salon .sl-dr>p{margin:0 0 14px;font-size:13.5px;color:var(--mocha)}
+.rm-salon .sl-dr .lab{color:var(--mocha)}
+.rm-salon .sl-dl{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid var(--esp)}
+.rm-salon .sl-dl li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:14px;align-items:baseline}
+.rm-salon .sl-dl time{font-variant-numeric:tabular-nums;color:var(--mocha);font-size:13px}
+.rm-salon .sl-dl b{font-weight:600}
+.rm-salon .sl-dl em{font-style:normal;font-family:var(--fl);font-size:9.5px;letter-spacing:var(--lls);text-transform:uppercase;color:var(--mocha)}
+.rm-salon .sl-dl li.kept b{font-weight:500;color:var(--mocha)}
+.rm-salon .sl-da{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* tasks */
+.rm-salon .sl-flt{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:flex-end}
+.rm-salon .sl-tk td:first-child,.rm-salon .sl-tk th:first-child{width:38px;padding-right:8px}
+.rm-salon .sl-ck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--esp);display:grid;place-items:center;color:transparent;transition:background .3s,color .3s,transform .3s var(--spring)}
+.rm-salon .sl-ck:hover{transform:scale(1.12)}
+.rm-salon .sl-ck[aria-pressed="true"]{background:var(--esp);color:var(--blush)}
+.rm-salon .sl-ck svg{width:12px;height:12px}
+.rm-salon .sl-tk td b{font-weight:600}
+.rm-salon .sl-tk td small{display:block;font-size:12.5px;color:var(--mocha)}
+.rm-salon .sl-tk tr.done td b{text-decoration:line-through;color:var(--mocha)}
+.rm-salon .sl-tk tr.done td{color:var(--mocha)}
+.rm-salon .sl-st{display:inline-flex;gap:7px;align-items:center;font-size:13px;font-weight:600;white-space:nowrap}
+.rm-salon .sl-st.over{color:var(--burg)}
+.rm-salon .sl-tk .btn.sm{height:32px;padding:0 14px}
+.rm-salon .sl-tk td{white-space:nowrap}
+.rm-salon .sl-tk td:nth-child(2){white-space:normal;min-width:220px}
+.rm-salon .sl-sum{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:14px;font-size:13px;color:var(--mocha)}
+.rm-salon .sl-sum b{color:var(--esp);font-variant-numeric:tabular-nums}
+.rm-salon .sl-foot{margin:36px 0 0;font-size:12px;color:var(--mocha);text-align:center}
+@media (max-width:1100px){.rm-salon .sl-two{grid-template-columns:minmax(0,1fr);gap:36px}}
+@media (max-width:860px){
+  .rm-salon .sl-cap{height:170px;gap:6px}
+  .rm-salon .sl-bar,.rm-salon .sl-flt{justify-content:flex-start}
+  .rm-salon .sl-clash{grid-template-columns:minmax(0,1fr)}
+  .rm-salon .sl-333{grid-template-columns:minmax(0,1fr)}
+  .rm-salon .sl-3.big{border-radius:0 0 24px 4px}
+  .rm-salon .sl-3.you{border-radius:28px 28px 4px 4px;padding-top:22px;margin-top:12px}
+  .rm-salon .sl-ar{grid-template-columns:86px minmax(0,1fr);gap:10px}.rm-salon .sl-ar .sl-ty{grid-column:2}
+  .rm-salon .sl-ar time{font-size:19px}
+  .rm-salon .sl-mc{min-height:64px;padding:6px 4px}.rm-salon .sl-mc>b{font-size:17px}.rm-salon .sl-mk{font-size:0;padding:0;height:8px}.rm-salon .sl-mk::before{top:0}.rm-salon .sl-mc small{display:none}
+  .rm-salon .sl-mh{padding:6px 4px;font-size:9px}
+  .rm-salon .sl-mleg{display:block}
+  .rm-salon .sl-dl li{grid-template-columns:78px minmax(0,1fr);row-gap:2px}.rm-salon .sl-dl time{grid-row:1/3}.rm-salon .sl-dl em{grid-column:2}
+  .rm-salon .sl-dr{padding:20px 18px}
+}
+@media (min-width:861px){.rm-salon .sl-mleg{display:none}}
+.rm-salon .sl-mleg{margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mocha)}
+.rm-salon .sl-mleg li{padding:6px 0;border-bottom:1px solid var(--hair)}
+.rm-salon .sl-mleg b{color:var(--esp);font-variant-numeric:tabular-nums;margin-right:8px}
+</style>
+<script>
+(()=>{const {ROOM,BIZ,esc,hm,dur,ic,rhero,toast,peekHTML}=MB;
+const DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],DF=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],DD=[14,15,16,17,18,19,20],T0=7,PX=40,CAP=6,TD=1;
+const BN={luma:"Luma Maison",linua:"Linua",melune:"Melune",farfound:"Farfound",brand:"Personal Brand",house:"Household"};
+const CK='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2l2.4 2.4 4.6-5"/></svg>';
+/* tasks are shared with the Atelier through MB.tasks() and live on MB.S so the Day switch resets them */
+MB.tasks=()=>MB.S.tasks||(MB.S.tasks=[
+ {id:"t1",t:"Finish the sales page",biz:"luma",proj:"Her Blueprint",due:"today",dd:1,h:1.5,ev:"e5"},
+ {id:"t2",t:"Approve the planner copy",biz:"linua",proj:"New planner",due:"today",dd:1,h:.5,ev:"e7"},
+ {id:"t3",t:"Reply to the accountant",biz:"house",proj:"Money",due:"Mon 14 Dec",dd:0,h:.5,over:true,qid:"q2"},
+ {id:"t5",t:"Update the Melune store descriptions",alt:"Melune store descriptions",biz:"melune",proj:"Day-to-day",due:"Fri 11 Dec",dd:-3,h:1,over:true,qid:"q5"},
+ {id:"t4",t:"Check the store previews",biz:"linua",proj:"New planner",due:"Wed 16 Dec",dd:2,h:1,qid:"q4"},
+ {id:"t6",t:"Pick 3 pins for this week",alt:"Pick 3 pins",biz:"brand",proj:"Weekly pins",due:"Wed 16 Dec",dd:2,h:.5,qid:"q6"},
+ {id:"t9",t:"Call with the packaging supplier",biz:"melune",proj:"New packaging",due:"Wed 16 Dec",dd:2,h:.5,slot:{d:2,s:14}},
+ {id:"t7",t:"Pick three opening photos",biz:"luma",proj:"Her Blueprint",due:"Thu 17 Dec",dd:3,h:1,slot:{d:3,s:9}},
+ {id:"t13",t:"Photo shoot",biz:"luma",proj:"Her Blueprint",due:"Thu 17 Dec",dd:3,h:1.5,slot:{d:3,s:10}},
+ {id:"t8",t:"Set the price and payment",biz:"luma",proj:"Her Blueprint",due:"Thu 17 Dec",dd:3,h:1,wait:"waiting on the sales page",qid:"q7"},
+ {id:"t12",t:"Prepare the list email",biz:"luma",proj:"Her Blueprint",due:"Thu 17 Dec",dd:3,h:1},
+ {id:"t10",t:"Decide the bundle price",biz:"linua",proj:"New planner",due:"Fri 18 Dec",dd:4,h:.5},
+ {id:"t11",t:"Add two product photos",biz:"melune",proj:"Day-to-day",due:"no deadline",dd:9,h:1},
+ {id:"t14",t:"Write the newsletter intro",biz:"farfound",proj:"Site upkeep",due:"no deadline",dd:9,h:1},
+ {id:"t15",t:"Emails and orders",biz:"house",proj:"Admin",due:"Mon 14 Dec",dd:0,h:1,done:true,slot:{d:0,s:8.5}},
+ {id:"t16",t:"Sales page outline",biz:"luma",proj:"Her Blueprint",due:"Mon 14 Dec",dd:0,h:1.5,done:true,slot:{d:0,s:10}}]);
+const st=()=>MB.S.salon||(MB.S.salon={view:"week",day:TD,fb:"all",fs:"open",uid:0,fixed:false,wed:"draft",days:[
+ [{id:"m1",s:8.5,e:9.5,t:"Emails and orders",c:"w",done:true},{id:"m2",s:10,e:11.5,t:"Sales page outline",c:"w",biz:"luma",done:true},{id:"m3",s:17,e:18,t:"Gym",c:"b",fixed:true,done:true}],
+ null,
+ [{id:"w1",s:14,e:14.5,t:"Call with the packaging supplier",c:"w",biz:"melune",fixed:true},{id:"w2",s:18,e:19,t:"Yoga",c:"b",fixed:true}],
+ [{id:"h1",s:9,e:10,t:"Pick three opening photos",c:"w",biz:"luma"},{id:"h2",s:10,e:11.5,t:"Photo shoot",c:"w",biz:"luma"},{id:"h3",s:10,e:10.5,t:"Accountant call",c:"w",fixed:true},{id:"h4",s:12,e:12.75,t:"Pilates",c:"b",fixed:true}],
+ [{id:"f1",s:8,e:9,t:"Gym",c:"b",fixed:true},{id:"f2",s:13,e:18,t:"Free afternoon",c:"v"}],
+ [{id:"s1",s:8+16/60,e:19+28/60,t:"Vienna, day trip",c:"t",fixed:true}],
+ [{id:"u1",s:9,e:12,t:"Slow Sunday",c:"v"}]]});
+const FLAGS={2:"Linua: store previews",3:"Luma Maison: launch",5:"Melune: new packaging"};
+const WED=[{s:7.5,e:8.5,t:"Slow morning",c:"v",k:"for you"},{s:9.5,e:11.5,t:"Store previews for Linua",c:"w",biz:"linua",k:"the big thing",task:"t4"},{s:11.5,e:12,t:"Pick 3 pins for this week",c:"w",biz:"brand",k:"short",task:"t6"},{s:12.5,e:13.25,t:"Walk",c:"b",k:"for you"},{s:14,e:14.5,t:"Call with the packaging supplier",c:"w",k:"short, already fixed",kept:true},{s:15,e:15.5,t:"Reply to messages",c:"w",k:"short"},{s:20,e:20.75,t:"Reading",c:"v",k:"for you"}];
+let root=null;
+const evs=d=>d===TD?MB.sorted():[...st().days[d]].sort((a,b)=>a.s-b.s);
+const hours=d=>d===TD?MB.workToday():(MB.S.week[d]||0);
+const fmtH=h=>(Math.round(h*10)/10)+" h";
+function where(t){const S=MB.S;let e=t.ev&&MB.evById(t.ev);if(!e)e=S.ev.find(x=>x.t===t.t||(t.alt&&x.t===t.alt));if(e)return{d:TD,s:e.s,ev:e};return t.slot||null}
+const isDone=t=>{const w=where(t);return !!(t.done||(w&&w.ev&&w.ev.done))};
+function status(t){if(isDone(t))return["done","done","var(--taupe)"];if(t.over&&!where(t))return["over","overdue","var(--burg)"];if(t.wait&&!where(t))return["wait",t.wait,"var(--taupe)"];const w=where(t);if(w)return["sched",DN[w.d]+" "+hm(w.s),"var(--esp)"];return["none","no slot","var(--rose)"]}
+const backlog=()=>MB.tasks().filter(t=>!isDone(t)&&!where(t)).reduce((a,t)=>a+t.h,0);
+function dropQueue(t){const S=MB.S;if(!t.qid)return;S.queue=S.queue.filter(q=>q.id!==t.qid);S.more=S.more.filter(q=>q.id!==t.qid)}
+function clashOpen(){const S=MB.S,s=st();const fixed=s.fixed||![...S.queue,...S.more].some(q=>q.id==="q3");const sh=s.days[3].find(e=>e.id==="h2");if(fixed&&sh&&sh.s===10){sh.s=10.5;sh.e=12;const t=MB.tasks().find(x=>x.id==="t13");if(t&&t.slot)t.slot.s=10.5}return !fixed}
+function schedule(t){const S=MB.S;for(let d=TD;d<=4;d++){if(hours(d)+t.h>CAP)continue;
+   if(d===TD){const s=MB.findSlot(t.h);if(s==null)continue;MB.addEvent({t:t.t,h:t.h,c:"w",biz:BIZ[t.biz]?t.biz:undefined},s);dropQueue(t);return{d,s}}
+   const es=st().days[d];for(let s=9;s+t.h<=18;s+=.5){if(!es.some(e=>s<e.e&&e.s<s+t.h)){es.push({id:"n"+(++st().uid),s,e:s+t.h,t:t.t,c:"w",biz:t.biz,fresh:true});t.slot={d,s};S.week[d]=(S.week[d]||0)+t.h;dropQueue(t);return{d,s}}}}
+  return null}
+function acceptWed(){const s=st(),S=MB.S;if(s.wed!=="draft")return;let add=0;WED.forEach(w=>{if(w.kept)return;const t=w.task&&MB.tasks().find(x=>x.id===w.task);if(t&&(where(t)||isDone(t)))return;s.days[2].push({id:"n"+(++s.uid),s:w.s,e:w.e,t:w.t,c:w.c,biz:w.biz,fresh:true});if(w.c==="w")add+=w.e-w.s;if(t){t.slot={d:2,s:w.s};dropQueue(t)}});
+  S.week[2]=(S.week[2]||0)+add;s.wed="ok";const j=MB.jobById("j2");if(j&&j.s!=="done"){j.s="done";j.at=j.steps.length;j.t1=Math.max(j.t0+.3,Math.round(S.now*4)/4)}MB.drawBar();draw();toast(`Wednesday is on the calendar: ${fmtH(S.week[2])} of work, three things for you. Nothing is saved in this prototype.`)}
+
+/* ---------- pieces ---------- */
+function capChart(){const wk=DN.map((_,d)=>hours(d));return `<div class="sl-cap" role="img" aria-label="Work hours per day against a capacity of six hours">${wk.map((h,d)=>`<div class="sl-cb ${d===TD?"now":""} ${h>CAP?"over":""}" style="--i:${d}"><b>${Math.round(h*10)/10}</b><u style="--h:${Math.min(1,h/8).toFixed(3)}"></u><span class="lab">${DN[d]}</span></div>`).join("")}</div><p class="sl-capn">Hours of work per day. Body, free time and the trip do not count against capacity.</p>`}
+function lanes(list){const out=[];list.forEach(e=>{const ov=list.filter(x=>x!==e&&x.s<e.e&&e.s<x.e&&(x.c==="w"||x.c==="b")&&(e.c==="w"||e.c==="b"));if(!ov.length){out.push([e,0,1,false]);return}const before=ov.filter(x=>x.s<e.s||(x.s===e.s&&list.indexOf(x)<list.indexOf(e))).length;out.push([e,Math.min(1,before)*.5,.5,true])});return out}
+function evBtn(e,d,i,l,w,cl,ghost){const tip=`${hm(e.s)} to ${hm(e.e)}`,h=Math.max(18,(e.e-e.s)*PX-2),at=d===TD&&!ghost?`data-peek="ev:${e.id}"`:ghost?`data-sl-go="draft"`:`data-sl-ev="${d}:${e.id}"`;
+  return `<button class="sl-ev c-${e.c} ${e.done?"done":""} ${cl?"clash":""} ${e.fresh&&!ghost?"new":""} ${ghost?"ghost":""}" style="top:${((e.s-T0)*PX+1).toFixed(1)}px;height:${h.toFixed(1)}px;--l:${l};--w:${w};--i:${i}" ${at} aria-label="${esc(e.t)}, ${DF[d]} ${tip}${ghost?", draft":""}"><b>${esc(e.t)}</b>${h>30?`<span>${tip}${ghost?" · draft":""}</span>`:""}</button>`}
+function weekView(){const s=st(),S=MB.S,open=clashOpen();let hd="<span></span>",cols=`<div class="sl-hrs">${[7,9,11,13,15,17,19,21].map(h=>`<span style="top:${(h-T0)*PX}px">${h}</span>`).join("")}</div>`;
+  DN.forEach((n,d)=>{const h=hours(d);hd+=`<button class="sl-dh ${d===TD?"now":""} ${h>CAP?"over":""}" data-sl-day="${d}" aria-label="Open ${DF[d]}"><span class="lab">${n}</span><b>${DD[d]}</b><i style="--p:${Math.min(1,h/CAP).toFixed(3)}"><u></u></i><small>${d>4&&!h?"no work":fmtH(h)+" of 6 h"}</small>${FLAGS[d]?`<span class="sl-flag">${FLAGS[d]}</span>`:""}</button>`;
+    const L=lanes(evs(d));let c=L.map(([e,l,w,ov],i)=>evBtn(e,d,i,l,w,ov&&d===3&&open&&e.c==="w")).join("");
+    if(d===2&&s.wed==="draft")c+=WED.filter(w=>!w.kept&&!(w.task&&where(MB.tasks().find(x=>x.id===w.task)))).map((w,i)=>evBtn(w,2,i,0,1,false,true)).join("");
+    if(d===TD)c+=`<div class="sl-now" style="top:${((S.now-T0)*PX).toFixed(1)}px"></div>`;
+    cols+=`<div class="sl-col ${d===TD?"now":""} ${d>4?"we":""}">${c}</div>`});
+  return `<div class="k-scroll"><div class="sl-wk"><div class="sl-wh">${hd}</div><div class="sl-wb">${cols}</div></div></div>
+  <div class="sl-leg"><span><i style="--c:var(--esp)"></i>work</span><span><i style="--c:var(--rose)"></i>body</span><span><i style="--c:transparent;--b:1px dashed var(--taupe)"></i>protected, the house plans nothing here</span><span><i style="--c:var(--caramel)"></i>trip</span>${s.wed==="draft"?`<span><i style="--c:transparent;--b:1.5px dashed var(--brass)"></i>the house's draft, not accepted yet</span>`:""}</div>`}
+function dayView(){const s=st(),d=s.day,list=evs(d),h=hours(d);
+  return `<div class="sl-days">${DN.map((n,i)=>`<button data-sl-day="${i}" aria-pressed="${i===d}">${n} ${DD[i]}</button>`).join("")}</div>
+  <p class="k-note" style="margin:0 0 12px">${DF[d]} ${DD[d]} December. ${h?`${fmtH(h)} of work against a capacity of 6 h${h>CAP?", which is over.":"."}`:"No work planned."} ${FLAGS[d]?"Milestone: "+FLAGS[d]+".":""}</p>
+  <div class="sl-ag">${list.length?list.map(e=>`<button class="sl-ar ${e.done?"done":""}" ${d===TD?`data-peek="ev:${e.id}"`:`data-sl-ev="${d}:${e.id}"`}><time>${hm(e.s)}</time><span><b>${esc(e.t)}</b><small>${dur(e.e-e.s)}${e.biz&&BN[e.biz]?", "+BN[e.biz]:""}${e.fixed?", fixed":""}</small></span><span class="sl-ty"><i class="k-dot" style="--c:${e.c==="w"?"var(--esp)":e.c==="b"?"var(--rose)":e.c==="t"?"var(--caramel)":"var(--taupe)"}"></i>${e.c==="w"?"work":e.c==="b"?"body":e.c==="t"?"trip":"protected"}</span></button>`).join(""):`<p class="sl-empty">Nothing here. The house leaves it that way.</p>`}</div>`}
+const MARKS={16:[["Linua: store previews"]],17:[["Luma Maison: launch"],["Money review","var(--esp)"]],18:[["Linua: bundle price"]],19:[["Vienna, day trip","var(--caramel)","trip"],["Melune: new packaging"]],21:[["Linua: listing live"]],31:[["December goal closes","var(--esp)"]]};
+function monthView(){let h=DN.map(n=>`<div class="sl-mh lab">${n}</div>`).join("")+`<div class="sl-mc off"></div>`;
+  for(let n=1;n<=31;n++){const wk=n>=14&&n<=20,d=n-14,mk=(MARKS[n]||[]).map(m=>`<span class="sl-mk ${m[2]||""}" style="--c:${m[1]||"var(--brass)"}">${m[0]}</span>`).join(""),inner=`<b>${n}</b>${mk}${wk&&hours(d)?`<small>${fmtH(hours(d))} work</small>`:""}`;
+    h+=wk?`<button class="sl-mc wk ${n===15?"now":""}" data-sl-day="${d}" aria-label="Open ${DF[d]} ${n} December">${inner}</button>`:`<div class="sl-mc ${n<14?"past":""}">${inner}</div>`}
+  h+=`<div class="sl-mc off"></div><div class="sl-mc off"></div><div class="sl-mc off"></div>`;
+  return `<div class="sl-mo">${h}</div><ul class="sl-mleg">${Object.entries(MARKS).map(([n,a])=>`<li><b>${n} Dec</b>${a.map(m=>m[0]).join(", ")}</li>`).join("")}</ul><p class="k-note" style="margin-top:12px">December 2026. Only the sample week (14 to 20) carries hours. Tap a day in it to open that day.</p>`}
+function rule(){const S=MB.S,today=MB.sorted(),big=today.find(e=>e.big)||S.ev.find(e=>e.id==="e5")||today.find(e=>e.c==="w"),short=today.filter(e=>e.c==="w"&&e!==big).slice(0,3),you=today.filter(e=>e.c!=="w").slice(0,3),bh=big?big.e-big.s:0;
+  const sug=MB.tasks().find(t=>!isDone(t)&&!where(t)&&!t.wait);
+  const sl=[0,1,2].map(i=>{const e=short[i];if(e)return `<li class="${e.done?"done":""}"><span class="sl-n">${i+1}</span><span><b>${esc(e.t)}</b><small>${hm(e.s)}, ${dur(e.e-e.s)}</small></span></li>`;
+    return `<li class="open"><span class="sl-n">${i+1}</span><span><b>Open slot</b>${i===short.length&&sug?`<small>Fits: ${esc(sug.t.toLowerCase())}. </small><button class="btn line sm" style="margin-top:8px" data-sl-sched="${sug.id}">Schedule it</button>`:`<small>Leave it open or add a task.</small>`}</span></li>`}).join("");
+  return `<div class="sl-333"><div class="sl-3 big"><span class="lab">Three hours, one big thing</span>${big?`<h3>${esc(big.t)}</h3><p>${big.done?"Done.":hm(big.s)+" to "+hm(big.e)}${big.biz&&BN[big.biz]?", "+BN[big.biz]:""}</p><div class="pace" style="--w:${Math.min(100,bh/3*100).toFixed(0)}%;--t:100%"><i></i></div><p>${dur(bh)} booked of the three hours the rule allows.</p>`:`<h3>Nothing big today</h3><p>The day holds only short things.</p>`}</div>
+   <div class="sl-3"><span class="lab">Three short ones</span><ol>${sl}</ol></div>
+   <div class="sl-3 you"><span class="lab">Three for you</span><ol>${you.length?you.map(e=>`<li class="${e.done?"done":""}"><b>${esc(e.t)}</b><small>${hm(e.s)}${e.fixed?", fixed":""}</small></li>`).join(""):`<li><b>Nothing yet</b><small>Add one thing that is only for you.</small></li>`}</ol></div></div>`}
+function draft(){const s=st(),j=MB.jobById("j2"),run=j&&j.s==="run",items=WED.map(w=>{const t=w.task&&MB.tasks().find(x=>x.id===w.task),moved=t&&s.wed==="draft"&&where(t);return `<li class="${w.kept||moved?"kept":""}"><time>${hm(w.s)} to ${hm(w.e)}</time><b>${esc(w.t)}</b><em>${moved?"already scheduled elsewhere":w.k}</em></li>`}).join("");
+  const wh=WED.filter(w=>w.c==="w").reduce((a,w)=>a+w.e-w.s,0);
+  if(s.wed==="ok")return `<div class="sl-dr ok" id="sl-draft"><span class="lab">Wednesday 16 December</span><h3>Accepted</h3><p>The draft is on the calendar: ${fmtH(MB.S.week[2]||0)} of work and three things for you. You can still move anything.</p><ul class="sl-dl">${items}</ul><div class="sl-da"><button class="btn line sm" data-sl-day="2">Open Wednesday</button><span class="k-badge">simulated</span></div></div>`;
+  if(s.wed==="no")return `<div class="sl-dr ok" id="sl-draft"><span class="lab">Wednesday 16 December</span><h3>Left open</h3><p>You set the draft aside. Wednesday keeps only what was already fixed.</p><div class="sl-da"><button class="btn line sm" data-sl-wed="back">Show the draft again</button></div></div>`;
+  return `<div class="sl-dr" id="sl-draft"><span class="lab">The house's proposal, Wednesday 16 December</span><h3>The draft</h3><p>One big thing, three short ones and three for you. ${run?`Still being drafted: step ${Math.min(j.at+1,j.steps.length)} of ${j.steps.length}, “${esc(j.steps[Math.min(j.at,j.steps.length-1)].toLowerCase())}”. This is the draft so far.`:"The draft is ready."} ${fmtH(wh)} of work, inside the six-hour capacity. Linua's milestone is that day, so the previews go first.</p>
+   <ul class="sl-dl">${items}</ul><div class="sl-da"><button class="btn ink sm" data-sl-wed="ok">Accept the draft</button><button class="btn line sm" data-sl-wed="no">Not yet</button><span class="k-badge">simulated</span></div></div>`}
+function tasksTbl(){const s=st(),all=MB.tasks(),rank=t=>{const k=status(t)[0];return k==="done"?5:k==="over"?0:1};
+  let list=all.filter(t=>s.fb==="all"||(s.fb==="other"?!["luma","linua","melune"].includes(t.biz):t.biz===s.fb));
+  list=list.filter(t=>{const k=status(t)[0];return s.fs==="all"||(s.fs==="open"?k!=="done":s.fs==="none"?(k==="none"||k==="over"||k==="wait"):s.fs==="over"?k==="over":k==="done")});
+  list.sort((a,b)=>rank(a)-rank(b)||a.dd-b.dd);
+  const tab=(k,v,cur,at)=>`<button data-sl-${at}="${k}" aria-pressed="${cur===k}">${v}</button>`;
+  const open=all.filter(t=>!isDone(t)),ov=open.filter(t=>status(t)[0]==="over");
+  return `<div class="sh"><div><span class="lab">Everything open, one list</span><h2 class="dis">Tasks</h2></div><div class="sl-flt"><div class="k-tabs" role="group" aria-label="Business">${[["all","All"],["luma","Luma Maison"],["linua","Linua"],["melune","Melune"],["other","Other"]].map(x=>tab(x[0],x[1],s.fb,"fb")).join("")}</div><div class="k-tabs" role="group" aria-label="Status">${[["open","Open"],["none","No slot"],["over","Overdue"],["done","Done"]].map(x=>tab(x[0],x[1],s.fs,"fs")).join("")}</div></div></div>
+  <div class="k-scroll"><table class="k-tbl sl-tk"><thead><tr><th></th><th>Task</th><th>Business</th><th>Project</th><th>Due</th><th class="r">Estimate</th><th>Status</th><th class="r">Calendar</th></tr></thead><tbody>${list.length?list.map(t=>{const [k,lbl,c]=status(t),dn=k==="done";return `<tr class="${dn?"done":""}"><td><button class="sl-ck" data-sl-tick="${t.id}" aria-pressed="${dn}" aria-label="${dn?"Mark as not done":"Mark as done"}: ${esc(t.t)}">${CK}</button></td><td><b>${esc(t.t)}</b></td><td>${BN[t.biz]}</td><td>${t.proj}</td><td>${t.due}</td><td class="r">${dur(t.h)}</td><td><span class="sl-st ${k==="over"?"over":""}"><i class="k-dot" style="--c:${c}"></i>${k==="sched"?"scheduled":lbl}</span></td><td class="r">${dn?"":k==="sched"?lbl:k==="wait"?"":`<button class="btn line sm" data-sl-sched="${t.id}">Schedule</button>`}</td></tr>`}).join(""):`<tr><td></td><td colspan="7" style="color:var(--mocha)">Nothing matches this filter.</td></tr>`}</tbody></table></div>
+  <div class="sl-sum"><span><b>${open.length}</b> open</span><span><b>${ov.length}</b> overdue</span><span><b>${fmtH(backlog())}</b> of backlog with no slot</span><span>Schedule puts a task on the first day with room, never over six hours.</span></div>`}
+function draw(){const s=st(),S=MB.S,wk=DN.map((_,d)=>hours(d)),sum=wk.reduce((a,b)=>a+b,0),open=clashOpen(),ov=MB.tasks().filter(t=>status(t)[0]==="over").length,bl=backlog();
+  const keep=root.querySelector(".rhero")?scrollY:null;
+  root.innerHTML=rhero({kicker:"Salon",title:["The week,",S.day==="over"?"<em>too full.</em>":"<em>in order.</em>"],sub:`${fmtH(sum)} of work are on the calendar against a capacity of 30. ${open?"Thursday has a clash.":"No clashes."} ${s.wed==="draft"?"Wednesday has a draft waiting for your yes.":"Wednesday is planned."}`,
+    stats:[[fmtH(sum)+" of 30",`work this week`],[fmtH(bl),"backlog, no slot",bl>CAP],[String(ov),"overdue",ov>0],[open?"1":"0","clash",open]],visual:capChart()})
+  +`<section class="sec" data-in><div class="sh"><div><span class="lab">14 to 20 December</span><h2 class="dis">The <em>calendar</em></h2></div><div class="sl-bar"><div class="k-tabs" role="group" aria-label="View">${[["day","Day"],["week","Week"],["month","Month"]].map(v=>`<button data-sl-view="${v[0]}" aria-pressed="${s.view===v[0]}">${v[1]}</button>`).join("")}</div></div></div>
+   ${open&&s.view!=="month"?`<div class="sl-clash"><div><span class="lab">Clash on Thursday</span><b>The photo shoot and the accountant call are both at 10:00.</b><span>The call is fixed, the photos can move. Thursday still fits within six hours.</span></div><button class="btn ink sm" data-sl-fix>Move the photos to 10:30</button></div>`:""}
+   ${s.view==="week"?weekView():s.view==="day"?dayView():monthView()}</section>
+   <section class="sec" data-in style="--i:2"><div class="sl-two"><div><div class="sh"><div><span class="lab">Rule 3-3-3, today</span><h2 class="dis">Today's <em>shape</em></h2></div></div>${rule()}</div>
+   <div><div class="sh"><div><span class="lab">Tomorrow</span><h2 class="dis">Wednesday</h2></div></div>${draft()}</div></div></section>
+   <section class="sec" data-in style="--i:4" id="sl-tasks">${tasksTbl()}</section>
+   <p class="sl-foot">Prototype. Sample week, nothing is saved. Scheduling, ticking, the clash fix and the day, week and month views work on this sample; accepting the house's draft is simulated.</p>`;
+  if(keep!=null)scrollTo(0,keep)}
+function evPeek(d,id){const e=st().days[d].find(x=>x.id===id);if(!e)return;peekHTML(`<span class="lab">${e.c==="w"?"Work":e.c==="b"?"Body":e.c==="t"?"Trip":"Protected"}</span><h3>${esc(e.t)}</h3><p>${e.c==="t"?"8:16 train out, 19:28 train home. The house plans no work on this day.":e.fixed?"Fixed time. When room is needed, work moves around it.":e.c==="v"?"Protected time. The house suggests nothing here.":"Flexible task. Schedule moves it to the first free place."}</p><dl><dt>When</dt><dd class="tn">${DF[d]} ${DD[d]} Dec, ${hm(e.s)} to ${hm(e.e)}</dd><dt>Duration</dt><dd>${dur(e.e-e.s)}</dd>${e.biz&&BN[e.biz]?`<dt>Business</dt><dd>${BN[e.biz]}</dd>`:""}<dt>Type</dt><dd>${e.fixed?"fixed":e.c==="v"?"protected":"flexible"}</dd><dt>Status</dt><dd>${e.done?"done":"to do"}</dd></dl><div class="acts">${e.c==="t"?`<button class="btn ink sm" data-room="boudoir">Open in the Boudoir</button>`:e.biz&&BIZ[e.biz]?`<button class="btn line sm" data-room="atelier">Open in the Atelier</button>`:""}</div>`)}
+function onClick(e){const t=e.target,s=st();let el;
+  if((el=t.closest("[data-sl-view]"))){s.view=el.dataset.slView;draw();return}
+  if((el=t.closest("[data-sl-day]"))){s.day=+el.dataset.slDay;s.view="day";draw();const c=root.querySelector(".sl-days");if(c&&c.getBoundingClientRect().top<70)c.scrollIntoView({block:"center"});return}
+  if((el=t.closest("[data-sl-ev]"))){const [d,id]=el.dataset.slEv.split(":");evPeek(+d,id);return}
+  if(t.closest("[data-sl-fix]")){s.fixed=true;MB.S.queue=MB.S.queue.filter(q=>q.id!=="q3");MB.drawBar();draw();toast("The photos move to 10:30 and the call stays. Thursday still holds three hours of work.");return}
+  if((el=t.closest("[data-sl-go]"))){const d=root.querySelector("#sl-draft");if(d)d.scrollIntoView({behavior:MB.reduce?"auto":"smooth",block:"center"});return}
+  if((el=t.closest("[data-sl-wed]"))){const a=el.dataset.slWed;if(a==="ok")acceptWed();else{s.wed=a==="no"?"no":"draft";draw();if(a==="no")toast("Set aside. Wednesday keeps only the supplier call and yoga.")}return}
+  if((el=t.closest("[data-sl-fb]"))){s.fb=el.dataset.slFb;draw();return}
+  if((el=t.closest("[data-sl-fs]"))){s.fs=el.dataset.slFs;draw();return}
+  if((el=t.closest("[data-sl-tick]"))){const k=MB.tasks().find(x=>x.id===el.dataset.slTick);if(!k)return;const now=!isDone(k),w=where(k);k.done=now;if(w&&w.ev){w.ev.done=now;if(now)w.ev.big=false}else if(w){const ev=st().days[w.d].find(x=>x.t===k.t);if(ev)ev.done=now}if(now)dropQueue(k);MB.drawBar();draw();toast(now?"Ticked off.":"Back on the list.");return}
+  if((el=t.closest("[data-sl-sched]"))){const k=MB.tasks().find(x=>x.id===el.dataset.slSched);if(!k)return;const r=schedule(k);MB.drawBar();draw();toast(r?`Scheduled for ${DF[r.d]} at ${hm(r.s)}. ${fmtH(backlog())} of backlog left without a slot.`:"No day this week has room without going over six hours. It stays in the backlog.");return}}
+ROOM.salon={mount(el){root=el;draw();el.addEventListener("click",onClick)},
+  refresh(){if(root&&root.isConnected)draw()},
+  ask(q,n){const s=st();let m;
+    if((m=n.match(/^(?:show|open)(?: me)?(?: the)? (day|today|week|month)/))){s.view=m[1]==="today"?"day":m[1];if(m[1]==="today")s.day=TD;draw();scrollTo(0,root.querySelector(".sec").offsetTop-40);toast(`Showing the ${s.view}.`);return true}
+    if(/^plan (?:my |the )?(wednesday|tomorrow)/.test(n)){const d=root.querySelector("#sl-draft");if(d)d.scrollIntoView({behavior:MB.reduce?"auto":"smooth",block:"center"});toast(s.wed==="ok"?"Wednesday is already planned and accepted.":"The draft for Wednesday is here: one big thing, three short ones and three for you. Accept it or leave it.");if(s.wed==="no"){s.wed="draft";draw()}return true}
+    if(/^accept/.test(n)&&s.wed==="draft"){acceptWed();return true}
+    return false}};
+})();
+</script>

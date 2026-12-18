@@ -1,0 +1,208 @@
+<style>
+/* Boudoir: the softest room. Habit rings in the opening panel, a week grid beside arch-shaped movement days, a blush sleep chart, slow time with a one-line journal, the Vienna ticket with a list to tick. */
+.rm-boudoir .bd-rings{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,1.6vw,22px)}
+.rm-boudoir .bd-ring{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--taupe);transform:translateY(calc(var(--y) * 1px));transition:color .3s}
+.rm-boudoir .bd-ring svg{width:clamp(54px,6.4vw,92px);height:auto;overflow:visible;transition:transform .5s var(--spring)}
+.rm-boudoir .bd-ring:hover svg{transform:scale(1.06)}
+.rm-boudoir .bd-ring circle{fill:none;stroke-width:3}
+.rm-boudoir .bd-ring .t{stroke:rgba(250,246,241,.16)}
+.rm-boudoir .bd-ring .p{stroke:var(--blush);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .8s var(--out)}
+.rm-boudoir .bd-ring .f{fill:var(--blush);stroke:none;transform:scale(0);transform-origin:50% 50%;transition:transform .5s var(--spring) .15s}
+.rm-boudoir .bd-ring .c{stroke:var(--esp);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;opacity:0;transition:stroke-dashoffset .4s .35s,opacity .1s .3s}
+.rm-boudoir .bd-ring[aria-pressed="true"]{color:var(--ivory)}
+.rm-boudoir .bd-ring[aria-pressed="true"] .p{stroke-dashoffset:0}
+.rm-boudoir .bd-ring[aria-pressed="true"] .f{transform:scale(1)}
+.rm-boudoir .bd-ring[aria-pressed="true"] .c{stroke-dashoffset:0;opacity:1}
+.rm-boudoir .bd-ring span{font-family:var(--fl);font-weight:var(--lw);font-stretch:var(--lst);font-size:10px;letter-spacing:var(--lls);text-transform:uppercase}
+.rm-boudoir .bd-rsum{text-align:center;margin-top:30px;color:var(--taupe);font-size:14px}
+.rm-boudoir .bd-rsum b{display:block;font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:calc(56px * var(--dk));line-height:1;color:var(--ivory);margin-bottom:8px}
+
+.rm-boudoir .bd-two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:start}
+.rm-boudoir .bd-h3{font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;letter-spacing:var(--dls);font-size:calc(26px * var(--dk));line-height:1;margin:6px 0 16px}
+.rm-boudoir .bd-cap{color:var(--mocha);display:block}
+
+/* week grid */
+.rm-boudoir .bd-grid{width:100%;border-collapse:collapse}
+.rm-boudoir .bd-grid th{font-family:var(--fl);font-weight:var(--lw);font-stretch:var(--lst);font-size:10px;letter-spacing:var(--lls);text-transform:uppercase;color:var(--mocha);padding:0 0 10px;text-align:center;border-bottom:1px solid var(--esp)}
+.rm-boudoir .bd-grid th.now{color:var(--esp)}
+.rm-boudoir .bd-grid th:first-child,.rm-boudoir .bd-grid td:first-child{text-align:left}.rm-boudoir .bd-grid td:first-child{font-weight:700;font-size:14.5px}
+.rm-boudoir .bd-grid td{padding:10px 0;border-bottom:1px solid var(--hair);text-align:center}
+.rm-boudoir .bd-grid td.now{background:var(--cream)}
+.rm-boudoir .bd-grid i{display:inline-block;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--taupe);vertical-align:middle;transition:background .35s,border-color .35s,transform .45s var(--spring)}
+.rm-boudoir .bd-grid i.on{background:var(--esp);border-color:var(--esp)}
+.rm-boudoir .bd-grid i.miss{border-style:solid;border-color:var(--hair);background:transparent}
+.rm-boudoir .bd-grid i.fut{border-style:dashed}
+.rm-boudoir .bd-grid button i{border-color:var(--esp)}
+.rm-boudoir .bd-grid button:hover i{transform:scale(1.18)}
+.rm-boudoir .bd-grid button i.on{background:var(--rose);border-color:var(--rose)}
+.rm-boudoir .bd-grid .stk{text-align:right;font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:24px;line-height:1;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.rm-boudoir .bd-grid .stk small{font-family:var(--ft);font-weight:400;font-stretch:100%;font-size:11.5px;color:var(--mocha);margin-left:5px}
+.rm-boudoir.fresh .bd-grid i{animation:bd-pop .5s var(--spring) both;animation-delay:calc(.9s + var(--i,0) * .025s)}
+@keyframes bd-pop{from{transform:scale(0);opacity:0}}
+
+/* movement week: seven arches */
+.rm-boudoir .bd-move{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.rm-boudoir .bd-day{position:relative;border-radius:999px 999px 10px 10px;background:var(--cream);padding:26px 4px 12px;min-height:168px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;transition:transform .45s var(--out),background .3s}
+.rm-boudoir .bd-day:hover{transform:translateY(-6px)}
+.rm-boudoir .bd-day.now{background:var(--blush)}
+.rm-boudoir .bd-day.rest{background:transparent;border:1px dashed var(--taupe)}
+.rm-boudoir .bd-day.done{background:var(--esp);color:var(--ivory)}
+.rm-boudoir .bd-day .lab{color:var(--mocha)}.rm-boudoir .bd-day.done .lab{color:var(--brass)}
+.rm-boudoir .bd-day b{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:24px;line-height:1}
+.rm-boudoir .bd-day p{margin:auto 0 0;font-size:12px;line-height:1.3;font-weight:600}
+.rm-boudoir .bd-day small{font-size:11px;color:var(--mocha);font-variant-numeric:tabular-nums}.rm-boudoir .bd-day.done small{color:var(--taupe)}
+.rm-boudoir .bd-mnote{margin:14px 0 0;font-size:13.5px;color:var(--mocha)}
+
+/* sleep */
+.rm-boudoir .bd-sleep{background:var(--blush);border-radius:28px 28px 28px 4px;padding:28px 30px 26px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:36px;align-items:end}
+.rm-boudoir .bd-sleep .big{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:calc(64px * var(--dk));line-height:1;margin:12px 0 8px;white-space:nowrap}
+.rm-boudoir .bd-sleep p{margin:0;font-size:13.5px;color:var(--cocoa)}
+.rm-boudoir .bd-sleep dl{margin:18px 0 0;display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--esp);font-size:13.5px}
+.rm-boudoir .bd-sleep dt,.rm-boudoir .bd-sleep dd{margin:0;padding:8px 0;border-bottom:1px solid rgba(27,18,16,.14)}.rm-boudoir .bd-sleep dd{font-weight:700;text-align:right}
+.rm-boudoir .bd-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;height:200px;align-items:end;position:relative;border-bottom:1px solid var(--esp);margin-bottom:24px}
+.rm-boudoir .bd-chart::before{content:"8 h";position:absolute;left:0;right:0;bottom:calc(8 / 9 * 100%);border-top:1px dashed rgba(27,18,16,.35);font-size:10.5px;color:var(--cocoa);text-align:right;line-height:0;padding-top:0;transform:translateY(-1px)}
+.rm-boudoir .bd-bar{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.rm-boudoir .bd-bar i{display:block;width:100%;max-width:46px;height:calc(var(--h) * 100%);background:var(--esp);border-radius:999px 999px 0 0;transform-origin:bottom;transition:background .3s}
+.rm-boudoir .bd-bar:hover i{background:var(--burg)}
+.rm-boudoir .bd-bar em{position:absolute;bottom:calc(var(--e) * 100%);left:50%;width:12px;height:12px;margin:0 0 -6px -6px;border-radius:50%;background:var(--ivory);border:2.5px solid var(--rose);z-index:1}
+.rm-boudoir .bd-bar b{position:absolute;top:calc(100% - var(--h) * 100% - 20px);left:0;right:0;text-align:center;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .25s}
+.rm-boudoir .bd-bar:hover b{opacity:1}
+.rm-boudoir .bd-bar span{position:absolute;left:0;right:0;bottom:-22px;text-align:center;font-size:11px;font-weight:600;color:var(--cocoa)}
+.rm-boudoir.fresh .bd-bar i{animation:grow .9s var(--out) both;animation-delay:calc(1s + var(--i) * .07s)}
+.rm-boudoir.fresh .bd-bar em{animation:fade .5s both;animation-delay:calc(1.5s + var(--i) * .07s)}
+.rm-boudoir .bd-leg{display:flex;gap:18px;font-size:12px;color:var(--cocoa);margin-top:6px}
+.rm-boudoir .bd-leg i{display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--esp);border-radius:2px;vertical-align:-1px}
+.rm-boudoir .bd-leg i.e{border-radius:50%;background:var(--ivory);border:2.5px solid var(--rose)}
+
+/* slow time */
+.rm-boudoir .bd-slow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:18px 0;border-top:1px solid var(--esp)}
+.rm-boudoir .bd-slow:last-of-type{border-bottom:1px solid var(--hair)}
+.rm-boudoir .bd-slow .n{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:calc(40px * var(--dk));line-height:1;min-width:150px;white-space:nowrap}
+.rm-boudoir .bd-slow h4{margin:0 0 3px;font-size:16px}.rm-boudoir .bd-slow p{margin:0;font-size:13.5px;color:var(--mocha)}
+.rm-boudoir .bd-eves{display:flex;gap:8px;margin-top:10px}
+.rm-boudoir .bd-eves span{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--esp);display:grid;place-items:center;font-size:10.5px;font-weight:700}
+.rm-boudoir .bd-eves span.b{background:var(--esp);color:var(--ivory)}
+.rm-boudoir .bd-eves span.now{box-shadow:0 0 0 4px var(--blush)}
+.rm-boudoir .bd-jr{border-left:1px solid var(--esp);padding-left:40px}
+.rm-boudoir .bd-jf{display:flex;gap:8px;margin-bottom:8px}
+.rm-boudoir .bd-jf input{flex:1;min-width:0;height:46px;border:0;border-bottom:1.5px solid var(--esp);background:transparent;font-size:16px;outline:none;padding:0 2px;border-radius:0}
+.rm-boudoir .bd-jf input::placeholder{color:var(--taupe)}
+.rm-boudoir .bd-jf input:focus{border-bottom-color:var(--burg)}
+.rm-boudoir .bd-jl{list-style:none;margin:10px 0 0;padding:0}
+.rm-boudoir .bd-jl li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid var(--hair);font-size:15px;line-height:1.4}
+.rm-boudoir .bd-jl li.new{animation:rise .6s var(--out)}
+.rm-boudoir .bd-jl .lab{color:var(--mocha);padding-top:4px;white-space:nowrap}
+
+/* Vienna */
+.rm-boudoir .bd-trip{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);background:var(--cream);border-radius:18px;overflow:hidden;-webkit-mask:radial-gradient(circle 12px at 62.5% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 12px at 62.5% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 12px at 62.5% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 12px at 62.5% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.rm-boudoir .bd-tm{padding:30px 34px 28px}
+.rm-boudoir .bd-city{font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;letter-spacing:var(--dls);font-size:calc(clamp(56px,7vw,104px) * var(--dk));line-height:.86;margin:10px 0 8px}
+.rm-boudoir .bd-tm>p{margin:0 0 22px;color:var(--mocha);font-size:14.5px}
+.rm-boudoir .bd-it{list-style:none;margin:0;padding:0;position:relative}
+.rm-boudoir .bd-it::before{content:"";position:absolute;left:79px;top:10px;bottom:10px;width:1.5px;background:var(--esp)}
+.rm-boudoir .bd-it li{display:grid;grid-template-columns:62px 18px minmax(0,1fr);gap:8px;align-items:baseline;padding:9px 0}
+.rm-boudoir .bd-it time{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:24px;line-height:1;font-variant-numeric:lining-nums tabular-nums;text-align:right}
+.rm-boudoir .bd-it i{width:11px;height:11px;border-radius:50%;background:var(--cream);border:2px solid var(--esp);justify-self:center;position:relative;z-index:1;align-self:center}
+.rm-boudoir .bd-it li.end i{background:var(--esp)}
+.rm-boudoir .bd-it b{font-size:15px}.rm-boudoir .bd-it small{display:block;font-size:12.5px;color:var(--mocha)}
+.rm-boudoir .bd-ts{border-left:1.5px dashed var(--taupe);padding:30px 28px 28px}
+.rm-boudoir .bd-cd{display:flex;align-items:baseline;gap:10px;margin:8px 0 18px}
+.rm-boudoir .bd-cd b{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:calc(64px * var(--dk));line-height:.9}
+.rm-boudoir .bd-ck{list-style:none;margin:0;padding:0}
+.rm-boudoir .bd-ck button{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:10px 0;border-bottom:1px solid var(--hair);font-size:14.5px;transition:color .3s,padding .3s var(--out)}
+.rm-boudoir .bd-ck button:hover{padding-left:6px}
+.rm-boudoir .bd-ck button i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--esp);display:grid;place-items:center;transition:background .3s}
+.rm-boudoir .bd-ck button svg{width:11px;height:11px;stroke:var(--ivory);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .35s .1s}
+.rm-boudoir .bd-ck button[aria-pressed="true"]{color:var(--taupe);text-decoration:line-through}
+.rm-boudoir .bd-ck button[aria-pressed="true"] i{background:var(--esp)}.rm-boudoir .bd-ck button[aria-pressed="true"] svg{stroke-dashoffset:0}
+.rm-boudoir .bd-wish{border:1px solid var(--esp);border-radius:4px;padding:24px 26px 14px}
+.rm-boudoir .bd-wish .bd-ck li:last-child button{border-bottom:0}
+.rm-boudoir .bd-wish small{color:var(--mocha);font-size:12.5px;display:block}
+.rm-boudoir .bd-three{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.rm-boudoir .bd-foot{margin:36px 0 0;font-size:12px;color:var(--mocha);text-align:center}
+
+@media (max-width:1100px){.rm-boudoir .bd-two,.rm-boudoir .bd-three{grid-template-columns:minmax(0,1fr);gap:36px}.rm-boudoir .bd-jr{border-left:0;padding-left:0}.rm-boudoir .bd-rings{padding:10px 0 0}}
+@media (max-width:860px){
+  .rm-boudoir .bd-ring svg{width:52px}.rm-boudoir .bd-ring span{font-size:9px;letter-spacing:.08em}.rm-boudoir .bd-rsum{margin-top:22px}.rm-boudoir .bd-rsum b{font-size:44px}
+  .rm-boudoir .bd-grid i{width:19px;height:19px}.rm-boudoir .bd-grid td:first-child{font-size:13.5px}.rm-boudoir .bd-grid .stk{font-size:20px}.rm-boudoir .bd-grid .stk small{display:none}
+  .rm-boudoir .bd-move{grid-template-columns:repeat(7,minmax(74px,1fr))}
+  .rm-boudoir .bd-sleep{grid-template-columns:minmax(0,1fr);padding:24px 20px;gap:26px}.rm-boudoir .bd-chart{height:160px;gap:6px}
+  .rm-boudoir .bd-slow{grid-template-columns:minmax(0,1fr);gap:6px}.rm-boudoir .bd-slow .n{font-size:34px}
+  .rm-boudoir .bd-trip{grid-template-columns:minmax(0,1fr);-webkit-mask:none;mask:none}.rm-boudoir .bd-tm{padding:24px 20px}.rm-boudoir .bd-ts{border-left:0;border-top:1.5px dashed var(--taupe);padding:22px 20px}
+  .rm-boudoir .bd-jl li{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+</style>
+<script>
+(()=>{const {ROOM,esc,hm,dur,ic,rhero,toast,$,$$}=MB;
+const DN=["Mo","Tu","We","Th","Fr","Sa","Su"],TODAY=1;
+const MON=[1,1,0,1,1],BASE_STK=[4,13,0,3,10];   /* Monday's ticks and the streak up to Monday, sample */
+const MOVE=[["Walk","40 min","done"],["Pilates, gym","12:00, 17:00","now"],["Rest","","rest"],["Pilates","12:00",""],["Gym","17:00",""],["Vienna on foot","all day",""],["Stretch","20 min",""]];
+const SLEEP=[["Tu",7.2,3],["We",6.5,2],["Th",7.8,4],["Fr",8.1,4],["Sa",7,3],["Su",8.4,5],["Mo",7.4,4]];
+const EVES=[0,0,0,1,0,1,0];   /* 1 = something is planned that evening */
+const st=()=>MB.S.boudoir||(MB.S.boudoir={pack:[["Train tickets on the phone",1],["Museum ticket, 10:30 slot",1],["Comfortable shoes",0],["Power bank",0],["Book for the train",0]],
+  wish:[["Massage","booked for the 22nd",1],["One day with no screen","not yet",0],["New pilates socks","in the basket",0],["Sunday with a book","every week",1]],
+  journal:[["Mon 14 Dec","Walked before work. The morning was mine and the day followed."],["Sun 13 Dec","Slept until I woke up. Made soup. Nothing else."],["Sat 12 Dec","Said no to one thing and felt lighter."]]});
+const chk='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.4 2.4 4.6-5.2"/></svg>';
+let root=null;
+const nDone=()=>MB.S.habits.filter(h=>h[1]).length;
+const bestStk=()=>hStk(1);
+function hStk(i){return MB.S.habits[i][1]?BASE_STK[i]+1:(MON[i]?BASE_STK[i]:0)}
+function sub(){const f=MB.freeLeft();return MB.S.day==="eve"?"The day is behind you. Nothing else is asked of you tonight.":`Two things for the body today and ${dur(f)} of free time left. Evenings stay yours.`}
+function rings(){return `<div class="bd-rings">${MB.S.habits.map((h,i)=>`<button class="bd-ring" data-bd-hab="${i}" aria-pressed="${!!h[1]}" aria-label="${h[0]}" style="--y:${[0,-14,-22,-14,0][i]}"><svg viewBox="0 0 80 80"><circle class="t" cx="40" cy="40" r="36"/><circle class="f" cx="40" cy="40" r="29"/><circle class="p" cx="40" cy="40" r="36" pathLength="1"/><path class="c" d="M29 41l8 8 15-17" fill="none"/></svg><span>${h[0]}</span></button>`).join("")}</div>
+  <div class="bd-rsum"><b id="bd-n">${nDone()} of 5</b>habits today. Tap a ring to tick it.</div>`}
+function grid(){return `<table class="bd-grid"><thead><tr><th>Habit</th>${DN.map((d,i)=>`<th class="${i===TODAY?"now":""}">${d}</th>`).join("")}<th style="text-align:right">Streak</th></tr></thead><tbody>${MB.S.habits.map((h,r)=>`<tr><td>${h[0]}</td>${DN.map((d,c)=>{const k=r*7+c;
+    if(c<TODAY)return `<td><i class="${MON[r]?"on":"miss"}" style="--i:${k}"></i></td>`;
+    if(c===TODAY)return `<td class="now"><button data-bd-hab="${r}" aria-pressed="${!!h[1]}" aria-label="${h[0]} today"><i class="${h[1]?"on":""}" style="--i:${k}"></i></button></td>`;
+    return `<td><i class="fut" style="--i:${k}"></i></td>`}).join("")}<td class="stk" data-bd-stk="${r}">${hStk(r)}<small>${hStk(r)===1?"day":"days"}</small></td></tr>`).join("")}</tbody></table>`}
+function move(){return `<div class="k-scroll"><div class="bd-move">${MOVE.map((m,i)=>`<div class="bd-day ${m[2]}" data-in style="--i:${i+4}"><span class="lab">${DN[i]}</span><b>${14+i}</b><p>${m[0]}</p><small>${m[1]||"&nbsp;"}</small></div>`).join("")}</div></div>
+  <p class="bd-mnote">Pilates and the gym are fixed. Work moves around them, never over them.</p>`}
+function sleep(){const avg=SLEEP.reduce((a,s)=>a+s[1],0)/7,best=SLEEP.reduce((a,s)=>s[1]>a[1]?s:a),e=SLEEP.reduce((a,s)=>a+s[2],0)/7;
+  return `<div class="bd-sleep" data-in style="--i:2"><div><span class="lab">Past seven nights</span><div class="big">${dur(avg).replace(" min","")}</div><p>Average sleep. Sample figures you would enter yourself. <span class="k-badge">simulated</span></p>
+    <dl><dt>Longest night</dt><dd>${dur(best[1])}</dd><dt>Nights over 7 h</dt><dd>${SLEEP.filter(s=>s[1]>=7).length} of 7</dd><dt>Energy, average</dt><dd>${e.toFixed(1)} of 5</dd></dl></div>
+    <div><div class="bd-chart">${SLEEP.map((s,i)=>`<div class="bd-bar" style="--h:${(s[1]/9).toFixed(3)};--e:${(s[2]/5*.9).toFixed(3)};--i:${i}"><b>${dur(s[1])}</b><i></i><em></em><span>${s[0]}</span></div>`).join("")}</div>
+    <div class="bd-leg"><span><i></i>hours slept</span><span><i class="e"></i>energy, 1 to 5</span></div></div></div>`}
+function slow(){const f=MB.freeLeft(),s=st();
+  return `<div class="bd-two"><div>
+    <div class="bd-slow" data-in style="--i:1"><div class="n">7:30</div><div><h4>Slow morning</h4><p>Protected until 8:30, every weekday. The house suggests nothing here.</p></div></div>
+    <div class="bd-slow" data-in style="--i:2"><div class="n" id="bd-free">${dur(f)}</div><div><h4>Free today</h4><p>${f>0?"After work and body. I would leave it that way.":"The day is full. Tomorrow gets its slow morning back."}</p></div></div>
+    <div class="bd-slow" data-in style="--i:3"><div class="n">5 of 7</div><div><h4>Evenings kept free</h4><p>Nothing after 18:00 unless you put it there. Thursday is dinner out, Saturday is the train home.</p>
+      <div class="bd-eves">${DN.map((d,i)=>`<span class="${EVES[i]?"b":""} ${i===TODAY?"now":""}">${d}</span>`).join("")}</div></div></div>
+   </div><div class="bd-jr" data-in style="--i:3"><span class="lab bd-cap">One line a day</span><h3 class="bd-h3">Journal</h3>
+    <form class="bd-jf" data-bd-jf autocomplete="off"><input id="bd-ji" type="text" maxlength="140" placeholder="Today in one line" aria-label="Today in one line"><button class="btn ink sm" style="height:46px">Keep</button></form>
+    <p class="k-note">Kept only while this page is open. Nothing is saved in the prototype.</p>
+    <ul class="bd-jl" id="bd-jl">${s.journal.map(j=>jl(j)).join("")}</ul></div></div>`}
+const jl=(j,n)=>`<li class="${n?"new":""}"><span class="lab">${esc(j[0])}</span><span>${esc(j[1])}</span></li>`;
+function ck(list,key){return `<ul class="bd-ck">${list.map((p,i)=>`<li><button data-bd-ck="${key}:${i}" aria-pressed="${!!p[p.length-1]}"><i>${chk}</i><span>${esc(p[0])}${key==="wish"?`<small>${esc(p[1])}</small>`:""}</span></button></li>`).join("")}</ul>`}
+function trip(){const s=st(),left=s.pack.filter(p=>!p[1]).length;
+  return `<div class="bd-three"><div class="bd-trip" data-in style="--i:1"><div class="bd-tm"><span class="lab bd-cap">Saturday 19 December, day trip</span><div class="bd-city">Vienna</div><p>One day, no laptop. Home by half past eight.</p>
+    <ol class="bd-it"><li><time>8:16</time><i></i><span><b>Train from the main station</b><small>Seat by the window, coffee on board</small></span></li>
+    <li><time>10:30</time><i></i><span><b>Kunsthistorisches Museum</b><small>Two hours, the picture gallery first</small></span></li>
+    <li><time>13:30</time><i></i><span><b>Coffee at Café Central</b><small>Cake counts as lunch</small></span></li>
+    <li><time>15:00</time><i></i><span><b>Walk through the first district</b><small>No plan, on purpose</small></span></li>
+    <li class="end"><time>19:28</time><i></i><span><b>Train home</b><small>Arrives 20:34</small></span></li></ol></div>
+   <div class="bd-ts"><span class="lab bd-cap">Leaves in</span><div class="bd-cd"><b>4</b><span class="lab">days</span></div><span class="lab bd-cap" id="bd-pk">${left?left+" still to pack":"All packed"}</span>${ck(s.pack,"pack")}</div></div>
+   <div class="bd-wish" data-in style="--i:3"><span class="lab bd-cap">December</span><h3 class="bd-h3">For me this month</h3>${ck(s.wish,"wish")}</div></div>`}
+function draw(){const f=MB.freeLeft();
+  root.innerHTML=rhero({kicker:"Boudoir",title:["Slow is","<em>the plan.</em>"],sub:sub(),stats:[[bestStk()+" days","longest streak, water"],[dur(f),"free today"],["4","days to Vienna"]],visual:rings()})+
+  `<section class="sec"><div class="sh"><div><span class="lab">Body and habits</span><h2 class="dis">This <em>week</em></h2></div><p>Today's column is live. Tick it here or on Today, it is the same list.</p></div>
+    <div class="bd-two"><div data-in style="--i:1"><div class="k-scroll">${grid()}</div></div><div><span class="lab bd-cap" data-in style="--i:2">Movement, 14 to 20 December</span><h3 class="bd-h3" data-in style="--i:3">Four sessions, one rest day</h3>${move()}</div></div></section>
+  <section class="sec"><div class="sh"><div><span class="lab">Rest</span><h2 class="dis">Sleep and <em>energy</em></h2></div><p>Dots are how the day felt, bars are how long the night was.</p></div>${sleep()}</section>
+  <section class="sec"><div class="sh"><div><span class="lab">Protected</span><h2 class="dis">Slow <em>time</em></h2></div><p>The parts of the week nobody gets to book, including you on a busy day.</p></div>${slow()}</section>
+  <section class="sec"><div class="sh"><div><span class="lab">Next trip</span><h2 class="dis">Away for a <em>day</em></h2></div><p>Itinerary and list live here. Today only shows the countdown.</p></div>${trip()}</section>
+  <p class="bd-foot">Prototype. Sample data, nothing is saved.</p>`}
+function syncHab(){const n=nDone()+" of 5";const e=root.querySelector("#bd-n");if(e)e.textContent=n;const b=root.querySelector(".rh-st div:first-child b");if(b)b.textContent=bestStk()+" days";
+  MB.S.habits.forEach((h,i)=>{root.querySelectorAll(`[data-bd-hab="${i}"]`).forEach(b=>{b.setAttribute("aria-pressed",String(!!h[1]));const d=b.querySelector("i");if(d)d.classList.toggle("on",!!h[1])});
+    const s=root.querySelector(`[data-bd-stk="${i}"]`);if(s)s.innerHTML=`${hStk(i)}<small>${hStk(i)===1?"day":"days"}</small>`})}
+function addLine(t){t=t.trim();if(!t)return false;const j=["Tue 15 Dec",t.slice(0,140)];st().journal.unshift(j);const l=root&&root.querySelector("#bd-jl");if(l)l.insertAdjacentHTML("afterbegin",jl(j,1));toast("Kept for today. Nothing is saved in the prototype.");return true}
+ROOM.boudoir={mount(el){root=el;draw();
+    el.addEventListener("click",e=>{let b;
+      if((b=e.target.closest("[data-bd-hab]"))){const h=MB.S.habits[+b.dataset.bdHab];h[1]=h[1]?0:1;syncHab();if(nDone()===5)toast("All five. That is the whole list for today.");return}
+      if((b=e.target.closest("[data-bd-ck]"))){const [k,i]=b.dataset.bdCk.split(":"),it=st()[k][+i],li=it.length-1;it[li]=it[li]?0:1;b.setAttribute("aria-pressed",String(!!it[li]));
+        if(k==="pack"){const left=st().pack.filter(p=>!p[1]).length;root.querySelector("#bd-pk").textContent=left?left+" still to pack":"All packed"}return}});
+    el.addEventListener("submit",e=>{if(!e.target.closest("[data-bd-jf]"))return;e.preventDefault();const i=root.querySelector("#bd-ji");if(addLine(i.value))i.value=""})},
+  refresh(){if(!root||!root.isConnected)return;if(document.activeElement&&root.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;const y=scrollY;draw();scrollTo(0,y)},
+  ask(q,n){const m=n.match(/^(journal|line):/);if(m)return addLine(q.slice(q.indexOf(":")+1))||(toast("Give me the line after the colon."),true);
+    if(/^(tick|done) /.test(n)){const i=MB.S.habits.findIndex(h=>n.includes(h[0].toLowerCase()));if(i>=0){MB.S.habits[i][1]=1;syncHab();toast(MB.S.habits[i][0]+" ticked for today.");return true}}
+    return false}};
+})();
+</script>
