@@ -1,3 +1,5 @@
+UPDATE 19 DECEMBER, AFTER YOUR REVIEW NOTES. Part 2 (Quality Gate) is replaced by the document 'Evaluation layer and standards': the gate is a layer of checks, not an agent. Part 3 (the profile) is replaced by 'Agent Development Profile, version 2' with 40 fields; where this text says 34 fields, read 40. For what is actually built, read 'Workforce documents: review pack and actual implementation status'. The rest of this document stands as written and is still design only.
+
 AGENT DEVELOPMENT LAYER: ARCHITECTURE, AGENT REVIEW PROCESS AND IMPLEMENTATION PLAN. 19 December 2026. For approval. Nothing here is built yet.
 
 LONG-TERM AIM

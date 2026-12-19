@@ -1,0 +1,126 @@
+EVALUATION LAYER AND STANDARDS, DRAFT 0.1. 19 December 2026. For review. Nothing here is built. Every threshold is a starting value to confirm with you.
+
+PART 1. WHAT THE QUALITY GATE IS, AND WHAT IT IS NOT
+It is a layer of checks, not a team member. It has no name, no personality, no memory of its own and no tools that change anything. The simplest design that gives real independence has three tiers and one calibration loop:
+
+Tier 1. Automatic checks. Plain code, no AI. Counts, lengths, formats, sizes, file opens, formulas recalculate, banned words, required links, loudness of a video, the content mix of a weekly plan. These cannot be talked round and cost nothing to run. Everything that can be measured this way is measured this way.
+
+Tier 2. Judged criteria. What code cannot measure (does the hook stop a scroll, does it sound like you, is the page pleasant to colour) is scored by a fresh Claude run that receives only three things: the evaluation card, the finished work, and the reference material the card names (your voice samples, the product brief). It does not receive the maker's reasoning, notes or conversation, and it has read-only access. It must quote the part of the work that earned or lost each point.
+
+Tier 3. Your verdicts. For each card you judge a small set of real pieces once (about 20: good, bad and borderline). That set is the ground truth. A card is trusted only while Tier 2 agrees with your verdicts on that set at the agreed rate.
+
+Calibration loop. Whenever you overrule a result (you reject something that passed, or accept something that failed), the piece joins the set and the card is re-tested. Later, real outcomes (sales, saves, replies) are compared with scores to see whether high scores mean anything.
+
+Why this is independent
+- The cards live in the repository outside every agent's write permission. A card changes only as a numbered version with your approval.
+- The judging run never sees how the work was made and cannot edit it. It returns a score and reasons; the maker repairs.
+- The layer is itself tested: each card has planted-defect cases it must catch and good cases it must not reject. A new card version that misses a planted defect does not go live.
+- Until a card reaches the agreed agreement rate with you, you see every piece of that kind. After that you see scores, a random sample and every exception. This is how 'proof instead of reviewing everything' is earned, card by card.
+
+What it does not do: repair work, publish, decide business questions, or judge anything its card does not cover (each result lists what was not judged).
+
+One result looks like this: card and version; hard fails (each one alone blocks); score per criterion with the quoted evidence; total out of 100; pass mark; verdict PASS, RETURN (with exact reasons, at most twice) or TO OWNER; not judged.
+
+PART 2. WHERE EACH STANDARD COMES FROM
+Each criterion below is marked with its source, so nothing is presented as your standard unless you said it:
+[YOU] you said it in the business interviews. [OLD] taken from an existing checklist your agents already used. [PLATFORM] a rule of Etsy, Amazon KDP or another platform, to be re-checked against the platform's current page before first use. [DRAFT] my proposal; needs your confirmation.
+Pass mark: 85 of 100 [OLD: both existing checklists use 85]. Any hard fail blocks regardless of score.
+
+PART 3. THE CARDS (by kind of work and business)
+
+CARD 1. ETSY DIGITAL PRODUCT. Luma Maison.
+Hard fails: a formula or total is wrong [OLD finance check]; file does not open in the promised programs [DRAFT]; instructions missing [OLD]; any claim of financial outcome or advice [DRAFT].
+Scored: usefulness against the brief 25; correctness and robustness with odd inputs 25; visual finish and consistency with the shop 20; clarity for a first-time buyer 15; stands beside the top three competing listings 15 [OLD competitive QA].
+Automatic: opens, recalculates, no broken references, named ranges, print area, file sizes, ZIP contents match the listing.
+Test cases: 3 past products that passed, 3 that failed [OLD: 99 past verdicts exist], planted formula error, planted missing tab, product with empty input cells.
+Failure scenarios: looks finished but one total is off; works in Excel, breaks in Google Sheets; beautiful but solves nothing the brief asked.
+
+CARD 2. ETSY LISTING. Luma Maison, Coloring Books.
+Hard fails: fewer or more than 13 tags, a tag over 20 characters, title over 140 characters [PLATFORM]; a claim the product does not fulfil [DRAFT]; another brand's or character's name [PLATFORM]; images show something the file does not contain [DRAFT].
+Scored: main keyword in the first words of the title and in the tags, with its data source 25; first image readable at thumbnail size 20; description answers what it is, what is inside, how it is delivered 20; image set complete and consistent 20; price inside the researched range 15.
+Automatic: counts and lengths, duplicate tags, image count and dimensions, digital-delivery note present.
+Test cases: 5 live listings with known performance, planted 14th tag, planted trademark word, listing with a wrong page count.
+Failure scenarios: keyword stuffing that reads badly; a pretty first image that says nothing at small size.
+
+CARD 3. COLOURING PAGE AND BOOK INTERIOR. Coloring Books (Etsy and KDP).
+Hard fails: open shapes that cannot be coloured in, grey or shaded areas, broken or doubled lines, extra fingers or malformed faces, stray text or signature marks [YOU: these are what you clean in Procreate]; a recurring character that changes between pages [YOU: consistency across a whole book]; resolution below print quality at the trim size [PLATFORM].
+Scored: line quality and even weight 25; closed shapes and colourable areas 20; style matches the series sheet 20; character consistency across the book 20; variety and difficulty suited to the stated audience 15.
+Automatic: pure black and white check, resolution, page size and margins, page count, blank backs where promised. Closed-shape detection by flood fill is feasible and to be tested.
+Test cases: one of your finished books as the gold standard, raw generator output before your cleanup as the known-bad set, planted open shape, planted character change on page 12.
+Failure scenarios: each page fine alone but the book inconsistent; lines too thin for print; detail so dense it cannot be coloured.
+Note: this card is also the yardstick for the image-generation test you approved. Your judgement of the pages comes first; the card is calibrated to it.
+
+CARD 4. KDP BOOK PACKAGE. Coloring Books.
+Hard fails: interior or cover does not meet KDP's size, margin and bleed rules [PLATFORM]; title, subtitle or keywords break KDP metadata rules [PLATFORM]; cover text differs from the metadata [PLATFORM]; more than two new titles of one format submitted in a week [PLATFORM, verified 18 Dec].
+Scored: cover readable as a thumbnail 25; cover matches interior style 20; keywords and categories with sources 20; description 15; fits the series 20.
+Automatic: PDF dimensions, page count, spine width for the page count, embedded fonts, weekly submission count.
+Test cases: one accepted book, one with a planted margin error, one with a subtitle mismatch.
+
+CARD 5. MERCH DESIGN AND LISTING. Merch on Demand.
+Hard fails: trademarked words or likenesses [PLATFORM]; wrong file size or transparency [PLATFORM]; a claim the platform forbids [PLATFORM].
+Scored: readable at arm's length 30; originality within the niche 25; listing keywords with sources 25; fits the existing catalogue 20.
+Low volume and short-lived (fill to 100, then leave): this card stays minimal.
+
+CARD 6. REEL SCRIPT. Personal Brand.
+Hard fails: an invented fact about you [OLD: brackets rule]; a psychology claim without the Psychology Advisor's OK [OLD]; any phrase from the banned list of AI-sounding wording [YOU: nothing may sound like AI]; off position (must serve slow living and AI buying time) [YOU].
+Scored: hook stops the scroll in the first two seconds 30 [YOU: strong hooks]; sounds like you, judged against your voice samples 30 [YOU]; one clear idea and a reason to watch to the end 20; fits its pillar and the weekly mix 10 [YOU: about 40 percent AI, 30 psychology, rest lifestyle]; clear next step 10.
+Automatic: banned-phrase scan, spoken length, pillar tag, bracketed facts unresolved.
+Test cases: your own dictated messages and reel transcripts as known-good voice; old agent scripts you disliked as known-bad; planted invented fact; planted AI phrase.
+Failure scenarios: correct and lifeless; a hook that promises more than the script gives; your voice in the hook and generic voice after it.
+Calibration: a blind test in which you mark scripts 'sounds like me' or not; the card is trusted when it agrees with you on at least 8 of 10 [DRAFT].
+
+CARD 7. CAROUSEL. Personal Brand.
+Hard fails: same as Card 6 for text; text unreadable on a phone; off the signature visual once you have decided it [YOU: signature visual, not decided yet].
+Scored: first slide earns the swipe 30; each slide carries one thought 20; your voice 20; visual consistency with the last posts 20; last slide gives a reason to save or share 10.
+Automatic: slide count, text size, contrast, safe margins, palette and fonts against the visual file.
+You said the carousels and scripts so far did not satisfy you: your verdicts on those pieces are the first known-bad set.
+
+CARD 8. VIDEO CUT. Personal Brand.
+Hard fails: wrong format or resolution, audio clipping or loudness outside the target, captions that do not match the spoken words, a frame of dead air at the start [OLD: technical checks, never proven].
+Scored: first two seconds 25; pacing, no dead moments 25; captions readable and timed 20; cutaways support the words 15; ending 15.
+Automatic: resolution, frame rate, length, loudness, caption-to-transcript match, silence detection.
+Test cases: 3 cuts you published, 1 with a planted loudness error, 1 with a planted caption mistake.
+
+CARD 9. SHOP SOCIAL POST. Melune, LinuaCars, Luma Maison minimum (Instagram, Threads, Pinterest).
+Hard fails: wrong shop's voice, product or link (context mixing) [DRAFT]; a price or claim that differs from the shop [DRAFT]; no link where the format allows one [YOU for Luma]; platform size or length rules [PLATFORM].
+Scored: stops the scroll for this audience 30; correct brand voice 25; product shown truthfully 20; clear next step 15; variety against the last ten posts 10.
+Automatic: link resolves to the right shop, price equals the shop price, dimensions, length, duplicate check against recent posts.
+Proof for you instead of review: daily count scored, pass rate, five random samples a week, every exception.
+
+CARD 10. OUTREACH MESSAGE. LinuaCars B2B email, creator outreach for LinuaCars and Melune.
+Hard fails: text differs from an agreed template beyond the allowed fields [YOU: only agreed templates]; recipient already contacted or opted out; over the daily limit or outside the send window [OLD: engine limits]; an offer, price or promise not in the template; creator gift that would exceed 150 a month [YOU].
+Scored: recipient fits the criteria, with the reason 40; personal line is true and specific 30; correct template for the stage 20; record complete 10.
+Automatic: template comparison, duplicate and opt-out check, limits, window, budget counter.
+Escalation instead of scoring: any reply that shows interest goes to you at once [YOU].
+
+CARD 11. SHOP CHANGE. Melune, LinuaCars (texts, prices, pages; never new products).
+Hard fails: adds a product [YOU: you add products]; no before-and-after record; no tested undo; price change outside the agreed band [DRAFT: band to set with you].
+Scored: the change follows from a number 35; page still works on phone and desktop 30; text in brand voice 20; record complete 15.
+Automatic: page loads, checkout reachable, links, before-and-after capture, undo rehearsed on a copy.
+
+CARD 12. REPORT AND NUMBERS. All businesses (daily lines, Monday and Thursday reports, weekly reviews).
+Hard fails: a figure without a source; a figure that differs from the source; a period or currency mismatch; a missing number silently left out.
+Scored: leading numbers before orders (visits, saves, replies, add-to-carts) 30 [YOU]; says what changed and why it matters 30; says what will be done 20; short enough to read in two minutes 20.
+Automatic: every figure recomputed from raw data, period check, totals.
+Test cases: four past reports recomputed; planted wrong figure; a day with missing data.
+
+CARD 13. RESEARCH AND TREND NOTE. All businesses; Etsy and KDP kept separate [YOU].
+Hard fails: a claim without a link or data point; data older than stated; Etsy and KDP figures mixed; a 'trend' with one source.
+Scored: evidence strength 30; early signal, before the peak 25 [YOU: before the hype]; turned into a concrete recommendation 25; honest about what is not known 20.
+Automatic: links resolve, dates present, source count per claim.
+Later calibration: each prediction is recorded and checked against what happened.
+
+CARD 14. PSYCHOLOGY CLAIM. Personal Brand.
+Hard fails: diagnosis or treatment advice; a study cited that does not say what is claimed; certainty the evidence does not support.
+Scored: source quality 40; wording matches evidence strength 30; safe and kind wording 30.
+Judged by the Psychology Advisor's own verdict plus a source check; this is the one card where a specialist agent supplies part of the judgement, and the source check keeps it honest.
+
+PART 4. WHAT I NEED FROM YOU IN THE QUALITY GATE REVIEW
+1. Confirm or change each [DRAFT] criterion and weight.
+2. For the first three cards we switch on, judge about 20 real pieces each. I suggest starting with Card 3 (colouring pages), Card 6 (reel script) and Card 2 (Etsy listing), because they match your active priorities.
+3. Decide the agreement rate at which you stop seeing every piece (my proposal: 90 percent on the set, and no missed hard fail).
+4. Your banned list of AI-sounding phrases and your known-good voice samples for Card 6.
+
+PART 5. IMPLEMENTATION STATUS
+Exists today: two old checklists inside the agents they judge (Luma product check, Personal Brand quality checklist), both using 85 as pass mark; 99 recorded Luma verdicts; Linua engine tests. None of it is independent: the checklists sit in files the agents can read and edit, and the reviewers shared context with the makers.
+Does not exist: the cards as files, the automatic checks, the isolated judging run, the calibration sets, the score records, any screen for it. All of Part 1 and Part 3 is design.

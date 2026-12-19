@@ -1,3 +1,5 @@
+UPDATE 19 DECEMBER, AFTER YOUR REVIEW NOTES. This blueprint maps agents. The level below it, every single capability with its destination and the test the replacement must pass, is in 'Capability traceability matrix'. Where this text sends something to 'the Quality Gate', read 'the evaluation layer', which is a layer of checks and not an agent. No agent has been migrated, merged or switched off.
+
 AGENT MIGRATION BLUEPRINT. 19 December 2026. For approval. No agent has been touched.
 
 RULE FOR ALL 39: no existing agent is deactivated before its replacement has passed its real-world test. Until then both exist and the old one keeps working.

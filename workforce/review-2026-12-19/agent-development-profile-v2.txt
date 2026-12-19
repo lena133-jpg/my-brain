@@ -1,0 +1,75 @@
+AGENT DEVELOPMENT PROFILE, VERSION 2. 19 December 2026. For approval. It replaces Part 3 of the Agent Development Layer document.
+
+CORRECTION
+Version 1 was announced as 34 fields. Counted properly it had 36. Version 2 has 40, with your eight additions marked NEW or SHARPENED.
+
+THE FOUR MARKS (unchanged)
+Every field carries one mark with its evidence: WORKS (proven by real output or logs), INCOMPLETE (exists, with a named gap), MISSING, PROPOSED (designed, not built). Nothing is marked WORKS because a description says so.
+
+A. IDENTITY (5)
+1. Name and professional title
+2. Personality and communication style
+3. Mission and purpose
+4. Core responsibilities
+5. Ownership and boundaries: what it owns, what it must not touch
+
+B. ANATOMY (9)
+6. Brain and reasoning: model, why this one, fallback
+7. Knowledge and context: sources, freshness, what each business pack gives it
+8. Knowledge and skill provenance. NEW. For every source and every skill: where it came from (which original agent, file, your own words, an outside source), who wrote it, its date, its version, and whether you approved it. Nothing enters an agent without a recorded origin.
+9. Skills and capabilities
+10. Tools and integrations
+11. Instructions and workflows
+12. Memory and learning
+13. Evaluation and guardrails: which evaluation cards judge its work
+14. Execution and output
+
+C. OPERATIONS (9)
+15. Inputs and expected outputs
+16. End-to-end workflows
+17. Decision-making authority
+18. Permission boundaries. SHARPENED. Three lists: allowed, allowed only with your approval, forbidden. For each, how it is enforced technically (tool not granted, account not connected, limit in code) and the test that proves the limit holds. A sentence in a prompt does not count as a boundary.
+19. Dependencies
+20. Collaboration and hand-offs
+21. Failure handling and recovery. NEW. For each known way it can fail (tool down, data missing, time-out, bad input, a rejected output): how the failure is detected, what the agent does, how many retries, the state it leaves behind, how work resumes, and what must never happen (silent stop, half-finished publication).
+22. Escalation rules. NEW, separated from failure handling. What must reach you, how fast, through which channel, and with what information; what goes to The House instead; what it may never decide alone. Your existing rules go in verbatim (an interested contact at once; only you publish; you add products).
+23. Context isolation. SHARPENED. Which business packs it may load, one per task; what it must never carry from one business to another (voice, prices, customer data, links); how that is enforced; and the test (a task for one shop with bait from another).
+
+D. PERFORMANCE (8)
+24. KPIs and success criteria
+25. Quality standards: its evaluation cards and pass marks
+26. Reliability: share of runs that finish, share passed first time, share you corrected
+27. Autonomy level, L0 to L4. NEW. Set per kind of action, not per agent (see the scale below), with the evidence required to move up and the trigger that moves it down.
+28. Common failure patterns
+29. Performance reviews
+30. Evaluation datasets and test scenarios
+31. Before-and-after comparisons. NEW. Every version change is measured on the same test set before and after: scores, pass rate, time, cost. Shown side by side. A version that is not better on the thing it was meant to fix, or is worse elsewhere, is not deployed.
+
+E. DEVELOPMENT (9)
+32. Knowledge gaps
+33. Missing skills
+34. Training requirements
+35. Feedback mechanisms
+36. Learning evidence. NEW, replaces 'learning history'. For each thing the agent is said to have learned: what triggered it, what was changed (instruction, skill, knowledge, tool, model), in which version, and the before-and-after result that shows it helped. A changed file without a measured effect is recorded as a change, not as learning.
+37. Version control
+38. Improvement proposals
+39. Testing and approval process
+40. Deployment and rollback
+
+THE AUTONOMY SCALE
+L0 Observes and advises. Produces nothing that leaves the house.
+L1 Drafts. Every output waits for your approval.
+L2 Acts inside written limits on reversible things; you see a summary and a sample afterwards.
+L3 Acts inside written limits; you see exceptions and numbers only.
+L4 Runs its area and may propose changes to its own way of working. Changes to itself, to permissions, to spending and anything irreversible still come to you.
+Rules: every new or rebuilt agent starts at L1 for everything that leaves the house. A level is raised one step at a time, per kind of action, only on evidence (agreed number of consecutive passes on the evaluation card, no hard fail), and only by your approval. One hard fail or one overruled result drops that action one level automatically. Some actions are capped whatever the evidence: publishing on Etsy and KDP and on your personal profile stays with you (cap L1); adding products stays with you; spending is capped by the budget you set.
+Note: Luma Maison already has its own autonomy matrix with different level numbers. During the Luma review the two are mapped onto each other; nothing in Luma's file changes before the agreed migration window.
+
+HOW A PROFILE IS APPROVED
+Section by section. A section is approved when every field has a mark with evidence and you accept it. An agent may go live with fields marked INCOMPLETE or MISSING only if each has a dated plan and none of them is one of: permission boundaries, escalation rules, context isolation, failure handling, autonomy level, quality standards. Those six must be complete and tested first.
+
+THE EVALUATION LAYER'S OWN PROFILE
+The Quality Gate is a layer, not an agent, so its review uses an adapted profile: identity is reduced to purpose and boundaries; anatomy covers the cards, the automatic checks and the judging run; performance is its agreement with your verdicts and its catch rate on planted defects; development covers how cards are versioned and re-calibrated.
+
+IMPLEMENTATION STATUS
+The profile exists as this document only. There is no profile record for any agent, no screen for it in the Staff room, and no stored marks. The Staff room today shows for each agent: name, role, HQ, model, skills, knowledge, tools, who it reports to, and a way to start a thread with it. Those come from the first inventories, not from a review.

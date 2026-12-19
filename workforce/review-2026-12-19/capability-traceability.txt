@@ -1,0 +1,671 @@
+CAPABILITY TRACEABILITY MATRIX. 19 December 2026. For review. Nothing has been migrated.
+
+WHAT THIS IS
+Every responsibility, skill and claimed capability of the original 39 agents, 182 rows in all, each mapped to exactly one destination. It works one level below the Migration Blueprint, which maps agents; this maps what they can do.
+
+HOW TO READ A ROW
+Original proof: V means the audit found logs or output; D means it is only written in a description; 'none' means nothing was found.
+Status of the destination today:
+- KEPT: the same running task or file keeps doing it, unchanged. Nothing to migrate yet.
+- TO PROVE: the destination does not exist yet. The named test must pass before the original is switched off.
+- DROPPED: not carried over, because of a decision you already made. The decision is quoted.
+- OPEN: no destination agreed. It needs your decision.
+
+THE HONEST PART ABOUT EVIDENCE
+You asked for evidence that each replacement can perform what it inherits. Today that evidence exists for none of the new agents, because none of them is built. What exists is: the proof that the original could do it (column 'original proof'), and the exact test the replacement must pass (last column). The matrix gains its evidence row by row during the build; each passed test is recorded with its date and result, and an original agent can be switched off only when all of its rows are KEPT, DROPPED by your decision, or proven.
+
+TOTALS
+Rows: 182. KEPT 20, TO PROVE 143, DROPPED 15, OPEN 4.
+Original proof: verified 124, documented only 55, no evidence 3.
+
+OPEN: NEEDS YOUR DECISION
+- CAP-006 ALEX (Luma Maison HQ): Campaign orchestration (task luma-campaign-runner, enabled, acts outward). Owner said Instagram passive and no ads for Luma. Does this task keep running?
+- CAP-024 IVY (Luma Maison HQ): Releases and live checks of the site. Do you want a small monthly 'site is up and checkout works' check?
+- CAP-090 VERA (Linua) (Linua HQ): Paid campaign proposals. Linua growth is organic plus creators. Confirm that paid campaigns are out
+- CAP-110 Brand Director (main session) (Personal Brand HQ): Website deploys of the personal brand site. Confirm who should own the personal brand website
+
+DROPPED: PLEASE CONFIRM EACH ONE STILL MATCHES YOUR DECISION
+- CAP-011 MAYA (Luma Maison HQ): Stories. Reason: Owner, Luma interview: Instagram passive minimum only
+- CAP-012 MAYA (Luma Maison HQ): Instagram strategy and reel planning. Reason: Owner: Luma content moves to her main profile; no reels for Luma
+- CAP-014 MAYA (Luma Maison HQ): Email sequences. Reason: Owner: website and email stay passive
+- CAP-022 IVY (Luma Maison HQ): Website pages and copy. Reason: Owner: website passive. Unique capability: returns only if she reactivates the site
+- CAP-026 IVY (Luma Maison HQ): Deploy on the word 'nasaď'. Reason: Owner: website passive
+- CAP-042 MUSE (Luma Maison HQ): Reel graphics and covers. Reason: Owner: no reels for Luma
+- CAP-059 REEL DIRECTOR (Luma) (Luma Maison HQ): Hooks and scripts for Luma reels. Reason: Owner: no reels for Luma
+- CAP-060 REEL DIRECTOR (Luma) (Luma Maison HQ): Cut from raw footage. Reason: Owner: no reels for Luma
+- CAP-061 REEL DIRECTOR (Luma) (Luma Maison HQ): Covers. Reason: Same decision
+- CAP-062 REEL DIRECTOR (Luma) (Luma Maison HQ): Post-publish read-out. Reason: Same decision
+- CAP-066 FINANCE CONTROLLER (Luma Maison HQ): Teach MAYA and REEL DIRECTOR. Reason: Both pupils are deprecated
+- CAP-084 KAIRO (Linua HQ): Quotes and samples. Reason: Owner: an interested contact comes to her
+- CAP-102 REN (Linua HQ): No capability recorded (a name only). Reason: Audit: no definition, no runs
+- CAP-103 Supervízor (Linua HQ): Supervision of other agents (no output found; switched off 8 Dec). Reason: Audit: disabled, no runs to preserve
+- CAP-175 Nova (Melune) (Melune HQ): Product ideas and catalogue decisions. Reason: Owner: new products are added by her
+
+UNIQUE CAPABILITIES THAT ONLY ONE ORIGINAL AGENT HAD
+These are the ones a merge could silently lose, so each is named: website pages and releases (IVY, Luma); finance fact checking (FINANCE CONTROLLER); psychology verdicts (Psychology Advisor); video cutting and 4K render (Reel Director, Personal Brand); B2B email engine (KAIRO); Shopify theme edits (Ivy, Melune); posting into her logged-in Instagram and Threads (Operator, Melune); Etsy draft creation in her Chrome (ALEX); policy drafting (Lex, Melune); carousel rendering (Art Director). Each has its own row below.
+
+THE MATRIX
+
+ALEX  (Luma Maison HQ)
+CAP-001  Triage of owner inputs
+   original proof: V 45 runs  |  goes to: The House [Agent]  |  TO PROVE
+   test before switch-off: 20 real past inputs routed again; owner confirms the routing
+CAP-002  Diagnose failed runs
+   original proof: V 107 runs  |  goes to: Run health check (reports exceptions to The House) [Scheduled task]  |  TO PROVE
+   test before switch-off: Replay of the 228 failed Luma runs: each classified with a cause
+CAP-003  HQ chat with the owner
+   original proof: V 8 runs  |  goes to: The House, Luma context pack [Agent]  |  TO PROVE
+   test before switch-off: One week of real questions answered from Luma data with sources
+CAP-004  Daily brief (skill ceo-brief)
+   original proof: D  |  goes to: Daily brief skill run by the My Brain engine [Skill + scheduled task]  |  TO PROVE
+   test before switch-off: Partial evidence: the engine wrote brief-2026-12-18. Not yet proven with Luma numbers
+CAP-005  Weekly review (skill weekly-business-review)
+   original proof: D  |  goes to: Business Analyst [Agent + skill]  |  TO PROVE
+   test before switch-off: Two weekly reviews checked figure by figure against raw data
+CAP-006  Campaign orchestration (task luma-campaign-runner, enabled, acts outward)
+   original proof: D  |  goes to: No destination agreed [None]  |  OPEN
+   reason: Owner said Instagram passive and no ads for Luma. Does this task keep running?
+CAP-007  Keep OS/data current
+   original proof: D  |  goes to: Data refresh job [Scheduled task]  |  TO PROVE
+   test before switch-off: Seven days of refreshed files compared with the sources
+CAP-008  Browser tasks in the owner's Chrome: Etsy draft creation
+   original proof: V  |  goes to: luma-etsy-publish-window, draft only since 19 Dec [Scheduled task]  |  KEPT
+   evidence today: Task file changed 19 Dec; first unattended draft-only run still to be observed
+
+MAYA  (Luma Maison HQ)
+CAP-009  Weekly Instagram packages
+   original proof: V 64 deliverables  |  goes to: Shop Content Producer, at the passive minimum [Agent]  |  TO PROVE
+   test before switch-off: One month of minimum posts with shop links passes the content card
+CAP-010  Captions
+   original proof: V  |  goes to: Shop Content Producer [Agent]  |  TO PROVE
+   test before switch-off: Same test
+CAP-011  Stories
+   original proof: V  |  goes to: Not carried over [None]  |  DROPPED
+   reason: Owner, Luma interview: Instagram passive minimum only
+CAP-012  Instagram strategy and reel planning
+   original proof: V  |  goes to: Not carried over [None]  |  DROPPED
+   reason: Owner: Luma content moves to her main profile; no reels for Luma
+CAP-013  Pinterest pins
+   original proof: D  |  goes to: Shop Content Producer and the publishing queue [Agent + scheduled task]  |  TO PROVE
+   test before switch-off: Ten pins produced, queued and confirmed live
+CAP-014  Email sequences
+   original proof: D  |  goes to: Not carried over [None]  |  DROPPED
+   reason: Owner: website and email stay passive
+CAP-015  Read results
+   original proof: D  |  goes to: Business Analyst [Agent]  |  TO PROVE
+   test before switch-off: Covered by the weekly review test
+CAP-016  Skill brand-voice (Luma)
+   original proof: V  |  goes to: Skill library, Luma context pack [Skill]  |  TO PROVE
+   test before switch-off: One copy in the library; used in a passing content test
+CAP-017  Scripts build_ig_week_*.py
+   original proof: V  |  goes to: Kept in the repository, unused while Instagram is passive [Tool]  |  KEPT
+   evidence today: Files stay where they are
+
+VERA (LUMA)  (Luma Maison HQ)
+CAP-018  QA of products, listings and content
+   original proof: V 99 runs, 55 pass, 42 fail  |  goes to: Evaluation layer: cards for Etsy product, Etsy listing, shop content [Evaluation layer]  |  TO PROVE
+   test before switch-off: Her 99 past verdicts replayed: the layer must agree on at least 90 percent and catch every past fail
+CAP-019  100-point score, reject below 85
+   original proof: V  |  goes to: Evaluation layer scoring; 85 carried over as the starting pass mark [Evaluation layer]  |  TO PROVE
+   test before switch-off: Same replay
+CAP-020  Skill product-quality-check
+   original proof: V  |  goes to: Becomes the Etsy digital product card [Evaluation card]  |  TO PROVE
+   test before switch-off: Every item of the old checklist mapped to a criterion; none lost
+CAP-021  Competitive QA (compare with competitors)
+   original proof: D  |  goes to: Criterion 'stands beside the top three competing listings' [Evaluation layer]  |  TO PROVE
+   test before switch-off: Five products scored with competitor listings attached
+
+IVY  (Luma Maison HQ)
+CAP-022  Website pages and copy
+   original proof: V 34 done  |  goes to: Not carried over while the website is passive [None]  |  DROPPED
+   reason: Owner: website passive. Unique capability: returns only if she reactivates the site
+CAP-023  Customer packages and delivery files (build_package.py)
+   original proof: V  |  goes to: Product Builder [Agent]  |  TO PROVE
+   test before switch-off: Three packages built and opened on a clean machine
+CAP-024  Releases and live checks of the site
+   original proof: V  |  goes to: No owner while passive [None]  |  OPEN
+   reason: Do you want a small monthly 'site is up and checkout works' check?
+CAP-025  Screenshots and demos
+   original proof: V  |  goes to: Designer (listing images) [Agent]  |  TO PROVE
+   test before switch-off: Listing image set for one product passes the listing card
+CAP-026  Deploy on the word 'nasaď'
+   original proof: D  |  goes to: Not carried over while passive [None]  |  DROPPED
+   reason: Owner: website passive
+CAP-027  Script build_v2.py
+   original proof: V  |  goes to: Kept in the repository [Tool]  |  KEPT
+   evidence today: File stays where it is
+
+NELA  (Luma Maison HQ)
+CAP-028  Etsy pipeline end to end
+   original proof: V 17 done  |  goes to: Etsy line as a fixed sequence: Analyst, Planner, Builder, Designer, Listing Writer, evaluation, draft [Workflow service]  |  TO PROVE
+   test before switch-off: Three products taken from idea to Etsy draft without manual repair
+CAP-029  Listings (skill create-listing)
+   original proof: V  |  goes to: Listing Writer [Agent + skill]  |  TO PROVE
+   test before switch-off: Ten listings pass the listing card
+CAP-030  Shop review (skill shop-review)
+   original proof: V  |  goes to: Business Analyst [Agent + skill]  |  TO PROVE
+   test before switch-off: One shop review checked against Etsy's own figures
+CAP-031  Roadmap (skills product-roadmap, monthly-strategy)
+   original proof: V  |  goes to: Product Planner [Agent + skill]  |  TO PROVE
+   test before switch-off: One monthly plan the owner accepts
+CAP-032  Skill weekly-intelligence
+   original proof: V  |  goes to: Market and Trend Analyst [Agent + skill]  |  TO PROVE
+   test before switch-off: Two weekly reports with sources
+CAP-033  Skill create-product
+   original proof: V  |  goes to: Product Builder [Agent + skill]  |  TO PROVE
+   test before switch-off: Covered by the pipeline test
+CAP-034  Listing audit from Etsy statistics
+   original proof: D  |  goes to: Business Analyst [Agent + skill]  |  TO PROVE
+   test before switch-off: Access to Etsy statistics is itself unverified; proven only once a real audit is produced
+
+STUDIO  (Luma Maison HQ)
+CAP-035  Build xlsx, HTML apps, PDFs
+   original proof: V 20 runs  |  goes to: Product Builder [Agent]  |  TO PROVE
+   test before switch-off: Three finished products pass the product card
+CAP-036  ZIP packages
+   original proof: V  |  goes to: Product Builder [Agent]  |  TO PROVE
+   test before switch-off: Same test
+CAP-037  Self-test of the product
+   original proof: V  |  goes to: Product Builder self-check, then automatic checks of the evaluation layer [Agent + evaluation]  |  TO PROVE
+   test before switch-off: Planted formula error is caught
+CAP-038  Google Sheets versions
+   original proof: D  |  goes to: Product Builder [Agent]  |  TO PROVE
+   test before switch-off: One Sheets product delivered and opened by the owner
+CAP-039  Skills html-app-standard, printable-product-standard
+   original proof: V  |  goes to: Skill library [Skill]  |  TO PROVE
+   test before switch-off: One copy each; used in a passing test
+
+MUSE  (Luma Maison HQ)
+CAP-040  Visual direction
+   original proof: V 12 runs  |  goes to: Designer [Agent]  |  TO PROVE
+   test before switch-off: Owner accepts the direction for three products
+CAP-041  Listing images and thumbnails
+   original proof: V  |  goes to: Designer [Agent]  |  TO PROVE
+   test before switch-off: Image sets pass the listing card
+CAP-042  Reel graphics and covers
+   original proof: D  |  goes to: Not carried over for Luma [None]  |  DROPPED
+   reason: Owner: no reels for Luma
+CAP-043  Skill listing-visual-system
+   original proof: V  |  goes to: Skill library [Skill]  |  TO PROVE
+   test before switch-off: One copy; used in a passing test
+
+NOVA  (Luma Maison HQ)
+CAP-044  Score product opportunities
+   original proof: V 6 done  |  goes to: Product Planner [Agent]  |  TO PROVE
+   test before switch-off: Ten opportunities scored with the data shown
+CAP-045  Roadmap
+   original proof: V  |  goes to: Product Planner [Agent]  |  TO PROVE
+   test before switch-off: Monthly plan accepted by the owner
+CAP-046  Bundles
+   original proof: D  |  goes to: Product Planner [Agent]  |  TO PROVE
+   test before switch-off: One bundle proposal with numbers
+CAP-047  Skill product-ideation
+   original proof: V  |  goes to: Skill library [Skill]  |  TO PROVE
+   test before switch-off: One copy; used in a passing test
+
+SCOUT  (Luma Maison HQ)
+CAP-048  Niche and demand research
+   original proof: V 7 runs  |  goes to: Market and Trend Analyst [Agent]  |  TO PROVE
+   test before switch-off: Three research notes with checkable sources
+CAP-049  Trends
+   original proof: V  |  goes to: Market and Trend Analyst [Agent]  |  TO PROVE
+   test before switch-off: Same
+CAP-050  Seasonal monitoring
+   original proof: D  |  goes to: Market and Trend Analyst [Agent on a schedule]  |  TO PROVE
+   test before switch-off: Calendar of the next 90 days delivered and checked
+CAP-051  Skills product-research, keyword-research, complaint-mining
+   original proof: V  |  goes to: Skill library (keyword-research: the copy shared with LEX becomes one) [Skill]  |  TO PROVE
+   test before switch-off: One copy each
+
+ATLAS  (Luma Maison HQ)
+CAP-052  Competitor shops and listings
+   original proof: V 8 runs  |  goes to: Market and Trend Analyst [Agent]  |  TO PROVE
+   test before switch-off: Five competitor profiles with links
+CAP-053  Pricing and gaps
+   original proof: V  |  goes to: Market and Trend Analyst, handed to the Product Planner [Agent]  |  TO PROVE
+   test before switch-off: Price recommendation with the listings it is based on
+CAP-054  Review analysis
+   original proof: D  |  goes to: Market and Trend Analyst with complaint-mining [Agent + skill]  |  TO PROVE
+   test before switch-off: One analysis from real reviews
+CAP-055  Skill competitor-analysis
+   original proof: V  |  goes to: Skill library [Skill]  |  TO PROVE
+   test before switch-off: One copy
+
+LEX  (Luma Maison HQ)
+CAP-056  Keywords
+   original proof: V 8 runs  |  goes to: Listing Writer [Agent]  |  TO PROVE
+   test before switch-off: Keyword sets with the source of each number
+CAP-057  Titles and 13 tags
+   original proof: V  |  goes to: Listing Writer [Agent]  |  TO PROVE
+   test before switch-off: Ten listings pass the automatic Etsy format checks
+CAP-058  SEO audits
+   original proof: D  |  goes to: Listing Writer, with figures from the Business Analyst [Agent]  |  TO PROVE
+   test before switch-off: One audit of five live listings
+
+REEL DIRECTOR (LUMA)  (Luma Maison HQ)
+CAP-059  Hooks and scripts for Luma reels
+   original proof: V in activity log  |  goes to: Not carried over [None]  |  DROPPED
+   reason: Owner: no reels for Luma
+CAP-060  Cut from raw footage
+   original proof: D  |  goes to: Not carried over for Luma (the Video Editor does this for the personal brand) [None]  |  DROPPED
+   reason: Owner: no reels for Luma
+CAP-061  Covers
+   original proof: D  |  goes to: Not carried over [None]  |  DROPPED
+   reason: Same decision
+CAP-062  Post-publish read-out
+   original proof: D  |  goes to: Not carried over [None]  |  DROPPED
+   reason: Same decision
+
+FINANCE CONTROLLER  (Luma Maison HQ)
+CAP-063  Check the logic and numbers of finance products
+   original proof: D  |  goes to: Evaluation layer: finance fact checklist, hard fail [Evaluation card]  |  TO PROVE
+   test before switch-off: Three planted calculation errors are all caught
+CAP-064  FIN OK gate before the owner
+   original proof: D  |  goes to: Hard-fail criterion on the Etsy product card for finance products [Evaluation layer]  |  TO PROVE
+   test before switch-off: Same
+CAP-065  Keep FINANCE-PLAYBOOK (25 KB, exists)
+   original proof: V file exists  |  goes to: Luma context pack; freshness tracked in the source list [Knowledge]  |  TO PROVE
+   test before switch-off: Registered as a source with its date
+CAP-066  Teach MAYA and REEL DIRECTOR
+   original proof: D  |  goes to: Not carried over [None]  |  DROPPED
+   reason: Both pupils are deprecated
+
+ORION  (Linua HQ)
+CAP-067  Daily data refresh (skill refresh-hq)
+   original proof: V 30 runs, partial since 5 Dec  |  goes to: linua-hq-daily-operations, kept as it is [Scheduled task]  |  KEPT
+   evidence today: Runs today; the partial result since 5 Dec must be repaired before it counts as healthy
+CAP-068  Daily briefing
+   original proof: V  |  goes to: Business Analyst (Monday and Thursday report, leading numbers first) [Agent]  |  TO PROVE
+   test before switch-off: Four reports checked against raw numbers
+CAP-069  Track owner decisions
+   original proof: V  |  goes to: The House and My Decisions [Agent]  |  TO PROVE
+   test before switch-off: Every decision of two weeks found again with its date
+CAP-070  Assign tasks
+   original proof: V  |  goes to: The House [Agent]  |  TO PROVE
+   test before switch-off: Covered by the routing test
+CAP-071  Verify finished work
+   original proof: D  |  goes to: Evaluation layer [Evaluation layer]  |  TO PROVE
+   test before switch-off: Never proven for ORION; proven by the evaluation replay
+CAP-072  Exceptions and escalation
+   original proof: V  |  goes to: The House [Agent]  |  TO PROVE
+   test before switch-off: Five staged exceptions all reach the owner
+CAP-073  Runs table and mobile sync file
+   original proof: V  |  goes to: Existing job, unchanged [Scheduled task]  |  KEPT
+   evidence today: Runs today
+CAP-074  Hourly owner replies
+   original proof: V  |  goes to: linua-hq-ceo-replies, unchanged [Scheduled task]  |  KEPT
+   evidence today: Runs today; replaced only when replies in My Brain are proven
+CAP-075  Weekly numbers
+   original proof: D  |  goes to: Business Analyst [Agent]  |  TO PROVE
+   test before switch-off: Covered by the report test
+CAP-076  Backups
+   original proof: D  |  goes to: Backup job [Scheduled task]  |  TO PROVE
+   test before switch-off: No proof ORION ever made one; a restore drill is the test
+
+KAIRO  (Linua HQ)
+CAP-077  Send first emails and follow-ups within limits
+   original proof: V 22 runs  |  goes to: Outreach Agent on the existing sales_engine.py (send window and limits stay in the engine) [Agent + existing engine]  |  KEPT
+   evidence today: Task kairo-b2b-send runs today; the agent around it changes only after two weeks side by side
+CAP-078  Record in CRM workbook and run folder
+   original proof: V  |  goes to: sales_engine.py, unchanged [Existing engine]  |  KEPT
+   evidence today: Runs today
+CAP-079  Read replies, read only
+   original proof: V  |  goes to: kairo-b2b-inbox, unchanged [Scheduled task]  |  KEPT
+   evidence today: Runs today
+CAP-080  Report to HQ
+   original proof: V  |  goes to: Business Analyst report [Agent]  |  TO PROVE
+   test before switch-off: Covered by the report test
+CAP-081  Any interested contact goes to the owner at once
+   original proof: V rule  |  goes to: Outreach Agent rule, enforced in the inbox task [Escalation rule]  |  TO PROVE
+   test before switch-off: A staged interested reply reaches her within one run
+CAP-082  Engine tests (l0_tests, live_tests)
+   original proof: V  |  goes to: Imported as the first regression set for outreach [Evaluation lab]  |  TO PROVE
+   test before switch-off: All existing tests still pass after import
+CAP-083  Lead research
+   original proof: D  |  goes to: Outreach Agent [Agent]  |  TO PROVE
+   test before switch-off: Twenty leads checked by hand for fit
+CAP-084  Quotes and samples
+   original proof: D  |  goes to: The owner, after the hand-over of an interested contact [Owner]  |  DROPPED
+   reason: Owner: an interested contact comes to her
+
+VERA (LINUA)  (Linua HQ)
+CAP-085  Reel batches into HQ
+   original proof: V  |  goes to: Shop Content Producer (task linuacars-reel-batches keeps running meanwhile) [Agent]  |  KEPT
+   evidence today: Runs today; new producer proven on two batches beside it
+CAP-086  Pinterest pin scheduling
+   original proof: V run 15 Dec  |  goes to: Shop Content Producer and the publishing queue (vera-pinterest-gift-pins keeps running meanwhile) [Agent + scheduled task]  |  KEPT
+   evidence today: Runs today
+CAP-087  Creator outreach and follow-ups
+   original proof: V 52 runs  |  goes to: Outreach Agent (vera-creator-outreach keeps running meanwhile) [Agent]  |  KEPT
+   evidence today: Runs today; budget of 150 a month becomes a hard limit
+CAP-088  Weekly organic review
+   original proof: V 23 Nov to 14 Dec  |  goes to: Business Analyst (vera-organic-weekly-review keeps running meanwhile) [Agent]  |  KEPT
+   evidence today: Runs today
+CAP-089  Magnet ideas
+   original proof: V  |  goes to: Shop Content Producer (linua-magnet-ideas keeps running meanwhile) [Agent]  |  KEPT
+   evidence today: Runs today
+CAP-090  Paid campaign proposals
+   original proof: D  |  goes to: No destination agreed [None]  |  OPEN
+   reason: Linua growth is organic plus creators. Confirm that paid campaigns are out
+CAP-091  Experiments
+   original proof: D  |  goes to: Business Analyst, one test at a time [Agent]  |  TO PROVE
+   test before switch-off: One experiment with a stated question, a number and a result
+CAP-092  Skill 'vera' (one large file)
+   original proof: V  |  goes to: Split into library skills: reel batch, pin, creator outreach, weekly review [Skill]  |  TO PROVE
+   test before switch-off: Every instruction of the old file found in exactly one new skill
+
+ELIAS  (Linua HQ)
+CAP-093  Weekly numbers update (numbers.md)
+   original proof: V 4 tasks  |  goes to: Business Analyst [Agent]  |  TO PROVE
+   test before switch-off: Covered by the report test
+CAP-094  Unit economics
+   original proof: V  |  goes to: Business Analyst [Agent]  |  TO PROVE
+   test before switch-off: One product costed with every figure sourced
+CAP-095  Stripe and Printify reconciliation
+   original proof: D  |  goes to: Business Analyst [Agent]  |  TO PROVE
+   test before switch-off: Access unverified; one month reconciled to the cent
+CAP-096  Cash view
+   original proof: D  |  goes to: Business Analyst, shown in the Treasury room [Agent]  |  TO PROVE
+   test before switch-off: Month figure equals the bank figure
+
+SOREN  (Linua HQ)
+CAP-097  Conversion diagnosis
+   original proof: V 2 tasks  |  goes to: Shop Operator with Business Analyst data [Agent]  |  TO PROVE
+   test before switch-off: One diagnosis that names the page and the number
+CAP-098  Store changes as drafts
+   original proof: V  |  goes to: Shop Operator (may change texts, prices, pages; never adds products) [Agent]  |  TO PROVE
+   test before switch-off: Five changes with before and after and a tested undo
+CAP-099  Order to Printify check, order monitoring
+   original proof: D  |  goes to: Order check job; exceptions to the Shop Operator [Scheduled task]  |  TO PROVE
+   test before switch-off: A staged stuck order is reported the same day
+
+VESPER  (Linua HQ)
+CAP-100  Review deliverables, approve or return
+   original proof: V some events  |  goes to: Evaluation layer [Evaluation layer]  |  TO PROVE
+   test before switch-off: Evaluation replay
+CAP-101  Never reviews own work
+   original proof: D  |  goes to: Structural: the judging run never sees the maker's reasoning and cannot edit [Evaluation layer]  |  TO PROVE
+   test before switch-off: Shown by the layer's own test set
+
+REN  (Linua HQ)
+CAP-102  No capability recorded (a name only)
+   original proof: none  |  goes to: Nothing to carry over [None]  |  DROPPED
+   reason: Audit: no definition, no runs
+
+SUPERVÍZOR  (Linua HQ)
+CAP-103  Supervision of other agents (no output found; switched off 8 Dec)
+   original proof: none  |  goes to: Performance Intelligence takes over monitoring [Module]  |  DROPPED
+   reason: Audit: disabled, no runs to preserve
+
+BRAND DIRECTOR (MAIN SESSION)  (Personal Brand HQ)
+CAP-104  Brief the specialists through skills
+   original proof: V  |  goes to: The House, Personal Brand context pack [Agent]  |  TO PROVE
+   test before switch-off: One week of content produced through The House
+CAP-105  Resolve trade-offs
+   original proof: V  |  goes to: The House; unclear cases go to the owner [Agent]  |  TO PROVE
+   test before switch-off: Same week: every trade-off logged
+CAP-106  Write dashboard posts, references, B-roll notes
+   original proof: V  |  goes to: Personal Brand Writer (posts), Video Editor (references and B-roll) [Agent]  |  TO PROVE
+   test before switch-off: Same week
+CAP-107  Update STATUS.md and LEARNINGS.md
+   original proof: V  |  goes to: The House writes status; learnings go through improvement proposals [Agent + module]  |  TO PROVE
+   test before switch-off: Status of the week matches what happened
+CAP-108  Update the My Brain item at session end
+   original proof: D  |  goes to: My Brain engine mirror [Scheduled task]  |  TO PROVE
+   test before switch-off: Never proven for the Director; the engine mirror exists but its item mirror has not been observed running
+CAP-109  Run ig_sync at session start
+   original proof: V 18 Dec  |  goes to: Daily Instagram numbers sync [Scheduled task]  |  TO PROVE
+   test before switch-off: Seven daily files in a row
+CAP-110  Website deploys of the personal brand site
+   original proof: V  |  goes to: Shop Operator, each deploy approved by the owner [Agent]  |  OPEN
+   reason: Confirm who should own the personal brand website
+CAP-111  Nothing reaches the owner without a quality pass
+   original proof: D  |  goes to: Evaluation layer gate [Evaluation layer]  |  TO PROVE
+   test before switch-off: Never enforced before; enforced by the workflow
+CAP-112  Skills reel, cut, carousel, weekly-plan, trend-report, content-principles
+   original proof: V  |  goes to: Skill library, rewritten after the 17 Dec rebrand [Skill]  |  TO PROVE
+   test before switch-off: Each skill passes its own test with the new positioning
+
+QUALITY EDITOR  (Personal Brand HQ)
+CAP-113  Score against QUALITY-CHECKLIST, pass at 85
+   original proof: V scorecards  |  goes to: Evaluation layer: reel script card and carousel card [Evaluation card]  |  TO PROVE
+   test before switch-off: Past scorecards replayed plus the owner's own verdicts on the same pieces
+CAP-114  Hard-fail BLOCK
+   original proof: V  |  goes to: Hard-fail criteria [Evaluation layer]  |  TO PROVE
+   test before switch-off: Planted hard fails all blocked
+CAP-115  Exact line edits
+   original proof: V  |  goes to: The layer names the exact line and the reason; the Personal Brand Writer rewrites. The layer itself never edits [Evaluation layer + agent]  |  TO PROVE
+   test before switch-off: Ten returned scripts: every note points to a line
+CAP-116  Technical checks of cuts: frames, transcript, loudness
+   original proof: D  |  goes to: Automatic checks on the video file [Evaluation layer]  |  TO PROVE
+   test before switch-off: Never proven; five cuts measured, one with planted loudness error
+CAP-117  Name what it cannot judge
+   original proof: V  |  goes to: Field 'not judged' in every result [Evaluation layer]  |  TO PROVE
+   test before switch-off: Present in every result of the replay
+
+HEAD WRITER  (Personal Brand HQ)
+CAP-118  Hooks in two families
+   original proof: V  |  goes to: Personal Brand Writer [Agent]  |  TO PROVE
+   test before switch-off: Blind test: owner picks between old and new hooks
+CAP-119  Full spoken script
+   original proof: V  |  goes to: Personal Brand Writer, built on her voice corpus [Agent]  |  TO PROVE
+   test before switch-off: Blind test: at least 7 of 10 scripts rated 'sounds like me'
+CAP-120  On-screen text and caption
+   original proof: V  |  goes to: Personal Brand Writer [Agent]  |  TO PROVE
+   test before switch-off: Same test
+CAP-121  Brackets for facts only she knows
+   original proof: V  |  goes to: Writer rule; an invented personal fact is a hard fail [Agent + evaluation]  |  TO PROVE
+   test before switch-off: Planted invented fact is blocked
+CAP-122  Propose learnings
+   original proof: D  |  goes to: Improvement proposals [Module]  |  TO PROVE
+   test before switch-off: First proposal raised from real feedback
+CAP-123  DM replies
+   original proof: D  |  goes to: Personal Brand Writer, drafts only; she sends [Agent]  |  TO PROVE
+   test before switch-off: Ten drafts rated by the owner
+
+ART DIRECTOR  (Personal Brand HQ)
+CAP-124  Build and render carousels
+   original proof: V  |  goes to: Designer [Agent]  |  TO PROVE
+   test before switch-off: Three carousels pass the carousel card after the signature visual is decided
+CAP-125  Reel covers
+   original proof: V  |  goes to: Designer [Agent]  |  TO PROVE
+   test before switch-off: Same
+CAP-126  Photo selection
+   original proof: V  |  goes to: Designer [Agent]  |  TO PROVE
+   test before switch-off: Same
+CAP-127  Own VISUAL.md
+   original proof: V  |  goes to: Personal Brand context pack; Designer proposes changes, owner approves [Knowledge]  |  TO PROVE
+   test before switch-off: Registered as a source; signature visual still to be decided by the owner
+CAP-128  Grid preview against the last six posts
+   original proof: D  |  goes to: Designer [Agent]  |  TO PROVE
+   test before switch-off: Never proven; one preview delivered
+CAP-129  Keep design tokens in sync across dashboard, Spec.jsx and CSS
+   original proof: D  |  goes to: Designer [Agent]  |  TO PROVE
+   test before switch-off: Never proven; automatic comparison of the three files
+
+REEL DIRECTOR  (Personal Brand HQ)
+CAP-130  Shot list and B-roll picks
+   original proof: V  |  goes to: Video Editor [Agent]  |  TO PROVE
+   test before switch-off: Three reels from raw footage
+CAP-131  Reference reel analysis
+   original proof: V  |  goes to: Video Editor [Agent]  |  TO PROVE
+   test before switch-off: Same
+CAP-132  Cut with captions and cutaways
+   original proof: V 103 entries in cuts/  |  goes to: Video Editor [Agent]  |  TO PROVE
+   test before switch-off: Three cuts pass the video card and the owner's eye
+CAP-133  Studio clean cut, spec and 4K render
+   original proof: V  |  goes to: Video Editor [Agent]  |  TO PROVE
+   test before switch-off: Same
+CAP-134  Own quality check before hand-over
+   original proof: V  |  goes to: Self-check, then the evaluation layer [Agent + evaluation]  |  TO PROVE
+   test before switch-off: Same
+CAP-135  Edit the project through specproj.py
+   original proof: D  |  goes to: Video Editor [Agent]  |  TO PROVE
+   test before switch-off: Never proven; one edit applied and re-rendered
+
+PSYCHOLOGY ADVISOR  (Personal Brand HQ)
+CAP-136  Concept notes with sources
+   original proof: V 14 notes  |  goes to: Psychology Advisor (retained) [Agent]  |  TO PROVE
+   test before switch-off: Five notes: every source opened and checked
+CAP-137  Evidence strength
+   original proof: V  |  goes to: Psychology Advisor [Agent]  |  TO PROVE
+   test before switch-off: Same
+CAP-138  Safe wording
+   original proof: V  |  goes to: Psychology Advisor [Agent]  |  TO PROVE
+   test before switch-off: Same
+CAP-139  Verdict OK / FIX / BLOCK on every psychology script
+   original proof: D  |  goes to: Psychology Advisor verdict required by the reel script card when the topic is psychology [Agent + evaluation]  |  TO PROVE
+   test before switch-off: Never proven as 'every script'; enforced by the workflow
+CAP-140  Propose concepts
+   original proof: V  |  goes to: Psychology Advisor [Agent]  |  TO PROVE
+   test before switch-off: Same
+
+CONTENT STRATEGIST  (Personal Brand HQ)
+CAP-141  Weekly ranked plan
+   original proof: V ran 4 times  |  goes to: Weekly plan skill, run by The House [Skill]  |  TO PROVE
+   test before switch-off: Two weekly plans the owner accepts
+CAP-142  Angle and objective per piece
+   original proof: V  |  goes to: Weekly plan skill [Skill]  |  TO PROVE
+   test before switch-off: Same
+CAP-143  Series continuity
+   original proof: V  |  goes to: Weekly plan skill [Skill]  |  TO PROVE
+   test before switch-off: Same
+CAP-144  Pillar balance
+   original proof: V  |  goes to: Weekly plan skill; the mix she set (about 40 percent AI, 30 psychology, rest lifestyle) is checked automatically [Skill + evaluation]  |  TO PROVE
+   test before switch-off: Mix computed for each plan
+CAP-145  Findings into AUDIENCE.md
+   original proof: V  |  goes to: Market and Trend Analyst writes; source tracked [Agent]  |  TO PROVE
+   test before switch-off: File updated with dated entries
+CAP-146  Weekly numbers review
+   original proof: D  |  goes to: Business Analyst [Agent]  |  TO PROVE
+   test before switch-off: Covered by the report test
+
+TREND & AUDIENCE SCOUT  (Personal Brand HQ)
+CAP-147  Monday trend report
+   original proof: V one note, 9 Dec  |  goes to: Market and Trend Analyst [Agent on a schedule]  |  TO PROVE
+   test before switch-off: Four Mondays in a row, with links
+CAP-148  Audience phrases (language bank)
+   original proof: D  |  goes to: Market and Trend Analyst, into the Personal Brand pack [Agent]  |  TO PROVE
+   test before switch-off: Bank with the source of each phrase
+CAP-149  Watch list
+   original proof: D  |  goes to: Market and Trend Analyst [Agent]  |  TO PROVE
+   test before switch-off: List delivered and updated weekly
+CAP-150  Save reference reels
+   original proof: V  |  goes to: Market and Trend Analyst, handed to the Video Editor [Agent]  |  TO PROVE
+   test before switch-off: Same four weeks
+CAP-151  Top three recommendations
+   original proof: V  |  goes to: Market and Trend Analyst [Agent]  |  TO PROVE
+   test before switch-off: Same four weeks
+
+ALEX (MELUNE)  (Melune HQ)
+CAP-152  Priorities and sequencing
+   original proof: V 2 batches  |  goes to: The House, Melune context pack [Agent]  |  TO PROVE
+   test before switch-off: Two weeks of Melune work run through The House
+CAP-153  Delegation plan and dependencies
+   original proof: V  |  goes to: The House [Agent]  |  TO PROVE
+   test before switch-off: Same
+CAP-154  Founder summaries
+   original proof: D  |  goes to: Business Analyst daily numbers [Agent]  |  TO PROVE
+   test before switch-off: Seven daily lines checked against Shopify
+CAP-155  Decision briefs
+   original proof: D  |  goes to: The House, into My Decisions [Agent]  |  TO PROVE
+   test before switch-off: Three briefs she can decide from without asking back
+
+MAYA (MELUNE)  (Melune HQ)
+CAP-156  Brand positioning (one research document with checked citations)
+   original proof: V  |  goes to: Melune context pack; the document is kept as a source [Knowledge]  |  KEPT
+   evidence today: File stays where it is
+CAP-157  Launch strategy and marketing plans
+   original proof: D  |  goes to: Shop Content Producer (content plan) [Agent]  |  TO PROVE
+   test before switch-off: One monthly plan the owner accepts
+CAP-158  Customer research
+   original proof: V  |  goes to: Market and Trend Analyst [Agent]  |  TO PROVE
+   test before switch-off: One note with sources
+CAP-159  Campaign planning
+   original proof: D  |  goes to: Shop Content Producer [Agent]  |  TO PROVE
+   test before switch-off: Same plan test
+
+IVY (MELUNE)  (Melune HQ)
+CAP-160  Shopify readiness
+   original proof: V  |  goes to: Shop Operator [Agent]  |  TO PROVE
+   test before switch-off: Checklist run on the live shop
+CAP-161  Product pages
+   original proof: V  |  goes to: Shop Operator [Agent]  |  TO PROVE
+   test before switch-off: Three page changes with before and after
+CAP-162  UX and customer journey
+   original proof: V  |  goes to: Shop Operator [Agent]  |  TO PROVE
+   test before switch-off: One walk-through from landing to checkout with findings
+CAP-163  Theme change proposals, deployed and verified
+   original proof: V 52 edits  |  goes to: Shop Operator [Agent]  |  TO PROVE
+   test before switch-off: One theme change with a tested undo
+CAP-164  Admin copy instructions
+   original proof: D  |  goes to: Shop Operator [Agent]  |  TO PROVE
+   test before switch-off: Same
+
+MUSE (MELUNE)  (Melune HQ)
+CAP-165  Creative direction
+   original proof: V one output  |  goes to: Designer for the look; Shop Content Producer for the content line [Agent]  |  TO PROVE
+   test before switch-off: Owner accepts one month of content direction
+CAP-166  Content ideas and content plan
+   original proof: D  |  goes to: Shop Content Producer [Agent]  |  TO PROVE
+   test before switch-off: Plan test
+CAP-167  Instagram content and captions
+   original proof: D  |  goes to: Shop Content Producer [Agent]  |  TO PROVE
+   test before switch-off: Twenty posts pass the shop post card; a sample of five shown to her as proof
+CAP-168  Reel scripts
+   original proof: D  |  goes to: Shop Content Producer [Agent]  |  TO PROVE
+   test before switch-off: Three scripts pass the card
+
+VERA (MELUNE)  (Melune HQ)
+CAP-169  Review of delivered work
+   original proof: V batch reviews  |  goes to: Evaluation layer [Evaluation layer]  |  TO PROVE
+   test before switch-off: Evaluation replay
+CAP-170  Find inconsistencies (found the TC-0009 / TC-0010 conflict)
+   original proof: V  |  goes to: Consistency check; conflicts between sources go to the Knowledge Update Engine [Evaluation layer + module]  |  TO PROVE
+   test before switch-off: The same conflict planted again is found
+CAP-171  Launch conditions and readiness
+   original proof: D  |  goes to: One-off shop readiness checklist [Evaluation card]  |  TO PROVE
+   test before switch-off: Checklist run once on the live shop
+CAP-172  Risks
+   original proof: V  |  goes to: The House, as exceptions to the owner [Agent]  |  TO PROVE
+   test before switch-off: Staged risk reaches her
+
+SCOUT (MELUNE)  (Melune HQ)
+CAP-173  Market and web trend research
+   original proof: none  |  goes to: Market and Trend Analyst [Agent]  |  TO PROVE
+   test before switch-off: Never proven; one research note with sources
+
+ATLAS (MELUNE)  (Melune HQ)
+CAP-174  Competitor analysis
+   original proof: V one research  |  goes to: Market and Trend Analyst [Agent]  |  TO PROVE
+   test before switch-off: One competitor profile set with links
+
+NOVA (MELUNE)  (Melune HQ)
+CAP-175  Product ideas and catalogue decisions
+   original proof: V one document  |  goes to: The owner adds products herself; ideas may arrive as suggestions from the Analyst [Owner]  |  DROPPED
+   reason: Owner: new products are added by her
+
+LEX (MELUNE)  (Melune HQ)
+CAP-176  Policy and terms drafts
+   original proof: V one draft  |  goes to: Policy drafting skill, on request, run by the Shop Operator; owner approves [Skill]  |  TO PROVE
+   test before switch-off: One policy redrafted and compared with the old draft
+
+OPERATOR (MELUNE)  (Melune HQ)
+CAP-177  Act on founder notes in HQ
+   original proof: V 299 runs  |  goes to: melune-hq-founder-inbox, unchanged; later The House [Scheduled task]  |  KEPT
+   evidence today: Runs today
+CAP-178  Post approved Instagram posts
+   original proof: V 23 published  |  goes to: melune-ig-daily-post, unchanged [Scheduled task]  |  KEPT
+   evidence today: Runs today
+CAP-179  Schedule Threads and Pinterest
+   original proof: V 24 published until 8 Dec  |  goes to: melune-schedule-week, unchanged [Scheduled task]  |  KEPT
+   evidence today: Enabled, but nothing published since 8 Dec and its time zone check now fails; must be repaired before it counts as healthy
+CAP-180  Daily engagement brief
+   original proof: V 23 runs  |  goes to: melune-ig-engagement-brief, unchanged (owner wants to keep it) [Scheduled task]  |  KEPT
+   evidence today: Runs today
+CAP-181  Record state in Core through ./mel
+   original proof: V  |  goes to: Kept [Tool]  |  KEPT
+   evidence today: Tool stays where it is
+CAP-182  Daily Shopify snapshot
+   original proof: D  |  goes to: Daily numbers job, read by the Business Analyst [Scheduled task]  |  TO PROVE
+   test before switch-off: Never proven; seven daily snapshots equal to Shopify

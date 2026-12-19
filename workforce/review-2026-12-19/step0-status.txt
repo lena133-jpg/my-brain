@@ -1,0 +1,45 @@
+STEP 0 STATUS UNDER YOUR SAFEGUARDS. 19 December 2026.
+
+SUMMARY
+One file on your Mac was changed, before your new safeguards arrived and inside your earlier approval: the instructions of the morning Etsy task. Everything else is prepared, backed up and waiting. Nothing more will be changed without your explicit yes.
+
+A. ETSY PUBLISHING STAYS WITH YOU
+Changed (one file): the scheduled task luma-etsy-publish-window. It now only saves approved listings as Etsy drafts, raises an action for you ('ready, publish') and stops. It is forbidden to publish, activate, renew or save changes on a live listing. Schedule and enabled state are unchanged; it was not run. This matches your safeguard: agents prepare and recommend, you publish.
+Not yet changed (needs your yes in that session, because its edit guard refused edits in the main project folder):
+1. Rule RL-04 in OS/data/rules.json still says ALEX publishes an approved listing in chat. This is the last live instruction that allows publishing by an agent.
+2. One line in NELA's operating principles still says 'or approved NELA to'.
+Two choices inside the changed task for you to confirm: approved changes to LIVE listings are no longer applied by the task but come to you; and the listing's status is set to 'ready to publish' instead of 'published' until you publish.
+Already correct, left alone: the platform rules, the autonomy matrix, the engine (it has no browser or account access), the listing skill, the publish checklist.
+Verified: task state identical before and after in the scheduler's listing; nothing published in the last 14 days. Not yet observed: the first unattended draft-only run.
+Backup: ~/My-Brain-Backups/2026-12-19-step0/A-etsy-publish/. Undo: copy SKILL.md back from there.
+Luma isolation: this was an approved Step 0 fix, not part of the structural migration. The two remaining edits also touch Luma's rules; I will not ask that session to make them until you say so.
+
+B. THE 15 INACTIVE TASKS
+Done and verified earlier. All 15 were already disabled; they were backed up and their configurations recorded. Nothing was switched.
+
+C. BACKUP OF MY BRAIN
+Nothing in the task was changed. As you asked, the mechanism is now documented first (file BACKUP-MECHANISM.md in ~/My-Brain-Backups/2026-12-19-step0/C-backup-task/):
+- Current mechanism: task my-brain-export, daily at about 12:51 Mac time, runs in the Luma folder only while the Claude app is open, reads only the OLD database, writes one file per document to iCloud Drive 'Zaloha My Brain/<date>/', keeps 30 days, silent on success and on failure.
+- Intended behaviour: every day, unattended, a verified copy of BOTH databases, and a visible marker file when a run fails.
+- Failure cause, with evidence: not a bug in the export. The task has no stored permission, so its first command outside the project folder opened a permission prompt that nobody answered. Runs of 16, 17 and 18 December all ended at that prompt. There is no backup for those three days.
+- Recovery procedure: written step by step, with who does what (you decide and approve the write list; a watched Claude session copies, makes a safety export, writes and compares).
+Restore drill (no database written): today's export was rebuilt from the files and compared with both live databases field by field. Old: 87 of 87 documents present, 86 identical, 1 differs in one timestamp written nine minutes after the export. New: 182 of 182 identical. No missing or unreadable file.
+What the drill does not prove: an actual write into an empty database. Separate evidence for that step: on 18 December I wrote your 22 items and 12 blocks into the new database with the same write tool and the app ran on them. Still unproven: a full restore of all collections, and bringing back a deleted app page (the backup holds documents only; the new app's page source is in the repository).
+Made by hand today, additive only: an export of both databases in iCloud (2026-12-19), and a writer script export.py in the task folder, unused by the current task.
+Waiting for you, two things only you can give: (1) yes to install the prepared instructions (both databases, failure marker); (2) permission for the task to run unattended, on the task's page in the Claude app. Without (2) every run stalls again, with old or new instructions.
+
+D. TIME ZONES
+Nothing was changed. No blanket change is proposed.
+Current configuration: your Mac's clock is on UTC+7 (Ho Chi Minh). The scheduler runs every task on the Mac's clock. Many task texts still say WITA (Bali, UTC+8), so their stated times and some date logic are one hour off.
+Per task:
+- No time zone mentioned, nothing to do: luma-hq-morning, luma-hq-weekly, luma-campaign-runner, luma-etsy-publish-window, linua-hq-daily-operations.
+- Already use the Mac's own clock correctly: my-brain-sync, my-brain-export, luma-hq-daily-check (note: enabled, but stops at once every day because its end date of 30 November has passed).
+- Serve your day, so the correct zone is wherever you are (the Mac's clock); proposed wording fix only, 'this Mac's local time' instead of WITA: linua-hq-ceo-replies, linua-worker-shift, linua-magnet-ideas, vera-organic-weekly-review, melune-hq-founder-inbox, melune-ig-engagement-brief.
+- Aim at the US audience, so the correct zone is New York, and the Mac time should follow from it: kairo-b2b-send (now sends about 19:15 New York instead of 18:15, close to the end of its window), kairo-b2b-inbox (now 20:00 New York instead of 19:00), vera-creator-outreach evening run (10:20 New York instead of 09:20, still morning), vera-pinterest-gift-pins (pins planned in Eastern time; the browser now shows UTC+7).
+- Store planned posting times, so the correct zone depends on your answer: melune-ig-daily-post, melune-schedule-week (its check expects the browser to show GMT+8 and now fails), linuacars-reel-batches (your phone calendar reads the literal word WITA; changing it needs a small code change too).
+- Also found, not tasks: Luma's content settings assume the Mac is on Bali time; the cloud My Brain engine runs on Bali time (06:00 to 22:00 Bali, which is 05:00 to 21:00 where you are).
+What I need from you:
+1. Are you at UTC+7 for a while, or back on Bali time soon? If soon, the simplest correct fix is to change almost nothing.
+2. Should posting times for Melune and Linua follow the audience (fixed US and European hours) rather than your location? I recommend yes: your travel should not move when posts go out.
+3. B2B emails: keep them an hour later in New York, or move the run an hour earlier on the Mac?
+Backup of all 21 task files: ~/My-Brain-Backups/2026-12-19-step0/D-timezone/, with the proposed wording changes as a diff (16 lines in 11 tasks), not applied.

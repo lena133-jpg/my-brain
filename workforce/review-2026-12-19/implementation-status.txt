@@ -1,0 +1,42 @@
+WORKFORCE DOCUMENTS: REVIEW PACK AND ACTUAL IMPLEMENTATION STATUS. 19 December 2026.
+
+Read this first. It lists every workforce document, what each one is, and what of it really exists. A document describing something is not that thing being built. Three words are used: BUILT (exists and was seen working), PARTLY (some of it exists; the gap is named), DESIGN ONLY (a document; nothing built).
+
+THE DOCUMENTS (all in the Library, tag workforce-audit)
+1. Workforce audit, parts 0 to 8 (18 Dec). A finished read-only investigation. Status: complete as a report.
+2. Workforce redesign proposal (19 Dec). Four layers, 14 target agents. Status: direction approved by you; DESIGN ONLY.
+3. Agent migration blueprint (19 Dec). One destination per original agent. Status: complete as a document; no agent migrated, merged or switched off.
+4. Capability traceability matrix (19 Dec, new). 182 capabilities, one destination each. Status: complete as a document; 20 rows are things that already run and stay; 143 await a replacement that is not built; 15 dropped by your decisions (please confirm); 4 need your decision.
+5. Evaluation layer and standards, draft 0.1 (19 Dec, new). 14 evaluation cards. Status: DESIGN ONLY, thresholds are drafts.
+6. Agent Development Profile, version 2 (19 Dec, new). 40 fields, autonomy scale. Status: DESIGN ONLY.
+7. Agent Development Layer: architecture, review process and plan (19 Dec). Status: DESIGN ONLY, except the parts listed below.
+8. Step 0 status (19 Dec, new). What was changed on your Mac, what was not, what waits for you.
+
+THE ELEVEN MODULES, ONE BY ONE
+1. Agent Registry. PARTLY. Built: the Staff room lists 57 agent records from the first inventories (38 from Luma Maison, Linua and Personal Brand, 13 from Melune, 6 desks for projects without an HQ) with role, model, skills, knowledge, tools and reporting line; you can open a thread to an agent from there. Not built: the honest states (registered, discovered, verified, running, paused, failed, deprecated), pipeline stage, current version, link to a profile. The records still come from the first inventory, not from the deeper audit; they have not been reconciled with it.
+2. Skill Registry. DESIGN ONLY. What exists: an inventory file from the audit (29 project skills, 5 user-level). No single library, no records in My Brain, no tests.
+3. Agent Anatomy and Specification. DESIGN ONLY. The profile is a document. An audit scorecard exists for the 39 old agents (7 parts, 0 to 5), as a report.
+4. Performance Intelligence. DESIGN ONLY. No run log in My Brain, no scores. Raw material exists on the Mac (Luma runs.csv with 706 runs, Linua run folders).
+5. Agent Learning Engine. DESIGN ONLY.
+6. Knowledge Update Engine. DESIGN ONLY. What exists: the audit's list of knowledge files with dates, and the finding that Personal Brand agent files predate the 17 Dec rebrand.
+7. Evaluation Lab. DESIGN ONLY. Raw material: 99 Luma QA verdicts, Personal Brand scorecards, Linua engine tests.
+8. Agent Version Manager. DESIGN ONLY. Agent files on the Mac sit in project folders with partial or no version history.
+9. Development Pipeline. DESIGN ONLY.
+10. Deployment and Rollback Manager. DESIGN ONLY. What exists: dated manual backups made during Step 0, each with its rollback command.
+11. Agent Improvement Proposals. DESIGN ONLY.
+
+OTHER PARTS
+- Quality Gate / evaluation layer. DESIGN ONLY. Two old checklists exist inside the agents they judge; not independent.
+- My Decisions (approvals). PARTLY. Built: the app has decisions and a 'waiting for you' list mirrored from the HQs, with replies. Not built: approval cards for agent changes with evidence, risk, test and undo; no approval record tied to a version.
+- Staff room sections (Workforce, People, Capabilities, Workshop, Lab, Knowledge, Map, My Decisions). PARTLY. Built: People (the list and agent pages), a simple map of who hands work to whom, threads and their history. Not built: the other six.
+- New database collections (skills, versions, profiles, evals, evalruns, proposals, approvals, deployments, runs, sources, packs). None created.
+- The House as an orchestrating agent. DESIGN ONLY. Built today: Claude inside the app answering in real time with your data and memory, and threads that start sessions on your Mac. Verified from my side; your first real thread from the page is not yet in the database.
+- Context packs per business. DESIGN ONLY. What exists: six business profiles in the Library written from your interviews, and ten memory facts the engine reads.
+- Scheduled services. PARTLY. Built and running: the My Brain engine in the cloud (hourly; mirrors what waits for you, writes the morning brief and the plan for tomorrow) and 21 enabled tasks on your Mac. Not verified: the engine's mirroring of item status and its handling of queued missions. Not built: any of the new jobs named in the blueprint.
+- The 14 target agents. None built. Thirty-nine original agents remain exactly as they were, apart from the one Step 0 change listed in document 8.
+
+WHAT IS VERIFIED ABOUT THE APP ITSELF
+Built and checked: all eight rooms load on desktop and phone sizes without errors; your saved task persisted in the real database; the connection check shows Claude and the session tools working from your page. Not checked by anyone: real use on a phone by touch, keyboard-only use, reduced motion.
+
+WHAT HAPPENS NEXT, AND WHAT DOES NOT
+Next, after your review of these documents: the Quality Gate review, as a conversation, producing its approved profile and the first calibrated cards. No structure is built before that approval. Luma Maison's running production stays untouched by all of this until the agreed migration window. No further change on your Mac or in any shop without your explicit yes.
