@@ -1,0 +1,1136 @@
+[
+ {
+  "agent": "Sofia",
+  "role": "The House, central orchestrator and co-founder",
+  "verdict": "Needs substantial development",
+  "layers": [
+   {
+    "layer": "Brain and reasoning",
+    "status": "PI",
+    "evidence": "A real-time Claude chat exists in the app with a system prompt, tools over the Brain data and the owner's memory; the hourly cloud engine has a full written prompt and ran successfully today (34 s). Neither is 'Sofia': no co-founder instructions, no routing logic to 18 agents, no conflict rules.",
+    "ref": "house/src/f.chat.html; scheduled task trig_01LnbWbxUqJKR8yZyftf36hp; workforce/profiles/sofia-the-house.approved-2026-12-19.txt",
+    "verified": "engine run 19 Dec 13:10 UTC; chat connection check 18 Dec",
+    "remaining": "Write her instructions: routing table, what is hers to decide, escalation, co-founder advice rules, uncertainty handling."
+   },
+   {
+    "layer": "Knowledge and context",
+    "status": "PI",
+    "evidence": "Brain database holds 22 items, 12 blocks, 30+ Library documents including six business profiles from the owner's interviews, and 10 memory facts the engine reads. Today's ~60 decisions are in a repository text file no agent reads. Staff registry shows 57 OLD agents, none of the 18.",
+    "ref": "Brain DB collections items, knowledge, meta/memory (version 6); workforce/profiles/DECISIONS-2026-12-19.txt",
+    "verified": "19 Dec",
+    "remaining": "Load decisions into a structure agents read; replace registry; define what context goes with each routed task."
+   },
+   {
+    "layer": "Skills and capabilities",
+    "status": "PI",
+    "evidence": "Engine steps exist and ran: mirror of what waits for her (42 items mirrored), morning brief, tomorrow's plan. No routing skill, no My Decisions skill, no idea-sorting skill.",
+    "ref": "engine prompt steps A, C, D; knowledge/brief-2026-12-19, plan-2026-12-20",
+    "verified": "19 Dec",
+    "remaining": "Build routing, idea triage, decision cards, exception handling as tested skills."
+   },
+   {
+    "layer": "Tools and integrations",
+    "status": "PI",
+    "evidence": "Verified: Brain DB read/write; Claude in the page (reply 'ready'); session tools from the page (7 tools, 3 environments). From the coordinating session, sessions on the Mac start and report. NOT verified: a thread started by the owner from the page (chats collection is empty, missions collection is empty). Sessions on the Mac stop at permission prompts and treat routed work as a peer message needing her yes.",
+    "ref": "Brain DB meta/diag (18 Dec); chats = 0 docs, missions = 0 docs (read 19 Dec)",
+    "verified": "19 Dec",
+    "remaining": "Prove a routed task end to end from the page; decide how routed work is authorised without a click per command."
+   },
+   {
+    "layer": "Instructions and workflows",
+    "status": "DO",
+    "evidence": "Approved profile only. The engine prompt is a complete workflow for the engine, not for Sofia. Handoffs to the other 17 are not defined anywhere executable.",
+    "ref": "workforce/profiles/sofia-the-house.approved-2026-12-19.txt",
+    "verified": "19 Dec",
+    "remaining": "System prompt; handoff formats; what requires owner approval encoded per agent."
+   },
+   {
+    "layer": "Memory, learning and improvement",
+    "status": "PI",
+    "evidence": "Persistent: meta/memory (10 facts, read by the engine each run; the '90-day challenge is off' fact is honoured). Decisions collection exists. No learning history, no versioning of her instructions, no feedback record.",
+    "ref": "Brain DB meta/memory v6; decisions collection",
+    "verified": "19 Dec",
+    "remaining": "Decision memory as records with date, scope, source; version her instructions; record corrections."
+   },
+   {
+    "layer": "Evaluation, guardrails and execution",
+    "status": "DO",
+    "evidence": "Success criteria written in the profile (things asked twice, age of decisions, outages reported). No tests. Engine mission processing and reply forwarding have never been exercised (0 missions).",
+    "ref": "workforce/profiles/sofia-the-house.approved-2026-12-19.txt",
+    "verified": "19 Dec",
+    "remaining": "Test set of 20 real past inputs; replay; measure routing accuracy."
+   }
+  ]
+ },
+ {
+  "agent": "Ela",
+  "role": "Business Analyst",
+  "verdict": "Needs substantial development",
+  "layers": [
+   {
+    "layer": "Brain and reasoning",
+    "status": "DO",
+    "evidence": "Profile only. ORION's role card is from 21 Nov and outdated; ELIAS has no instructions at all.",
+    "ref": "workforce/profiles/ela-business-analyst.approved-2026-12-19.txt; hq/linua/ORION-ROLE-CARD.md",
+    "verified": "audit 18 Dec",
+    "remaining": "Instructions including the rule 'stale data is the first sentence'."
+   },
+   {
+    "layer": "Knowledge and context",
+    "status": "PI",
+    "evidence": "Exists: LinuaCars numbers.md (15 Dec), weekly organic reviews 23 Nov-14 Dec, Luma runs.csv, Melune daily reports. All shop data frozen at 4 Dec. No Etsy or KDP sales data read by anyone. Personal Brand 'what we learned from numbers' is empty.",
+    "ref": "hq/linua/numbers.md; Melune docs/reports; brand-brain/AUDIENCE.md",
+    "verified": "19 Dec",
+    "remaining": "Data dictionary per business: source, owner, freshness."
+   },
+   {
+    "layer": "Skills and capabilities",
+    "status": "PI",
+    "evidence": "refresh-hq skill runs daily but PARTIAL since 5 Dec; weekly-business-review and ceo-brief exist as text with no proof of regular output. No recomputation check, no leading-numbers collection.",
+    "ref": "Linua refresh-hq; Luma .claude/skills/weekly-business-review, ceo-brief",
+    "verified": "audit 18 Dec",
+    "remaining": "Report skills with automatic recomputation; leading-number collectors."
+   },
+   {
+    "layer": "Tools and integrations",
+    "status": "PI",
+    "evidence": "BROKEN: Shopify read for Melune fails today (token exchange failed, OAuth invalid_request; last good read 4 Dec); LinuaCars Shopify and Meta stale since 4-5 Dec (no credentials in Keychain). Etsy numbers probe timed out twice on 19 Dec (last success 8 Dec). KDP and Etsy sales: no access set up. Instagram: a sync file exists, contents unverified. WORKS: file reads on the Mac, Brain DB.",
+    "ref": "Melune records check 19 Dec; Luma unblock session 19 Dec; audit 18 Dec",
+    "verified": "19 Dec",
+    "remaining": "Repair every data source before building her. This layer decides her value."
+   },
+   {
+    "layer": "Instructions and workflows",
+    "status": "DO",
+    "evidence": "No executable report workflow under her name. Existing reports were written from stale data without saying so.",
+    "ref": "workforce/profiles/ela-business-analyst.approved-2026-12-19.txt",
+    "verified": "19 Dec",
+    "remaining": "Standard report formats; freshness header; handoff to Sofia."
+   },
+   {
+    "layer": "Memory, learning and improvement",
+    "status": "PI",
+    "evidence": "numbers.md and report files persist. No record of experiments, no history of corrections.",
+    "ref": "hq/linua/numbers.md",
+    "verified": "audit 18 Dec",
+    "remaining": "Experiment log; report archive in the Brain."
+   },
+   {
+    "layer": "Evaluation, guardrails and execution",
+    "status": "DO",
+    "evidence": "Report evaluation card drafted (no figure without source). No test cases. No past report was ever recomputed.",
+    "ref": "workforce/review-2026-12-19/evaluation-standards.txt, card 12",
+    "verified": "19 Dec",
+    "remaining": "Recompute four past reports as the first test set."
+   }
+  ]
+ },
+ {
+  "agent": "Alma",
+  "role": "Content Planner, personal brand",
+  "verdict": "Needs substantial development",
+  "layers": [
+   {
+    "layer": "Brain and reasoning",
+    "status": "DO",
+    "evidence": "Profile only. Predecessor definition (9 Dec) is built on the 90-day series and four old pillars, both retired.",
+    "ref": ".claude/agents/content-strategist.md; workforce/profiles/DECISIONS-2026-12-19.txt",
+    "verified": "audit 18 Dec",
+    "remaining": "New instructions on the post-17-Dec positioning."
+   },
+   {
+    "layer": "Knowledge and context",
+    "status": "PI",
+    "evidence": "brand-profile.md updated 17 Dec exists but no agent reads it. AUDIENCE.md untouched since 9 Dec with an empty numbers section. 30 references and 13 rejections collected today.",
+    "ref": "brand-brain/brand-profile.md; refs-collected-2026-12-19.json; workforce/profiles/personal-brand-references-2026-12-19.txt",
+    "verified": "19 Dec",
+    "remaining": "Wire the current brand profile; fill the idea bank."
+   },
+   {
+    "layer": "Skills and capabilities",
+    "status": "DO",
+    "evidence": "weekly-plan skill: 12 lines, 0 invocations in transcripts, duplicate copy in .agents/skills, no test.",
+    "ref": "Personal Brand .claude/skills/weekly-plan",
+    "verified": "audit 18 Dec",
+    "remaining": "Rebuild the weekly plan skill with the 40/30/30 mix and five formats; test it."
+   },
+   {
+    "layer": "Tools and integrations",
+    "status": "PI",
+    "evidence": "Works: files on the Mac, Brain DB. Missing: the idea room (preview only, saves nothing; inbox collection is empty), Instagram numbers beyond a sync file of unverified content.",
+    "ref": "Brain DB inbox = 0 docs; prototype/ideas-room",
+    "verified": "19 Dec",
+    "remaining": "Build the idea room; define what she reads from Instagram."
+   },
+   {
+    "layer": "Instructions and workflows",
+    "status": "DO",
+    "evidence": "No executable workflow; no trigger ever existed for the weekly rhythm.",
+    "ref": "audit 18 Dec",
+    "verified": "audit 18 Dec",
+    "remaining": "Workflow and schedule; handoffs to Mia, Lea, Dan."
+   },
+   {
+    "layer": "Memory, learning and improvement",
+    "status": "MI",
+    "evidence": "Nothing persists: no plan archive, no record of what was planned versus posted.",
+    "ref": "-",
+    "verified": "audit 18 Dec",
+    "remaining": "Plan history in the Brain."
+   },
+   {
+    "layer": "Evaluation, guardrails and execution",
+    "status": "DO",
+    "evidence": "No success criteria tested; no test cases.",
+    "ref": "-",
+    "verified": "19 Dec",
+    "remaining": "Two weekly plans judged by the owner as the first test."
+   }
+  ]
+ },
+ {
+  "agent": "Kira",
+  "role": "Growth Strategist, Instagram",
+  "verdict": "Not yet technically defined",
+  "layers": [
+   {
+    "layer": "Brain and reasoning",
+    "status": "DO",
+    "evidence": "Profile only; no predecessor of any kind.",
+    "ref": "workforce/profiles/kira-growth-strategist.approved-2026-12-19.txt",
+    "verified": "19 Dec",
+    "remaining": "Instructions; growth method written down."
+   },
+   {
+    "layer": "Knowledge and context",
+    "status": "MI",
+    "evidence": "No growth knowledge base. Content lessons from three reference reels are being extracted in the look trial, not finished. No breakdown of her own reels exists.",
+    "ref": "studio/look-trial-2026-12-19/CONTENT-LESSONS.md (requested, not confirmed written)",
+    "verified": "19 Dec",
+    "remaining": "Reel-by-reel history of the account; lessons file."
+   },
+   {
+    "layer": "Skills and capabilities",
+    "status": "MI",
+    "evidence": "No skill exists.",
+    "ref": "-",
+    "verified": "19 Dec",
+    "remaining": "Audit, reel breakdown, experiment, spreading-list skills."
+   },
+   {
+    "layer": "Tools and integrations",
+    "status": "MI",
+    "evidence": "Retention and reach data live only inside the Instagram app. No agent has a logged-in route to Insights; a sync file exists with unverified content. Route (logged-in browser on the Mac, or screenshots from the owner) is undecided.",
+    "ref": "instagram-stav.json (contents unverified)",
+    "verified": "audit 18 Dec",
+    "remaining": "Decide and prove the data route. Until then she must not claim to see Insights."
+   },
+   {
+    "layer": "Instructions and workflows",
+    "status": "DO",
+    "evidence": "No workflow.",
+    "ref": "-",
+    "verified": "19 Dec",
+    "remaining": "Workflows and handoff of findings to Alma and Mia."
+   },
+   {
+    "layer": "Memory, learning and improvement",
+    "status": "MI",
+    "evidence": "Nothing.",
+    "ref": "-",
+    "verified": "19 Dec",
+    "remaining": "Experiment log; weekly review archive."
+   },
+   {
+    "layer": "Evaluation, guardrails and execution",
+    "status": "DO",
+    "evidence": "KPIs named in the profile. No tests, no baseline: starting follower count not yet read.",
+    "ref": "-",
+    "verified": "19 Dec",
+    "remaining": "Baseline numbers; first audit judged by the owner."
+   }
+  ]
+ },
+ {
+  "agent": "Mia",
+  "role": "Writer, personal brand",
+  "verdict": "Needs substantial development",
+  "layers": [
+   {
+    "layer": "Brain and reasoning",
+    "status": "DO",
+    "evidence": "Profile only. Predecessor definition predates the rebrand and still demands a Slovak line under each English one, banned by the owner on 10 Dec.",
+    "ref": ".claude/agents/head-writer.md",
+    "verified": "audit 18 Dec",
+    "remaining": "New instructions: source-first, hook gate, formats."
+   },
+   {
+    "layer": "Knowledge and context",
+    "status": "PI",
+    "evidence": "Exists: content-principles skill, hook bank, LEARNINGS.md (18 Dec), her rejections collected. Missing: the voice corpus (permission given, not assembled), a list of AI-sounding phrases.",
+    "ref": "brand-brain/LEARNINGS.md; workforce/profiles/personal-brand-references-2026-12-19.txt",
+    "verified": "19 Dec",
+    "remaining": "Assemble the corpus from her dictated messages and reel transcripts."
+   },
+   {
+    "layer": "Skills and capabilities",
+    "status": "PI",
+    "evidence": "reel and carousel skills exist and were used, but produced work the owner rejects (no emotion, not her, weak hooks). Copies in two folders have drifted. No test.",
+    "ref": "Personal Brand .claude/skills/reel, carousel, content-principles",
+    "verified": "audit 18 Dec",
+    "remaining": "Rewrite skills around her raw material; blind test."
+   },
+   {
+    "layer": "Tools and integrations",
+    "status": "PI",
+    "evidence": "Files and Brain DB work. Her source of input, the idea room, does not exist.",
+    "ref": "-",
+    "verified": "19 Dec",
+    "remaining": "Idea room."
+   },
+   {
+    "layer": "Instructions and workflows",
+    "status": "DO",
+    "evidence": "No workflow for the new method (source, hooks, one-sentence reason, emotion marker).",
+    "ref": "workforce/profiles/mia-writer-and-emil-psychology-advisor.approved-2026-12-19.txt",
+    "verified": "19 Dec",
+    "remaining": "Workflow; handoff to Emil and the script card."
+   },
+   {
+    "layer": "Memory, learning and improvement",
+    "status": "PI",
+    "evidence": "LEARNINGS.md is appended by the main chat; no structured feedback per script, no versions.",
+    "ref": "brand-brain/LEARNINGS.md",
+    "verified": "audit 18 Dec",
+    "remaining": "Verdict log per script."
+   },
+   {
+    "layer": "Evaluation, guardrails and execution",
+    "status": "DO",
+    "evidence": "Script card drafted (v0.2) with her criteria; old 85-point checklist exists and passed scripts she rejected. No calibrated test set.",
+    "ref": "workforce/profiles/evaluation-layer.approved-2026-12-19.txt",
+    "verified": "19 Dec",
+    "remaining": "Blind test, 8 of 10 'sounds like me'."
+   }
+  ]
+ },
+ {
+  "agent": "Lea",
+  "role": "Art Director, personal brand",
+  "verdict": "Needs targeted development",
+  "layers": [
+   {
+    "layer": "Brain and reasoning",
+    "status": "DO",
+    "evidence": "Profile only. Predecessor definition (9 Dec) names a retired font and template and contradicts a later decision.",
+    "ref": ".claude/agents/art-director.md",
+    "verified": "audit 18 Dec",
+    "remaining": "New instructions: ask once, breakdown first, reason for each choice, side by side."
+   },
+   {
+    "layer": "Knowledge and context",
+    "status": "PI",
+    "evidence": "In progress today: signature v0 (brown, pale pink #FFE2E7, alternating; several type styles; style 1 chosen), look trial log, 30 references collected, 13 rejections. VISUAL.md (12 Dec) is older and not reconciled. Nine sent reels have no analysis.",
+    "ref": "studio/look-trial-2026-12-19/ (LOG.md, look sheets); brand-brain/VISUAL.md",
+    "verified": "19 Dec",
+    "remaining": "One signature document replacing VISUAL.md; finish reference breakdowns."
+   },
+   {
+    "layer": "Skills and capabilities",
+    "status": "PI",
+    "evidence": "Carousel rendering works technically (render.mjs, Playwright; outputs 15 Dec) but must run outside the sandbox. Carousel skill names retired assets. No look-sheet skill.",
+    "ref": "karusely/render.mjs; .claude/skills/carousel",
+    "verified": "audit 18 Dec",
+    "remaining": "Look-sheet and comparison skills; update carousel skill."
+   },
+   {
+    "layer": "Tools and integrations",
+    "status": "PI",
+    "evidence": "Works: rendering scripts, file access, frame export in the trial. Canva connector connected, use by an agent unproven. No automatic measurement of contrast, safe zones or text-on-face.",
+    "ref": "audit 18 Dec tools inventory; look trial",
+    "verified": "19 Dec",
+    "remaining": "Measurement checks; prove or drop Canva."
+   },
+   {
+    "layer": "Instructions and workflows",
+    "status": "DO",
+    "evidence": "Method agreed in conversation only; the trial session follows a one-off brief.",
+    "ref": "workforce/profiles/lea-art-director-and-dan-video-editor.approved-2026-12-19.txt",
+    "verified": "19 Dec",
+    "remaining": "Workflow; handoff of the locked look to Dan."
+   },
+   {
+    "layer": "Memory, learning and improvement",
+    "status": "PI",
+    "evidence": "LOG.md of the trial records her words with dates; rules elsewhere are layered and contradictory in CLAUDE.md. No versions of the signature.",
+    "ref": "studio/look-trial-2026-12-19/LOG.md",
+    "verified": "19 Dec",
+    "remaining": "Versioned signature; rewrite instead of layering."
+   },
+   {
+    "layer": "Evaluation, guardrails and execution",
+    "status": "PI",
+    "evidence": "A realistic test is under way with the owner's own verdicts (style 1 chosen, colours corrected). No look is locked yet (needs two accepted edits in a row). No automatic checks.",
+    "ref": "look trial session, 19 Dec",
+    "verified": "19 Dec",
+    "remaining": "Lock talking-head look; then four more formats."
+   }
+  ]
+ },
+ {
+  "agent": "Dan",
+  "role": "Video Editor, personal brand",
+  "verdict": "Needs targeted development",
+  "layers": [
+   {
+    "layer": "Brain and reasoning",
+    "status": "DO",
+    "evidence": "Profile only. Predecessor last used 14 Dec; its file states the wrong RAM.",
+    "ref": ".claude/agents/reel-director.md",
+    "verified": "audit 18 Dec",
+    "remaining": "Instructions with the definition of a finished reel."
+   },
+   {
+    "layer": "Knowledge and context",
+    "status": "PI",
+    "evidence": "Look trial sheets and log; 103 entries in cuts/; no catalogue of her footage (17 undescribed videos in _podklady).",
+    "ref": "cuts/; studio/look-trial-2026-12-19/; _podklady/",
+    "verified": "19 Dec",
+    "remaining": "Footage catalogue; signature from Lea."
+   },
+   {
+    "layer": "Skills and capabilities",
+    "status": "PI",
+    "evidence": "cut skill exists (two drifted copies). In the trial today: voice raised by about 26 dB with noise cleaned, typewriter and click sounds added, captions rendered, three variants produced.",
+    "ref": "Personal Brand .claude/skills/cut; look trial 19 Dec",
+    "verified": "19 Dec",
+    "remaining": "Turn the trial procedure into a tested skill with a checklist."
+   },
+   {
+    "layer": "Tools and integrations",
+    "status": "VW",
+    "evidence": "ffmpeg, mlx-whisper, Remotion and studio scripts worked on 18 and 19 Dec (previews rendered and delivered to her phone). Limit: the agent cannot hear; it measures.",
+    "ref": "audit 18 Dec tools inventory; look trial 19 Dec",
+    "verified": "19 Dec",
+    "remaining": "Automatic loudness and caption-match checks."
+   },
+   {
+    "layer": "Instructions and workflows",
+    "status": "DO",
+    "evidence": "Definition of done agreed in conversation; first trial delivery came without sounds because no such definition existed.",
+    "ref": "workforce/profiles/lea-art-director-and-dan-video-editor.approved-2026-12-19.txt",
+    "verified": "19 Dec",
+    "remaining": "Workflow with the hand-over checklist."
+   },
+   {
+    "layer": "Memory, learning and improvement",
+    "status": "PI",
+    "evidence": "LOG.md of the trial; cuts-preview folder. No record per reel of what was changed after her remarks.",
+    "ref": "studio/look-trial-2026-12-19/LOG.md",
+    "verified": "19 Dec",
+    "remaining": "Per-reel change record."
+   },
+   {
+    "layer": "Evaluation, guardrails and execution",
+    "status": "PI",
+    "evidence": "Tested today on one real video with her verdicts. Technical checks of cuts were only ever described before. No locked look yet.",
+    "ref": "look trial 19 Dec",
+    "verified": "19 Dec",
+    "remaining": "Self-check suite; two accepted edits in a row."
+   }
+  ]
+ },
+ {
+  "agent": "Emil",
+  "role": "Psychology Advisor",
+  "verdict": "Needs targeted development",
+  "layers": [
+   {
+    "layer": "Brain and reasoning",
+    "status": "PI",
+    "evidence": "A predecessor agent file exists and was used; it predates the rebrand. No new instructions.",
+    "ref": ".claude/agents/psychology-advisor.md",
+    "verified": "audit 18 Dec",
+    "remaining": "Update for the new positioning; state plainly he is not a licensed psychologist."
+   },
+   {
+    "layer": "Knowledge and context",
+    "status": "PI",
+    "evidence": "14 concept notes with sources exist.",
+    "ref": "Personal Brand concept notes",
+    "verified": "audit 18 Dec",
+    "remaining": "Check each cited source opens and says what is claimed."
+   },
+   {
+    "layer": "Skills and capabilities",
+    "status": "DO",
+    "evidence": "No skill file; the verdict on every script was claimed and did not happen.",
+    "ref": "-",
+    "verified": "audit 18 Dec",
+    "remaining": "Verdict skill with source check."
+   },
+   {
+    "layer": "Tools and integrations",
+    "status": "IU",
+    "evidence": "Web search and fetch are available to sessions; fetch is blocked on many sites (31 of 49 succeeded in another project).",
+    "ref": "audit 18 Dec",
+    "verified": "audit 18 Dec",
+    "remaining": "Fallback when a source cannot be opened: mark unverified."
+   },
+   {
+    "layer": "Instructions and workflows",
+    "status": "DO",
+    "evidence": "Not wired into any workflow.",
+    "ref": "-",
+    "verified": "19 Dec",
+    "remaining": "Step in the script workflow."
+   },
+   {
+    "layer": "Memory, learning and improvement",
+    "status": "PI",
+    "evidence": "Concept notes persist as files.",
+    "ref": "-",
+    "verified": "audit 18 Dec",
+    "remaining": "Verdict log."
+   },
+   {
+    "layer": "Evaluation, guardrails and execution",
+    "status": "DO",
+    "evidence": "Psychology card drafted. No test.",
+    "ref": "evaluation-standards.txt card 14",
+    "verified": "19 Dec",
+    "remaining": "Five notes with every source opened."
+   }
+  ]
+ },
+ {
+  "agent": "Iris",
+  "role": "Market and Trend Analyst",
+  "verdict": "Needs substantial development",
+  "layers": [
+   {
+    "layer": "Brain and reasoning",
+    "status": "DO",
+    "evidence": "Profile with six binding owner rules. Two clear predecessor files exist (scout.md 44 lines, atlas.md 39 lines, changed 18 Dec) for Luma only.",
+    "ref": "workforce/profiles/iris-market-and-trend-analyst.approved-2026-12-19.txt; Luma .claude/agents/scout.md, atlas.md",
+    "verified": "19 Dec",
+    "remaining": "Instructions with the fact/signal/hypothesis/prediction labels and the 'no claim without access' rule."
+   },
+   {
+    "layer": "Knowledge and context",
+    "status": "PI",
+    "evidence": "Luma: research files and competitor table changed 18 Dec, keyword database 8 Dec. Colouring books and KDP: nothing. Personal Brand: one note of 9 Dec, pre-rebrand.",
+    "ref": "NELA/02-RESEARCH/; COMPETITOR-DATABASE.csv; KEYWORD-DATABASE.csv",
+    "verified": "audit 18 Dec",
+    "remaining": "Research base for colouring and KDP from zero."
+   },
+   {
+    "layer": "Skills and capabilities",
+    "status": "PI",
+    "evidence": "Four Luma skills exist (product-research, keyword-research, complaint-mining, competitor-analysis), 34-36 lines each, unchanged since 20 Nov, no tests, not loaded in engine runs. No prediction skill.",
+    "ref": "Luma .claude/skills/",
+    "verified": "audit 18 Dec",
+    "remaining": "Move to one library with tests; add prediction logging and seasonal calendar skills."
+   },
+   {
+    "layer": "Tools and integrations",
+    "status": "PI",
+    "evidence": "Web search works. Web fetch blocked on many sites. Etsy numbers probe: timed out twice on 19 Dec, last success 8 Dec. eRank: not bought, no public API confirmed. Pinterest and Google Trends: no agent route proven. Owner's Etsy/KDP statistics and Instagram Insights: not accessible.",
+    "ref": "Luma unblock session 19 Dec; web search 19 Dec",
+    "verified": "19 Dec",
+    "remaining": "Fix the Etsy probe; prove a logged-in browser route; buy eRank only after price and terms are confirmed."
+   },
+   {
+    "layer": "Instructions and workflows",
+    "status": "DO",
+    "evidence": "Rhythm approved (Monday list, monthly calendar, signal-based daily watch). No trigger exists; the predecessors' Monday report never ran.",
+    "ref": "workforce/profiles/iris-market-and-trend-analyst.approved-2026-12-19.txt",
+    "verified": "19 Dec",
+    "remaining": "Schedules and report formats; handoff to Vivienne, Mia, Hana."
+   },
+   {
+    "layer": "Memory, learning and improvement",
+    "status": "PI",
+    "evidence": "research-log.csv and the competitor table persist for Luma. The Prediction Log does not exist.",
+    "ref": "NELA/02-RESEARCH/",
+    "verified": "audit 18 Dec",
+    "remaining": "Prediction Log with timeframe, success criteria, evaluation date."
+   },
+   {
+    "layer": "Evaluation, guardrails and execution",
+    "status": "DO",
+    "evidence": "Research card drafted. No tests. Predictive accuracy cannot be known for 2-3 months.",
+    "ref": "evaluation-standards.txt card 13",
+    "verified": "19 Dec",
+    "remaining": "Source-honesty test now; accuracy later from the log."
+   }
+  ]
+ },
+ {
+  "agent": "Vivienne",
+  "role": "Product Planner",
+  "verdict": "Needs substantial development",
+  "layers": [
+   {
+    "layer": "Brain and reasoning",
+    "status": "DO",
+    "evidence": "Profile only. nova.md is clear (36 lines) and current for Luma.",
+    "ref": "workforce/profiles/vivienne-product-planner.approved-2026-12-19.txt; Luma .claude/agents/nova.md",
+    "verified": "19 Dec",
+    "remaining": "Instructions with capacity rule, KDP limit and owner-idea priority."
+   },
+   {
+    "layer": "Knowledge and context",
+    "status": "PI",
+    "evidence": "Opportunity table changed 18 Dec; product strategy 20 Nov; roadmap file unchanged since 20 Nov. Nothing for colouring, KDP, Merch.",
+    "ref": "NELA/03-PRODUCTS/OPPORTUNITY-BACKLOG.csv; NELA/01-STRATEGY/PRODUCT-STRATEGY.md",
+    "verified": "audit 18 Dec",
+    "remaining": "Planning knowledge for colouring/KDP/Merch."
+   },
+   {
+    "layer": "Skills and capabilities",
+    "status": "PI",
+    "evidence": "product-ideation, product-roadmap, monthly-strategy exist, no tests, not loaded in engine runs. Scoring ran (10 runs, 6 done) and is not checked against sales.",
+    "ref": "Luma .claude/skills/",
+    "verified": "audit 18 Dec",
+    "remaining": "Weekly plan skill; scoring calibrated on sales."
+   },
+   {
+    "layer": "Tools and integrations",
+    "status": "PI",
+    "evidence": "Files work. No capacity data (nobody records finished work), no sales data.",
+    "ref": "-",
+    "verified": "19 Dec",
+    "remaining": "Completion records from the makers; sales via Ela."
+   },
+   {
+    "layer": "Instructions and workflows",
+    "status": "DO",
+    "evidence": "No weekly plan document or workflow exists. CONFLICT: Luma's engine still carries the planning rule 'Etsy only if the CEO explicitly orders it' and has no Etsy production task queued, while the owner's goal is 16 listings by 31 Dec.",
+    "ref": "Luma unblock session, 19 Dec",
+    "verified": "19 Dec",
+    "remaining": "Owner decision on that engine rule; plan workflow."
+   },
+   {
+    "layer": "Memory, learning and improvement",
+    "status": "PI",
+    "evidence": "Backlog csv persists. No plan history, no record of why items were postponed.",
+    "ref": "OPPORTUNITY-BACKLOG.csv",
+    "verified": "audit 18 Dec",
+    "remaining": "Plan archive with change reasons."
+   },
+   {
+    "layer": "Evaluation, guardrails and execution",
+    "status": "DO",
+    "evidence": "KPIs named. No tests.",
+    "ref": "-",
+    "verified": "19 Dec",
+    "remaining": "Two weeks of plans versus what reached draft."
+   }
+  ]
+ },
+ {
+  "agent": "Zoja",
+  "role": "Product Builder, Luma Maison",
+  "verdict": "Needs targeted development",
+  "layers": [
+   {
+    "layer": "Brain and reasoning",
+    "status": "PI",
+    "evidence": "studio.md is clear and current (47 lines, 18 Dec); the engine runs agents on the account's default model. Not yet Zoja.",
+    "ref": "Luma .claude/agents/studio.md; OS/engine.py",
+    "verified": "audit 18 Dec",
+    "remaining": "Adapt the definition; add the finance recalculation rule."
+   },
+   {
+    "layer": "Knowledge and context",
+    "status": "PI",
+    "evidence": "Design system (20 Nov), learnings (24 Nov), finance playbook (25 KB), product folders with 14 deliverables.",
+    "ref": "NELA/05-CREATIVE-STUDIO/DESIGN-SYSTEM.md; NELA/00-CORE/LEARNINGS.md",
+    "verified": "audit 18 Dec",
+    "remaining": "Register sources with dates; standard for Canva and Notion does not exist."
+   },
+   {
+    "layer": "Skills and capabilities",
+    "status": "PI",
+    "evidence": "create-product (self-test step), html-app-standard (71 lines), printable-product-standard (with scripts), device-testing; the last three were updated 18 Dec but are assigned to no agent, so nothing loads them. build_package.py works.",
+    "ref": "Luma .claude/skills/",
+    "verified": "audit 18 Dec",
+    "remaining": "Assign and load the standards; test the self-test with a planted error."
+   },
+   {
+    "layer": "Tools and integrations",
+    "status": "PI",
+    "evidence": "Sandbox gate works (1,015 of 1,109 commands exit 0, last 18 Dec). Engine: 228 of 706 runs failed, 211 at the 25-minute limit. STUDIO has not run since 29 Nov. Today three engine fixes were applied in the unblock session (workforce paths corrected; validate unchanged); no STUDIO run seen since. Products for Notion must be built in the owner's Notion, which the engine cannot reach.",
+    "ref": "OS/run.py; OS/data/runs.csv; Luma unblock session 19 Dec",
+    "verified": "19 Dec",
+    "remaining": "Confirm a STUDIO run completes after the fixes; decide the Notion route."
+   },
+   {
+    "layer": "Instructions and workflows",
+    "status": "PI",
+    "evidence": "create-product is an executable pipeline. No Etsy production task is queued in the engine today.",
+    "ref": "Luma unblock session 19 Dec",
+    "verified": "19 Dec",
+    "remaining": "Owner decision which postponed tasks return."
+   },
+   {
+    "layer": "Memory, learning and improvement",
+    "status": "PI",
+    "evidence": "Product folders persist; no build times, no versions of products.",
+    "ref": "-",
+    "verified": "audit 18 Dec",
+    "remaining": "Build-time log."
+   },
+   {
+    "layer": "Evaluation, guardrails and execution",
+    "status": "PI",
+    "evidence": "Self-test exists but was never proven with a planted error. Old QA gave 99 verdicts (55 pass, 42 fail) from a reviewer that was not independent.",
+    "ref": "Luma product-quality-check",
+    "verified": "audit 18 Dec",
+    "remaining": "Replay past verdicts; planted formula error."
+   }
+  ]
+ },
+ {
+  "agent": "Bela",
+  "role": "Colouring Book Producer",
+  "verdict": "Needs targeted development",
+  "layers": [
+   {
+    "layer": "Brain and reasoning",
+    "status": "DO",
+    "evidence": "Profile only. The work is done today by an ordinary Claude chat with no persistent definition.",
+    "ref": "workforce/profiles/bela-colouring-book-producer.approved-2026-12-19.txt",
+    "verified": "19 Dec",
+    "remaining": "Agent definition from the real process."
+   },
+   {
+    "layer": "Knowledge and context",
+    "status": "PI",
+    "evidence": "Rich and current: live folder CB with prompts, style references, 17 product folders, overview file updated 19 Dec; brief and style bible in the project. The project's STATUS.md is outdated.",
+    "ref": "iCloud CB/05_PROMPTY, CB/PREHLAD.txt; Coloring Books/Prompty a texty/LENA_MARSH_BRIEF.md",
+    "verified": "19 Dec",
+    "remaining": "Series sheets; retire the stale status file."
+   },
+   {
+    "layer": "Skills and capabilities",
+    "status": "PI",
+    "evidence": "Installed skill coloring-studio is the 29 Oct version; versions 2-6 exist uninstalled. Python scripts from 29 Oct-7 Nov survive (kdp_pipeline.py, finalize_pages.py, check_listing.py, composite_mockup.py). Scripts for the CURRENT flow are not on disk: they lived in the chat sandbox.",
+    "ref": "~/.claude/skills/coloring-studio; Coloring Books/Pracovné balíky/coloring-studio 6/",
+    "verified": "19 Dec",
+    "remaining": "Rewrite and store the current scripts; update the skill."
+   },
+   {
+    "layer": "Tools and integrations",
+    "status": "PI",
+    "evidence": "Verified by output: 8 KDP books and 56 Etsy listings per files of 11 Dec (not verified online). Draft creation through the owner's Chrome is real practice: a one-shot reminder to create a KDP draft is scheduled for 20 Dec. That runs as chat on her Mac, not as an agent. The Coloring Books folder is not in the Remote Control list.",
+    "ref": "scheduled task trig_01UAVXHuTsQCXYbVyaKXQfwc (19 Dec); colouring process check 19 Dec",
+    "verified": "19 Dec",
+    "remaining": "Connect the folder; prove draft creation as agent work."
+   },
+   {
+    "layer": "Instructions and workflows",
+    "status": "PI",
+    "evidence": "The seven-step flow is documented from files (19 Dec) and in a docx of 14 Dec; executable only by a chat that re-creates parts each time.",
+    "ref": "~/My-Brain-Backups/2026-12-19-coloring-process.json",
+    "verified": "19 Dec",
+    "remaining": "Executable workflow with the six built-in checks."
+   },
+   {
+    "layer": "Memory, learning and improvement",
+    "status": "PI",
+    "evidence": "Overview file and product folders persist; lessons-log.md exists in the old package. Chat memory is lost between chats.",
+    "ref": "CB/PREHLAD.txt; reference/lessons-log.md",
+    "verified": "19 Dec",
+    "remaining": "Live status in the Brain; error log."
+   },
+   {
+    "layer": "Evaluation, guardrails and execution",
+    "status": "PI",
+    "evidence": "Past errors are known from files (barcode box, old cover, QR to example.com, ZIP over limit). check_listing.py exists (old). No test set.",
+    "ref": "colouring process check 19 Dec",
+    "verified": "19 Dec",
+    "remaining": "Checks for each known error; one book end to end as the test."
+   }
+  ]
+ },
+ {
+  "agent": "Ema",
+  "role": "Designer, listings and shops",
+  "verdict": "Needs substantial development",
+  "layers": [
+   {
+    "layer": "Brain and reasoning",
+    "status": "DO",
+    "evidence": "Profile only. muse.md is clear for Etsy (45 lines, 18 Dec), Luma only.",
+    "ref": "Luma .claude/agents/muse.md",
+    "verified": "audit 18 Dec",
+    "remaining": "Definition covering five businesses with isolation."
+   },
+   {
+    "layer": "Knowledge and context",
+    "status": "PI",
+    "evidence": "Luma: founder preferences (21 Nov) and a listing look the owner calls good. Colouring: a visual strategy document (18 Dec) and 12 mockup backgrounds. LinuaCars: KIT_STYLE.md (14 Dec). Melune: November documents the project calls stale. Merch: nothing.",
+    "ref": "NELA/00-CORE/FOUNDER-PREFERENCES.md; CB/06_MOCKUPY; KIT_STYLE.md",
+    "verified": "19 Dec",
+    "remaining": "Visual sheets for Melune, LinuaCars, Merch; confirm the colouring one is current."
+   },
+   {
+    "layer": "Skills and capabilities",
+    "status": "PI",
+    "evidence": "listing-visual-system skill with scripts (18 Dec), assigned to no agent. Colouring: composite_mockup.py and build_listing_graphics.py are the old versions; current ones not on disk.",
+    "ref": "Luma .claude/skills/listing-visual-system; coloring-studio 6/pipeline/",
+    "verified": "19 Dec",
+    "remaining": "Assign the Luma skill; rewrite colouring image scripts."
+   },
+   {
+    "layer": "Tools and integrations",
+    "status": "PI",
+    "evidence": "Python/Pillow rendering works. Canva connector connected, agent use unproven. MUSE has not run since 26 Nov. Who makes Luma's listing videos was not established by the audit.",
+    "ref": "audit 18 Dec",
+    "verified": "audit 18 Dec",
+    "remaining": "Find the video route; prove Canva or drop it."
+   },
+   {
+    "layer": "Instructions and workflows",
+    "status": "DO",
+    "evidence": "No workflow across businesses.",
+    "ref": "-",
+    "verified": "19 Dec",
+    "remaining": "Workflows per business."
+   },
+   {
+    "layer": "Memory, learning and improvement",
+    "status": "PI",
+    "evidence": "Design system files persist. No record of accepted versus changed visuals.",
+    "ref": "-",
+    "verified": "audit 18 Dec",
+    "remaining": "Acceptance log."
+   },
+   {
+    "layer": "Evaluation, guardrails and execution",
+    "status": "DO",
+    "evidence": "Listing card drafted (thumbnail crop check). No tests.",
+    "ref": "evaluation-layer profile",
+    "verified": "19 Dec",
+    "remaining": "Automatic comparison with the visual sheet; Etsy thumbnail check."
+   }
+  ]
+ },
+ {
+  "agent": "Hana",
+  "role": "Listing Writer",
+  "verdict": "Needs targeted development",
+  "layers": [
+   {
+    "layer": "Brain and reasoning",
+    "status": "PI",
+    "evidence": "lex.md is clear and current (38 lines, 18 Dec), Luma and Etsy only.",
+    "ref": "Luma .claude/agents/lex.md",
+    "verified": "audit 18 Dec",
+    "remaining": "Extend to KDP and Merch rules; human voice plus keyword precision."
+   },
+   {
+    "layer": "Knowledge and context",
+    "status": "PI",
+    "evidence": "Keyword database (8 Dec; numbers from reading pages, not a tool). Colouring listing texts exist in 17 product folders as examples. KDP rules: not written down.",
+    "ref": "KEYWORD-DATABASE.csv; CB/04_PRODUKTY",
+    "verified": "19 Dec",
+    "remaining": "KDP metadata rules verified on KDP's page; keyword data from Iris."
+   },
+   {
+    "layer": "Skills and capabilities",
+    "status": "IU",
+    "evidence": "create-listing skill with an automatic format gate (listing_gate.py), the only Luma skill with a real test; used in 8 LEX runs. listing-audit has no test and no output. keyword-research untested.",
+    "ref": "Luma .claude/skills/create-listing; listing_gate.py",
+    "verified": "audit 18 Dec",
+    "remaining": "Run the gate on a planted 14th tag and a trademark word; add description-versus-file check."
+   },
+   {
+    "layer": "Tools and integrations",
+    "status": "PI",
+    "evidence": "Files work. The workforce path for LEX's database was corrected today. Etsy statistics for audits: probe failing. No keyword tool.",
+    "ref": "Luma unblock session 19 Dec",
+    "verified": "19 Dec",
+    "remaining": "Data access via Iris and Ela."
+   },
+   {
+    "layer": "Instructions and workflows",
+    "status": "PI",
+    "evidence": "Listing package workflow executable for Luma. Colouring and KDP workflow lives in chat only.",
+    "ref": "-",
+    "verified": "19 Dec",
+    "remaining": "Write the colouring and KDP procedure."
+   },
+   {
+    "layer": "Memory, learning and improvement",
+    "status": "PI",
+    "evidence": "Keyword csv persists. No record of which listings were edited by the owner.",
+    "ref": "-",
+    "verified": "audit 18 Dec",
+    "remaining": "Edit log."
+   },
+   {
+    "layer": "Evaluation, guardrails and execution",
+    "status": "PI",
+    "evidence": "Format gate exists. Description errors were missed by agents (owner). No test set.",
+    "ref": "listing_gate.py",
+    "verified": "audit 18 Dec",
+    "remaining": "Ten listings through the new card."
+   }
+  ]
+ },
+ {
+  "agent": "Luna",
+  "role": "Social Content, Melune",
+  "verdict": "Needs targeted development",
+  "layers": [
+   {
+    "layer": "Brain and reasoning",
+    "status": "PI",
+    "evidence": "Four task instruction files run daily and are clear; operating document from 28 Nov is outdated in places (run cap 10 versus 20 in config). No agent definition.",
+    "ref": "~/.claude/scheduled-tasks/melune-*/SKILL.md; docs/OPERATING.md",
+    "verified": "audit 18 Dec",
+    "remaining": "Agent definition; resolve the cap contradiction."
+   },
+   {
+    "layer": "Knowledge and context",
+    "status": "PI",
+    "evidence": "Brand knowledge comes from 16-28 Nov documents the project itself calls stale; a newer master file (29 Nov) is not wired in. 147 content items exist in the database.",
+    "ref": "config/sources.json; var/melune.db",
+    "verified": "audit 18 Dec",
+    "remaining": "Wire current sources; visual sheet from Ema."
+   },
+   {
+    "layer": "Skills and capabilities",
+    "status": "PI",
+    "evidence": "No skills folder exists for Melune: all procedure lives in task prompts and Python.",
+    "ref": "Melune project (no .claude/skills)",
+    "verified": "audit 18 Dec",
+    "remaining": "Extract procedures into tested skills."
+   },
+   {
+    "layer": "Tools and integrations",
+    "status": "PI",
+    "evidence": "Instagram posting through the owner's Chrome: 7 of 10 planned posts published 1-19 Dec with links; three missed when Chrome was disconnected, runs still reported success. Threads: logged out since about 8 Dec, nothing scheduled after 18 Dec, 16 approved posts waiting. Pinterest: no proof any pin went out after 29 Nov. Account statistics file of 19 Dec: 1 follower, 0 views in 7 days.",
+    "ref": "Melune records check 19 Dec (var/melune.db, task run list)",
+    "verified": "19 Dec",
+    "remaining": "Owner signs in to Threads; verification and catch-up; honest restart of the account."
+   },
+   {
+    "layer": "Instructions and workflows",
+    "status": "PI",
+    "evidence": "Executable daily tasks exist. No catch-up, no verification independent of the task's own report.",
+    "ref": "melune-ig-daily-post; melune-schedule-week",
+    "verified": "19 Dec",
+    "remaining": "Verify-after-publish and catch-up steps."
+   },
+   {
+    "layer": "Memory, learning and improvement",
+    "status": "PI",
+    "evidence": "melune.db keeps content items, statuses and links. Chat memory file has no entry since 28 Nov.",
+    "ref": "var/melune.db; docs/chat/MEMORY.md",
+    "verified": "19 Dec",
+    "remaining": "Result per post linked to numbers."
+   },
+   {
+    "layer": "Evaluation, guardrails and execution",
+    "status": "DO",
+    "evidence": "Shop post card drafted. No tests. Runs reported success on days nothing was posted.",
+    "ref": "evaluation-standards.txt card 9",
+    "verified": "19 Dec",
+    "remaining": "Watcher check; card calibration."
+   }
+  ]
+ },
+ {
+  "agent": "Rea",
+  "role": "Social Content, LinuaCars",
+  "verdict": "Needs targeted development",
+  "layers": [
+   {
+    "layer": "Brain and reasoning",
+    "status": "PI",
+    "evidence": "Five task prompts plus a brief and a skill that contradict each other (prepare-only versus send and schedule); the newest rule lives only in task prompts.",
+    "ref": "hq/linua/vera/VERA-BRIEF.md; .claude/skills/vera; vera-* task prompts",
+    "verified": "audit 18 Dec",
+    "remaining": "One definition; remove the contradiction."
+   },
+   {
+    "layer": "Knowledge and context",
+    "status": "PI",
+    "evidence": "Marketing ledger (15 Dec), KIT_STYLE.md (14 Dec), playbook (7 Nov), organic strategy (23 Nov).",
+    "ref": "hq/linua/vera/MARKETING-LEDGER.md",
+    "verified": "audit 18 Dec",
+    "remaining": "Register sources; reel style v6 awaits the owner's yes since 12 Dec."
+   },
+   {
+    "layer": "Skills and capabilities",
+    "status": "PI",
+    "evidence": "One large 'vera' skill; scripts hq_mkt.py, render.py. No tests.",
+    "ref": ".claude/skills/vera",
+    "verified": "audit 18 Dec",
+    "remaining": "Split into reel, pin, review skills with tests."
+   },
+   {
+    "layer": "Tools and integrations",
+    "status": "PI",
+    "evidence": "Pinterest scheduling ran 15 Dec. Reel batch of 17 Dec produced nothing new. Shopify and Meta data stale since 4-5 Dec. Tasks still use an old folder path through a symlink.",
+    "ref": "audit 18 Dec",
+    "verified": "audit 18 Dec",
+    "remaining": "Verify pins actually published; fix paths."
+   },
+   {
+    "layer": "Instructions and workflows",
+    "status": "PI",
+    "evidence": "Tasks run on schedule; no verification that posts are out.",
+    "ref": "vera-pinterest-gift-pins; linuacars-reel-batches",
+    "verified": "audit 18 Dec",
+    "remaining": "Verify-after-publish."
+   },
+   {
+    "layer": "Memory, learning and improvement",
+    "status": "PI",
+    "evidence": "Ledger and run files persist.",
+    "ref": "-",
+    "verified": "audit 18 Dec",
+    "remaining": "Per-post results."
+   },
+   {
+    "layer": "Evaluation, guardrails and execution",
+    "status": "DO",
+    "evidence": "No tests.",
+    "ref": "-",
+    "verified": "19 Dec",
+    "remaining": "Card calibration."
+   }
+  ]
+ },
+ {
+  "agent": "Olia",
+  "role": "Outreach",
+  "verdict": "Needs targeted development",
+  "layers": [
+   {
+    "layer": "Brain and reasoning",
+    "status": "PI",
+    "evidence": "Task prompts for send and inbox are clear and run. No agent definition; creator rules contradict (see Rea).",
+    "ref": "kairo-b2b-send, kairo-b2b-inbox, vera-creator-outreach task prompts",
+    "verified": "audit 18 Dec",
+    "remaining": "One definition; three notebooks."
+   },
+   {
+    "layer": "Knowledge and context",
+    "status": "PI",
+    "evidence": "CRM workbook and run folders; authorisation file for creators; templates.",
+    "ref": "hq/linua/vera/creators/AUTHORIZATION.md; CRM workbook",
+    "verified": "audit 18 Dec",
+    "remaining": "Melune creator criteria and templates do not exist."
+   },
+   {
+    "layer": "Skills and capabilities",
+    "status": "IU",
+    "evidence": "sales_engine.py with daily limit and a New York send window enforced in code, plus two test sets (l0_tests, live_tests). I did not run the tests. Creator search produces 0 new contacts in recent runs.",
+    "ref": "LINUA hq/linua/tools/sales_engine.py",
+    "verified": "audit 18 Dec",
+    "remaining": "Run the tests; fix creator discovery."
+   },
+   {
+    "layer": "Tools and integrations",
+    "status": "VW",
+    "evidence": "B2B: 22 live send runs since 23 Nov through Gmail, inbox check daily. First emails blocked by the engine's own calendar until 1 Jan. Since the Mac moved to UTC+7 sends land about an hour later, near the end of the window.",
+    "ref": "audit 18 Dec; time zone check 19 Dec",
+    "verified": "19 Dec",
+    "remaining": "Owner said B2B timing can stay; label only."
+   },
+   {
+    "layer": "Instructions and workflows",
+    "status": "PI",
+    "evidence": "B2B workflow executable and enforced. Creator workflow runs but finds nobody. Alert for an interested contact is a written rule, not a mechanism.",
+    "ref": "-",
+    "verified": "audit 18 Dec",
+    "remaining": "Alert mechanism; budget counter."
+   },
+   {
+    "layer": "Memory, learning and improvement",
+    "status": "PI",
+    "evidence": "CRM workbook persists per contact. No measure of what outreach produced.",
+    "ref": "CRM workbook",
+    "verified": "audit 18 Dec",
+    "remaining": "Outcome fields."
+   },
+   {
+    "layer": "Evaluation, guardrails and execution",
+    "status": "PI",
+    "evidence": "Engine tests exist; limits enforced in code (the only place in the system). No evaluation of message quality.",
+    "ref": "sales_engine.py",
+    "verified": "audit 18 Dec",
+    "remaining": "Outreach card; staged interested reply."
+   }
+  ]
+ },
+ {
+  "agent": "Petra",
+  "role": "Shop Operator",
+  "verdict": "Needs substantial development",
+  "layers": [
+   {
+    "layer": "Brain and reasoning",
+    "status": "DO",
+    "evidence": "Profile only. Ivy's role is a one-line mission written before launch; SOREN has no instructions.",
+    "ref": "config/roadmap.json team[]",
+    "verified": "audit 18 Dec",
+    "remaining": "Definition."
+   },
+   {
+    "layer": "Knowledge and context",
+    "status": "PI",
+    "evidence": "Theme files, product pages, a Shopify gateway repository with its own audit log. Readiness list shows NOT_READY in 15 of 16 points while the shop is live.",
+    "ref": "~/LINUA-Backups/shopify/melune/audit/; hq/tools/shopify_gateway",
+    "verified": "19 Dec",
+    "remaining": "Current shop state: unknown since 4 Dec."
+   },
+   {
+    "layer": "Skills and capabilities",
+    "status": "PI",
+    "evidence": "theme_cli and gateway scripts exist; 52 theme edits by Ivy, deployed and verified in November. Adding a product through Printify was done by chat; the procedure is written nowhere.",
+    "ref": "shopify_gateway; theme_cli",
+    "verified": "audit 18 Dec",
+    "remaining": "Write and test the product procedure; order watch."
+   },
+   {
+    "layer": "Tools and integrations",
+    "status": "MI",
+    "evidence": "Shopify read fails today for Melune (token exchange failed) and has been stale for LinuaCars since 4-5 Dec. Order hand-off to Printify was never verified by an agent (task blocked).",
+    "ref": "Melune records check 19 Dec; audit 18 Dec",
+    "verified": "19 Dec",
+    "remaining": "Owner must sign in again. Nothing else in this role can be tested before that."
+   },
+   {
+    "layer": "Instructions and workflows",
+    "status": "DO",
+    "evidence": "No workflow.",
+    "ref": "-",
+    "verified": "19 Dec",
+    "remaining": "Workflows with before/after and undo."
+   },
+   {
+    "layer": "Memory, learning and improvement",
+    "status": "PI",
+    "evidence": "Gateway audit log records calls until 4 Dec.",
+    "ref": "audit/2026-12.jsonl",
+    "verified": "19 Dec",
+    "remaining": "Change log."
+   },
+   {
+    "layer": "Evaluation, guardrails and execution",
+    "status": "DO",
+    "evidence": "Shop change card drafted. No tests.",
+    "ref": "evaluation-standards.txt card 11",
+    "verified": "19 Dec",
+    "remaining": "Staged stuck order; five changes with undo."
+   }
+  ]
+ }
+]
