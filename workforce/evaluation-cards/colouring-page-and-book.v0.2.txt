@@ -1,0 +1,25 @@
+EVALUATION CARD: COLOURING PAGE AND BOOK INTERIOR. Version 0.2, 19 December 2026. Built from the owner's answers in the Quality Gate review. Not built as software; not calibrated yet.
+
+APPLIES TO: Coloring Books (Etsy: books, bundles, activity books, single pages; KDP: whole books). Same quality standard on both; the format differs per series sheet.
+
+THREE RESULTS PER PAGE
+PASS. REPAIR (page is good, local flaw: exact place and action named; the Designer repairs; re-check). REGENERATE (flaw in the main subject or across the whole page).
+Until agent repairs are proven as clean as her Procreate cleanup, REPAIR pages go to her with the places marked.
+
+REPAIR (local): open shape or broken/doubled line, only where it really prevents colouring (imperfect shapes are fine); small flaw or odd element in the background (erase it, keep the rest); stray text or signature (erase); grey or shading on a small part.
+REGENERATE: malformed face or hands of the main subject; a recurring character that does not match; shading or grey across the page; resolution below print quality.
+
+SERIES SHEET (one per book or series, versioned)
+Line weight (one for the whole book; differs between books), style, audience and difficulty (set by her beforehand; mostly adults, on the simpler side), format, characters if any. A page is judged against the sheet of its own book. When she moves the style on, a new sheet version is made; older books keep theirs.
+Recurring character (rare): same face, hair and proportions. Clothing may change.
+
+DIFFICULTY
+Known tendencies: ChatGPT images come out too simple, Midjourney too complex. The card measures density against the sheet's target and flags both directions. Accepted fix for too-simple images: three or four single objects combined on one page.
+
+WHOLE BOOK
+No repeated or near-duplicate pages; variety of motifs; one consistent vibe across the book; one line weight; page count and format per the sheet.
+
+TRIAL MODE FOR A NEW TYPE OF BOOK
+Only technical checks run (lines, shapes, resolution). Style is not judged. She decides; what she approves becomes the first series sheet.
+
+OPEN: weights of scored criteria; location of a finished reference book and raw outputs on the Mac; whether an agent can make local repairs cleanly (part of the image-generation test).
