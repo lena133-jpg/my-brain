@@ -1,0 +1,137 @@
+WORKFORCE REDESIGN PROPOSAL (Phase 4). 19 December 2026. For the owner's approval. Nothing in it has been changed on the Mac or in any agent.
+
+Built on: the Phase 1 audit (39 agents, 36 scheduled tasks, 29 project skills), the Phase 2 scorecard, and the requirements she validated on 19 December for Luma Maison, LinuaCars, Melune, Personal Brand and Coloring Books, plus Merch on Demand (fill to 100 products within a month, then leave) and Far Found (keep alive at a minimum, without her).
+
+1. THE IDEA IN ONE PARAGRAPH
+Today each business has its own team that was built separately, so the same job exists four or five times, nothing is shared and nothing is tested. The proposal turns this into one workforce in four layers: plain scheduled jobs for anything predictable, one shared library of skills, a small set of shared agents that load a separate context pack per business, and a few dedicated agents where the work is truly unique. My Brain is the one place where work is given, routed, checked and shown.
+
+2. THE FOUR LAYERS
+A. Workflow services (no agent, no judgement, just reliable jobs)
+- Daily numbers: Etsy (Luma Maison, Lena Marsh), Shopify (LinuaCars, Melune), KDP and Merch reports, Instagram, Pinterest and Threads figures, written into My Brain every morning.
+- Competitor watchlist: a fixed list per business, checked daily, changes recorded.
+- Publishing queue: approved posts for LinuaCars, Melune and Luma Maison scheduled to Pinterest, Instagram and Threads through one publisher, with a check afterwards that the post really exists.
+- Lead alert: a reply that shows real interest reaches her the same day.
+- Creator budget ledger: spending per business against the 150 a month cap.
+- Pin and image rendering from templates.
+- Trend signal collection: rising searches and saves, marketplace suggestions, seasonal calendar, gathered weekly as raw material for the analyst.
+- Health checks: logins still valid, the shop gateway alive, the backup written, the Mac awake. Failures are reported, not swallowed.
+
+B. Shared skill library (one copy of each, versioned, with a test set)
+- Marketplace research: demand, competitors, complaints, keywords (from Luma Maison's existing skills, generalised).
+- Product: ideation and scoring, product standards, quality checklists.
+- Listing: Etsy listing, KDP metadata, Merch listing, shop product text.
+- Content: hooks (with a log of what worked), reel script, carousel, captions, weekly plan, content principles.
+- Books: colouring book assembly and specifications, activity book formats.
+- Outreach: creator outreach, B2B sequence, reply classification.
+- Reporting: daily line, twice-weekly report, weekly review.
+Each business adds only what is truly its own.
+
+C. Business context packs (kept apart, loaded per task)
+One pack per business: brand and voice, products and prices, audience, goals and numbers, what the team may do without asking, what always goes to her, budgets, accounts it may touch. An agent working for Melune never receives LinuaCars' pack.
+
+D. Agents (14, down from 39)
+Shared
+1. The House (orchestrator, inside My Brain). Takes what she asks, decides which business and which agent, hands over the right context pack, follows the work, brings back the result. Replaces five separate coordinators.
+2. Market and Trend Analyst. Demand, competitors and early trend signals for products and for content. Keeps a log of every trend call and its outcome, so the hit rate is known.
+3. Product Planner. Chooses what to build from the analyst's evidence, with a written score. Serves Luma Maison, Coloring Books and Merch.
+4. Product Builder. Builds the product to a finished state: Luma Maison digital products, colouring and activity books, Merch design packs.
+5. Designer. Covers, listing images, carousels, visual systems. One craft, one locked design system per brand.
+6. Listing Writer. Titles, tags, descriptions and metadata for Etsy, KDP, Merch and the two shops.
+7. Shop Content Producer. Posts, pins and product reels for LinuaCars, Melune and Luma Maison's passive minimum, delivered into the publishing queue.
+8. Outreach Agent. Creators for both shops and B2B for LinuaCars: lists, agreed templates, tracking, reply handling, budget.
+9. Shop Operator. Changes in the two Shopify shops within her limits: texts, prices, pages, hiding old products. Kept separate because it holds write access to live shops.
+10. Business Analyst. Reads the daily numbers and says what they mean: the daily line, Monday and Thursday reports for LinuaCars, weekly reviews, why something does not move.
+11. Quality Gate. One independent checker with a separate scorecard per kind of work (product, listing, content, voice). Read-only tools, never fixes the work itself. This is what replaces her reviewing every output.
+Dedicated to the Personal Brand
+12. Personal Brand Writer. Works from her real voice (dictated messages, reel transcripts). For her own ideas it edits her words and does not write new ones. Carries the hooks skill.
+13. Video Editor. From her footage to a finished reel on her Mac. Serves the shops' product reels second.
+14. Psychology Advisor. Checks and proposes the psychology content. Kept as it is: it works and fits 30 percent of her content.
+
+3. WHAT HAPPENS TO EACH EXISTING AGENT
+Luma Maison
+- ALEX: MERGE into The House and the Business Analyst. Its brief and weekly review become reporting skills.
+- MAYA: DEPRECATE. Instagram is a passive minimum now; pins move to the Shop Content Producer and the publishing queue.
+- VERA: MERGE into the Quality Gate. Her checklist becomes the product scorecard.
+- IVY: DEPRECATE. The website runs passively.
+- NELA: CONVERT TO WORKFLOW. The Etsy pipeline becomes a fixed sequence of steps; her seven skills go to the library.
+- STUDIO: KEEP and REDESIGN as the Product Builder. Idle since late November; has to run reliably.
+- MUSE: MERGE into the Designer.
+- NOVA: KEEP as the Product Planner, now shared.
+- SCOUT and ATLAS: MERGE into the Market and Trend Analyst.
+- LEX: KEEP as the Listing Writer, now shared.
+- REEL DIRECTOR: DEPRECATE. No runs, no tasks, no Luma reels.
+- FINANCE CONTROLLER: CONVERT TO SKILL. A finance fact checklist used by the Quality Gate on finance products.
+LinuaCars
+- ORION: CONVERT TO WORKFLOW (daily data refresh) and Business Analyst (reports).
+- KAIRO: MERGE into the Outreach Agent.
+- VERA: REDESIGN and split: content to the Shop Content Producer, creators to the Outreach Agent, weekly review to the Business Analyst.
+- ELIAS: MERGE into the Business Analyst.
+- SOREN: MERGE into the Shop Operator.
+- VESPER: MERGE into the Quality Gate.
+- REN: DEPRECATE. It was only a name.
+- Supervisor: DEPRECATE. Already switched off.
+Personal Brand
+- Brand Director: MERGE into The House with the Personal Brand context.
+- Quality Editor: MERGE into the Quality Gate. Its scorecard is the best one and becomes the content scorecard.
+- Head Writer: REDESIGN as the Personal Brand Writer.
+- Art Director: MERGE into the Designer, after the visual identity is decided.
+- Reel Director: KEEP as the Video Editor, updated.
+- Psychology Advisor: KEEP.
+- Content Strategist: CONVERT TO SKILL (weekly plan).
+- Trend Scout: REDESIGN into the Market and Trend Analyst, on a schedule.
+Melune
+- ALEX: DEPRECATE (The House).
+- MAYA and MUSE: MERGE into the Shop Content Producer.
+- IVY: MERGE into the Shop Operator.
+- VERA: MERGE into the Quality Gate.
+- SCOUT and ATLAS: MERGE into the Market and Trend Analyst.
+- NOVA: DEPRECATE. She adds products herself.
+- LEX: CONVERT TO SKILL (policy drafts on request).
+- Operator: CONVERT TO WORKFLOW (publishing queue, her HQ inbox).
+Nothing is switched off until its replacement has passed its tests on real work.
+
+4. NEW THINGS TO BUILD
+- The House as orchestrator, using the agent and skill registry.
+- Business Analyst, Outreach Agent, Shop Content Producer, Quality Gate: new shared agents assembled from the best existing parts.
+- Coloring Books: its whole line (trend read for Etsy and KDP separately, planning, building, design, listing, drafts on both), reusing the shared Etsy skills.
+- The trend call log with outcomes.
+- The hooks skill with a test set.
+- Her voice corpus.
+- A product viewer in My Brain: every finished product opens with one click.
+- The daily report in My Brain.
+
+5. WHERE IT RUNS
+- No new framework. Everything stays on Claude: sessions started from My Brain (this already works), scheduled jobs, and the engines that exist. No n8n and no agent framework is needed for this design; adding one would be complexity without a reason.
+- One home for definitions: agents, skills and context packs live in one repository and are shown in My Brain's Staff room. Today the same skill exists in up to seven copies.
+- Jobs that do not need her Mac (numbers, publishing through proper connections, the trend signals) should move to the cloud over time, so they stop depending on one laptop being awake.
+
+6. HOW SHE STOPS CHECKING EVERYTHING
+- Every agent gets a written specification and a small test set before it replaces anything.
+- The Quality Gate scores each output; she sees the score, a sample and only the exceptions.
+- Measured per agent: share of outputs passed first time, share she had to correct, failures, time.
+- Every change to an agent is a new version with test results and her approval before it goes live, and can be rolled back.
+
+7. ORDER OF WORK
+Step 0, now, with her approval item by item: remove the permission that lets a task publish on Etsy, switch off the 15 dead tasks, repair the silent backup, correct the one hour time shift. Low risk, all reversible.
+Step 1, until 31 December: do NOT rebuild Luma Maison during the sprint. Unblock the existing engine (builders idle, timeouts, wrong file paths) so 16 listings can be reached.
+Step 2: registry, skill library and specifications in the Staff room.
+Step 3: Coloring Books line, the first one built the new way, including an image generation test she judges blind.
+Step 4: shared publishing queue and outreach, Melune first, then LinuaCars.
+Step 5: Personal Brand: voice corpus, hooks, visual identity (three directions, she picks), trend analyst on a schedule.
+Step 6: move Luma Maison onto the shared agents after the sprint.
+Step 7: evaluation, versioning, approvals as a permanent system.
+Step 8: retire old agents one by one after their replacements pass.
+Step 9: the public showcase and the agent series for her Instagram.
+
+8. WHAT IT COSTS AND WHAT IT SAVES (no invented figures)
+- Fewer runs: today Luma Maison alone may spend up to 60 runs a day and a third of all its runs failed. Predictable jobs stop using an agent at all.
+- Fewer things to maintain: 14 agent definitions instead of 39, one copy of each skill instead of up to seven, one publisher instead of one per business.
+- New cost: building and testing the shared agents, and her time for decisions at each step. Possible new subscriptions: a publishing connection, an image generation service, optionally one research tool. Each will be proposed with its price before anything is bought.
+- Risk: a shared agent that fails affects several businesses at once. That is why nothing old is retired before the new one passes, and why context packs and permissions stay separate.
+
+9. WHAT IS NOT CERTAIN
+- Whether image generation by agents can reach her standard: to be tested, not promised.
+- Whether reels can be published reliably without her browser: depends on the publishing connection chosen.
+- Whether 50 to 100 orders a month is reachable for the shops in three months without ads: the reports will show leading numbers early.
+- Trend prediction is early signals plus a seasonal lead, not certainty; the log will show how often it is right.
+- Two merges should be decided by test, not on paper: Product Planner inside the Analyst, and the Psychology Advisor as a skill.
