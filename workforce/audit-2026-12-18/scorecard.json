@@ -1,0 +1,743 @@
+[
+ {
+  "name": "ALEX",
+  "hq": "Luma Maison",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 3,
+   "Tools": 3,
+   "Instructions": 3,
+   "Memory": 3,
+   "Evaluation": 3,
+   "Execution": 2
+  },
+  "average": 2.7,
+  "maturity": "Functional",
+  "use": "daily",
+  "value": "high",
+  "family": "chief of staff",
+  "note": "Works, but 107 of its runs went to diagnosing engine failures; no agent file of its own."
+ },
+ {
+  "name": "MAYA",
+  "hq": "Luma Maison",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 2,
+   "Tools": 2,
+   "Instructions": 2,
+   "Memory": 3,
+   "Evaluation": 3,
+   "Execution": 2
+  },
+  "average": 2.3,
+  "maturity": "Functional",
+  "use": "weekly",
+  "value": "low",
+  "family": "marketing and content",
+  "note": "Built for Instagram, which is now a passive minimum; owns Pinterest, which is not connected."
+ },
+ {
+  "name": "VERA",
+  "hq": "Luma Maison",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 3,
+   "Tools": 3,
+   "Instructions": 3,
+   "Memory": 3,
+   "Evaluation": 3,
+   "Execution": 3
+  },
+  "average": 2.9,
+  "maturity": "Functional",
+  "use": "weekly",
+  "value": "high",
+  "family": "quality check",
+  "note": "The gate she will rely on instead of checking herself; Etsy-centred, no test set."
+ },
+ {
+  "name": "IVY",
+  "hq": "Luma Maison",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 2,
+   "Tools": 3,
+   "Instructions": 3,
+   "Memory": 2,
+   "Evaluation": 3,
+   "Execution": 2
+  },
+  "average": 2.4,
+  "maturity": "Functional",
+  "use": "weekly",
+  "value": "low",
+  "family": "web",
+  "note": "Website now runs passively; definition predates the pivot."
+ },
+ {
+  "name": "NELA",
+  "hq": "Luma Maison",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 3,
+   "Tools": 3,
+   "Instructions": 1,
+   "Memory": 3,
+   "Evaluation": 3,
+   "Execution": 2
+  },
+  "average": 2.4,
+  "maturity": "Functional",
+  "use": "weekly",
+  "value": "high",
+  "family": "Etsy operations",
+  "note": "Owns the Etsy line that is now the one priority, on a 14 line definition."
+ },
+ {
+  "name": "STUDIO",
+  "hq": "Luma Maison",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 3,
+   "Tools": 3,
+   "Instructions": 3,
+   "Memory": 2,
+   "Evaluation": 3,
+   "Execution": 1
+  },
+  "average": 2.4,
+  "maturity": "Functional",
+  "use": "idle since late Nov",
+  "value": "high",
+  "family": "product building",
+  "note": "The builder; idle while holding approved tasks."
+ },
+ {
+  "name": "MUSE",
+  "hq": "Luma Maison",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 3,
+   "Tools": 3,
+   "Instructions": 3,
+   "Memory": 2,
+   "Evaluation": 3,
+   "Execution": 1
+  },
+  "average": 2.4,
+  "maturity": "Functional",
+  "use": "idle since late Nov",
+  "value": "high",
+  "family": "design",
+  "note": "Premium design is her stated need; idle since 26 Nov."
+ },
+ {
+  "name": "NOVA",
+  "hq": "Luma Maison",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 3,
+   "Tools": 3,
+   "Instructions": 3,
+   "Memory": 3,
+   "Evaluation": 3,
+   "Execution": 2
+  },
+  "average": 2.7,
+  "maturity": "Functional",
+  "use": "weekly",
+  "value": "high",
+  "family": "product strategy",
+  "note": "Chooses what to build; she no longer approves ideas, so its scoring must be trusted."
+ },
+ {
+  "name": "SCOUT",
+  "hq": "Luma Maison",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 3,
+   "Tools": 3,
+   "Instructions": 3,
+   "Memory": 3,
+   "Evaluation": 3,
+   "Execution": 2
+  },
+  "average": 2.7,
+  "maturity": "Functional",
+  "use": "weekly",
+  "value": "high",
+  "family": "research",
+  "note": ""
+ },
+ {
+  "name": "ATLAS",
+  "hq": "Luma Maison",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 1,
+   "Tools": 3,
+   "Instructions": 3,
+   "Memory": 3,
+   "Evaluation": 3,
+   "Execution": 2
+  },
+  "average": 2.4,
+  "maturity": "Functional",
+  "use": "weekly",
+  "value": "high",
+  "family": "research",
+  "note": "Registry points it at a database path that does not exist."
+ },
+ {
+  "name": "LEX",
+  "hq": "Luma Maison",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 1,
+   "Tools": 3,
+   "Instructions": 3,
+   "Memory": 3,
+   "Evaluation": 3,
+   "Execution": 2
+  },
+  "average": 2.4,
+  "maturity": "Functional",
+  "use": "weekly",
+  "value": "high",
+  "family": "Etsy search",
+  "note": "Registry points it at a database path that does not exist."
+ },
+ {
+  "name": "REEL DIRECTOR",
+  "hq": "Luma Maison",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 2,
+   "Tools": 3,
+   "Instructions": 3,
+   "Memory": 1,
+   "Evaluation": 2,
+   "Execution": 1
+  },
+  "average": 2.0,
+  "maturity": "Developing",
+  "use": "never in engine",
+  "value": "none",
+  "family": "reels",
+  "note": "No engine runs, no tasks; Luma reels are out of scope now."
+ },
+ {
+  "name": "FINANCE CONTROLLER",
+  "hq": "Luma Maison",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 3,
+   "Tools": 3,
+   "Instructions": 3,
+   "Memory": 1,
+   "Evaluation": 1,
+   "Execution": 1
+  },
+  "average": 2.0,
+  "maturity": "Developing",
+  "use": "never in engine",
+  "value": "low",
+  "family": "content check",
+  "note": "Its sign-off leaves no trace in logs; exists for Instagram content."
+ },
+ {
+  "name": "ORION",
+  "hq": "Linua",
+  "scores": {
+   "Brain": 1,
+   "Knowledge": 3,
+   "Tools": 2,
+   "Instructions": 2,
+   "Memory": 3,
+   "Evaluation": 2,
+   "Execution": 3
+  },
+  "average": 2.3,
+  "maturity": "Functional",
+  "use": "daily",
+  "value": "high",
+  "family": "chief of staff",
+  "note": "Does real daily work; role card predates the tasks that now do its job."
+ },
+ {
+  "name": "KAIRO",
+  "hq": "Linua",
+  "scores": {
+   "Brain": 1,
+   "Knowledge": 3,
+   "Tools": 2,
+   "Instructions": 2,
+   "Memory": 3,
+   "Evaluation": 2,
+   "Execution": 3
+  },
+  "average": 2.3,
+  "maturity": "Functional",
+  "use": "daily",
+  "value": "medium",
+  "family": "B2B sales",
+  "note": "Sends real email with journals; no positive reply yet; registry says the opposite of what it does."
+ },
+ {
+  "name": "VERA",
+  "hq": "Linua",
+  "scores": {
+   "Brain": 1,
+   "Knowledge": 2,
+   "Tools": 2,
+   "Instructions": 2,
+   "Memory": 3,
+   "Evaluation": 2,
+   "Execution": 3
+  },
+  "average": 2.1,
+  "maturity": "Developing",
+  "use": "daily",
+  "value": "high",
+  "family": "marketing and content",
+  "note": "Carries the organic growth she wants; brief says prepare-only while tasks send and publish."
+ },
+ {
+  "name": "ELIAS",
+  "hq": "Linua",
+  "scores": {
+   "Brain": 1,
+   "Knowledge": 1,
+   "Tools": 1,
+   "Instructions": 1,
+   "Memory": 2,
+   "Evaluation": 1,
+   "Execution": 1
+  },
+  "average": 1.1,
+  "maturity": "Experimental",
+  "use": "label only",
+  "value": "low",
+  "family": "finance",
+  "note": "No instructions; a label on shift work."
+ },
+ {
+  "name": "SOREN",
+  "hq": "Linua",
+  "scores": {
+   "Brain": 1,
+   "Knowledge": 1,
+   "Tools": 1,
+   "Instructions": 1,
+   "Memory": 1,
+   "Evaluation": 1,
+   "Execution": 1
+  },
+  "average": 1.0,
+  "maturity": "Experimental",
+  "use": "dormant",
+  "value": "low",
+  "family": "shop operations",
+  "note": "No instructions."
+ },
+ {
+  "name": "VESPER",
+  "hq": "Linua",
+  "scores": {
+   "Brain": 1,
+   "Knowledge": 1,
+   "Tools": 1,
+   "Instructions": 1,
+   "Memory": 1,
+   "Evaluation": 1,
+   "Execution": 1
+  },
+  "average": 1.0,
+  "maturity": "Experimental",
+  "use": "label only",
+  "value": "low",
+  "family": "quality check",
+  "note": "The 'independent' check is the same session; never assigned a task."
+ },
+ {
+  "name": "REN",
+  "hq": "Linua",
+  "scores": {
+   "Brain": 0,
+   "Knowledge": 0,
+   "Tools": 0,
+   "Instructions": 0,
+   "Memory": 0,
+   "Evaluation": 0,
+   "Execution": 0
+  },
+  "average": 0.0,
+  "maturity": "Experimental",
+  "use": "never",
+  "value": "none",
+  "family": "none",
+  "note": "A name only."
+ },
+ {
+  "name": "Supervízor",
+  "hq": "Linua",
+  "scores": {
+   "Brain": 0,
+   "Knowledge": 0,
+   "Tools": 0,
+   "Instructions": 0,
+   "Memory": 1,
+   "Evaluation": 0,
+   "Execution": 0
+  },
+  "average": 0.1,
+  "maturity": "Experimental",
+  "use": "off since 8 Dec",
+  "value": "none",
+  "family": "supervisor",
+  "note": "Switched off."
+ },
+ {
+  "name": "Brand Director",
+  "hq": "Personal Brand",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 2,
+   "Tools": 2,
+   "Instructions": 2,
+   "Memory": 3,
+   "Evaluation": 2,
+   "Execution": 2
+  },
+  "average": 2.1,
+  "maturity": "Developing",
+  "use": "daily",
+  "value": "high",
+  "family": "chief of staff",
+  "note": "Works; its instructions are 24 KB of layered overrides."
+ },
+ {
+  "name": "Quality Editor",
+  "hq": "Personal Brand",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 2,
+   "Tools": 3,
+   "Instructions": 4,
+   "Memory": 1,
+   "Evaluation": 3,
+   "Execution": 2
+  },
+  "average": 2.4,
+  "maturity": "Functional",
+  "use": "73 runs",
+  "value": "high",
+  "family": "quality check",
+  "note": "Clear scoring; must read a 48 KB lessons file each time."
+ },
+ {
+  "name": "Head Writer",
+  "hq": "Personal Brand",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 2,
+   "Tools": 2,
+   "Instructions": 2,
+   "Memory": 1,
+   "Evaluation": 3,
+   "Execution": 2
+  },
+  "average": 2.0,
+  "maturity": "Developing",
+  "use": "regular",
+  "value": "high",
+  "family": "writing",
+  "note": "No script usable as first draft, by her word; carries a rule she banned."
+ },
+ {
+  "name": "Art Director",
+  "hq": "Personal Brand",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 2,
+   "Tools": 2,
+   "Instructions": 2,
+   "Memory": 2,
+   "Evaluation": 3,
+   "Execution": 2
+  },
+  "average": 2.1,
+  "maturity": "Developing",
+  "use": "regular",
+  "value": "high",
+  "family": "design",
+  "note": "Names a retired template and font; visual identity not settled."
+ },
+ {
+  "name": "Reel Director",
+  "hq": "Personal Brand",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 2,
+   "Tools": 2,
+   "Instructions": 2,
+   "Memory": 1,
+   "Evaluation": 3,
+   "Execution": 2
+  },
+  "average": 2.0,
+  "maturity": "Developing",
+  "use": "last 14 Dec",
+  "value": "high",
+  "family": "reels",
+  "note": "Recent cuts were done by the main session instead."
+ },
+ {
+  "name": "Psychology Advisor",
+  "hq": "Personal Brand",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 3,
+   "Tools": 3,
+   "Instructions": 4,
+   "Memory": 3,
+   "Evaluation": 3,
+   "Execution": 2
+  },
+  "average": 2.9,
+  "maturity": "Functional",
+  "use": "regular",
+  "value": "high",
+  "family": "psychology check",
+  "note": "Clear steps and verdict format; fits 30 percent of her content."
+ },
+ {
+  "name": "Content Strategist",
+  "hq": "Personal Brand",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 2,
+   "Tools": 2,
+   "Instructions": 2,
+   "Memory": 1,
+   "Evaluation": 3,
+   "Execution": 2
+  },
+  "average": 2.0,
+  "maturity": "Developing",
+  "use": "4 runs",
+  "value": "medium",
+  "family": "marketing and content",
+  "note": "Built on the cancelled 90 day series."
+ },
+ {
+  "name": "Trend Scout",
+  "hq": "Personal Brand",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 1,
+   "Tools": 2,
+   "Instructions": 2,
+   "Memory": 1,
+   "Evaluation": 1,
+   "Execution": 1
+  },
+  "average": 1.4,
+  "maturity": "Developing",
+  "use": "3 runs, none since 9 Dec",
+  "value": "high",
+  "family": "research",
+  "note": "She needs trends; it has no logged-in Instagram and no report exists."
+ },
+ {
+  "name": "ALEX",
+  "hq": "Melune",
+  "scores": {
+   "Brain": 3,
+   "Knowledge": 2,
+   "Tools": 3,
+   "Instructions": 3,
+   "Memory": 1,
+   "Evaluation": 3,
+   "Execution": 1
+  },
+  "average": 2.3,
+  "maturity": "Functional",
+  "use": "idle since 28 Nov",
+  "value": "medium",
+  "family": "chief of staff",
+  "note": "Coordination used twice."
+ },
+ {
+  "name": "MAYA",
+  "hq": "Melune",
+  "scores": {
+   "Brain": 3,
+   "Knowledge": 2,
+   "Tools": 3,
+   "Instructions": 2,
+   "Memory": 1,
+   "Evaluation": 3,
+   "Execution": 1
+  },
+  "average": 2.1,
+  "maturity": "Developing",
+  "use": "idle since 22 Nov",
+  "value": "medium",
+  "family": "marketing and content",
+  "note": "Launch-phase wording."
+ },
+ {
+  "name": "IVY",
+  "hq": "Melune",
+  "scores": {
+   "Brain": 3,
+   "Knowledge": 2,
+   "Tools": 2,
+   "Instructions": 2,
+   "Memory": 2,
+   "Evaluation": 3,
+   "Execution": 1
+  },
+  "average": 2.1,
+  "maturity": "Developing",
+  "use": "idle since 28 Nov",
+  "value": "medium",
+  "family": "web",
+  "note": "Instruction contradicts the config; shop gateway broken."
+ },
+ {
+  "name": "MUSE",
+  "hq": "Melune",
+  "scores": {
+   "Brain": 3,
+   "Knowledge": 2,
+   "Tools": 3,
+   "Instructions": 3,
+   "Memory": 1,
+   "Evaluation": 3,
+   "Execution": 1
+  },
+  "average": 2.3,
+  "maturity": "Functional",
+  "use": "idle since 23 Nov",
+  "value": "low",
+  "family": "marketing and content",
+  "note": "One output; scheduled tasks do the content."
+ },
+ {
+  "name": "VERA",
+  "hq": "Melune",
+  "scores": {
+   "Brain": 3,
+   "Knowledge": 2,
+   "Tools": 3,
+   "Instructions": 3,
+   "Memory": 1,
+   "Evaluation": 3,
+   "Execution": 1
+  },
+  "average": 2.3,
+  "maturity": "Functional",
+  "use": "idle since 28 Nov",
+  "value": "high",
+  "family": "quality check",
+  "note": "The proof she asks for instead of reviewing; idle."
+ },
+ {
+  "name": "SCOUT",
+  "hq": "Melune",
+  "scores": {
+   "Brain": 3,
+   "Knowledge": 1,
+   "Tools": 3,
+   "Instructions": 1,
+   "Memory": 1,
+   "Evaluation": 1,
+   "Execution": 0
+  },
+  "average": 1.4,
+  "maturity": "Developing",
+  "use": "never",
+  "value": "low",
+  "family": "research",
+  "note": "Never ran."
+ },
+ {
+  "name": "ATLAS",
+  "hq": "Melune",
+  "scores": {
+   "Brain": 3,
+   "Knowledge": 1,
+   "Tools": 3,
+   "Instructions": 1,
+   "Memory": 1,
+   "Evaluation": 2,
+   "Execution": 1
+  },
+  "average": 1.7,
+  "maturity": "Developing",
+  "use": "once",
+  "value": "low",
+  "family": "research",
+  "note": "One-line mission."
+ },
+ {
+  "name": "NOVA",
+  "hq": "Melune",
+  "scores": {
+   "Brain": 3,
+   "Knowledge": 1,
+   "Tools": 3,
+   "Instructions": 1,
+   "Memory": 1,
+   "Evaluation": 2,
+   "Execution": 1
+  },
+  "average": 1.7,
+  "maturity": "Developing",
+  "use": "once",
+  "value": "low",
+  "family": "product",
+  "note": "She adds products herself."
+ },
+ {
+  "name": "LEX",
+  "hq": "Melune",
+  "scores": {
+   "Brain": 3,
+   "Knowledge": 1,
+   "Tools": 3,
+   "Instructions": 1,
+   "Memory": 1,
+   "Evaluation": 2,
+   "Execution": 1
+  },
+  "average": 1.7,
+  "maturity": "Developing",
+  "use": "once",
+  "value": "low",
+  "family": "policies",
+  "note": "One-line mission."
+ },
+ {
+  "name": "Operator",
+  "hq": "Melune",
+  "scores": {
+   "Brain": 2,
+   "Knowledge": 2,
+   "Tools": 2,
+   "Instructions": 3,
+   "Memory": 2,
+   "Evaluation": 2,
+   "Execution": 2
+  },
+  "average": 2.1,
+  "maturity": "Developing",
+  "use": "daily",
+  "value": "high",
+  "family": "chief of staff",
+  "note": "Does the real daily work through four tasks; posts missed three times while runs reported success."
+ }
+]
