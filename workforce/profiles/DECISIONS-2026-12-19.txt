@@ -1,0 +1,12 @@
+OWNER DECISIONS FROM THE AGENT REVIEW, 19 December 2026 (running log)
+
+- Every agent has a name and a personality. Every name is unique across the house.
+- Luma Builder: HTML apps, spreadsheets, PDFs and packages were very good. Canva designs and Notion templates were not good; she wants the Builder trained on them, not dropped. Until they pass her judgement Vivienne plans them as trial pieces only.
+- Colouring books: NO new paid image tool. The image-generation service investigation approved earlier is CANCELLED. She generates images herself with Midjourney and ChatGPT and cleans them in Procreate; she likes how it runs and wants to keep that work. Automate everything around it.
+- Colouring pages: she does NOT want pages checked or flaws marked after generation or cleaning; she checks them herself. The colouring card therefore applies only to the assembled book (technical: format, margins, duplicates, page count) and the listing. Page-level criteria stay as her own standard, not as a gate.
+- Colouring flow agreed: Vivienne plans; agent prepares prompt packs per series sheet; SHE generates and cleans; agent assembles interior, Etsy version, KDP PDF, package, hands over editable in Canva; listing designer makes mockups; Listing Writer writes; drafts on Etsy and KDP; she publishes.
+- Separate agents because the work differs: Product Builder (Luma) and Colouring Book Producer (working title); Designer for listings and shops; a dedicated Art Director for her personal brand (extremely important, she dislikes the current result).
+- Design: Luma's listings are the standard for Luma (consistency, colours, layout, professional, videos good). They are NOT a visual template for Melune and LinuaCars: those are shops with their own worlds, customers and visual styles. Shared across all: level of quality and structure only. Each has its own design.
+- Roster now 17 agents plus the evaluation layer: Iris, Vivienne, Product Builder (Luma), Colouring Book Producer, Designer for listings and shops, Listing Writer; Content Planner, Personal Brand Writer, Art Director (personal brand), Video Editor, Psychology Advisor; Shop Content Producer, Outreach Agent, Shop Operator; Business Analyst, The House.
+- Time zones: Vietnam about a month, then Thailand (both UTC+7), then Bali (UTC+8). Posts follow the audience, not her location. B2B emails stay as they are.
+- UX: documents must open as a full page with real structure, not a side panel. To fix after the agent work.
