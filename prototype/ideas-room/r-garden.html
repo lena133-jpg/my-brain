@@ -1,0 +1,141 @@
+<style>
+/* Garden (working name): the one room for her ideas. Capture in the opening panel, then ideas as cards with her exact words on top and the staff's notes beneath; a full page per idea, never a side panel. */
+.rm-garden .gd-cap{display:grid;gap:12px}
+.rm-garden .gd-box{border:1px solid rgba(250,246,241,.28);border-radius:26px;background:rgba(250,246,241,.06);padding:18px 18px 14px 22px;transition:border-color .3s,background .3s}
+.rm-garden .gd-box:focus-within{border-color:var(--blush);background:rgba(250,246,241,.1)}
+.rm-garden .gd-box textarea{display:block;width:100%;min-height:104px;resize:none;background:transparent;border:0;outline:0;color:var(--ivory);font:inherit;font-size:18px;line-height:1.45}
+.rm-garden .gd-box textarea::placeholder{color:var(--taupe)}
+.rm-garden .gd-box .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.rm-garden .gd-box small{color:var(--taupe);font-size:12.5px}
+.rm-garden .gd-from{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;color:var(--taupe);font-size:12.5px}
+.rm-garden .gd-from span{border:1px solid var(--hair-d);border-radius:999px;padding:5px 11px;color:var(--ivory)}
+.rm-garden .gd-from span.soon{border-style:dashed;color:var(--taupe)}
+
+.rm-garden .gd-two{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px;align-items:start}
+.rm-garden .gd-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.rm-garden .k-tabs button span{opacity:.6;margin-left:5px;font-variant-numeric:tabular-nums}
+.rm-garden .gd-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rm-garden .gd-card{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;text-align:left;border-top:3px solid var(--c);background:var(--cream);border-radius:0 0 18px 18px;padding:16px 18px 16px;transition:transform .45s var(--out),background .3s}
+.rm-garden .gd-card:hover{transform:translateY(-4px);background:var(--blush)}
+.rm-garden .gd-card.new{animation:rise .6s var(--out)}
+.rm-garden .gd-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;color:var(--mocha)}
+.rm-garden .gd-area{display:inline-flex;align-items:center;gap:7px}
+.rm-garden .gd-area i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.rm-garden .gd-st{font-size:12px;font-weight:600;color:var(--cocoa);border:1px solid var(--hair);border-radius:999px;padding:3px 10px;background:var(--ivory)}
+.rm-garden .gd-st.now{background:var(--esp);color:var(--ivory);border-color:var(--esp)}
+.rm-garden .gd-say{margin:0;font-size:17px;line-height:1.38;font-weight:600;color:var(--esp);overflow-wrap:anywhere}
+.rm-garden .gd-say::before{content:"\201C"}.rm-garden .gd-say::after{content:"\201D"}
+.rm-garden .gd-src{font-size:12.5px;color:var(--mocha)}
+.rm-garden .gd-notes{display:grid;gap:8px;border-top:1px solid var(--hair);padding-top:11px}
+.rm-garden .gd-note{display:grid;grid-template-columns:26px minmax(0,1fr);gap:9px;align-items:start;font-size:13.5px;line-height:1.4;color:var(--cocoa)}
+.rm-garden .gd-note b{display:block;font-size:12px;color:var(--mocha);font-weight:600}
+.rm-garden .gd-av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--esp);color:var(--blush);font-family:var(--fd);font-weight:800;font-stretch:62%;font-size:13px;text-transform:uppercase}
+.rm-garden .gd-open{position:absolute;inset:0;z-index:0;border-radius:inherit}
+.rm-garden .gd-card>*:not(.gd-open){position:relative;z-index:1;pointer-events:none}
+.rm-garden .gd-none{grid-column:1/-1;padding:40px 0;border-top:1px solid var(--esp);border-bottom:1px solid var(--hair);text-align:center;color:var(--mocha)}
+.rm-garden .gd-none b{display:block;font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;font-size:calc(34px * var(--dk));line-height:1;color:var(--esp);margin-bottom:8px}
+
+.rm-garden .gd-week{background:var(--blush);border-radius:160px 160px 20px 20px;padding:54px 26px 24px}
+.rm-garden .gd-week .hd{display:block;text-align:center;margin-bottom:16px}
+.rm-garden .gd-week .hd b{display:block;font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:calc(52px * var(--dk));line-height:1;margin:8px 0 4px}
+.rm-garden .gd-week .hd small{font-size:13px;color:var(--cocoa)}
+.rm-garden .gd-week p{margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--esp)}
+.rm-garden .gd-week dl{display:grid;grid-template-columns:1fr auto;gap:0;margin:14px 0 0}
+.rm-garden .gd-week dt,.rm-garden .gd-week dd{margin:0;padding:9px 0;border-top:1px solid var(--esp);font-size:13.5px}
+.rm-garden .gd-week dd{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.rm-garden .gd-side{margin-top:22px;border:1px solid var(--esp);border-radius:18px;padding:18px 20px}
+.rm-garden .gd-side h4{margin:6px 0 10px;font-size:16px;line-height:1.3}
+.rm-garden .gd-side p{margin:0 0 8px;font-size:13.5px;line-height:1.45;color:var(--cocoa)}
+.rm-garden .gd-side ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.rm-garden .gd-side li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;font-size:13px;color:var(--cocoa)}
+.rm-garden .gd-side li b{color:var(--esp)}
+.rm-garden .gd-foot{margin:34px 0 0;font-size:12.5px;color:var(--mocha)}
+
+/* one idea, as a whole page */
+.rm-garden .gd-page{padding-top:34px;max-width:860px}
+.rm-garden .gd-back{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px;color:var(--mocha);margin-bottom:22px}
+.rm-garden .gd-back:hover{color:var(--esp)}
+.rm-garden .gd-page h1{margin:14px 0 0;font-size:clamp(26px,3.4vw,40px);line-height:1.18;font-weight:700;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
+.rm-garden .gd-page h1::before{content:"\201C"}.rm-garden .gd-page h1::after{content:"\201D"}
+.rm-garden .gd-page .who{margin:12px 0 0;color:var(--mocha);font-size:14px}
+.rm-garden .gd-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:30px 0 8px}
+.rm-garden .gd-track div{border-top:3px solid var(--hair);padding-top:9px;font-size:12.5px;color:var(--mocha)}
+.rm-garden .gd-track div.on{border-top-color:var(--esp);color:var(--esp);font-weight:700}
+.rm-garden .gd-track div.past{border-top-color:var(--rose)}
+.rm-garden .gd-h{margin:34px 0 12px}
+.rm-garden .gd-page .gd-note{font-size:15px;padding:14px 0;border-top:1px solid var(--hair);grid-template-columns:34px minmax(0,1fr);gap:14px}
+.rm-garden .gd-page .gd-av{width:34px;height:34px;font-size:16px}
+.rm-garden .gd-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.rm-garden .gd-also{border-top:1px solid var(--esp);margin-top:8px}
+.rm-garden .gd-also p{margin:0;padding:12px 0;border-bottom:1px solid var(--hair);font-size:14.5px;color:var(--cocoa)}
+.rm-garden .gd-also small{display:block;color:var(--mocha);font-size:12.5px;margin-top:2px}
+@media (max-width:1080px){.rm-garden .gd-two{grid-template-columns:minmax(0,1fr)}.rm-garden .gd-week{border-radius:28px;padding:26px 22px}}
+@media (max-width:720px){.rm-garden .gd-list{grid-template-columns:minmax(0,1fr)}.rm-garden .gd-track{grid-template-columns:repeat(5,minmax(0,1fr))}.rm-garden .gd-track div{font-size:11px}}
+</style>
+<script>
+(()=>{const {ROOM,esc,ic,rhero,toast,Store}=MB,S=Store;
+const AREA={content:["Content","var(--rose)"],product:["Products","var(--brass)"],business:["Business","var(--mocha)"],personal:["For me","var(--burg)"]};
+const STATE=[["seed","Seed","new, not sorted yet"],["growing","Growing","someone is working on it"],["planted","Planted","it has a date in a plan"],["bloomed","Bloomed","made and out"],["resting","Resting","kept for later"]];
+const stName=k=>(STATE.find(s=>s[0]===k)||STATE[0])[1];
+/* Examples only. Built from things the owner said on 19 December so the preview reads like her room. */
+let IDEAS=[
+ {id:"i1",a:"content",s:"growing",t:"Everything good happens outside of your comfort zone. I want a reel about that.",when:"Today, 09:12",src:"Said in the Salon",n:[["Alma","Content Planner","A talking head. It needs one moment from your own life when this was true. Which one do you want to tell?"],["Mia","Writer","Three hooks are waiting for your answer to Alma. I will not write it without your story."]],same:[]},
+ {id:"i2",a:"content",s:"seed",t:"There are two camps of people. Those who run from AI and those who let it buy them time. I am the second.",when:"Today, 08:40",src:"Said to Sofia",n:[["Mia","Writer","The hook is already inside your sentence. I would not touch the first eleven words."],["Kira","Growth","Opinion with a side to take. This is the kind that gets sent to a friend."]],same:[["AI is exactly the tool that gives me my slow mornings back.","12 December, in a chat about your profile"],["I do not want to work more. I want the work to need me less.","15 December, dictated at night"]]},
+ {id:"i3",a:"content",s:"planted",t:"A series where I introduce every single one of my agents.",when:"Yesterday",src:"Said in a staff review",n:[["Alma","Content Planner","A series, one part per agent. It starts the week the first three really work, so every part shows something true."],["Lea","Art Director","Each part gets the same opening frame. I will show you two versions on your own footage."]],same:[]},
+ {id:"i4",a:"product",s:"growing",t:"A colouring book for auditors.",when:"Today, 10:05",src:"Said in a staff review",n:[["Iris","Market and Trend Analyst","Checking demand for profession gift books before I say yes. You will have my answer on Monday, with the numbers."],["Vivienne","Product Planner","It is yours, so it goes first the moment Iris confirms. Bela already has the prompt pack ready."]],same:[]},
+ {id:"i5",a:"product",s:"planted",t:"The Easter book has to come out in time this year.",when:"Today, 10:06",src:"Said in a staff review",n:[["Vivienne","Product Planner","Planned for the week of 4 January, so Etsy and KDP both have it ten weeks before Easter."]],same:[]},
+ {id:"i6",a:"business",s:"seed",t:"Agent Starter Kit as the first thing I sell, then the Agent Development System.",when:"17 December",src:"Said in a chat about your brand",n:[["Sofia","The House","I am keeping this with the waitlist idea. It needs a decision from you on timing, not more work from the team yet."]],same:[]},
+ {id:"i7",a:"business",s:"bloomed",t:"One place for all my ideas, where everyone works with them and helps me sort them.",when:"Today, 14:20",src:"Said in a staff review",n:[["Sofia","The House","This room."]],same:[]},
+ {id:"i8",a:"personal",s:"resting",t:"Plan the weeks in Thailand before I get there, not after.",when:"Today, 07:55",src:"Typed on your phone",n:[["Sofia","The House","Resting until you have dates. I will bring it back two weeks before you leave Vietnam."]],same:[]}];
+const ui=()=>MB.ui.garden||(MB.ui.garden={a:"all",s:"all",open:null});
+let root=null;
+const count=f=>IDEAS.filter(f).length;
+function stats(){return[[String(IDEAS.length),"ideas kept"],[String(count(i=>i.s==="seed")),"seeds to sort",1],[String(count(i=>i.s==="growing"||i.s==="planted")),"being worked on"]]}
+function card(i){const A=AREA[i.a];return `<article class="gd-card${i.fresh?" new":""}" style="--c:${A[1]}"><button class="gd-open" data-gd-open="${i.id}" aria-label="Open this idea"></button>
+  <div class="gd-meta"><span class="gd-area lab"><i></i>${A[0]}</span><span class="gd-st${i.s==="seed"?" now":""}">${stName(i.s)}</span></div>
+  <p class="gd-say">${esc(i.t)}</p><span class="gd-src">${esc(i.when)} · ${esc(i.src)}${i.same.length?` · said ${i.same.length+1} times`:""}</span>
+  ${i.n.length?`<div class="gd-notes">${i.n.slice(0,2).map(n=>`<div class="gd-note"><span class="gd-av" aria-hidden="true">${esc(n[0][0])}</span><div><b>${esc(n[0])}, ${esc(n[1])}</b>${esc(n[2])}</div></div>`).join("")}</div>`:`<div class="gd-notes"><div class="gd-note"><span class="gd-av" aria-hidden="true">S</span><div><b>Sofia, The House</b>Kept exactly as you said it. I will sort it within the hour.</div></div></div>`}</article>`}
+function list(){const s=ui(),L=IDEAS.filter(i=>(s.a==="all"||i.a===s.a)&&(s.s==="all"||i.s===s.s));
+  return L.length?L.map(card).join(""):`<div class="gd-none"><b>Nothing here</b>No idea matches these two filters. Clear one of them.</div>`}
+function tabs(){const s=ui();
+  return [`<div class="k-tabs" role="group" aria-label="Area">`+[["all","All"],...Object.entries(AREA).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<button data-gd-a="${k}" aria-pressed="${s.a===k}">${n}<span>${k==="all"?IDEAS.length:count(i=>i.a===k)}</span></button>`).join("")+`</div>`,
+   `<div class="k-tabs" role="group" aria-label="State">`+[["all","Any state"],...STATE.map(x=>[x[0],x[1]])].map(([k,n])=>`<button data-gd-s="${k}" aria-pressed="${s.s===k}">${n}</button>`).join("")+`</div>`]}
+function side(){return `<div class="gd-week"><div class="hd"><span class="lab">This week, from Alma</span><b>${IDEAS.length}</b><small>ideas since Monday</small></div>
+   <p>Three are strong enough to film as they are. One is a series. The two camps idea you have now said three different ways, which usually means it matters.</p>
+   <dl><dt>Ready to film</dt><dd>3</dd><dt>Waiting for an answer from you</dt><dd>1</dd><dt>In a plan</dt><dd>2</dd><dt>Resting</dt><dd>1</dd></dl></div>
+  <div class="gd-side"><span class="lab" style="color:var(--mocha)">How an idea grows</span><ul style="margin-top:12px">${STATE.map(x=>`<li><b>${x[1]}</b><span>${x[2]}</span></li>`).join("")}</ul></div>
+  <div class="gd-side"><span class="lab" style="color:var(--mocha)">House rules</span><h4>Your words stay your words.</h4><p>Every idea is kept exactly as you said it. The staff write underneath, never over it.</p><p>Nothing is deleted. An idea that is not for now rests.</p><p>An idea from the staff is marked as theirs, so it is never mixed with yours.</p></div>`}
+function home(){root.innerHTML=rhero({kicker:"Garden",note:"preview, sample ideas",title:["Everything you","<em>thought of.</em>"],sub:"Say it once, anywhere in the house. It lands here in your own words, the staff sort it, and nothing gets lost.",stats:stats(),
+   visual:`<form class="gd-cap" data-gd-form autocomplete="off"><div class="gd-box"><textarea id="gd-new" maxlength="2000" placeholder="An idea, a sentence, half a thought. Say it as it comes." aria-label="A new idea"></textarea><div class="row"><small>Use the microphone on your keyboard to dictate.</small><button class="btn pri sm">Keep it</button></div></div>
+     <div class="gd-from"><span>this room</span><span>the bar on every page</span><span>any talk with your staff</span><span class="soon">sessions on your Mac, planned</span><span class="soon">a Claude chat outside the house, planned</span></div></form>`})+
+  `<section class="sec"><div class="sh"><div><span class="lab">Your ideas</span><h2 class="dis">In the <em>beds</em></h2></div><p>Newest first. Tap one to open it as a full page.</p></div>
+    <div class="gd-two"><div><div class="gd-bar" id="gd-bar"></div><div class="gd-list" id="gd-list"></div></div><aside>${side()}</aside></div></section>
+  <p class="gd-foot">Preview of a room that is not built yet. The ideas are examples made from things you said on 19 December. Nothing typed here is saved.</p>`;paint()}
+function paint(){if(!root||ui().open)return;const b=root.querySelector("#gd-bar"),l=root.querySelector("#gd-list");if(b)b.innerHTML=tabs().join("");if(l)l.innerHTML=list();
+  const st=stats();root.querySelectorAll(".rh-st div").forEach((d,i)=>{if(st[i])d.querySelector("b").textContent=st[i][0]})}
+function page(i){const A=AREA[i.a],ix=STATE.findIndex(s=>s[0]===i.s),rest=i.s==="resting";
+  root.innerHTML=`<div class="gd-page"><button class="gd-back" data-gd-back>← Back to the Garden</button>
+   <div class="gd-meta" style="justify-content:flex-start;gap:14px"><span class="gd-area lab" style="--c:${A[1]}"><i></i>${A[0]}</span><span class="gd-st${i.s==="seed"?" now":""}">${stName(i.s)}</span></div>
+   <h1>${esc(i.t)}</h1><p class="who">You, ${esc(i.when.toLowerCase())}. ${esc(i.src)}. Kept exactly as you said it.</p>
+   <div class="gd-track" aria-label="Where this idea is">${STATE.slice(0,4).map((s,k)=>`<div class="${!rest&&k===ix?"on":!rest&&k<ix?"past":""}">${s[1]}</div>`).join("")}<div class="${rest?"on":""}">Resting</div></div>
+   ${i.same.length?`<h2 class="dis gd-h" style="font-size:calc(26px * var(--dk))">You also <em>said</em></h2><div class="gd-also">${i.same.map(x=>`<p>\u201C${esc(x[0])}\u201D<small>${esc(x[1])}</small></p>`).join("")}</div>`:""}
+   <h2 class="dis gd-h" style="font-size:calc(26px * var(--dk))">What the staff <em>wrote</em></h2>
+   <div>${(i.n.length?i.n:[["Sofia","The House","Kept. I will sort it within the hour."]]).map(n=>`<div class="gd-note"><span class="gd-av" aria-hidden="true">${esc(n[0][0])}</span><div><b>${esc(n[0])}, ${esc(n[1])}</b>${esc(n[2])}</div></div>`).join("")}</div>
+   <div class="gd-acts"><button class="btn ink sm" data-gd-do="now:${i.id}">I want this now</button><button class="btn line sm" data-gd-do="talk:${i.id}">Talk about it with ${esc((i.n[0]||["Sofia"])[0])}</button><button class="btn line sm" data-gd-do="rest:${i.id}">${rest?"Wake it up":"Let it rest"}</button></div>
+   <p class="gd-foot">Preview. The buttons show what would happen; nothing is saved.</p></div>`;
+  window.scrollTo({top:0,behavior:MB.reduce&&MB.reduce()?"auto":"smooth"})}
+function draw(){if(!root)return;root.classList.add("rm-garden");const s=ui(),i=s.open&&IDEAS.find(x=>x.id===s.open);if(i)page(i);else{s.open=null;home()}}
+function onClick(e){const t=e.target;let el;
+  if((el=t.closest("[data-gd-open]"))){ui().open=el.dataset.gdOpen;draw();return}
+  if(t.closest("[data-gd-back]")){ui().open=null;draw();return}
+  if((el=t.closest("[data-gd-a]"))){ui().a=el.dataset.gdA;paint();return}
+  if((el=t.closest("[data-gd-s]"))){ui().s=el.dataset.gdS;paint();return}
+  if((el=t.closest("[data-gd-do]"))){const[k,id]=el.dataset.gdDo.split(":"),i=IDEAS.find(x=>x.id===id);if(!i)return;
+    if(k==="now"){i.s="growing";toast("Moved to the front. In the real room Sofia would hand it on at once.")}
+    else if(k==="rest"){i.s=i.s==="resting"?"seed":"resting";toast(i.s==="resting"?"Resting. Nothing is deleted.":"Awake again, back with the seeds.")}
+    else toast("In the real room this opens a conversation with the idea already on the table.");draw()}}
+function onSubmit(e){if(!e.target.matches("[data-gd-form]"))return;e.preventDefault();const ta=root.querySelector("#gd-new"),v=(ta.value||"").trim();if(!v){ta.focus();return}
+  IDEAS.unshift({id:"n"+Date.now(),a:"content",s:"seed",t:v,when:"Just now",src:"Typed in the Garden",n:[],same:[],fresh:true});ta.value="";const s=ui();s.a="all";s.s="all";paint();toast("Kept, in your words. Preview only, so it is gone when you reload.")}
+ROOM.garden={mount(el){root=el;el.addEventListener("click",onClick);el.addEventListener("submit",onSubmit);draw()},refresh(){paint()},ask(){return null}};
+})();
+</script>

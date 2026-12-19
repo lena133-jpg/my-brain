@@ -1,0 +1,45 @@
+<style>
+/* ---------- shared editor in the side door (KForm) ---------- */
+.k-form{display:grid;gap:14px;margin:6px 0 18px}
+.k-form label{display:grid;gap:6px;font-family:var(--fl);font-weight:var(--lw);font-stretch:var(--lst);font-size:10px;letter-spacing:var(--lls);text-transform:uppercase;color:var(--mocha)}
+.k-form input,.k-form select,.k-form textarea{font:500 15px/1.35 var(--ft);letter-spacing:0;text-transform:none;color:var(--esp);background:transparent;border:0;border-bottom:1px solid var(--esp);border-radius:0;padding:8px 0;width:100%;outline:0;-webkit-appearance:none;appearance:none}
+.k-form textarea{min-height:96px;resize:vertical;border:1px solid var(--hair);border-radius:12px;padding:10px 12px}
+.k-form input:focus,.k-form select:focus,.k-form textarea:focus{border-color:var(--burg)}
+.k-form .k-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.k-form .k-chk{display:flex;align-items:center;gap:10px;font:500 14px var(--ft);letter-spacing:0;text-transform:none;color:var(--esp)}
+.k-form .k-chk input{width:18px;height:18px;border:1.5px solid var(--esp);border-radius:5px;padding:0;flex:none}
+.k-form .k-chk input:checked{background:var(--esp);box-shadow:inset 0 0 0 3px var(--ivory)}
+.k-form .k-err{font:500 13px var(--ft);letter-spacing:0;text-transform:none;color:var(--burg);min-height:0}
+.k-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.k-acts .k-del{margin-left:auto;font-size:13px;color:var(--mocha);text-decoration:underline;text-underline-offset:3px}
+.k-empty{border:1px dashed var(--taupe);border-radius:20px;padding:26px 22px;color:var(--mocha);font-size:14px;display:grid;gap:12px;justify-items:start}
+.k-empty b{font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;font-size:26px;line-height:1;color:var(--esp)}
+</style>
+<script>
+/* KForm.open({kicker,title,note,fields:[{k,label,type:"text|number|date|time|select|textarea|check",value,options:[[value,label]],required,half,placeholder,step,min}],
+               submit:"Save",onSave(values){return error string or nothing},remove:{label,on()},extra:[{label,on()}]})
+   time fields take and return minutes since midnight; number fields return numbers or null; date fields YYYY-MM-DD or null. */
+window.KForm=(()=>{
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t2m=v=>{if(!v)return null;const[a,b]=v.split(":").map(Number);return a*60+b},m2t=m=>m==null?"":String(Math.floor(m/60)).padStart(2,"0")+":"+String(Math.round(m)%60).padStart(2,"0");
+let cur=null;
+function field(f){const id="kf-"+f.k,v=f.value;let h;
+  if(f.type==="select")h=`<select id="${id}">${(f.options||[]).map(o=>`<option value="${esc(o[0])}"${String(o[0])===String(v==null?"":v)?" selected":""}>${esc(o[1])}</option>`).join("")}</select>`;
+  else if(f.type==="textarea")h=`<textarea id="${id}" placeholder="${esc(f.placeholder||"")}">${esc(v)}</textarea>`;
+  else if(f.type==="check")return `<label class="k-chk"><input type="checkbox" id="${id}"${v?" checked":""}>${esc(f.label)}</label>`;
+  else h=`<input id="${id}" type="${f.type==="time"?"time":f.type==="date"?"date":f.type==="number"?"number":"text"}" value="${esc(f.type==="time"?m2t(v):v)}" placeholder="${esc(f.placeholder||"")}"${f.step?` step="${f.step}"`:""}${f.min!=null?` min="${f.min}"`:""}${f.type==="number"?' inputmode="decimal"':""} autocomplete="off">`;
+  return `<label>${esc(f.label)}${h}</label>`}
+function open(o){cur=o;const rows=[];let half=null;o.fields.forEach(f=>{if(f.half){if(half){rows.push(`<div class="k-row">${half}${field(f)}</div>`);half=null}else half=field(f)}else{if(half){rows.push(half);half=null}rows.push(field(f))}});if(half)rows.push(half);
+  const p=document.querySelector("#peek");
+  p.innerHTML=`<button class="x" data-close aria-label="Close"><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button><span class="lab">${esc(o.kicker||"Edit")}</span><h3>${esc(o.title)}</h3>${o.note?`<p>${esc(o.note)}</p>`:""}
+   <form class="k-form" novalidate>${rows.join("")}<div class="k-err" role="alert"></div><div class="k-acts"><button class="btn ink sm" type="submit">${esc(o.submit||"Save")}</button>${(o.extra||[]).map((x,i)=>`<button class="btn line sm" type="button" data-kx="${i}">${esc(x.label)}</button>`).join("")}${o.remove?`<button class="k-del" type="button" data-kdel>${esc(o.remove.label||"Remove")}</button>`:""}</div></form>`;
+  document.querySelector("#peekw").classList.add("on");document.querySelector("#scrim").classList.add("on");
+  setTimeout(()=>{const f=p.querySelector(".k-form input:not([type=checkbox]),.k-form textarea,.k-form select");if(f&&matchMedia("(min-width:861px)").matches)f.focus()},120)}
+function close(){cur=null;document.querySelector("#peekw").classList.remove("on");document.querySelector("#scrim").classList.remove("on")}
+function values(){const v={};cur.fields.forEach(f=>{const el=document.getElementById("kf-"+f.k);if(!el)return;v[f.k]=f.type==="check"?el.checked:f.type==="time"?t2m(el.value):f.type==="number"?(el.value===""?null:Number(el.value)):f.type==="date"?(el.value||null):el.value.trim()});return v}
+document.addEventListener("submit",e=>{if(!e.target.classList.contains("k-form")||!cur)return;e.preventDefault();const v=values(),miss=cur.fields.find(f=>f.required&&(v[f.k]===""||v[f.k]==null));const err=e.target.querySelector(".k-err");
+  if(miss){err.textContent=miss.label+" is needed.";const el=document.getElementById("kf-"+miss.k);if(el)el.focus();return}
+  let r;try{r=cur.onSave(v)}catch(x){console.error(x);r="That could not be saved."}if(typeof r==="string"){err.textContent=r;return}close()});
+document.addEventListener("click",e=>{if(!cur)return;const x=e.target.closest("[data-kx]"),d=e.target.closest("[data-kdel]");if(x){const o=cur.extra[+x.dataset.kx];close();o.on()}else if(d){const o=cur.remove;close();o.on()}});
+return{open,close}})();
+</script>

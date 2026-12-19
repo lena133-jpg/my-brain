@@ -1,0 +1,340 @@
+<style>
+.rm-salon{min-width:0}
+.rm-salon .k-tabs{flex-wrap:wrap;border-radius:20px;max-width:100%}
+.rm-salon .btn:not(#_){margin-top:0}
+/* ---------- Salon: the planner. Every selector starts with .rm-salon ---------- */
+.rm-salon .sl-cap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:210px;position:relative;padding-top:26px}
+.rm-salon .sl-cap::before{content:attr(data-cap);position:absolute;left:0;right:0;bottom:calc(19px + (100% - 70px) * .75);border-bottom:1px dashed rgba(184,147,90,.8);font-family:var(--fl);font-size:9.5px;letter-spacing:var(--lls);text-transform:uppercase;color:var(--brass);text-align:right;padding-bottom:4px;pointer-events:none}
+.rm-salon .sl-cb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;min-width:0}
+.rm-salon .sl-cb u{display:block;width:100%;max-width:54px;border-radius:10px 10px 2px 2px;background:rgba(250,246,241,.2);height:calc((100% - 44px) * var(--h));min-height:3px;transform-origin:bottom;text-decoration:none;transition:height .7s var(--out),background .3s}
+.rm-salon .sl-cb.now u{background:var(--blush)}
+.rm-salon .sl-cb.over u{background:var(--rose)}
+.rm-salon .sl-cb b{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:20px;line-height:1;color:var(--ivory)}
+.rm-salon .sl-cb span{color:var(--taupe)}
+.rm-salon .sl-cb.now span{color:var(--blush)}
+.rm-salon .sl-capn{margin:16px 0 0;font-size:13px;color:var(--taupe)}
+.rm-salon.fresh .sl-cb u{animation:sl-grow .9s var(--out) both;animation-delay:calc(.7s + var(--i) * .07s)}
+@keyframes sl-grow{from{transform:scaleY(0)}}
+
+.rm-salon .sl-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:flex-end}
+.rm-salon .sl-clash{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;border-left:4px solid var(--burg);padding:12px 0 12px 16px;margin-bottom:18px}
+.rm-salon .sl-clash b{display:block;font-size:15px}
+.rm-salon .sl-clash span{font-size:13.5px;color:var(--mocha)}
+.rm-salon .sl-clash .lab{color:var(--burg);display:block;margin-bottom:4px}
+
+/* week grid */
+.rm-salon .sl-wk{min-width:760px;border-top:1px solid var(--esp)}
+.rm-salon .sl-wh,.rm-salon .sl-wb{display:grid;grid-template-columns:40px repeat(7,minmax(0,1fr))}
+.rm-salon .sl-dh{display:block;width:100%;padding:12px 8px 10px;border-left:1px solid var(--hair);min-height:104px;transition:background .3s}
+.rm-salon .sl-dh:hover{background:var(--cream)}
+.rm-salon .sl-dh .lab{color:var(--mocha)}
+.rm-salon .sl-dh b{display:block;font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);font-size:34px;line-height:1;margin:4px 0 8px}
+.rm-salon .sl-dh.now{background:var(--esp);color:var(--ivory);border-radius:18px 18px 0 0}
+.rm-salon .sl-dh.now .lab{color:var(--blush)}
+.rm-salon .sl-dh i{display:block;height:4px;border-radius:2px;background:var(--hair);overflow:hidden}
+.rm-salon .sl-dh.now i{background:rgba(250,246,241,.2)}
+.rm-salon .sl-dh i u{display:block;height:100%;width:calc(var(--p) * 100%);background:var(--esp);border-radius:2px;transition:width .6s var(--out)}
+.rm-salon .sl-dh.now i u{background:var(--blush)}
+.rm-salon .sl-dh.over i u{background:var(--burg)}
+.rm-salon .sl-dh small{display:block;font-size:11.5px;color:var(--mocha);margin-top:5px;font-variant-numeric:tabular-nums}
+.rm-salon .sl-dh.now small{color:var(--taupe)}
+.rm-salon .sl-flag{display:block;margin-top:6px;font-size:11px;font-weight:600;line-height:1.2;color:var(--esp);padding-left:10px;position:relative}
+.rm-salon .sl-flag::before{content:"";position:absolute;left:0;top:3px;width:6px;height:6px;transform:rotate(45deg);background:var(--brass)}
+.rm-salon .sl-dh.now .sl-flag{color:var(--ivory)}
+.rm-salon .sl-wb{border-top:1px solid var(--esp);position:relative}
+.rm-salon .sl-hrs{position:relative;height:calc(14 * 40px)}
+.rm-salon .sl-hrs span{position:absolute;right:8px;transform:translateY(-50%);font-size:11px;color:var(--mocha);font-variant-numeric:tabular-nums}
+.rm-salon .sl-col{position:relative;height:calc(14 * 40px);border-left:1px solid var(--hair);background:repeating-linear-gradient(to bottom,transparent 0 79px,var(--hair) 79px 80px)}
+.rm-salon .sl-col.now{background-color:var(--cream)}
+.rm-salon .sl-col.we{background-color:rgba(241,233,224,.45)}
+.rm-salon .sl-ev{position:absolute;left:calc(3px + var(--l,0) * (100% - 6px));width:calc((100% - 6px) * var(--w,1) - 1px);border-radius:8px;padding:3px 8px;overflow:hidden;font-size:11.5px;line-height:1.25;background:var(--esp);color:var(--ivory);transition:transform .3s var(--out),box-shadow .3s;display:block;text-align:left}
+.rm-salon .sl-ev:hover{transform:translateY(-2px);box-shadow:0 10px 18px -10px rgba(27,18,16,.6);z-index:2}
+.rm-salon .sl-ev b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-salon .sl-ev span{display:block;opacity:.72;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-salon .sl-ev.c-b{background:var(--rose);color:var(--esp)}
+.rm-salon .sl-ev.c-v{background:transparent;color:var(--mocha);border:1px dashed var(--taupe)}
+.rm-salon .sl-ev.c-t{background:var(--caramel);color:var(--esp);border-radius:60px 60px 8px 8px;padding:22px 8px 8px;text-align:center}
+.rm-salon .sl-ev.done{opacity:.45}
+.rm-salon .sl-ev.done b{text-decoration:line-through}
+.rm-salon .sl-ev.clash{box-shadow:0 0 0 2px var(--ivory),0 0 0 4px var(--burg)}
+.rm-salon .sl-ev.new{animation:sl-pop .7s var(--spring) both}
+@keyframes sl-pop{from{transform:scale(.7);opacity:0}}
+.rm-salon .sl-ev.ghost{background:transparent;color:var(--esp);border:1.5px dashed var(--brass)}
+.rm-salon .sl-ev.ghost.c-b,.rm-salon .sl-ev.ghost.c-v{border-color:var(--rose)}
+.rm-salon .sl-now{position:absolute;left:0;right:0;height:0;border-top:2px solid var(--burg);z-index:3;pointer-events:none}
+.rm-salon .sl-now::before{content:"";position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--burg)}
+.rm-salon.fresh .sl-ev{animation:fade .6s both;animation-delay:calc(.9s + var(--i,0) * .03s)}
+.rm-salon .sl-leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:12px;color:var(--mocha)}
+.rm-salon .sl-leg span{display:inline-flex;gap:7px;align-items:center}
+.rm-salon .sl-leg i{width:14px;height:10px;border-radius:3px;background:var(--c);border:var(--b,0)}
+
+/* day view */
+.rm-salon .sl-days{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.rm-salon .sl-days button{height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--hair);font-size:13px;font-weight:600;color:var(--mocha);transition:background .3s,color .3s}
+.rm-salon .sl-days button[aria-pressed="true"]{background:var(--esp);color:var(--ivory);border-color:var(--esp)}
+.rm-salon .sl-ag{border-top:1px solid var(--esp)}
+.rm-salon .sl-ar{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;padding:16px 8px 16px 0;border-bottom:1px solid var(--hair);transition:background .3s,padding .35s var(--out)}
+.rm-salon .sl-ar:hover{background:var(--cream);padding-left:12px}
+.rm-salon .sl-ar time{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.rm-salon .sl-ar b{display:block;font-size:16px}
+.rm-salon .sl-ar small{font-size:13px;color:var(--mocha)}
+.rm-salon .sl-ar.done b{text-decoration:line-through;color:var(--mocha)}
+.rm-salon .sl-ty{font-family:var(--fl);font-weight:var(--lw);font-stretch:var(--lst);font-size:10px;letter-spacing:var(--lls);text-transform:uppercase;color:var(--mocha);display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.rm-salon .sl-empty{padding:26px 0;color:var(--mocha);border-bottom:1px solid var(--hair)}
+
+/* month */
+.rm-salon .sl-mo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--esp);border-left:1px solid var(--hair)}
+.rm-salon .sl-mh{padding:8px 10px;color:var(--mocha);border-right:1px solid var(--hair);border-bottom:1px solid var(--esp)}
+.rm-salon .sl-mc{min-height:104px;padding:8px 10px 10px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);display:flex;flex-direction:column;gap:4px;text-align:left;min-width:0;transition:background .3s}
+.rm-salon button.sl-mc:hover{background:var(--blush)}
+.rm-salon .sl-mc.wk{background:var(--cream)}
+.rm-salon .sl-mc.off{background:transparent}
+.rm-salon .sl-mc>b{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:22px;line-height:1;color:var(--esp)}
+.rm-salon .sl-mc.past>b{color:var(--taupe)}
+.rm-salon .sl-mc.now>b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--esp);color:var(--blush);margin:-4px 0 0 -6px}
+.rm-salon .sl-mk{font-size:11.5px;font-weight:600;line-height:1.2;padding-left:10px;position:relative;overflow-wrap:anywhere}
+.rm-salon .sl-mk::before{content:"";position:absolute;left:0;top:4px;width:6px;height:6px;background:var(--c,var(--brass));transform:rotate(45deg)}
+.rm-salon .sl-mk.trip::before{border-radius:50%;transform:none}
+.rm-salon .sl-mc small{margin-top:auto;font-size:11px;color:var(--mocha);font-variant-numeric:tabular-nums}
+
+/* 3-3-3 and the draft */
+.rm-salon .sl-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:start}
+.rm-salon .sl-333{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.9fr);gap:0;border-top:1px solid var(--esp)}
+.rm-salon .sl-3{padding:20px 22px 24px;min-width:0}
+.rm-salon .sl-3 .lab{color:var(--mocha);display:block;margin-bottom:12px}
+.rm-salon .sl-3.big{background:var(--esp);color:var(--ivory);border-radius:0 0 28px 4px;position:relative;overflow:hidden}
+.rm-salon .sl-3.big .lab{color:var(--brass)}
+.rm-salon .sl-3.big h3{font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;font-size:34px;line-height:.92;margin:0 0 10px}
+.rm-salon .sl-3.big p{margin:0;font-size:13.5px;color:var(--taupe)}
+.rm-salon .sl-3.big .pace{margin:22px 0 8px}
+.rm-salon .sl-3.you{background:var(--blush);border-radius:120px 120px 4px 4px;padding-top:44px;text-align:center}
+.rm-salon .sl-3 ol{list-style:none;margin:0;padding:0}
+.rm-salon .sl-3 li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--hair);font-size:14px;align-items:start}
+.rm-salon .sl-3.you li{display:block;border-color:rgba(27,18,16,.12)}
+.rm-salon .sl-3 li:first-child{border-top:0}
+.rm-salon .sl-3 li b{display:block;font-weight:600}
+.rm-salon .sl-3 li small{display:block;color:var(--mocha);font-size:12.5px;font-variant-numeric:tabular-nums}
+.rm-salon .sl-3 li.done b{text-decoration:line-through;color:var(--mocha)}
+.rm-salon .sl-3 li.open b{color:var(--mocha);font-weight:500}
+.rm-salon .sl-n{font-family:var(--fd);font-weight:var(--nw);font-stretch:var(--dst);font-size:20px;line-height:1.1;color:var(--taupe)}
+.rm-salon .sl-dr{border:1px solid var(--esp);border-radius:4px 28px 28px 28px;padding:22px 24px 24px;position:relative;background:var(--ivory)}
+.rm-salon .sl-dr.ok{background:var(--cream);border-style:dashed}
+.rm-salon .sl-dr h3{font-family:var(--fd);font-weight:var(--dw);font-stretch:var(--dst);text-transform:uppercase;font-size:34px;line-height:.92;margin:8px 0 6px}
+.rm-salon .sl-dr>p{margin:0 0 14px;font-size:13.5px;color:var(--mocha)}
+.rm-salon .sl-dr .lab{color:var(--mocha)}
+.rm-salon .sl-dl{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid var(--esp)}
+.rm-salon .sl-dl li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:14px;align-items:baseline}
+.rm-salon .sl-dl time{font-variant-numeric:tabular-nums;color:var(--mocha);font-size:13px}
+.rm-salon .sl-dl b{font-weight:600}
+.rm-salon .sl-dl em{font-style:normal;font-family:var(--fl);font-size:9.5px;letter-spacing:var(--lls);text-transform:uppercase;color:var(--mocha)}
+.rm-salon .sl-dl li.kept b{font-weight:500;color:var(--mocha)}
+.rm-salon .sl-da{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* tasks */
+.rm-salon .sl-flt{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:flex-end}
+.rm-salon .sl-tk td:first-child,.rm-salon .sl-tk th:first-child{width:38px;padding-right:8px}
+.rm-salon .sl-ck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--esp);display:grid;place-items:center;color:transparent;transition:background .3s,color .3s,transform .3s var(--spring)}
+.rm-salon .sl-ck:hover{transform:scale(1.12)}
+.rm-salon .sl-ck[aria-pressed="true"]{background:var(--esp);color:var(--blush)}
+.rm-salon .sl-ck svg{width:12px;height:12px}
+.rm-salon .sl-tk td b{font-weight:600}
+.rm-salon .sl-tk td small{display:block;font-size:12.5px;color:var(--mocha)}
+.rm-salon .sl-tk tr.done td b{text-decoration:line-through;color:var(--mocha)}
+.rm-salon .sl-tk tr.done td{color:var(--mocha)}
+.rm-salon .sl-st{display:inline-flex;gap:7px;align-items:center;font-size:13px;font-weight:600;white-space:nowrap}
+.rm-salon .sl-st.over{color:var(--burg)}
+.rm-salon .sl-tk .btn.sm{height:32px;padding:0 14px}
+.rm-salon .sl-tk td{white-space:nowrap}
+.rm-salon .sl-tk td:nth-child(2){white-space:normal;min-width:220px}
+.rm-salon .sl-sum{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:14px;font-size:13px;color:var(--mocha)}
+.rm-salon .sl-sum b{color:var(--esp);font-variant-numeric:tabular-nums}
+.rm-salon .sl-foot{margin:36px 0 0;font-size:12px;color:var(--mocha);text-align:center}
+@media (max-width:1100px){.rm-salon .sl-two{grid-template-columns:minmax(0,1fr);gap:36px}}
+@media (max-width:860px){
+  .rm-salon .sl-cap{height:170px;gap:6px}
+  .rm-salon .sl-bar,.rm-salon .sl-flt{justify-content:flex-start}
+  .rm-salon .sl-clash{grid-template-columns:minmax(0,1fr)}
+  .rm-salon .sl-333{grid-template-columns:minmax(0,1fr)}
+  .rm-salon .sl-3.big{border-radius:0 0 24px 4px}
+  .rm-salon .sl-3.you{border-radius:28px 28px 4px 4px;padding-top:22px;margin-top:12px}
+  .rm-salon .sl-ar{grid-template-columns:86px minmax(0,1fr);gap:10px}.rm-salon .sl-ar .sl-ty{grid-column:2}
+  .rm-salon .sl-ar time{font-size:19px}
+  .rm-salon .sl-mc{min-height:64px;padding:6px 4px}.rm-salon .sl-mc>b{font-size:17px}.rm-salon .sl-mk{font-size:0;padding:0;height:8px}.rm-salon .sl-mk::before{top:0}.rm-salon .sl-mc small{display:none}
+  .rm-salon .sl-mh{padding:6px 4px;font-size:9px}
+  .rm-salon .sl-mleg{display:block}
+  .rm-salon .sl-dl li{grid-template-columns:78px minmax(0,1fr);row-gap:2px}.rm-salon .sl-dl time{grid-row:1/3}.rm-salon .sl-dl em{grid-column:2}
+  .rm-salon .sl-dr{padding:20px 18px}
+}
+@media (min-width:861px){.rm-salon .sl-mleg{display:none}}
+.rm-salon .sl-mleg{margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mocha)}
+.rm-salon .sl-mleg li{padding:6px 0;border-bottom:1px solid var(--hair)}
+.rm-salon .sl-mleg b{color:var(--esp);font-variant-numeric:tabular-nums;margin-right:8px}
+.rm-salon .sl-col{cursor:cell}
+.rm-salon .sl-bar .k-tabs svg{width:14px;height:14px;display:block}
+.rm-salon .sl-tk tr.done .sl-ck{opacity:.8}
+</style>
+<script>
+(()=>{const {ROOM,esc,ic,rhero,toast,peekHTML}=MB,S=MB.Store,{hm,dur}=S;
+const DN=S.DN,DF=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],T0=7,T1=21,PX=40;
+const CK='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2l2.4 2.4 4.6-5"/></svg>';
+const ui=()=>MB.ui.salon||(MB.ui.salon={view:"week",day:S.today(),wk:0,mo:0,fb:"all",fs:"open",draft:"open",fresh:null});
+let root=null;
+const fmtH=m=>(Math.round(m/6)/10)+" h";
+const dnum=d=>S.parse(d).getDate();
+const dayLong=d=>{const p=S.parse(d);return DF[S.dow(d)-1]+" "+p.getDate()+" "+S.MNL[p.getMonth()]};
+const cap=()=>S.planner().cap,wcap=()=>S.planner().weekCap;
+const week=()=>S.weekOf(S.addDays(S.today(),ui().wk*7));
+const kc=b=>b.src&&b.src.t==="trip"?"t":b.kind==="work"?"w":b.kind==="life"?"b":"v";
+const kn=b=>({w:"work",b:"body",v:"protected",t:"trip"}[kc(b)]);
+const bizName=id=>{const b=id&&S.bizOf(id);return b?b.title:""};
+const projName=id=>{const i=id&&S.get("items",id);return i&&i.type==="project"?i.title:""};
+const itemOpts=()=>[["","No business"],...S.businesses().flatMap(b=>[[b.id,b.title],...S.projects(b.id).map(p=>[p.id,b.title+" / "+p.title])])];
+const find=(day,id)=>S.blocksOn(day).find(b=>b.id===id);
+function marks(day){const out=[];S.all("items",i=>i.milestones&&i.milestones.length).forEach(i=>{const b=S.bizOf(i.id);if(b&&b.mode==="frozen")return;i.milestones.forEach(m=>{if(m.day===day&&!m.done)out.push({t:(b?b.title+": ":"")+m.t,c:"var(--brass)",k:""})})});
+  S.all("items",i=>i.type==="trip"&&i.day===day).forEach(t=>out.push({t:t.title+", trip",c:"var(--caramel)",k:"trip"}));return out}
+const fixes=()=>S.queue().filter(q=>q.kind==="fix");
+/* ---- tasks ---- */
+function tstat(t){if(t.done)return["done","done","var(--taupe)"];const b=S.blockOf(t),w=S.blockedBy(t);if(b)return["sched",DN[S.dow(b.day)-1]+" "+hm(b.start),"var(--esp)",b];if(w.length)return["wait","waits on "+w[0].title.toLowerCase(),"var(--taupe)"];if(t.due&&t.due<S.today())return["over","overdue","var(--burg)"];return["none","no slot","var(--rose)"]}
+const backlog=()=>S.openTasks().filter(t=>!S.blockOf(t)).reduce((a,t)=>a+(t.est||30),0);
+function candidates(){const td=S.today(),fo=t=>{const b=S.bizOf(t.item);return b&&b.mode==="focus"?0:1};
+  return S.openTasks().filter(t=>!S.blockOf(t)&&!S.blockedBy(t).length&&!(S.bizOf(t.item)||{}).mode?.startsWith("froz")).sort((a,b)=>((a.due&&a.due<td)?0:1)-((b.due&&b.due<td)?0:1)||(a.due||"9999").localeCompare(b.due||"9999")||fo(a)-fo(b)||(a.created||"").localeCompare(b.created||""))}
+/* rule-based draft of tomorrow: overdue and due first, one deep block, up to three short ones, inside capacity, around what is fixed */
+/* a plan written by the engine for tomorrow takes the place of the rule-based draft while it is still proposed */
+function housePlan(day){const pl=S.plan(day);if(!pl||pl.status!=="proposed")return null;const list=[];
+  pl.blocks.forEach(b=>{if(!b)return;const start=Number(b.start),dur=Number(b.dur)||30;if(!isFinite(start)||start<0||start>1439)return;const t=b.task?S.get("tasks",b.task):null;
+    if(b.task&&(!t||t.done||S.gone(t)))return;if(t){const ob=S.blockOf(t);if(ob&&ob.day===day)return}
+    list.push({task:t?{id:t.id,title:t.title}:{id:null,title:String(b.title||"Block")},start,dur,k:b.role==="deep"?"the big thing":b.kind&&b.kind!=="work"?"for you":"short",kind:["work","life","rest"].includes(b.kind)?b.kind:"work",role:b.role||null})});
+  return{day,list:list.sort((a,b)=>a.start-b.start),from:"house",body:String(pl.body||""),planId:pl.id,at:pl.updated||pl.created}}
+function propose(){const hp=housePlan(S.addDays(S.today(),1));if(hp&&hp.list.length)return hp;return proposeRules()}
+function proposeRules(){const day=S.addDays(S.today(),1),p=S.planner(),bs=S.blocksOn(day).filter(b=>!b.allDay),work=bs.filter(b=>b.kind==="work");
+  let room=p.cap-S.workMin(day),deepFree=!work.some(b=>b.role==="deep"||(b.dur||30)>=90),shortFree=Math.max(0,3-work.filter(b=>b.role!=="deep"&&(b.dur||30)<90).length);
+  const placed=[],occ=bs.map(b=>[b.start,b.start+(b.dur||30)]);
+  const slot=len=>{for(let s=p.start;s+len<=p.end;s+=15)if(!occ.some(o=>s<o[1]&&o[0]<s+len))return s;return null};
+  const put=(t,k)=>{const len=t.est||30;if(len>room)return false;const s=slot(len);if(s==null)return false;occ.push([s,s+len]);room-=len;placed.push({task:t,start:s,dur:len,k});return true};
+  const c=candidates();if(deepFree){const d=c.find(t=>t.role==="deep"||(t.est||30)>=90);if(d)put(d,"the big thing")}
+  for(const t of c){if(!shortFree)break;if(placed.some(x=>x.task.id===t.id)||t.role==="deep"||(t.est||30)>=90)continue;if(put(t,"short"))shortFree--}
+  return{day,list:placed.sort((a,b)=>a.start-b.start)}}
+function accept(){const pr=propose();if(!pr.list.length){toast("There is nothing to add to tomorrow.");return}let n=0;pr.list.forEach(x=>{if(x.task.id){if(S.schedule(x.task.id,pr.day,x.start))n++}else{S.add("blocks",{day:pr.day,start:x.start,dur:x.dur,title:x.task.title,kind:x.kind||"work",role:x.role||null,done:false});n++}});if(pr.from==="house")S.set("knowledge",pr.planId,{status:"accepted"});ui().draft="open";
+  toast(`${n} ${n===1?"block is":"blocks are"} on ${S.dayLabel(pr.day)}'s calendar: ${fmtH(S.workMin(pr.day))} of work.${S.mode==="sample"?" Sample mode, nothing is saved.":""}`)}
+
+/* ---------- pieces ---------- */
+function capChart(){const w=S.weekOf(S.today()),c=cap(),td=S.today();return `<div class="sl-cap" data-cap="${esc(fmtH(c))} a day" role="img" aria-label="Work hours per day against a capacity of ${esc(fmtH(c))}">${w.map((d,i)=>{const m=S.workMin(d);return `<div class="sl-cb ${d===td?"now":""} ${m>c?"over":""}" style="--i:${i}"><b>${Math.round(m/6)/10}</b><u style="--h:${Math.min(1,m/(c/.75)).toFixed(3)}"></u><span class="lab">${DN[i]}</span></div>`}).join("")}</div><p class="sl-capn">Hours of work per day this week. Body, rest and trips do not count against capacity.</p>`}
+function lanes(list){const out=[],hard=b=>b.kind!=="rest";list.forEach(e=>{const ov=list.filter(x=>x!==e&&hard(x)&&hard(e)&&S.overlap(x,e));if(!ov.length){out.push([e,0,1]);return}const before=ov.filter(x=>x.start<e.start||(x.start===e.start&&list.indexOf(x)<list.indexOf(e))).length;out.push([e,Math.min(1,before)*.5,.5])});return out}
+function evBtn(e,day,i,l,w,cl,ghost){const s=Math.max(T0*60,e.start),en=Math.min(T1*60,e.start+(e.dur||30)),tip=`${hm(e.start)} to ${hm(e.start+(e.dur||30))}`,h=Math.max(18,(en-s)/60*PX-2);
+  return `<button class="sl-ev c-${ghost?"w":kc(e)} ${e.done?"done":""} ${cl?"clash":""} ${ui().fresh===e.id?"new":""} ${ghost?"ghost":""}" style="top:${((s/60-T0)*PX+1).toFixed(1)}px;height:${h.toFixed(1)}px;--l:${l};--w:${w};--i:${i}" ${ghost?`data-sl-go="draft"`:`data-sl-ev="${esc(e.id)}" data-sl-d="${day}"`} aria-label="${esc(e.title)}, ${dayLong(day)} ${tip}${ghost?", draft":""}"><b>${esc(e.title)}</b>${h>30?`<span>${tip}${ghost?" · draft":""}</span>`:""}</button>`}
+function weekView(pr){const u=ui(),w=week(),td=S.today(),c=cap();let hd="<span></span>",cols=`<div class="sl-hrs">${[7,9,11,13,15,17,19,21].map(h=>`<span style="top:${(h-T0)*PX}px">${h}</span>`).join("")}</div>`,any=false;
+  w.forEach((d,i)=>{const m=S.workMin(d),mk=marks(d),bs=S.blocksOn(d).filter(b=>!b.allDay),cl=new Set();S.clashes(d).forEach(([a,b])=>{cl.add(a.id);cl.add(b.id)});if(bs.length)any=true;
+    hd+=`<button class="sl-dh ${d===td?"now":""} ${m>c?"over":""}" data-sl-day="${d}" aria-label="Open ${dayLong(d)}"><span class="lab">${DN[i]}</span><b>${dnum(d)}</b><i style="--p:${Math.min(1,m/c).toFixed(3)}"><u></u></i><small>${i>4&&!m?"no work":fmtH(m)+" of "+fmtH(c)}</small>${mk.slice(0,2).map(x=>`<span class="sl-flag">${esc(x.t)}</span>`).join("")}</button>`;
+    let h=lanes(bs).map(([e,l,wd],k)=>evBtn(e,d,k,l,wd,cl.has(e.id))).join("");
+    if(pr&&pr.day===d&&u.draft==="open")h+=pr.list.map((x,k)=>evBtn({id:"g"+k,title:x.task.title,start:x.start,dur:x.dur,kind:"work"},d,k,0,1,false,true)).join("");
+    if(d===td){const n=S.nowMin()/60;if(n>T0&&n<T1)h+=`<div class="sl-now" style="top:${((n-T0)*PX).toFixed(1)}px"></div>`}
+    cols+=`<div class="sl-col ${d===td?"now":""} ${i>4?"we":""}" data-sl-col="${d}">${h}</div>`});
+  return `<div class="k-scroll"><div class="sl-wk"><div class="sl-wh">${hd}</div><div class="sl-wb">${cols}</div></div></div>
+  <div class="sl-leg"><span><i style="--c:var(--esp)"></i>work</span><span><i style="--c:var(--rose)"></i>body</span><span><i style="--c:transparent;--b:1px dashed var(--taupe)"></i>protected, nothing is planned here</span><span><i style="--c:var(--caramel)"></i>trip</span>${pr&&pr.list.length&&u.draft==="open"&&w.includes(pr.day)?`<span><i style="--c:transparent;--b:1.5px dashed var(--brass)"></i>draft for tomorrow, not accepted yet</span>`:""}<span>${any?"Click an empty time to add a block.":"Nothing on the calendar this week. Click a time to add a block."}</span></div>`}
+function dayView(){const u=ui(),d=u.day,list=S.blocksOn(d),m=S.workMin(d),c=cap(),mk=marks(d);
+  return `<div class="sl-days">${S.weekOf(d).map((x,i)=>`<button data-sl-day="${x}" aria-pressed="${x===d}">${DN[i]} ${dnum(x)}</button>`).join("")}</div>
+  <p class="k-note" style="margin:0 0 12px">${m?`${fmtH(m)} of work against a capacity of ${fmtH(c)}${m>c?", which is over.":"."}`:"No work planned."} ${mk.length?"On this day: "+esc(mk.map(x=>x.t).join(", "))+".":""}</p>
+  <div class="sl-ag">${list.length?list.map(e=>`<button class="sl-ar ${e.done?"done":""}" data-sl-ev="${esc(e.id)}" data-sl-d="${d}"><time>${e.allDay?"all day":hm(e.start)}</time><span><b>${esc(e.title)}</b><small>${e.allDay?"":dur(e.dur||30)}${bizName(e.item)?", "+esc(bizName(e.item)):""}${e.fixed?", fixed":""}</small></span><span class="sl-ty"><i class="k-dot" style="--c:${{w:"var(--esp)",b:"var(--rose)",t:"var(--caramel)",v:"var(--taupe)"}[kc(e)]}"></i>${kn(e)}</span></button>`).join(""):`<p class="sl-empty">Nothing on this day. <button data-sl-add="${d}" style="text-decoration:underline;font-weight:600">Add a block</button></p>`}</div>`}
+function monthView(){const u=ui(),n=S.now(),first=new Date(n.getFullYear(),n.getMonth()+u.mo,1),y=first.getFullYear(),mo=first.getMonth(),len=new Date(y,mo+1,0).getDate(),td=S.today(),wk=S.weekOf(td),lead=S.dow(S.iso(first))-1,leg=[];
+  let h=DN.map(x=>`<div class="sl-mh lab">${x}</div>`).join("")+`<div class="sl-mc off"></div>`.repeat(lead);
+  for(let i=1;i<=len;i++){const d=S.iso(new Date(y,mo,i)),mk=marks(d),m=S.workMin(d);if(mk.length)leg.push([i,mk]);
+    h+=`<button class="sl-mc ${wk.includes(d)?"wk":""} ${d===td?"now":""} ${d<td?"past":""}" data-sl-day="${d}" aria-label="Open ${dayLong(d)}"><b>${i}</b>${mk.map(x=>`<span class="sl-mk ${x.k}" style="--c:${x.c}">${esc(x.t)}</span>`).join("")}${m?`<small>${fmtH(m)} work</small>`:""}</button>`}
+  h+=`<div class="sl-mc off"></div>`.repeat((7-(lead+len)%7)%7);
+  return `<div class="sl-mo">${h}</div><ul class="sl-mleg">${leg.map(([i,a])=>`<li><b>${i} ${S.MN[mo]}</b>${esc(a.map(x=>x.t).join(", "))}</li>`).join("")}</ul><p class="k-note" style="margin-top:12px">Milestones, trips and hours of work per day. Tap a day to open it.</p>`}
+function rule(){const td=S.today(),bs=S.blocksOn(td).filter(b=>!b.allDay),work=bs.filter(b=>b.kind==="work"),big=work.find(b=>!b.done&&(b.role==="deep"||(b.dur||30)>=90))||work.find(b=>b.role==="deep"||(b.dur||30)>=90),short=work.filter(b=>b!==big).slice(0,3),you=bs.filter(b=>b.kind!=="work").slice(0,3),c=candidates(),sd=c.find(t=>t.role==="deep"||(t.est||30)>=90),ss=c.find(t=>t.role!=="deep"&&(t.est||30)<90),bm=big?(big.dur||30):0;
+  const sl=[0,1,2].map(i=>{const e=short[i];if(e)return `<li class="${e.done?"done":""}"><span class="sl-n">${i+1}</span><span><b>${esc(e.title)}</b><small>${hm(e.start)}, ${dur(e.dur||30)}</small></span></li>`;
+    return `<li class="open"><span class="sl-n">${i+1}</span><span><b>Open slot</b>${i===short.length&&ss?`<small>Fits: ${esc(ss.title)}.</small><button class="btn line sm" style="margin-top:8px" data-sl-today="${ss.id}">Schedule it</button>`:`<small>Leave it open or add a task.</small>`}</span></li>`}).join("");
+  return `<div class="sl-333"><div class="sl-3 big"><span class="lab">Three hours, one big thing</span>${big?`<h3>${esc(big.title)}</h3><p>${big.done?"Done.":hm(big.start)+" to "+hm(big.start+(big.dur||30))}${bizName(big.item)?", "+esc(bizName(big.item)):""}</p><div class="pace" style="--w:${Math.min(100,bm/180*100).toFixed(0)}%;--t:100%"><i></i></div><p>${dur(bm)} booked of the three hours the rule allows.</p>`:`<h3>Nothing big today</h3><p>${sd?"Fits: "+esc(sd.title)+".":"The day holds only short things."}</p>${sd?`<button class="btn pri sm" style="margin-top:14px" data-sl-today="${sd.id}">Schedule it</button>`:""}`}</div>
+   <div class="sl-3"><span class="lab">Three short ones</span><ol>${sl}</ol></div>
+   <div class="sl-3 you"><span class="lab">Three for you</span><ol>${you.length?you.map(e=>`<li class="${e.done?"done":""}"><b>${esc(e.title)}</b><small>${hm(e.start)}${e.fixed?", fixed":""}</small></li>`).join(""):`<li><b>Nothing yet</b><small>Add one thing that is only for you.</small></li>`}</ol></div></div>`}
+function draft(pr){const u=ui(),day=pr.day,have=S.blocksOn(day).filter(b=>!b.allDay),nm=dayLong(day),hs=pr.from==="house",tk=hs&&pr.at?new Date(pr.at):null,badge=hs?`<span class="k-badge">from the house</span><span class="k-note">Written by the engine${tk&&!isNaN(tk)?" at "+hm(tk.getHours()*60+tk.getMinutes()):""}. Nothing is on the calendar until you accept.</span>`:`<span class="k-badge plan">rule-based</span><span class="k-note">Made by simple rules in this page. The house writes its own plan each evening when the engine runs.</span>`;
+  const row=(s,e,t,k,kept)=>`<li class="${kept?"kept":""}"><time>${hm(s)} to ${hm(e)}</time><b>${esc(t)}</b><em>${k}</em></li>`;
+  const rows=[...have.map(b=>({s:b.start,h:row(b.start,b.start+(b.dur||30),b.title,"already there",true)})),...(u.draft==="open"?pr.list.map(x=>({s:x.start,h:row(x.start,x.start+x.dur,x.task.title,x.k)})):[])].sort((a,b)=>a.s-b.s).map(x=>x.h).join("");
+  if(u.draft==="no"&&pr.list.length)return `<div class="sl-dr ok" id="sl-draft"><span class="lab">${esc(nm)}</span><h3>Left open</h3><p>You set the draft aside. Tomorrow keeps only what is already there.</p><div class="sl-da"><button class="btn line sm" data-sl-draft="open">Show the draft again</button></div></div>`;
+  if(!pr.list.length)return `<div class="sl-dr ok" id="sl-draft"><span class="lab">${esc(nm)}</span><h3>${have.length?"Planned":"Wide open"}</h3><p>${have.length?`${fmtH(S.workMin(day))} of work on the calendar. No open task still needs a place tomorrow.`:"Nothing on the calendar and no open task that needs a place. Leave it open, or add a task and it will show up here."}</p>${rows?`<ul class="sl-dl">${rows}</ul>`:""}<div class="sl-da"><button class="btn line sm" data-sl-day="${day}">Open the day</button><button class="btn line sm" data-sl-newtask>Add a task</button></div></div>`;
+  const wm=pr.list.reduce((a,x)=>a+((x.kind||"work")==="work"?x.dur:0),0)+S.workMin(day);
+  return `<div class="sl-dr" id="sl-draft"><span class="lab">A proposal for ${esc(nm)}</span><h3>${hs?"From the house":"The draft"}</h3><p>${hs?esc(pr.body||"The house's plan for tomorrow.")+" ":"One big thing at most and up to three short ones, overdue and due first, around what is fixed. "}${fmtH(wm)} of work${wm<=cap()?", inside the "+fmtH(cap())+" capacity":", over the "+fmtH(cap())+" capacity"}.</p>
+   <ul class="sl-dl">${rows}</ul><div class="sl-da"><button class="btn ink sm" data-sl-draft="ok">Accept the draft</button><button class="btn line sm" data-sl-draft="no">Not yet</button></div><p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center">${badge}</p></div>`}
+function tasksTbl(){const u=ui(),all=S.all("tasks"),rank=t=>{const k=tstat(t)[0];return k==="done"?5:k==="over"?0:1};
+  const bz=S.businesses().filter(b=>all.some(t=>(S.bizOf(t.item)||{}).id===b.id)).slice(0,5),hasNone=all.some(t=>!S.bizOf(t.item));if(u.fb!=="all"&&u.fb!=="none"&&!bz.some(b=>b.id===u.fb))u.fb="all";
+  let list=all.filter(t=>u.fb==="all"||(u.fb==="none"?!S.bizOf(t.item):(S.bizOf(t.item)||{}).id===u.fb));
+  list=list.filter(t=>{const k=tstat(t)[0];return u.fs==="all"||(u.fs==="open"?k!=="done":u.fs==="none"?(k==="none"||k==="over"||k==="wait"):u.fs==="over"?k==="over":k==="done")});
+  list.sort((a,b)=>rank(a)-rank(b)||(a.due||"9999").localeCompare(b.due||"9999")||a.title.localeCompare(b.title));
+  const tab=(k,v,cur,at)=>`<button data-sl-${at}="${esc(k)}" aria-pressed="${cur===k}">${esc(v)}</button>`,open=all.filter(t=>!t.done),ov=open.filter(t=>tstat(t)[0]==="over");
+  const head=`<div class="sh"><div><span class="lab">Everything open, one list</span><h2 class="dis">Tasks</h2></div><div class="sl-flt">${all.length?`<div class="k-tabs" role="group" aria-label="Business">${[["all","All"],...bz.map(b=>[b.id,b.title]),...(hasNone?[["none","No business"]]:[])].map(x=>tab(x[0],x[1],u.fb,"fb")).join("")}</div><div class="k-tabs" role="group" aria-label="Status">${[["open","Open"],["none","No slot"],["over","Overdue"],["done","Done"]].map(x=>tab(x[0],x[1],u.fs,"fs")).join("")}</div>`:""}<button class="btn ink sm" data-sl-newtask>Add a task</button></div></div>`;
+  if(!all.length)return head+`<div class="k-empty"><b>No tasks yet</b><span>Everything you mean to do goes here: a title, a deadline if it has one, and how long it takes. From here it gets a place on the calendar.</span><button class="btn ink sm" data-sl-newtask>Add the first task</button></div>`;
+  return head+`<div class="k-scroll"><table class="k-tbl sl-tk"><thead><tr><th></th><th>Task</th><th>Business</th><th>Project</th><th>Due</th><th class="r">Estimate</th><th>Status</th><th class="r">Calendar</th></tr></thead><tbody>${list.length?list.map(t=>{const [k,lbl,c]=tstat(t),dn=k==="done";return `<tr class="${dn?"done":""}" data-sl-task="${esc(t.id)}" style="cursor:pointer"><td><button class="sl-ck" data-sl-tick="${esc(t.id)}" aria-pressed="${dn}" aria-label="${dn?"Mark as not done":"Mark as done"}: ${esc(t.title)}">${CK}</button></td><td><b>${esc(t.title)}</b></td><td>${esc(bizName(t.item))}</td><td>${esc(projName(t.item))}</td><td>${t.due?esc(S.dayLabel(t.due)):"no deadline"}</td><td class="r">${dur(t.est||30)}</td><td><span class="sl-st ${k==="over"?"over":""}"><i class="k-dot" style="--c:${c}"></i>${k==="sched"?"scheduled":esc(lbl)}</span></td><td class="r">${dn?"":k==="sched"?esc(lbl):k==="wait"?"":`<button class="btn line sm" data-sl-sched="${esc(t.id)}">Schedule</button>`}</td></tr>`}).join(""):`<tr><td></td><td colspan="7" style="color:var(--mocha)">Nothing matches this filter.</td></tr>`}</tbody></table></div>
+  <div class="sl-sum"><span><b>${open.length}</b> open</span><span><b>${ov.length}</b> overdue</span><span><b>${fmtH(backlog())}</b> of backlog with no slot</span><span>Schedule puts a task on the first day with room, never over ${fmtH(cap())}. Tap a row to edit it.</span></div>`}
+function rules(){const p=S.planner(),rs=S.all("routines").sort((a,b)=>(a.start||0)-(b.start||0));
+  return `<div class="sl-two"><div><div class="sh"><div><span class="lab">What the planner respects</span><h2 class="dis">The <em>limits</em></h2></div><button class="btn line sm" data-sl-plan>Change</button></div>
+   <table class="k-tbl"><tbody><tr><td>Work per day, at most</td><td class="r"><b>${fmtH(p.cap)}</b></td></tr><tr><td>Work per week, at most</td><td class="r"><b>${fmtH(p.weekCap)}</b></td></tr><tr><td>Working hours</td><td class="r"><b>${hm(p.start)} to ${hm(p.end)}</b></td></tr></tbody></table><p class="k-note" style="margin-top:10px">Schedule and the draft never go over these. Fixed blocks are never moved.</p></div>
+   <div><div class="sh"><div><span class="lab">Every week, on their own</span><h2 class="dis">Routines</h2></div><button class="btn line sm" data-sl-newrt>Add a routine</button></div>
+   ${rs.length?`<table class="k-tbl"><tbody>${rs.map(r=>`<tr data-sl-rt="${esc(r.id)}" style="cursor:pointer;${r.off?"opacity:.5":""}"><td><b>${esc(r.title)}</b></td><td>${(r.days||[]).map(d=>DN[d-1]).join(", ")}</td><td class="r">${r.start!=null?hm(r.start):""}${r.dur?", "+dur(r.dur):""}</td><td class="r"><button class="btn line sm" data-sl-rtoff="${esc(r.id)}">${r.off?"Resume":"Pause"}</button></td></tr>`).join("")}</tbody></table>`:`<div class="k-empty"><b>No routines</b><span>Things that repeat on the same days at the same time, such as a class or a slow morning. They appear on the calendar by themselves and work is planned around them.</span><button class="btn ink sm" data-sl-newrt>Add a routine</button></div>`}</div></div>`}
+function label(){const u=ui();if(u.view==="month"){const n=S.now(),f=new Date(n.getFullYear(),n.getMonth()+u.mo,1);return S.MNL[f.getMonth()]+" "+f.getFullYear()}if(u.view==="day")return dayLong(u.day);const w=week(),a=S.parse(w[0]),b=S.parse(w[6]);return a.getDate()+(a.getMonth()!==b.getMonth()?" "+S.MNL[a.getMonth()]:"")+" to "+b.getDate()+" "+S.MNL[b.getMonth()]}
+function draw(){const u=ui(),w=S.weekOf(S.today()),sum=w.reduce((a,d)=>a+S.workMin(d),0),fx=fixes(),ov=S.openTasks().filter(t=>tstat(t)[0]==="over").length,bl=backlog(),pr=propose(),over=sum>wcap()||w.some(d=>S.workMin(d)>cap()),empty=!w.some(d=>S.blocksOn(d).length);
+  const keep=root.querySelector(".rhero")?scrollY:null,home=u.view==="week"?u.wk===0:u.view==="month"?u.mo===0:u.day===S.today();
+  root.innerHTML=rhero({kicker:"Salon",note:S.mode==="sample"?"sample data":dayLong(S.today()),title:["The week,",over?"<em>too full.</em>":empty?"<em>wide open.</em>":"<em>in order.</em>"],
+    sub:`${fmtH(sum)} of work ${sum===60?"is":"are"} on the calendar against a capacity of ${fmtH(wcap())}. ${fx.length?(fx.length===1?"One clash to settle.":fx.length+" clashes to settle."):"No clashes."} ${pr.list.length&&u.draft==="open"?"Tomorrow has a draft waiting for your yes.":""}`,
+    stats:[[fmtH(sum)+" of "+Math.round(wcap()/60),"work this week",sum>wcap()],[fmtH(bl),"backlog, no slot",bl>cap()],[String(ov),"overdue",ov>0],[String(fx.length),fx.length===1?"clash":"clashes",fx.length>0]],visual:capChart()})
+  +`<section class="sec" data-in><div class="sh"><div><span class="lab">${esc(label())}</span><h2 class="dis">The <em>calendar</em></h2></div><div class="sl-bar"><div class="k-tabs" role="group" aria-label="Move"><button data-sl-nav="-1" aria-label="Earlier">${ic("arrow").replace("<svg","<svg style=\"transform:scaleX(-1)\"")}</button><button data-sl-nav="0" aria-pressed="${home}">${u.view==="week"?"This week":u.view==="month"?"This month":"Today"}</button><button data-sl-nav="1" aria-label="Later">${ic("arrow")}</button></div><div class="k-tabs" role="group" aria-label="View">${[["day","Day"],["week","Week"],["month","Month"]].map(v=>`<button data-sl-view="${v[0]}" aria-pressed="${u.view===v[0]}">${v[1]}</button>`).join("")}</div><button class="btn ink sm" data-sl-add="${u.view==="day"?u.day:S.today()}">Add a block</button></div></div>
+   ${u.view!=="month"?fx.slice(0,2).map((q,i)=>`<div class="sl-clash"><div><span class="lab">${esc(q.tag)}</span><b>${esc(q.t)}</b><span>${esc(q.why)}</span></div>${q.ref.mv?`<button class="btn ink sm" data-sl-fix="${i}">Move “${esc(q.ref.mv.title)}”</button>`:`<button class="btn line sm" data-sl-day="${q.ref.day}">Open the day</button>`}</div>`).join(""):""}
+   ${u.view==="week"?weekView(pr):u.view==="day"?dayView():monthView()}</section>
+   <section class="sec" data-in style="--i:2"><div class="sl-two"><div><div class="sh"><div><span class="lab">Rule 3-3-3, today</span><h2 class="dis">Today's <em>shape</em></h2></div></div>${rule()}</div>
+   <div><div class="sh"><div><span class="lab">Tomorrow</span><h2 class="dis">${DF[S.dow(pr.day)-1]}</h2></div></div>${draft(pr)}</div></div></section>
+   <section class="sec" data-in style="--i:4" id="sl-tasks">${tasksTbl()}</section>
+   <section class="sec" data-in style="--i:6">${rules()}</section>
+   <p class="sl-foot">${S.mode==="sample"?"Sample mode. This is a sample week and nothing is saved.":"Everything here is saved as you change it."} The draft for tomorrow comes from the house when the engine has written one, otherwise from simple rules in this page.</p>`;
+  u.fresh=null;if(keep!=null)scrollTo(0,keep)}
+
+/* ---------- editors ---------- */
+function blockForm(b,day,start){const nw=!b;b=b||{title:"",day:day||S.today(),start:start!=null?start:(S.findSlot(day||S.today(),60)??540),dur:60,kind:"work",fixed:false,item:""};
+  MB.form({kicker:nw?"New block":"Edit block",title:nw?"On the calendar":b.title,note:b.virtual?"This comes from a routine. Saving changes only this one day.":"",fields:[{k:"title",label:"What",type:"text",value:b.title,required:true,placeholder:"For example: write the newsletter"},{k:"day",label:"Day",type:"date",value:b.day,required:true,half:true},{k:"start",label:"Starts",type:"time",value:b.start,required:true,half:true},{k:"dur",label:"Minutes",type:"number",value:b.dur||30,min:5,step:5,required:true,half:true},{k:"kind",label:"Kind",type:"select",value:b.kind||"work",options:[["work","Work"],["life","Body and life"],["rest","Rest, protected"]],half:true},{k:"item",label:"Business or project",type:"select",value:b.item||"",options:itemOpts()},{k:"fixed",label:"Fixed time: planning never moves it",type:"check",value:!!b.fixed}],submit:nw?"Add to the calendar":"Save",
+    onSave(v){if(v.dur<5)return"The length has to be at least five minutes.";const d={title:v.title,day:v.day,start:v.start,dur:v.dur,kind:v.kind,fixed:v.fixed,item:v.item||null};let r;if(nw)r=S.add("blocks",{...d,done:false});else{r=S.realize(b,d);if(b.src&&b.src.t==="task")S.set("tasks",b.src.id,{day:v.day})}ui().fresh=r&&r.id;toast(nw?`Added for ${S.dayLabel(v.day)} at ${hm(v.start)}.`:"Saved.")},
+    remove:nw?null:{label:"Remove from the calendar",on(){removeBlock(b)}}})}
+function removeBlock(b){if(b.virtual||(b.src&&b.src.t==="routine"))S.realize(b,{skipped:true});else{S.remove("blocks",b.id);if(b.src&&b.src.t==="task")S.set("tasks",b.src.id,{day:null})}toast(b.src&&b.src.t==="task"?"Off the calendar. The task stays on the list.":"Removed from the calendar.")}
+function evPeek(day,id){const b=find(day,id);if(!b)return;const k=kc(b),biz=S.bizOf(b.item);
+  peekHTML(`<span class="lab">${{w:"Work",b:"Body",t:"Trip",v:"Protected"}[k]}</span><h3>${esc(b.title)}</h3><p>${k==="t"?"A day away. No work is planned on it.":b.fixed?"Fixed time. When room is needed, work moves around it.":k==="v"?"Protected time. Nothing is planned over it.":"Flexible. Schedule and the clash fix may move it."}</p><dl><dt>When</dt><dd class="tn">${esc(dayLong(day))}${b.allDay?"":", "+hm(b.start)+" to "+hm(b.start+(b.dur||30))}</dd><dt>Duration</dt><dd>${b.allDay?"all day":dur(b.dur||30)}</dd>${biz?`<dt>Business</dt><dd>${esc(biz.title)}</dd>`:""}${b.with?`<dt>With</dt><dd>${esc(b.with)}</dd>`:""}<dt>Type</dt><dd>${b.virtual||(b.src&&b.src.t==="routine")?"routine":b.fixed?"fixed":k==="v"?"protected":"flexible"}</dd><dt>Status</dt><dd>${b.done?"done":"to do"}</dd></dl>
+   <div class="acts" id="sl-pk"><button class="btn ink sm" data-slp="done">${b.done?"Not done":"Done"}</button><button class="btn line sm" data-slp="edit">Edit</button><button class="btn line sm" data-slp="rm">Remove</button>${k==="t"?`<button class="btn line sm" data-room="boudoir">Open in the Boudoir</button>`:biz?`<button class="btn line sm" data-room="atelier">Open in the Atelier</button>`:""}</div>`);
+  const w=document.getElementById("sl-pk");if(w)w.addEventListener("click",e=>{const a=(e.target.closest("[data-slp]")||{dataset:{}}).dataset.slp;if(!a)return;const cur=find(day,id)||b;if(a==="done"){MB.closePeek();S.setDone("blocks",cur,!cur.done);toast(cur.done?"Back on the list.":"Ticked off.")}else if(a==="rm"){MB.closePeek();removeBlock(cur)}else blockForm(cur)})}
+function taskForm(t){const nw=!t;t=t||{title:"",item:ui().fb!=="all"&&ui().fb!=="none"?ui().fb:"",due:null,est:30,role:"",after:[]};const others=S.openTasks().filter(x=>x.id!==t.id).sort((a,b)=>a.title.localeCompare(b.title));
+  MB.form({kicker:nw?"New task":"Edit task",title:nw?"Something to do":t.title,fields:[{k:"title",label:"Task",type:"text",value:t.title,required:true,placeholder:"For example: reply to the accountant"},{k:"item",label:"Business or project",type:"select",value:t.item||"",options:itemOpts()},{k:"due",label:"Deadline",type:"date",value:t.due||"",half:true},{k:"est",label:"Takes",type:"select",value:t.est||30,options:[10,15,25,30,45,60,90,120,180].map(m=>[m,dur(m)]),half:true},{k:"role",label:"Size",type:"select",value:t.role||"",options:[["","Decide by length"],["deep","The big thing"],["short","Short"],["keep","Keeping things running"]],half:true},{k:"after",label:"Waits on",type:"select",value:(t.after||[])[0]||"",options:[["","Nothing"],...others.map(x=>[x.id,x.title])],half:true}],submit:nw?"Add the task":"Save",
+    onSave(v){const d={title:v.title,item:v.item||null,due:v.due,est:+v.est,role:v.role||null,after:v.after?[v.after]:[]};if(nw){S.add("tasks",{...d,done:false,doneAt:null,day:null,status:"open"});toast("Added. It has no slot yet.")}else{S.set("tasks",t.id,d);const b=S.blockOf(t);if(b&&(b.title!==d.title||b.dur!==d.est))S.set("blocks",b.id,{title:d.title,dur:d.est});toast("Saved.")}},
+    extra:nw?[]:[{label:t.done?"Mark as not done":"Mark as done",on(){S.setDone("tasks",t.id,!t.done)}}],
+    remove:nw?null:{label:"Remove the task",on(){const b=S.blockOf(t);if(b)S.remove("blocks",b.id);S.remove("tasks",t.id);toast("Removed. Nothing is deleted for good, it is archived.")}}})}
+function planForm(){const p=S.planner();MB.form({kicker:"Planner",title:"The limits",note:"Schedule and the draft for tomorrow stay inside these.",fields:[{k:"cap",label:"Hours of work per day",type:"number",value:p.cap/60,min:1,step:.5,required:true,half:true},{k:"weekCap",label:"Hours of work per week",type:"number",value:p.weekCap/60,min:1,step:1,required:true,half:true},{k:"start",label:"Work starts",type:"time",value:p.start,required:true,half:true},{k:"end",label:"Work ends",type:"time",value:p.end,required:true,half:true}],
+  onSave(v){if(v.end<=v.start)return"The end has to be after the start.";if(v.cap<=0||v.weekCap<=0)return"Hours have to be more than zero.";S.set("meta","planner",{cap:Math.round(v.cap*60),weekCap:Math.round(v.weekCap*60),start:v.start,end:v.end});toast("Saved. Planning uses the new limits from now on.")}})}
+function routineForm(r){const nw=!r;r=r||{title:"",days:[1,2,3,4,5],start:540,dur:60,kind:"life"};
+  MB.form({kicker:nw?"New routine":"Edit routine",title:nw?"Every week":r.title,note:"It appears on the calendar on its days by itself. Planning treats it as fixed.",fields:[{k:"title",label:"What",type:"text",value:r.title,required:true},{k:"start",label:"Starts",type:"time",value:r.start,required:true,half:true},{k:"dur",label:"Minutes",type:"number",value:r.dur||30,min:5,step:5,required:true,half:true},{k:"kind",label:"Kind",type:"select",value:r.kind||"life",options:[["work","Work"],["life","Body and life"],["rest","Rest, protected"]]},...DF.map((n,i)=>({k:"d"+(i+1),label:n,type:"check",value:(r.days||[]).includes(i+1)}))],submit:nw?"Add the routine":"Save",
+    onSave(v){const days=[1,2,3,4,5,6,7].filter(i=>v["d"+i]);if(!days.length)return"Pick at least one day.";const d={title:v.title,start:v.start,dur:v.dur,kind:v.kind,days};if(nw)S.add("routines",{...d,off:false});else S.set("routines",r.id,d);toast(nw?"Added. It is on the calendar from now on.":"Saved.")},
+    remove:nw?null:{label:"Remove the routine",on(){S.remove("routines",r.id);toast("Removed. Past days keep what was done.")}}})}
+function sched(id,day){const t=S.get("tasks",id);if(!t)return;const b=S.schedule(id,day);toast(b?`Scheduled for ${S.dayLabel(b.day)} at ${hm(b.start)}. ${fmtH(backlog())} of backlog left without a slot.`:day?"No room left on that day.":"No day in the next two weeks has room inside the limits. It stays in the backlog.");if(b)ui().fresh=b.id}
+function onClick(e){const t=e.target,u=ui();let el;
+  if((el=t.closest("[data-sl-view]"))){u.view=el.dataset.slView;draw();return}
+  if((el=t.closest("[data-sl-nav]"))){const n=+el.dataset.slNav;if(u.view==="week")u.wk=n?u.wk+n:0;else if(u.view==="month")u.mo=n?u.mo+n:0;else u.day=n?S.addDays(u.day,n):S.today();draw();return}
+  if((el=t.closest("[data-sl-add]"))){blockForm(null,el.dataset.slAdd);return}
+  if((el=t.closest("[data-sl-ev]"))){evPeek(el.dataset.slD,el.dataset.slEv);return}
+  if((el=t.closest("[data-sl-go]"))){const d=root.querySelector("#sl-draft");if(d)d.scrollIntoView({behavior:MB.reduce?"auto":"smooth",block:"center"});return}
+  if((el=t.closest("[data-sl-day]"))){u.day=el.dataset.slDay;u.view="day";draw();const c=root.querySelector(".sl-days");if(c){const r=c.getBoundingClientRect();if(r.top<70||r.top>innerHeight-120)c.scrollIntoView({block:"center"})}return}
+  if(t.classList.contains("sl-col")){const r=t.getBoundingClientRect(),m=Math.round(((e.clientY-r.top)/PX*60+T0*60)/30)*30;blockForm(null,t.dataset.slCol,Math.max(T0*60,Math.min(T1*60-30,m)));return}
+  if((el=t.closest("[data-sl-fix]"))){const q=fixes()[+el.dataset.slFix];if(!q)return;const nm=q.ref.mv.title,s=S.fixClash(q);toast(s!=null?`“${nm}” moves to ${hm(s)}. The fixed one stays.`:"There is no free place left on that day. Open the day and decide.");return}
+  if((el=t.closest("[data-sl-draft]"))){const a=el.dataset.slDraft;if(a==="ok")accept();else{if(a==="no"){const pr=propose();if(pr.from==="house")S.set("knowledge",pr.planId,{status:"declined"})}u.draft=a;draw();if(a==="no")toast("Set aside. Tomorrow keeps only what is already there.")}return}
+  if((el=t.closest("[data-sl-fb]"))){u.fb=el.dataset.slFb;draw();return}
+  if((el=t.closest("[data-sl-fs]"))){u.fs=el.dataset.slFs;draw();return}
+  if((el=t.closest("[data-sl-tick]"))){const k=S.get("tasks",el.dataset.slTick);if(!k)return;S.setDone("tasks",k.id,!k.done);toast(k.done?"Back on the list.":"Ticked off.");return}
+  if((el=t.closest("[data-sl-sched]"))){sched(el.dataset.slSched);return}
+  if((el=t.closest("[data-sl-today]"))){sched(el.dataset.slToday,S.today());return}
+  if(t.closest("[data-sl-newtask]")){taskForm();return}
+  if(t.closest("[data-sl-plan]")){planForm();return}
+  if(t.closest("[data-sl-newrt]")){routineForm();return}
+  if((el=t.closest("[data-sl-rtoff]"))){const r=S.get("routines",el.dataset.slRtoff);if(r){S.set("routines",r.id,{off:!r.off});toast(r.off?"Resumed.":"Paused. It stays off the calendar until you resume it.")}return}
+  if((el=t.closest("[data-sl-rt]"))){const r=S.get("routines",el.dataset.slRt);if(r)routineForm(r);return}
+  if((el=t.closest("[data-sl-task]"))){const k=S.get("tasks",el.dataset.slTask);if(k)taskForm(k);return}}
+ROOM.salon={mount(el){root=el;draw();el.addEventListener("click",onClick)},
+  refresh(){if(root&&root.isConnected)draw()},
+  ask(q,n){const u=ui();let m;
+    if((m=n.match(/^(?:show|open)(?: me)?(?: the)? (day|today|week|month)/))){u.view=m[1]==="today"?"day":m[1];if(m[1]==="today")u.day=S.today();draw();scrollTo(0,root.querySelector(".sec").offsetTop-40);toast(`Showing the ${u.view}.`);return true}
+    if(/^plan (?:my |the )?(?:tomorrow|next day|wednesday)/.test(n)){if(u.draft==="no"){u.draft="open";draw()}const d=root.querySelector("#sl-draft"),pr=propose();if(d)d.scrollIntoView({behavior:MB.reduce?"auto":"smooth",block:"center"});toast(pr.list.length?`A draft for ${S.dayLabel(pr.day)}: ${pr.list.length} ${pr.list.length===1?"block":"blocks"}. Accept it or leave it.`:"Tomorrow needs nothing added.");return true}
+    if(/^accept/.test(n)){accept();return true}
+    return false}};
+})();
+</script>
