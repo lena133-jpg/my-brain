@@ -126,7 +126,7 @@ SAME JOB IN SEVERAL PLACES
 - reels: REEL DIRECTOR (Luma Maison), Reel Director (Personal Brand)
 
 WHAT THE SCORES SAY
-- The weakest parts everywhere are memory and proof of quality. Agents mostly start from zero each run and nothing is tested.
+- The weakest part is execution (1.5 of 5): many agents are idle, fail, or leave no record. Then memory (1.8) and knowledge (1.9): agents mostly start from zero each run and read stale files. Nothing anywhere is tested.
 - Nobody is above Functional. The strongest are the ones with a real record behind them: ORION, KAIRO, VERA in Linua, and the Luma Maison research and quality roles.
 - The roles she now depends on most are among the weakest in practice: the Luma Maison builders are idle, the Melune quality check is idle, the Personal Brand writer does not sound like her, the trend scout does not run.
 - High value and low score is where development effort belongs. Low value and low score is where retirement belongs.
