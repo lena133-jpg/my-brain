@@ -1,0 +1,253 @@
+<title>House staff and build plan</title>
+<meta name="claude:search" content="The approved roster of eighteen AI agents for My Brain, House of Her, grouped by team with each one's job, voice and limits, followed by the staged build plan, what only the owner can unblock, and the approvals asked for. A document to read and decide from; nothing in it is built yet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column with a dark opening panel; the staff as a directory of name cards by team; the plan as a numbered ladder. One committed look, the house's own. */
+:root{
+  --esp:#1B1210; --cocoa:#3A2620; --mocha:#6B4A3A; --taupe:#B9A596; --ivory:#FAF6F1; --cream:#F1E9E0; --blush:#F4D6D9; --rose:#E3A4AE; --burg:#6E1E2B; --brass:#B8935A;
+  --hair:rgba(27,18,16,.14);
+  --fd:"Archivo","Helvetica Neue",Arial,sans-serif; --fb:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--ivory);color:var(--esp);font-family:var(--fb);font-size:16px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:56px}
+.lab{font-family:var(--fd);font-stretch:118%;font-weight:600;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;line-height:1.3}
+.dis{font-family:var(--fd);font-stretch:62%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.9;margin:0;text-wrap:balance}
+.dis em{font-style:normal;color:var(--burg)}
+p{margin:0}
+a{color:inherit}
+
+.hero{background:var(--esp);color:var(--ivory);border-radius:34px;padding:44px clamp(22px,5vw,56px) 40px;display:grid;gap:26px;background-image:radial-gradient(120% 90% at 85% 10%,rgba(227,164,174,.22),transparent 60%)}
+.hero .lab{color:var(--brass)}
+.hero h1{font-size:clamp(46px,8.4vw,104px)}
+.hero h1 em{color:var(--blush)}
+.hero p{max-width:62ch;color:var(--taupe);font-size:17px}
+.hero p b{color:var(--ivory);font-weight:600}
+.nums{display:flex;flex-wrap:wrap;gap:14px 44px;border-top:1px solid rgba(250,246,241,.16);padding-top:22px}
+.nums div b{display:block;font-family:var(--fd);font-stretch:62%;font-weight:700;font-size:42px;line-height:1;font-variant-numeric:tabular-nums}
+.nums div span{color:var(--taupe)}
+.nums div b.hot{color:var(--rose)}
+
+.sh{display:grid;gap:10px;margin-bottom:22px}
+.sh h2{font-size:clamp(34px,5vw,56px)}
+.sh p{max-width:66ch;color:var(--cocoa)}
+.note{border-left:3px solid var(--burg);padding:4px 0 4px 16px;color:var(--cocoa);max-width:70ch}
+
+.team{display:grid;gap:14px;margin-top:30px}
+.team>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;border-top:2px solid var(--esp);padding-top:12px}
+.team>header h3{font-family:var(--fd);font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:28px;line-height:1;margin:0}
+.team>header span{color:var(--mocha);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{min-width:0;background:var(--cream);border-radius:0 0 18px 18px;border-top:3px solid var(--c,var(--rose));padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.card .top{display:flex;align-items:center;gap:12px}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--esp);color:var(--blush);display:grid;place-items:center;font-family:var(--fd);font-stretch:62%;font-weight:800;font-size:22px;text-transform:uppercase}
+.card h4{margin:0;font-family:var(--fd);font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:26px;line-height:1}
+.card .role{color:var(--mocha);font-size:13px;font-weight:600}
+.card .job{font-size:14.5px;color:var(--esp)}
+.card .say{font-size:14px;color:var(--cocoa);font-style:italic}
+.card dl{display:grid;gap:6px;margin:auto 0 0;border-top:1px solid var(--hair);padding-top:10px}
+.card dt{color:var(--mocha)}
+.card dd{margin:0;font-size:13.5px;color:var(--cocoa)}
+
+.also{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.also div{border:1px solid var(--esp);border-radius:18px;padding:18px 20px;display:grid;gap:8px;align-content:start}
+.also h4{margin:0;font-size:17px;line-height:1.3}
+.also p{font-size:14px;color:var(--cocoa)}
+
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 36px}
+.rules p{padding:13px 0;border-top:1px solid var(--hair);font-size:15px}
+.rules p b{display:block}
+
+.you{background:var(--blush);border-radius:28px;padding:30px clamp(20px,4vw,40px)}
+.you ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:y;display:grid;gap:0}
+.you li{counter-increment:y;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:13px 0;border-top:1px solid var(--esp);font-size:15px}
+.you li::before{content:counter(y);font-family:var(--fd);font-stretch:62%;font-weight:800;font-size:26px;line-height:1}
+.you li b{display:block}
+.you li span{color:var(--cocoa);font-size:14px}
+
+.ladder{display:grid;gap:0;counter-reset:s}
+.step{counter-increment:s;display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px 20px;padding:24px 0;border-top:2px solid var(--esp)}
+.step::before{content:counter(s,decimal-leading-zero);font-family:var(--fd);font-stretch:62%;font-weight:800;font-size:58px;line-height:.85;color:var(--burg)}
+.step h3{margin:0 0 6px;font-family:var(--fd);font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:30px;line-height:1}
+.step .why{color:var(--mocha);font-size:14.5px;margin-bottom:12px;max-width:68ch}
+.step ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;max-width:74ch}
+.step li{padding-left:18px;position:relative;font-size:15px}
+.step li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--esp)}
+.step .get{margin-top:14px;background:var(--cream);border-radius:14px;padding:12px 16px;font-size:14.5px;max-width:74ch}
+.step .get b{display:block;font-size:13px;color:var(--mocha)}
+
+.ask{background:var(--esp);color:var(--ivory);border-radius:28px;padding:34px clamp(20px,4vw,44px);display:grid;gap:18px}
+.ask .lab{color:var(--brass)}
+.ask h2{font-size:clamp(32px,5vw,52px)}.ask h2 em{color:var(--blush)}
+.ask ol{margin:0;padding-left:22px;display:grid;gap:12px;max-width:74ch}
+.ask li{color:var(--taupe)}.ask li b{color:var(--ivory)}
+.foot{color:var(--mocha);font-size:13px}
+@media (max-width:640px){.step{grid-template-columns:minmax(0,1fr)}.step::before{font-size:44px}.hero{border-radius:24px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+<section class="hero">
+  <span class="lab">My Brain · House of Her · 19 December 2026 · for your approval</span>
+  <h1 class="dis">The staff, and how we <em>build them.</em></h1>
+  <p>This is everything we agreed in the review, in one place. <b>Nothing here is built yet.</b> Every profile is a design you approved; the thirty-nine old agents still run exactly as before, apart from one fix to the morning Etsy task.</p>
+  <div class="nums">
+    <div><b>18</b><span>agents, each with a name</span></div>
+    <div><b>1</b><span>independent evaluation layer</span></div>
+    <div><b>39</b><span>old agents they replace</span></div>
+    <div><b class="hot">0</b><span>built so far</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><span class="lab">Who works here</span><h2 class="dis">The <em>staff</em></h2>
+  <p>Eighteen, not the twenty I said in chat: I miscounted. Each one exists because the work is different, and any two can be merged later if one turns out to have too little to do.</p></div>
+
+  <div class="team"><header><h3>At your side</h3><span>across every business</span></header>
+  <div class="cards">
+    <article class="card" style="--c:var(--burg)"><div class="top"><span class="av">S</span><div><h4>Sofia</h4><span class="role">The House, your co-founder</span></div></div>
+      <p class="job">The one you talk to. Knows everything, hands work to the right person, brings you only what needs you, and advises you as a co-founder would.</p>
+      <p class="say">"This should not have reached you, I handled it. Here is the one thing that really waits."</p>
+      <dl><dt class="lab">Never</dt><dd>Does the specialists' work, decides what is marked yours, sends or publishes anything.</dd></dl></article>
+    <article class="card" style="--c:var(--burg)"><div class="top"><span class="av">E</span><div><h4>Ela</h4><span class="role">Business Analyst</span></div></div>
+      <p class="job">One true picture of all your businesses, with the early numbers before orders. Sober, practical and curious at once.</p>
+      <p class="say">"Melune had 14 visits and no order. The cause is not the shop; nobody arrives from social."</p>
+      <dl><dt class="lab">Rule</dt><dd>When data is old or missing, that is her first sentence. Every figure has a source and a date.</dd></dl></article>
+  </div></div>
+
+  <div class="team"><header><h3>Personal brand</h3><span>your main project · you publish</span></header>
+  <div class="cards">
+    <article class="card"><div class="top"><span class="av">A</span><div><h4>Alma</h4><span class="role">Content Planner</span></div></div>
+      <p class="job">Turns your own thoughts into the weekly plan of reels and daily stories. Guards the mix and the series, and tells you when your material runs low.</p>
+      <dl><dt class="lab">Never</dt><dd>Invents your thoughts or plans anything without a source from you.</dd></dl></article>
+    <article class="card"><div class="top"><span class="av">K</span><div><h4>Kira</h4><span class="role">Growth Strategist</span></div></div>
+      <p class="job">Toward 10,000 followers: breaks down every reel, runs one experiment at a time, gives you a daily 30 to 45 minute spreading list.</p>
+      <p class="say">"This reel lost half the people in second two. The hook was about you, not them."</p>
+      <dl><dt class="lab">Never</dt><dd>Tricks, or anything in your name. She prepares, you act.</dd></dl></article>
+    <article class="card"><div class="top"><span class="av">M</span><div><h4>Mia</h4><span class="role">Writer</span></div></div>
+      <p class="job">Gives your thought a shape in your own words. Hook first; a weak hook stops the script here, before you film.</p>
+      <dl><dt class="lab">Test</dt><dd>Blind: at least 8 of 10 scripts you mark "sounds like me".</dd></dl></article>
+    <article class="card"><div class="top"><span class="av">L</span><div><h4>Lea</h4><span class="role">Art Director</span></div></div>
+      <p class="job">Owns your visual signature: colours, type, captions, sound palette, covers, carousels, the grid. Every choice has a reason and is shown side by side.</p>
+      <dl><dt class="lab">Rule</dt><dd>What you decide is written into the signature at once. You never say it twice.</dd></dl></article>
+    <article class="card"><div class="top"><span class="av">D</span><div><h4>Dan</h4><span class="role">Video Editor</span></div></div>
+      <p class="job">Hands over a finished reel: voice levelled, sounds in, captions, rhythm, intentional b-roll. Judges the hook when you filmed without the team.</p>
+      <dl><dt class="lab">Limit</dt><dd>He cannot hear. He measures; how it sounds is always yours to judge.</dd></dl></article>
+    <article class="card"><div class="top"><span class="av">E</span><div><h4>Emil</h4><span class="role">Psychology Advisor</span></div></div>
+      <p class="job">Checks every psychology claim against its source and gives a verdict before a script passes.</p>
+      <dl><dt class="lab">Honest</dt><dd>Not a licensed psychologist and never presented as one.</dd></dl></article>
+  </div></div>
+
+  <div class="team"><header><h3>Etsy and KDP line</h3><span>Luma Maison, colouring books, Merch · drafts only, you publish</span></header>
+  <div class="cards">
+    <article class="card" style="--c:var(--brass)"><div class="top"><span class="av">I</span><div><h4>Iris</h4><span class="role">Market and Trend Analyst</span></div></div>
+      <p class="job">Tells you early, with evidence, what to make and what to film. Two to three months ahead for Etsy and KDP; real time for Instagram.</p>
+      <p class="say">"Everyone is doing this. Nobody is doing this yet, and people are searching for it."</p>
+      <dl><dt class="lab">Rule</dt><dd>Facts, signals, hypotheses and predictions kept apart. Every prediction logged and later scored.</dd></dl></article>
+    <article class="card" style="--c:var(--brass)"><div class="top"><span class="av">V</span><div><h4>Vivienne</h4><span class="role">Product Planner</span></div></div>
+      <p class="job">One weekly production plan from Iris's evidence and your ideas, sized to what the line can really finish. Your idea goes first.</p>
+      <p class="say">"This earns more, it goes first. These three belong together. This one I am postponing, here is why."</p></article>
+    <article class="card" style="--c:var(--brass)"><div class="top"><span class="av">Z</span><div><h4>Zoja</h4><span class="role">Product Builder, Luma</span></div></div>
+      <p class="job">Builds HTML apps, spreadsheets, PDFs and packages that work on first open. Learns Canva and Notion products as trial pieces until you accept them.</p></article>
+    <article class="card" style="--c:var(--brass)"><div class="top"><span class="av">B</span><div><h4>Bela</h4><span class="role">Colouring Book Producer</span></div></div>
+      <p class="job">Everything around your colouring books except generating, retouching and your last word: prompt packs, assembly, Etsy files, KDP interior, drafts.</p>
+      <dl><dt class="lab">First job</dt><dd>Rescue the working process: today's scripts live only in a chat.</dd></dl></article>
+    <article class="card" style="--c:var(--brass)"><div class="top"><span class="av">E</span><div><h4>Ema</h4><span class="role">Designer, listings and shops</span></div></div>
+      <p class="job">Listing images, mockups, KDP covers, shop visuals. Luma's look is kept; Melune and LinuaCars each get their own. You always see mockups.</p></article>
+    <article class="card" style="--c:var(--brass)"><div class="top"><span class="av">H</span><div><h4>Hana</h4><span class="role">Listing Writer</span></div></div>
+      <p class="job">Titles, tags and descriptions for Etsy, KDP and Merch. Writes for people, places every searched word precisely, and checks the text against the file.</p></article>
+  </div></div>
+
+  <div class="team"><header><h3>The shops</h3><span>Melune and LinuaCars · the team publishes, you get proof</span></header>
+  <div class="cards">
+    <article class="card" style="--c:var(--mocha)"><div class="top"><span class="av">L</span><div><h4>Luna</h4><span class="role">Social content, Melune</span></div></div>
+      <p class="job">Plans, makes and publishes Melune's posts, verifies each one really went out, and prepares your daily commenting list.</p></article>
+    <article class="card" style="--c:var(--mocha)"><div class="top"><span class="av">R</span><div><h4>Rea</h4><span class="role">Social content, LinuaCars</span></div></div>
+      <p class="job">The same for LinuaCars: reels, pins, threads. Needs none of your time.</p>
+      <p class="say">"Pins with the car from the side sell, from inside they don't. I am making more of the first."</p></article>
+    <article class="card" style="--c:var(--mocha)"><div class="top"><span class="av">O</span><div><h4>Olia</h4><span class="role">Outreach</span></div></div>
+      <p class="job">Creators for both shops and B2B for LinuaCars, from agreed templates only. Anyone interested goes to you at once.</p>
+      <dl><dt class="lab">Limits</dt><dd>150 a month per shop for gifts, counted. B2B reviewed on 1 February.</dd></dl></article>
+    <article class="card" style="--c:var(--mocha)"><div class="top"><span class="av">P</span><div><h4>Petra</h4><span class="role">Shop Operator</span></div></div>
+      <p class="job">Keeps both shops working: adds a product when you ask (Printify, then Shopify), texts, pages, and watches that every order reaches production.</p>
+      <dl><dt class="lab">Limits</dt><dd>Prices within 15 percent. Never writes to customers.</dd></dl></article>
+  </div></div>
+</section>
+
+<section>
+  <div class="sh"><span class="lab">Not agents</span><h2 class="dis">What stands <em>around them</em></h2></div>
+  <div class="also">
+    <div><span class="lab">Evaluation layer</span><h4>The Quality Gate</h4><p>Automatic checks, an independent judging run per kind of work, and your verdicts as the measure. It scores and returns work; it never repairs or publishes. You stop seeing every piece of a kind once it agrees with you 90 percent of the time.</p></div>
+    <div><span class="lab">Operations watcher</span><h4>Did it really happen?</h4><p>After every task it checks the thing is truly done and tells you in one sentence when it is not. Threads standing still for eleven days is what it is for.</p></div>
+    <div><span class="lab">A room</span><h4>The Garden</h4><p>One place for every idea, in your words, sorted by the staff. You have seen the preview; the name and look can still change.</p></div>
+    <div><span class="lab">A list</span><h4>My Decisions</h4><p>Everything that waits for you across all businesses, each with the reason, the evidence and what happens if you do not decide.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><span class="lab">Your rules, binding for everyone</span><h2 class="dis">House <em>rules</em></h2></div>
+  <div class="rules">
+    <p><b>Who publishes</b>Etsy and KDP: drafts, you publish. Personal profile: you. Melune and LinuaCars: the team, after the gate.</p>
+    <p><b>New kinds of work</b>Come to you first. Once you approve a kind, the next ones go by themselves.</p>
+    <p><b>Your ideas</b>Checked by Iris, then ahead of the team's own. If she objects you get her reasons and you decide.</p>
+    <p><b>No claim without access</b>Nobody says they monitor data they cannot see. Old data is named as old.</p>
+    <p><b>Businesses never mix</b>One context per task. Voice, prices, links and customers stay in their own shop.</p>
+    <p><b>Limits are locks</b>A limit is enforced by what an agent can reach, not by a sentence in its instructions.</p>
+    <p><b>Learning a new thing</b>You show what is good and bad, three trial pieces, two accepted in a row, then regular work.</p>
+    <p><b>Closed for good</b>Marketplaces for LinuaCars. Ads for Luma. A new paid image tool for colouring books.</p>
+    <p><b>Nothing switched off early</b>An old agent goes only when its replacement has passed every test in the traceability matrix.</p>
+  </div>
+</section>
+
+<section class="you">
+  <span class="lab">Only you can do these</span>
+  <h2 class="dis" style="font-size:clamp(32px,5vw,52px);margin-top:8px">Seven things that <em>unblock the rest</em></h2>
+  <ol>
+    <li><div><b>Say yes to fix 1 of the Luma engine</b><span>The session on your Mac has the backup and plan ready. This is the deadline of 16 listings by 31 December.</span></div></li>
+    <li><div><b>Sign in to Shopify again for Melune and LinuaCars</b><span>Reading has failed since 5 December. Ela, Petra and the daily numbers depend on it.</span></div></li>
+    <li><div><b>Sign in to Threads for Melune</b><span>The stock of scheduled posts ran out on 18 December; sixteen approved posts wait.</span></div></li>
+    <li><div><b>Let the backup task run unattended</b><span>No backup exists for 16 to 18 December because a permission question went unanswered. Today's was made by hand.</span></div></li>
+    <li><div><b>Answer the time zone session</b><span>Small wording fixes are prepared per task; nothing is applied until you say so there.</span></div></li>
+    <li><div><b>Confirm the last line of the Etsy rule</b><span>One rule in Luma still says an agent publishes. The fix waits for your yes.</span></div></li>
+    <li><div><b>Keep choosing in the reel trial</b><span>Style 1 is chosen; the darker chocolate brown is next. Two accepted edits in a row lock the look.</span></div></li>
+  </ol>
+</section>
+
+<section>
+  <div class="sh"><span class="lab">The order of building</span><h2 class="dis">The <em>plan</em></h2>
+  <p>Built in stages, each one useful by itself. After every stage you see what works, with proof, and approve the next. Each agent follows the same path: profile, instructions and skills in one versioned place, a test set, a run beside the old way, your approval, then live at the lowest autonomy, raised only on evidence.</p></div>
+  <div class="ladder">
+    <div class="step"><div><h3>The foundation in the Brain</h3><p class="why">Everything else stands on this, and it fixes what annoyed you today: decisions said twice, ideas scattered, documents in a side panel.</p>
+      <ul><li>Decision memory that every agent reads, filled with today's decisions.</li><li>The Garden room and capture from every page.</li><li>My Decisions as one list.</li><li>The Staff room updated to the eighteen, each with its profile.</li><li>Documents and ideas open as full pages with real structure.</li><li>The operations watcher on the tasks that already run.</li></ul>
+      <p class="get"><b>What you have after it</b>One place to speak, one place to decide, and a sentence from the house whenever something silently stops.</p></div></div>
+    <div class="step"><div><h3>Personal brand, first working team</h3><p class="why">Your main project, and the trial has already started.</p>
+      <ul><li>Lock the talking-head look with Lea and Dan; then the next format.</li><li>Assemble your voice corpus; Mia writes only from your thoughts.</li><li>Alma's first weekly plan from the Garden.</li><li>Kira's entry audit of your profile and every reel so far.</li><li>The reel script card, calibrated on about twenty pieces you judge.</li></ul>
+      <p class="get"><b>What you have after it</b>A reel goes from your thought to a finished edit without you pushing each step, in a look that is yours.</p></div></div>
+    <div class="step"><div><h3>Colouring books made safe, then the Etsy and KDP line</h3><p class="why">Your earning project runs on scripts that exist only in a chat. That is rescued first.</p>
+      <ul><li>Bela: today's process written into permanent scripts and a current skill, with the checks for the errors that already happened.</li><li>Hana and Ema take over listing texts and mockups.</li><li>Iris and Vivienne start the weekly rhythm. eRank is bought only after I show you the exact price.</li><li>Zoja after Luma's engine is repaired. Luma's running production stays untouched until January.</li></ul>
+      <p class="get"><b>What you have after it</b>A weekly plan, books assembled the same way every time, and your time left for generating and retouching.</p></div></div>
+    <div class="step"><div><h3>The shops</h3><p class="why">First make what runs reliable, then add the people.</p>
+      <ul><li>Data access repaired; Ela's daily lines and Monday and Thursday reviews.</li><li>Petra with the order watch; Luna and Rea with verified publishing and catch-up.</li><li>Olia with a budget counter and the alert for interested contacts.</li><li>An honest start for Melune on social: its account shows one follower today.</li></ul>
+      <p class="get"><b>What you have after it</b>Two shops that run without your time and tell you the truth about their numbers.</p></div></div>
+    <div class="step"><div><h3>The development layer grows in</h3><p class="why">Not built up front. Each part is added when there are real agents and real runs to feed it.</p>
+      <ul><li>Versions and rollback from the first agent on.</li><li>Test sets and before-and-after comparisons as agents go live.</li><li>Performance, the learning engine and improvement proposals once there are weeks of runs.</li></ul>
+      <p class="get"><b>What you have after it</b>The Staff room as the place where you develop, test and improve your agents, not only use them.</p></div></div>
+    <div class="step"><div><h3>Retiring the old, then the showcase</h3><p class="why">Last, and only on proof.</p>
+      <ul><li>Each old agent is switched off when all its rows in the traceability matrix are proven or dropped by your decision. 182 capabilities are tracked.</li><li>The public showcase and the series about your agents, built from what is true by then.</li></ul></div></div>
+  </div>
+  <p class="note" style="margin-top:26px">Two honest limits. Agents run as Claude sessions, so eighteen of them draw on your Claude usage; the stages keep that gradual. And anything that uses your logged-in browser works only while your Mac is awake and signed in; the watcher will tell you when it is not.</p>
+</section>
+
+<section class="ask">
+  <span class="lab">What I am asking you to approve</span>
+  <h2 class="dis">Three <em>decisions</em></h2>
+  <ol>
+    <li><b>The roster.</b> Eighteen agents, the evaluation layer, the watcher, the Garden and My Decisions, as described here.</li>
+    <li><b>The order.</b> Foundation, personal brand, colouring and the Etsy and KDP line, shops, development layer, retirement.</li>
+    <li><b>The start.</b> May I build stage one inside your working My Brain? It adds rooms and lists and changes how documents open; it deletes nothing, and I back up the database first. Stage two continues the reel trial already under way.</li>
+  </ol>
+  <p class="foot" style="color:var(--taupe)">Full profiles, the decision log, the migration blueprint and the traceability matrix are in the repository branch claude/house-of-her, folder workforce.</p>
+</section>
+</div>
