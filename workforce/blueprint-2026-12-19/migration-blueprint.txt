@@ -1,0 +1,410 @@
+AGENT MIGRATION BLUEPRINT. 19 December 2026. For approval. No agent has been touched.
+
+RULE FOR ALL 39: no existing agent is deactivated before its replacement has passed its real-world test. Until then both exist and the old one keeps working.
+
+COUNT BY DESTINATION
+- Merged into another agent: 18
+- Deprecated: 7
+- Retained: 5
+- Converted into a scheduled task: 3
+- Converted into a shared skill: 3
+- Replaced: 3
+
+HOW TO READ EACH ENTRY
+- Preserved: what the audit could PROVE the agent does, from real outputs or logs. This must still work after migration.
+- Claimed only: written in its definition with no proof of use. To be verified before it counts as preserved.
+- Missing today: what it lacks or never did.
+- Rollback restores from a dated backup made before the change.
+
+LUMA MAISON
+
+ALEX
+- Destination: Merged into another agent. The House and the Business Analyst; reporting skills (daily brief, weekly review) move to the skill library.
+- Preserved (proven): triage (45 runs); diagnose (107 runs); HQ chat (8 runs).
+- Claimed only: weekly review; campaign orchestration.
+- Missing today: 96 of 188 runs FAILED.
+- Depends on: engine.py, os.py, loop.py, all agents.
+- Test before the old one is switched off: Two weeks of daily lines and four LinuaCars reports checked against the raw numbers; no figure without a source.
+- Rollback: Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run.
+
+MAYA
+- Destination: Deprecated. Pins and the passive Instagram minimum go to the Shop Content Producer and the publishing queue.
+- Preserved (proven): content production; 64 deliverables.
+- Claimed only: Pinterest; email sequences.
+- Missing today: 88 of 246 runs FAILED (timeouts); Pinterest not connected.
+- Given up on purpose: Instagram strategy and reel planning.
+- Depends on: VERA, MUSE, content.py, growth.py.
+- Test before the old one is switched off: Two weeks of posts for Melune prepared and published through the queue, every post confirmed live.
+- Rollback: Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run.
+
+VERA
+- Destination: Merged into another agent. Quality Gate (her checklist becomes the product scorecard).
+- Preserved (proven): 99 QA runs: 55 pass, 42 fail.
+- Claimed only: competitive QA.
+- Missing today: only 72 of 368 tasks use independent QA.
+- Depends on: all makers.
+- Test before the old one is switched off: Re-scores 30 past outputs already judged by her or by the old checkers; must agree on pass or fail within an agreed margin and must reject every one of ten planted defects.
+- Rollback: Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run.
+
+IVY
+- Destination: Deprecated. The website runs passively; nothing replaces her now.
+- Preserved (proven): 67 runs, 34 done.
+- Claimed only: deploy on 'nasaď'.
+- Missing today: deploy impossible from engine; 17 failed.
+- Given up on purpose: Site releases have no owner until the website becomes active again.
+- Depends on: VERA, campaign.py.
+- Test before the old one is switched off: No test: nothing replaces it. Confirm for 14 days that nothing depended on it.
+- Rollback: Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run.
+
+NELA
+- Destination: Converted into a scheduled task. The Etsy pipeline as a fixed sequence; her seven skills go to the skill library.
+- Preserved (proven): 28 runs, 17 done.
+- Claimed only: listing-audit from Etsy stats.
+- Missing today: last 2 runs blocked, needs session.
+- Depends on: STUDIO, LEX, MUSE, VERA, luma-etsy-publish-window.
+- Test before the old one is switched off: Runs for seven days beside the old way; outputs compared each day; a failure must be reported, not hidden.
+- Rollback: Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run.
+
+STUDIO
+- Destination: Retained. Product Builder (redesigned, shared).
+- Preserved (proven): 20 runs, 174 sandbox commands.
+- Claimed only: Google Sheets.
+- Missing today: no engine run for 19 days; 10 tasks APPROVED.
+- Depends on: NOVA, MUSE, VERA.
+- Test before the old one is switched off: Builds three Luma Maison products and one complete colouring book that pass the Quality Gate without her correcting them.
+- Rollback: Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run.
+
+MUSE
+- Destination: Merged into another agent. Designer.
+- Preserved (proven): 12 runs.
+- Claimed only: reel graphics, covers.
+- Missing today: no engine run since 26 Nov.
+- Depends on: STUDIO, VERA.
+- Test before the old one is switched off: Produces listing images and covers for five existing products per brand; she compares blind with the current ones.
+- Rollback: Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run.
+
+NOVA
+- Destination: Retained. Product Planner (shared).
+- Preserved (proven): 10 runs, 6 done.
+- Claimed only: bundles.
+- Missing today: roadmap file not changed since 2026-11-20.
+- Depends on: SCOUT, ATLAS.
+- Test before the old one is switched off: Scores the existing Luma Maison backlog and the Coloring Books ideas; ranking compared with what actually sold or was approved.
+- Rollback: Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run.
+
+SCOUT
+- Destination: Merged into another agent. Market and Trend Analyst.
+- Preserved (proven): 7 runs, none failed.
+- Claimed only: seasonal monitoring.
+- Missing today: web access inside engine not verified.
+- Depends on: NOVA.
+- Test before the old one is switched off: Reproduces five past research tasks of SCOUT and ATLAS with sources that open; makes ten dated trend calls that are checked after 30 and 60 days.
+- Rollback: Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run.
+
+ATLAS
+- Destination: Merged into another agent. Market and Trend Analyst.
+- Preserved (proven): 8 runs.
+- Claimed only: review analysis.
+- Missing today: none recorded.
+- Depends on: SCOUT.
+- Test before the old one is switched off: Reproduces five past research tasks of SCOUT and ATLAS with sources that open; makes ten dated trend calls that are checked after 30 and 60 days.
+- Rollback: Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run.
+
+LEX
+- Destination: Retained. Listing Writer (shared).
+- Preserved (proven): 8 runs.
+- Claimed only: SEO audits.
+- Missing today: none recorded.
+- Depends on: NELA.
+- Test before the old one is switched off: Writes listings for five existing Luma Maison products and KDP metadata for two books; compared blind with the current ones and checked against platform rules.
+- Rollback: Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run.
+
+REEL DIRECTOR
+- Destination: Deprecated. Nothing: Luma Maison makes no reels now.
+- Preserved (proven): script work logged in activity.csv.
+- Claimed only: cutting footage; read-outs.
+- Missing today: never run by engine; owns no task in tasks.csv.
+- Depends on: MAYA, MUSE, FINANCE CONTROLLER.
+- Test before the old one is switched off: No test: nothing replaces it. Confirm for 14 days that nothing depended on it.
+- Rollback: Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run.
+
+FINANCE CONTROLLER
+- Destination: Converted into a shared skill. Finance fact checklist used by the Quality Gate.
+- Preserved (proven): playbook exists (25 KB).
+- Claimed only: FIN OK gate before CEO.
+- Missing today: no FIN OK trace found in logs; not in CLAUDE.md team list.
+- Depends on: REEL DIRECTOR, MAYA.
+- Test before the old one is switched off: Used by its new owner on three real tasks; result compared with what the old agent produced.
+- Rollback: Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run.
+
+LINUACARS
+
+ORION
+- Destination: Converted into a scheduled task. Daily data refresh as a job; reports go to the Business Analyst, routing to The House.
+- Preserved (proven): Daily refresh+briefing (30 runs, PARTIAL since 5 Dec); Hourly CEO replies and runs table; Mobile data sync file.
+- Claimed only: Verifying finished work; Weekly numbers, backups.
+- Missing today: Getting stale sources re-read (Shopify sessions/Meta stale 13 days); Clearing 19 'missed' findings.
+- Depends on: hq_refresh.py, hq_work.py, Shopify connector, launchd HQ server, Claude app scheduler.
+- Test before the old one is switched off: Runs for seven days beside the old way; outputs compared each day; a failure must be reported, not hidden.
+- Rollback: Restore the task folder(s) and registry entry from the dated backup and re-enable the task in the scheduler.
+
+KAIRO
+- Destination: Merged into another agent. Outreach Agent.
+- Preserved (proven): Live sends, 22 runs since 23 Nov; Daily inbox checks; Engine tests (l0_tests/live_tests).
+- Claimed only: Quotes, samples, lead research.
+- Missing today: No positive reply yet so reply→quote path never exercised; 13 ASSIGNED HQ tasks overdue since late Nov not reconciled with what the engine actually sends.
+- Depends on: Gmail connector, sales_engine.py/live_run.py, hq_work.py.
+- Test before the old one is switched off: One full week of the present outreach from the same lists and templates: same sends, no unapproved template, budget ledger correct, a planted positive reply raised to her the same day.
+- Rollback: Restore the task folder(s) and registry entry from the dated backup and re-enable the task in the scheduler.
+
+VERA
+- Destination: Replaced. Split three ways: content to the Shop Content Producer, creators to the Outreach Agent, weekly review to the Business Analyst.
+- Preserved (proven): Creator outreach runs (52 runs, run file each); Weekly reviews 23 Nov-14 Dec; Pinterest scheduling run 15 Dec; Reel batch runs.
+- Claimed only: Paid campaign proposals → CEO authorisation; Experiments.
+- Missing today: Recent outreach runs report 0 new contacts; Reel batch 17 Dec produced nothing new; Reel style v6 still awaiting CEO yes.
+- Depends on: Claude in Chrome signed-in profiles, Gmail connector, Shopify connector, HQ tools.
+- Test before the old one is switched off: Two weeks of posts for Melune prepared and published through the queue, every post confirmed live.
+- Rollback: Restore the task folder(s) and registry entry from the dated backup and re-enable the task in the scheduler.
+
+ELIAS
+- Destination: Merged into another agent. Business Analyst.
+- Preserved (proven): 4 COMPLETED tasks; numbers.md kept.
+- Claimed only: Stripe/Printify reconciliation; Cash view.
+- Missing today: No separate instructions or checks.
+- Depends on: linua-worker-shift, Shopify connector.
+- Test before the old one is switched off: Two weeks of daily lines and four LinuaCars reports checked against the raw numbers; no figure without a source.
+- Rollback: Restore the task folder(s) and registry entry from the dated backup and re-enable the task in the scheduler.
+
+SOREN
+- Destination: Merged into another agent. Shop Operator.
+- Preserved (proven): 2 COMPLETED tasks in Nov.
+- Claimed only: Order monitoring.
+- Missing today: Order→Printify check never automated (risk R-02 open).
+- Depends on: linua-worker-shift.
+- Test before the old one is switched off: Ten real change requests, first on an unpublished theme; no change outside her limits; each change logged and reversible.
+- Rollback: Restore the task folder(s) and registry entry from the dated backup and re-enable the task in the scheduler.
+
+VESPER
+- Destination: Merged into another agent. Quality Gate.
+- Preserved (proven): Some review events logged.
+- Claimed only: Never reviews own work.
+- Missing today: Independence not real: same session type plays worker and reviewer.
+- Depends on: linua-worker-shift.
+- Test before the old one is switched off: Re-scores 30 past outputs already judged by her or by the old checkers; must agree on pass or fail within an agreed margin and must reject every one of ten planted defects.
+- Rollback: Restore the task folder(s) and registry entry from the dated backup and re-enable the task in the scheduler.
+
+REN
+- Destination: Deprecated. Nothing: it was only a name.
+- Preserved (proven): nothing proven by output or logs.
+- Claimed only: none.
+- Missing today: Everything.
+- Depends on: nothing recorded.
+- Test before the old one is switched off: No test: nothing replaces it. Confirm for 14 days that nothing depended on it.
+- Rollback: Restore the task folder(s) and registry entry from the dated backup and re-enable the task in the scheduler.
+
+Supervízor
+- Destination: Deprecated. Nothing: switched off on 8 December.
+- Preserved (proven): nothing proven by output or logs.
+- Claimed only: none.
+- Missing today: none recorded.
+- Depends on: nothing recorded.
+- Test before the old one is switched off: No test: nothing replaces it. Confirm for 14 days that nothing depended on it.
+- Rollback: Restore the task folder(s) and registry entry from the dated backup and re-enable the task in the scheduler.
+
+PERSONAL BRAND
+
+Brand Director (main session)
+- Destination: Merged into another agent. The House, with the Personal Brand context pack.
+- Preserved (proven): scripts, cuts, carousels, site deploys (STATUS.md entries to 2026-12-17/18); ig_sync run 2026-12-18.
+- Claimed only: end-of-session My Brain item update; nothing reaches her without QE PASS.
+- Missing today: Monday trend report and weekly plan routine.
+- Depends on: 7 subagents, edit-tools/*.py, studio/, claude-artifacts, Edits MCP, in-app browser.
+- Test before the old one is switched off: Routes 30 real past requests (from her HQ inboxes and chat) to the right business and agent, against answers agreed with her beforehand. Must never hand one business's context pack to another.
+- Rollback: Restore its file in .claude/agents from the dated backup; the Brand Director can call it again at once.
+
+Quality Editor
+- Destination: Merged into another agent. Quality Gate (its scorecard becomes the content scorecard).
+- Preserved (proven): script and carousel scorecards.
+- Claimed only: cut checks with frames, transcript, loudness.
+- Missing today: cannot hear audio or see motion (stated).
+- Depends on: psychology-advisor verdict, qc.py, whisper env, ffprobe.
+- Test before the old one is switched off: Re-scores 30 past outputs already judged by her or by the old checkers; must agree on pass or fail within an agreed margin and must reject every one of ten planted defects.
+- Rollback: Restore its file in .claude/agents from the dated backup; the Brand Director can call it again at once.
+
+Head Writer
+- Destination: Replaced. Personal Brand Writer, built on her real voice.
+- Preserved (proven): scripts and hook sets.
+- Claimed only: DM replies; LEARNINGS proposals.
+- Missing today: LEARNINGS 2026-12-18: 'my first business' scripts rejected.
+- Depends on: psychology-advisor, quality-editor.
+- Test before the old one is switched off: Ten scripts from her own dictated ideas; measured: how many she can film without rewriting, and whether any line reads to her as written by AI.
+- Rollback: Restore its file in .claude/agents from the dated backup; the Brand Director can call it again at once.
+
+Art Director
+- Destination: Merged into another agent. Designer, after the visual identity is decided.
+- Preserved (proven): rendered carousels.
+- Claimed only: grid preview; keeping design tokens in sync across dashboard, Spec.jsx, CSS.
+- Missing today: several looks rejected by her 2026-12-11 (LEARNINGS).
+- Depends on: head-writer, psychology-advisor, quality-editor, render.mjs.
+- Test before the old one is switched off: Produces listing images and covers for five existing products per brand; she compares blind with the current ones.
+- Rollback: Restore its file in .claude/agents from the dated backup; the Brand Director can call it again at once.
+
+Reel Director
+- Destination: Retained. Video Editor.
+- Preserved (proven): cuts and previews exist (cuts/ 103 entries).
+- Claimed only: Edits project via specproj.py.
+- Missing today: specproj.py 'not yet run against the app' (CLAUDE.md); cannot judge audio or motion.
+- Depends on: ffmpeg, mlx-whisper, Remotion, Edits MCP, dashboard db, quality-editor.
+- Test before the old one is switched off: Three reels cut from her footage to the current rules, compared with recent cuts.
+- Rollback: Restore its file in .claude/agents from the dated backup; the Brand Director can call it again at once.
+
+Psychology Advisor
+- Destination: Retained. Psychology Advisor.
+- Preserved (proven): 14 concept notes written.
+- Claimed only: PSY verdicts on every script.
+- Missing today: 4 notes are stubs under 510 bytes.
+- Depends on: WebSearch.
+- Test before the old one is switched off: Five past verdicts repeated to confirm the same result after the brand documents are updated.
+- Rollback: Restore its file in .claude/agents from the dated backup; the Brand Director can call it again at once.
+
+Content Strategist
+- Destination: Converted into a shared skill. Weekly plan skill, used by the Personal Brand Writer and The House.
+- Preserved (proven): ran 4 times.
+- Claimed only: weekly plan; weekly numbers review.
+- Missing today: no numbers finding ever written to AUDIENCE.md; /weekly-plan never invoked.
+- Depends on: ig_sync.py, trend-scout report, dashboard db.
+- Test before the old one is switched off: Used by its new owner on three real tasks; result compared with what the old agent produced.
+- Rollback: Restore its file in .claude/agents from the dated backup; the Brand Director can call it again at once.
+
+Trend & Audience Scout
+- Destination: Replaced. Market and Trend Analyst, on a schedule.
+- Preserved (proven): one research note 2026-12-09.
+- Claimed only: weekly report; watch list; audience language bank.
+- Missing today: no trend report file ever produced; watchlist.md missing.
+- Depends on: in-app browser, WebSearch, dashboard db.
+- Test before the old one is switched off: Reproduces five past research tasks of SCOUT and ATLAS with sources that open; makes ten dated trend calls that are checked after 30 and 60 days.
+- Rollback: Restore its file in .claude/agents from the dated backup; the Brand Director can call it again at once.
+
+MELUNE
+
+Alex
+- Destination: Deprecated. The House takes over coordination.
+- Preserved (proven): batch plan and final report (2 batches DONE).
+- Claimed only: founder overviews, blocker lists.
+- Missing today: any use after launch (29 Nov).
+- Depends on: melune/coordination.py, claude CLI, VERA review.
+- Test before the old one is switched off: Routes 30 real past requests (from her HQ inboxes and chat) to the right business and agent, against answers agreed with her beforehand. Must never hand one business's context pack to another.
+- Rollback: Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again.
+
+Maya
+- Destination: Merged into another agent. Shop Content Producer.
+- Preserved (proven): one research document with checked citations.
+- Claimed only: campaign plans, growth opportunities.
+- Missing today: everything since 22 Nov.
+- Depends on: claude CLI, citation_check in employees.py.
+- Test before the old one is switched off: Two weeks of posts for Melune prepared and published through the queue, every post confirmed live.
+- Rollback: Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again.
+
+Ivy
+- Destination: Merged into another agent. Shop Operator.
+- Preserved (proven): theme edits (52 Edit, 7 Write tool calls logged); proposals that were deployed and verified.
+- Claimed only: admin copy instructions.
+- Missing today: cannot see live store; gateway broken since 5 Dec.
+- Depends on: shopify gateway theme_cli.py (in Linua folder), melune/theme.py, melune/deploy.py.
+- Test before the old one is switched off: Ten real change requests, first on an unpublished theme; no change outside her limits; each change logged and reversible.
+- Rollback: Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again.
+
+Muse
+- Destination: Merged into another agent. Shop Content Producer.
+- Preserved (proven): one research output.
+- Claimed only: content plans, captions, reel scripts.
+- Missing today: no link to content_items (147 items were created by founder/operator, not MUSE).
+- Depends on: claude CLI.
+- Test before the old one is switched off: Two weeks of posts for Melune prepared and published through the queue, every post confirmed live.
+- Rollback: Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again.
+
+Vera (Melune)
+- Destination: Merged into another agent. Quality Gate.
+- Preserved (proven): batch reviews; found TC-0009/TC-0010 conflict (docs/chat/MEMORY.md).
+- Claimed only: readiness assessment.
+- Missing today: cannot test live store or orders.
+- Depends on: coordination.py.
+- Test before the old one is switched off: Re-scores 30 past outputs already judged by her or by the old checkers; must agree on pass or fail within an agreed margin and must reject every one of ten planted defects.
+- Rollback: Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again.
+
+Scout
+- Destination: Merged into another agent. Market and Trend Analyst.
+- Preserved (proven): nothing proven by output or logs.
+- Claimed only: web trend research.
+- Missing today: everything.
+- Depends on: nothing recorded.
+- Test before the old one is switched off: Reproduces five past research tasks of SCOUT and ATLAS with sources that open; makes ten dated trend calls that are checked after 30 and 60 days.
+- Rollback: Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again.
+
+Atlas
+- Destination: Merged into another agent. Market and Trend Analyst.
+- Preserved (proven): one competitor research.
+- Claimed only: none.
+- Missing today: many sites block fetch (WebFetch 31 ok of 49 overall).
+- Depends on: nothing recorded.
+- Test before the old one is switched off: Reproduces five past research tasks of SCOUT and ATLAS with sources that open; makes ten dated trend calls that are checked after 30 and 60 days.
+- Rollback: Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again.
+
+Nova
+- Destination: Deprecated. Nothing: she adds products herself.
+- Preserved (proven): one delegated document.
+- Claimed only: none.
+- Missing today: none recorded.
+- Depends on: ALEX.
+- Test before the old one is switched off: No test: nothing replaces it. Confirm for 14 days that nothing depended on it.
+- Rollback: Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again.
+
+Lex
+- Destination: Converted into a shared skill. Policy drafting skill, on request.
+- Preserved (proven): one draft.
+- Claimed only: none.
+- Missing today: 1 of 2 runs failed.
+- Depends on: ALEX.
+- Test before the old one is switched off: Used by its new owner on three real tasks; result compared with what the old agent produced.
+- Rollback: Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again.
+
+Operator (HQ chat + scheduled-task operator)
+- Destination: Converted into a scheduled task. Publishing queue, daily numbers and her HQ inbox as jobs.
+- Preserved (proven): IG carousel posting with permalink recorded (23 published); Threads scheduling until 8 Dec (24 published); daily engagement brief (23 runs); hourly inbox check (299 runs).
+- Claimed only: daily Shopify snapshot + Launch Control inside founder-inbox task.
+- Missing today: Shopify read since 5 Dec; Threads since 8 Dec; Pinterest after 13 Dec.
+- Depends on: ./mel CLI, Claude in Chrome (Browser 1), shopify-melune gateway, HQ server.
+- Test before the old one is switched off: Runs for seven days beside the old way; outputs compared each day; a failure must be reported, not hidden.
+- Rollback: Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again.
+
+TARGET AGENTS, WHAT THEY INHERIT AND THEIR ENTRY TEST
+- The House: inherits from ALEX (Luma Maison), ORION (Linua), Brand Director (main session) (Personal Brand), Content Strategist (Personal Brand), Alex (Melune).
+  Test: Routes 30 real past requests (from her HQ inboxes and chat) to the right business and agent, against answers agreed with her beforehand. Must never hand one business's context pack to another.
+- Market and Trend Analyst: inherits from SCOUT (Luma Maison), ATLAS (Luma Maison), Trend & Audience Scout (Personal Brand), Scout (Melune), Atlas (Melune).
+  Test: Reproduces five past research tasks of SCOUT and ATLAS with sources that open; makes ten dated trend calls that are checked after 30 and 60 days.
+- Product Planner: inherits from NOVA (Luma Maison).
+  Test: Scores the existing Luma Maison backlog and the Coloring Books ideas; ranking compared with what actually sold or was approved.
+- Product Builder: inherits from STUDIO (Luma Maison).
+  Test: Builds three Luma Maison products and one complete colouring book that pass the Quality Gate without her correcting them.
+- Designer: inherits from MUSE (Luma Maison), Art Director (Personal Brand).
+  Test: Produces listing images and covers for five existing products per brand; she compares blind with the current ones.
+- Listing Writer: inherits from LEX (Luma Maison).
+  Test: Writes listings for five existing Luma Maison products and KDP metadata for two books; compared blind with the current ones and checked against platform rules.
+- Shop Content Producer: inherits from MAYA (Luma Maison), VERA (Linua), Maya (Melune), Muse (Melune).
+  Test: Two weeks of posts for Melune prepared and published through the queue, every post confirmed live.
+- Outreach Agent: inherits from KAIRO (Linua), VERA (Linua).
+  Test: One full week of the present outreach from the same lists and templates: same sends, no unapproved template, budget ledger correct, a planted positive reply raised to her the same day.
+- Shop Operator: inherits from SOREN (Linua), Ivy (Melune).
+  Test: Ten real change requests, first on an unpublished theme; no change outside her limits; each change logged and reversible.
+- Business Analyst: inherits from ALEX (Luma Maison), ORION (Linua), VERA (Linua), ELIAS (Linua).
+  Test: Two weeks of daily lines and four LinuaCars reports checked against the raw numbers; no figure without a source.
+- Quality Gate: inherits from VERA (Luma Maison), FINANCE CONTROLLER (Luma Maison), VESPER (Linua), Quality Editor (Personal Brand), Vera (Melune) (Melune).
+  Test: Re-scores 30 past outputs already judged by her or by the old checkers; must agree on pass or fail within an agreed margin and must reject every one of ten planted defects.
+- Personal Brand Writer: inherits from Head Writer (Personal Brand), Content Strategist (Personal Brand).
+  Test: Ten scripts from her own dictated ideas; measured: how many she can film without rewriting, and whether any line reads to her as written by AI.
+- Video Editor: inherits from Reel Director (Personal Brand).
+  Test: Three reels cut from her footage to the current rules, compared with recent cuts.
+- Psychology Advisor: inherits from Psychology Advisor (Personal Brand).
+  Test: Five past verdicts repeated to confirm the same result after the brand documents are updated.
+
+The number 14 is a working target, not a limit. It changes if the individual agent reviews show that a role is two jobs or that two roles are one.

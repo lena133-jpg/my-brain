@@ -1,0 +1,159 @@
+AGENT DEVELOPMENT LAYER: ARCHITECTURE, AGENT REVIEW PROCESS AND IMPLEMENTATION PLAN. 19 December 2026. For approval. Nothing here is built yet.
+
+LONG-TERM AIM
+My Brain is the one place where she uses her agents and also develops, evaluates, improves, tests and manages their whole life. The Staff room becomes that place. It stays one application and one database.
+
+PART 1. THE ELEVEN MODULES
+1. Agent Registry. The authoritative list. Every agent has a state that says how much is proven: registered (a record only), discovered (found on a machine), verified (its definition and tools were inspected), running, paused, failed, deprecated.
+2. Skill Registry. One record per skill: what it does, where the one true copy lives, version, inputs and outputs, which agents use it, its tests and their last result, shared or business-specific.
+3. Agent Anatomy and Specification. The Agent Development Profile of Part 3. No agent goes live without an approved profile.
+4. Performance Intelligence. Per agent and per skill: outputs passed first time, outputs she corrected, failures, time, runs, trend over weeks. Taken from the run log and from Quality Gate scores, never typed in by hand.
+5. Agent Learning Engine. Once a week it reads failures, rejections, her corrections and score trends, groups repeating ones and diagnoses where each comes from: instructions, a skill, knowledge, a tool, or the model. It writes an Improvement Proposal. It never changes an agent by itself.
+6. Knowledge Update Engine. Keeps a list of every source an agent reads, with its date. Flags sources that are old, missing, contradict each other, or predate a decision recorded in the house memory (the 17 December rebrand is the first case). Proposes updates; she approves.
+7. Evaluation Lab. Test sets per agent and per skill: normal cases, edge cases, missing data, a broken tool, a permission it must refuse, and a regression set made of past failures. Runs a candidate version against the set and against the current version.
+8. Agent Version Manager. Every change to instructions, skills, knowledge wiring, tools, model or permissions is a numbered version with a description, author, date, test results, approval and deployment state. Any two versions can be compared; any earlier one can be restored.
+9. Development Pipeline. The visible path of each agent or change: discover, audit, evaluate, find gaps, propose, design, develop, test, her approval, deploy, monitor, learn.
+10. Deployment and Rollback Manager. Draft, test, review, approval, deploy, monitor, roll back. A deployment copies the approved version to where the agent runs, after a dated backup, and records it. A failed deployment restores the previous version automatically.
+11. Agent Improvement Proposals. One card per proposed change: the evidence, the diagnosed cause, the exact change, the expected effect, the risk, the test result, and her decision.
+
+PART 2. THE QUALITY GATE AS AN INDEPENDENT LAYER
+It is not a team member reviewing its colleagues.
+- Independent criteria: scorecards are written and versioned separately from the agents they judge, and no producing agent can edit them.
+- Business standards: one scorecard per kind of work and per business (a Luma Maison product, a colouring book, a Melune post, a script in her voice), each with her own quality bar.
+- Measurable: every check returns a number per criterion, a total, a pass mark and the reasons.
+- It can reject: a failed output goes back to its maker with the reasons, twice at most, then to her as an exception.
+- It never repairs the work it judges and has read-only tools.
+- It is tested itself: a regression set of past good and bad outputs plus planted defects. A new scorecard version must still catch every planted defect before it goes live.
+- It runs in a separate session with its own instructions, so it does not share the maker's reasoning.
+- She sees scores, a sample and exceptions, not every output.
+
+PART 3. THE AGENT DEVELOPMENT PROFILE (the standard every agent must pass)
+Every field carries one of four marks, with the evidence: WORKS (proven by real output or logs), INCOMPLETE (exists, with a named gap), MISSING, or PROPOSED (designed, not built). Nothing may be marked WORKS on the strength of a description.
+
+A. Identity
+- Name and professional title
+- Personality and communication style
+- Mission and purpose
+- Core responsibilities
+- Ownership and boundaries (what it owns, what it must not touch)
+
+B. Anatomy
+- Brain and reasoning (model, why this one, fallback)
+- Knowledge and context (sources, freshness, what each business pack gives it)
+- Skills and capabilities
+- Tools and integrations
+- Instructions and workflows
+- Memory and learning
+- Evaluation and guardrails
+- Execution and output
+
+C. Operations
+- Inputs and expected outputs
+- End-to-end workflows
+- Decision-making authority
+- Permissions and restrictions
+- Dependencies
+- Collaboration and hand-offs
+- Error handling and escalation
+- Business context isolation
+
+D. Performance
+- KPIs and success criteria
+- Quality standards
+- Reliability and autonomy level
+- Common failure patterns
+- Performance reviews
+- Evaluation datasets and test scenarios
+
+E. Development
+- Knowledge gaps
+- Missing skills
+- Training requirements
+- Feedback mechanisms
+- Learning history
+- Version control
+- Improvement proposals
+- Testing and approval process
+- Deployment and rollback
+
+PART 4. THE AGENT REVIEW, ONE AGENT AT A TIME
+No profile is written from assumptions. For each agent, in this order:
+Step 1. Evidence brief. I show its current state from the real implementation: what exists and works, what is incomplete, what is missing, what is only proposed, with the source of each statement. For a merged agent this covers every predecessor.
+Step 2. Identity conversation. We define section A together. Her input is needed on name, personality, mission and boundaries.
+Step 3. Anatomy. I propose section B from the evidence; she decides where a business choice is involved (which sources count as truth, which tools it may hold).
+Step 4. Operations. Section C: what it may decide alone, what always comes to her, who it hands to. Her limits are written as rules and then enforced technically.
+Step 5. Performance. Section D: we agree what good looks like and I build the first test set from real past work.
+Step 6. Development plan. Section E: the gaps, the training needed, the first improvement proposals.
+Step 7. Her approval of the profile, section by section.
+Step 8. Build and test version 1 against the test set and beside the old agents.
+Step 9. Her approval to go live. Only then are predecessors switched off, each with its rollback.
+
+Suggested order of reviews (by dependency and by her priorities; she can change it):
+1. Quality Gate (everything else is judged by it)
+2. Market and Trend Analyst
+3. Product Planner
+4. Product Builder
+5. Designer
+6. Listing Writer (2 to 6 are the Etsy and KDP line for Luma Maison and Coloring Books)
+7. Personal Brand Writer
+8. Video Editor
+9. Psychology Advisor
+10. Shop Content Producer
+11. Outreach Agent
+12. Shop Operator
+13. Business Analyst
+14. The House
+One agent per sitting. A sitting ends with a profile that shows what is approved and what is still open.
+
+PART 5. HOW APPROVALS AND PROGRESS ARE MANAGED IN THE STAFF ROOM
+- Every agent shows its place on the pipeline and its profile completeness: how many of the 34 fields are WORKS, INCOMPLETE, MISSING, PROPOSED, and how many sections she has approved.
+- One Approvals list for everything that needs her: a profile section, a merge, a retirement, a new tool or wider permission, a new version, a knowledge update. Each card states what changes, why, the evidence, the risk, how it was tested and how it is undone. She approves, rejects or sends back with a note.
+- Nothing structural happens without a recorded approval. The record keeps who, when and which version.
+- A review can be paused and resumed; her answers are saved in the profile as they are given.
+
+Staff room sections (same house look, no admin dashboard):
+- The Workforce: overview, health, what is working, what needs her.
+- The People: agents and their profiles.
+- The Capabilities: the skill library.
+- The Workshop: the development pipeline, proposals, versions, deployments.
+- The Lab: evaluations, test sets, results, trends.
+- The Knowledge: sources, freshness, conflicts.
+- The Map: who hands work to whom, shared skills, business assignments.
+- My Decisions: approvals.
+
+PART 6. TECHNICAL ARCHITECTURE
+Where things live
+- Text that defines an agent or a skill (instructions, skill files, scorecards, context packs, test sets) lives in one version-controlled repository. That is the source of truth and gives history, comparison and rollback for free.
+- My Brain's database holds the records the Staff room shows and she acts on. Existing collections are kept and extended, not duplicated: `agents` (extended with state, stage, current version, profile), `knowledge`, `missions`, `decisions`, `meta/memory`.
+- New collections, all additive: `skills`, `versions` (agent and skill versions), `profiles` (the 34 fields with mark, evidence and approval), `evals` (test cases), `evalruns` (results), `proposals`, `approvals`, `deployments`, `runs` (execution log), `sources` (knowledge sources with dates), `packs` (business context packs, by reference).
+- Stable ids everywhere; relations by id (agent to skills, agent to versions, proposal to evidence runs, deployment to version).
+
+Where things run
+- Agents run as Claude sessions: started from My Brain (works today), or on a schedule. Sessions that need her files or her machine's tools run on the Mac; the rest can run in the cloud.
+- Predictable jobs are scheduled tasks, not agents.
+- No new framework. A stateful agent framework or n8n would add a second system to maintain without solving a problem this design has. To be reconsidered only if a real need appears.
+- Evaluation runs are ordinary sessions: one produces the output from a test case, a separate one scores it with the Quality Gate scorecard, results are written to `evalruns`.
+- The Learning Engine and the Knowledge Update Engine are weekly scheduled jobs that read logs and write proposals.
+
+Safety
+- Each agent holds only the tools and accounts in its profile; limits are enforced by configuration, not by a sentence in a prompt.
+- Context packs are separate per business and are handed over per task.
+- Anything that sends, publishes, spends or changes a live shop is listed in the profile with its limit; beyond the limit it becomes a decision for her.
+- Text coming from documents, the web or other sessions is treated as data, never as instructions.
+- Every deployment is preceded by a dated backup and has a tested rollback.
+
+PART 7. IMPLEMENTATION PLAN
+Stage A. Foundation in the Staff room: the extended registry with honest states, the profile structure, My Decisions, the pipeline view. Existing Staff features keep working.
+Stage B. Skill library: inventory imported, one true copy per skill in the repository, duplicates marked.
+Stage C. Agent reviews begin, one agent per sitting, starting with the Quality Gate.
+Stage D. Evaluation Lab and Version Manager: test sets, runs, versions, comparison, rollback.
+Stage E. First agents built and tested beside the old ones, in review order; migration per the blueprint.
+Stage F. Performance Intelligence, Learning Engine, Knowledge Update Engine on a schedule.
+Stage G. Orchestration through The House.
+Stage H. The public showcase and the content series.
+After every stage: tests, a check that existing features still work, updated documentation, remaining risks, her approval where structure changes.
+
+WHAT IS DELIBERATELY NOT IN VERSION 1
+- Automatic model benchmarking: models are compared only when a proposal calls for it.
+- Automatic rewriting of anything.
+- A separate public site: the showcase comes last.

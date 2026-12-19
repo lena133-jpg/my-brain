@@ -1,0 +1,883 @@
+[
+ {
+  "agent": "ALEX",
+  "hq": "Luma Maison HQ",
+  "destination": "Merged into another agent",
+  "target": "The House and the Business Analyst; reporting skills (daily brief, weekly review) move to the skill library",
+  "preserved": [
+   "triage (45 runs)",
+   "diagnose (107 runs)",
+   "HQ chat (8 runs)"
+  ],
+  "claimed_only": [
+   "weekly review",
+   "campaign orchestration"
+  ],
+  "missing": [
+   "96 of 188 runs FAILED"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "engine.py",
+   "os.py",
+   "loop.py",
+   "all agents"
+  ],
+  "test": "Two weeks of daily lines and four LinuaCars reports checked against the raw numbers; no figure without a source.",
+  "rollback": "Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run."
+ },
+ {
+  "agent": "MAYA",
+  "hq": "Luma Maison HQ",
+  "destination": "Deprecated",
+  "target": "Pins and the passive Instagram minimum go to the Shop Content Producer and the publishing queue",
+  "preserved": [
+   "content production",
+   "64 deliverables"
+  ],
+  "claimed_only": [
+   "Pinterest",
+   "email sequences"
+  ],
+  "missing": [
+   "88 of 246 runs FAILED (timeouts)",
+   "Pinterest not connected"
+  ],
+  "given_up": "Instagram strategy and reel planning",
+  "dependencies": [
+   "VERA",
+   "MUSE",
+   "content.py",
+   "growth.py"
+  ],
+  "test": "Two weeks of posts for Melune prepared and published through the queue, every post confirmed live.",
+  "rollback": "Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run."
+ },
+ {
+  "agent": "VERA",
+  "hq": "Luma Maison HQ",
+  "destination": "Merged into another agent",
+  "target": "Quality Gate (her checklist becomes the product scorecard)",
+  "preserved": [
+   "99 QA runs: 55 pass, 42 fail"
+  ],
+  "claimed_only": [
+   "competitive QA"
+  ],
+  "missing": [
+   "only 72 of 368 tasks use independent QA"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "all makers"
+  ],
+  "test": "Re-scores 30 past outputs already judged by her or by the old checkers; must agree on pass or fail within an agreed margin and must reject every one of ten planted defects.",
+  "rollback": "Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run."
+ },
+ {
+  "agent": "IVY",
+  "hq": "Luma Maison HQ",
+  "destination": "Deprecated",
+  "target": "The website runs passively; nothing replaces her now",
+  "preserved": [
+   "67 runs, 34 done"
+  ],
+  "claimed_only": [
+   "deploy on 'nasaď'"
+  ],
+  "missing": [
+   "deploy impossible from engine; 17 failed"
+  ],
+  "given_up": "Site releases have no owner until the website becomes active again",
+  "dependencies": [
+   "VERA",
+   "campaign.py"
+  ],
+  "test": "No test: nothing replaces it. Confirm for 14 days that nothing depended on it.",
+  "rollback": "Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run."
+ },
+ {
+  "agent": "NELA",
+  "hq": "Luma Maison HQ",
+  "destination": "Converted into a scheduled task",
+  "target": "The Etsy pipeline as a fixed sequence; her seven skills go to the skill library",
+  "preserved": [
+   "28 runs, 17 done"
+  ],
+  "claimed_only": [
+   "listing-audit from Etsy stats"
+  ],
+  "missing": [
+   "last 2 runs blocked, needs session"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "STUDIO",
+   "LEX",
+   "MUSE",
+   "VERA",
+   "luma-etsy-publish-window"
+  ],
+  "test": "Runs for seven days beside the old way; outputs compared each day; a failure must be reported, not hidden.",
+  "rollback": "Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run."
+ },
+ {
+  "agent": "STUDIO",
+  "hq": "Luma Maison HQ",
+  "destination": "Retained",
+  "target": "Product Builder (redesigned, shared)",
+  "preserved": [
+   "20 runs, 174 sandbox commands"
+  ],
+  "claimed_only": [
+   "Google Sheets"
+  ],
+  "missing": [
+   "no engine run for 19 days; 10 tasks APPROVED"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "NOVA",
+   "MUSE",
+   "VERA"
+  ],
+  "test": "Builds three Luma Maison products and one complete colouring book that pass the Quality Gate without her correcting them.",
+  "rollback": "Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run."
+ },
+ {
+  "agent": "MUSE",
+  "hq": "Luma Maison HQ",
+  "destination": "Merged into another agent",
+  "target": "Designer",
+  "preserved": [
+   "12 runs"
+  ],
+  "claimed_only": [
+   "reel graphics, covers"
+  ],
+  "missing": [
+   "no engine run since 26 Nov"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "STUDIO",
+   "VERA"
+  ],
+  "test": "Produces listing images and covers for five existing products per brand; she compares blind with the current ones.",
+  "rollback": "Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run."
+ },
+ {
+  "agent": "NOVA",
+  "hq": "Luma Maison HQ",
+  "destination": "Retained",
+  "target": "Product Planner (shared)",
+  "preserved": [
+   "10 runs, 6 done"
+  ],
+  "claimed_only": [
+   "bundles"
+  ],
+  "missing": [
+   "roadmap file not changed since 2026-11-20"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "SCOUT",
+   "ATLAS"
+  ],
+  "test": "Scores the existing Luma Maison backlog and the Coloring Books ideas; ranking compared with what actually sold or was approved.",
+  "rollback": "Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run."
+ },
+ {
+  "agent": "SCOUT",
+  "hq": "Luma Maison HQ",
+  "destination": "Merged into another agent",
+  "target": "Market and Trend Analyst",
+  "preserved": [
+   "7 runs, none failed"
+  ],
+  "claimed_only": [
+   "seasonal monitoring"
+  ],
+  "missing": [
+   "web access inside engine not verified"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "NOVA"
+  ],
+  "test": "Reproduces five past research tasks of SCOUT and ATLAS with sources that open; makes ten dated trend calls that are checked after 30 and 60 days.",
+  "rollback": "Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run."
+ },
+ {
+  "agent": "ATLAS",
+  "hq": "Luma Maison HQ",
+  "destination": "Merged into another agent",
+  "target": "Market and Trend Analyst",
+  "preserved": [
+   "8 runs"
+  ],
+  "claimed_only": [
+   "review analysis"
+  ],
+  "missing": [],
+  "given_up": "",
+  "dependencies": [
+   "SCOUT"
+  ],
+  "test": "Reproduces five past research tasks of SCOUT and ATLAS with sources that open; makes ten dated trend calls that are checked after 30 and 60 days.",
+  "rollback": "Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run."
+ },
+ {
+  "agent": "LEX",
+  "hq": "Luma Maison HQ",
+  "destination": "Retained",
+  "target": "Listing Writer (shared)",
+  "preserved": [
+   "8 runs"
+  ],
+  "claimed_only": [
+   "SEO audits"
+  ],
+  "missing": [],
+  "given_up": "",
+  "dependencies": [
+   "NELA"
+  ],
+  "test": "Writes listings for five existing Luma Maison products and KDP metadata for two books; compared blind with the current ones and checked against platform rules.",
+  "rollback": "Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run."
+ },
+ {
+  "agent": "REEL DIRECTOR",
+  "hq": "Luma Maison HQ",
+  "destination": "Deprecated",
+  "target": "Nothing: Luma Maison makes no reels now",
+  "preserved": [
+   "script work logged in activity.csv"
+  ],
+  "claimed_only": [
+   "cutting footage",
+   "read-outs"
+  ],
+  "missing": [
+   "never run by engine; owns no task in tasks.csv"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "MAYA",
+   "MUSE",
+   "FINANCE CONTROLLER"
+  ],
+  "test": "No test: nothing replaces it. Confirm for 14 days that nothing depended on it.",
+  "rollback": "Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run."
+ },
+ {
+  "agent": "FINANCE CONTROLLER",
+  "hq": "Luma Maison HQ",
+  "destination": "Converted into a shared skill",
+  "target": "Finance fact checklist used by the Quality Gate",
+  "preserved": [
+   "playbook exists (25 KB)"
+  ],
+  "claimed_only": [
+   "FIN OK gate before CEO"
+  ],
+  "missing": [
+   "no FIN OK trace found in logs; not in CLAUDE.md team list"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "REEL DIRECTOR",
+   "MAYA"
+  ],
+  "test": "Used by its new owner on three real tasks; result compared with what the old agent produced.",
+  "rollback": "Restore its entry in OS/data/workforce.json and its agent file from the dated backup; the engine picks it up on the next run."
+ },
+ {
+  "agent": "ORION",
+  "hq": "Linua HQ",
+  "destination": "Converted into a scheduled task",
+  "target": "Daily data refresh as a job; reports go to the Business Analyst, routing to The House",
+  "preserved": [
+   "Daily refresh+briefing (30 runs, PARTIAL since 5 Dec)",
+   "Hourly CEO replies and runs table",
+   "Mobile data sync file"
+  ],
+  "claimed_only": [
+   "Verifying finished work",
+   "Weekly numbers, backups"
+  ],
+  "missing": [
+   "Getting stale sources re-read (Shopify sessions/Meta stale 13 days)",
+   "Clearing 19 'missed' findings"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "hq_refresh.py",
+   "hq_work.py",
+   "Shopify connector",
+   "launchd HQ server",
+   "Claude app scheduler"
+  ],
+  "test": "Runs for seven days beside the old way; outputs compared each day; a failure must be reported, not hidden.",
+  "rollback": "Restore the task folder(s) and registry entry from the dated backup and re-enable the task in the scheduler."
+ },
+ {
+  "agent": "KAIRO",
+  "hq": "Linua HQ",
+  "destination": "Merged into another agent",
+  "target": "Outreach Agent",
+  "preserved": [
+   "Live sends, 22 runs since 23 Nov",
+   "Daily inbox checks",
+   "Engine tests (l0_tests/live_tests)"
+  ],
+  "claimed_only": [
+   "Quotes, samples, lead research"
+  ],
+  "missing": [
+   "No positive reply yet so reply→quote path never exercised",
+   "13 ASSIGNED HQ tasks overdue since late Nov not reconciled with what the engine actually sends"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "Gmail connector",
+   "sales_engine.py/live_run.py",
+   "hq_work.py"
+  ],
+  "test": "One full week of the present outreach from the same lists and templates: same sends, no unapproved template, budget ledger correct, a planted positive reply raised to her the same day.",
+  "rollback": "Restore the task folder(s) and registry entry from the dated backup and re-enable the task in the scheduler."
+ },
+ {
+  "agent": "VERA",
+  "hq": "Linua HQ",
+  "destination": "Replaced",
+  "target": "Split three ways: content to the Shop Content Producer, creators to the Outreach Agent, weekly review to the Business Analyst",
+  "preserved": [
+   "Creator outreach runs (52 runs, run file each)",
+   "Weekly reviews 23 Nov-14 Dec",
+   "Pinterest scheduling run 15 Dec",
+   "Reel batch runs"
+  ],
+  "claimed_only": [
+   "Paid campaign proposals → CEO authorisation",
+   "Experiments"
+  ],
+  "missing": [
+   "Recent outreach runs report 0 new contacts",
+   "Reel batch 17 Dec produced nothing new",
+   "Reel style v6 still awaiting CEO yes"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "Claude in Chrome signed-in profiles",
+   "Gmail connector",
+   "Shopify connector",
+   "HQ tools"
+  ],
+  "test": "Two weeks of posts for Melune prepared and published through the queue, every post confirmed live.",
+  "rollback": "Restore the task folder(s) and registry entry from the dated backup and re-enable the task in the scheduler."
+ },
+ {
+  "agent": "ELIAS",
+  "hq": "Linua HQ",
+  "destination": "Merged into another agent",
+  "target": "Business Analyst",
+  "preserved": [
+   "4 COMPLETED tasks; numbers.md kept"
+  ],
+  "claimed_only": [
+   "Stripe/Printify reconciliation",
+   "Cash view"
+  ],
+  "missing": [
+   "No separate instructions or checks"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "linua-worker-shift",
+   "Shopify connector"
+  ],
+  "test": "Two weeks of daily lines and four LinuaCars reports checked against the raw numbers; no figure without a source.",
+  "rollback": "Restore the task folder(s) and registry entry from the dated backup and re-enable the task in the scheduler."
+ },
+ {
+  "agent": "SOREN",
+  "hq": "Linua HQ",
+  "destination": "Merged into another agent",
+  "target": "Shop Operator",
+  "preserved": [
+   "2 COMPLETED tasks in Nov"
+  ],
+  "claimed_only": [
+   "Order monitoring"
+  ],
+  "missing": [
+   "Order→Printify check never automated (risk R-02 open)"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "linua-worker-shift"
+  ],
+  "test": "Ten real change requests, first on an unpublished theme; no change outside her limits; each change logged and reversible.",
+  "rollback": "Restore the task folder(s) and registry entry from the dated backup and re-enable the task in the scheduler."
+ },
+ {
+  "agent": "VESPER",
+  "hq": "Linua HQ",
+  "destination": "Merged into another agent",
+  "target": "Quality Gate",
+  "preserved": [
+   "Some review events logged"
+  ],
+  "claimed_only": [
+   "Never reviews own work"
+  ],
+  "missing": [
+   "Independence not real: same session type plays worker and reviewer"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "linua-worker-shift"
+  ],
+  "test": "Re-scores 30 past outputs already judged by her or by the old checkers; must agree on pass or fail within an agreed margin and must reject every one of ten planted defects.",
+  "rollback": "Restore the task folder(s) and registry entry from the dated backup and re-enable the task in the scheduler."
+ },
+ {
+  "agent": "REN",
+  "hq": "Linua HQ",
+  "destination": "Deprecated",
+  "target": "Nothing: it was only a name",
+  "preserved": [],
+  "claimed_only": [],
+  "missing": [
+   "Everything"
+  ],
+  "given_up": "",
+  "dependencies": [],
+  "test": "No test: nothing replaces it. Confirm for 14 days that nothing depended on it.",
+  "rollback": "Restore the task folder(s) and registry entry from the dated backup and re-enable the task in the scheduler."
+ },
+ {
+  "agent": "Supervízor",
+  "hq": "Linua HQ",
+  "destination": "Deprecated",
+  "target": "Nothing: switched off on 8 December",
+  "preserved": [],
+  "claimed_only": [],
+  "missing": [],
+  "given_up": "",
+  "dependencies": [],
+  "test": "No test: nothing replaces it. Confirm for 14 days that nothing depended on it.",
+  "rollback": "Restore the task folder(s) and registry entry from the dated backup and re-enable the task in the scheduler."
+ },
+ {
+  "agent": "Brand Director (main session)",
+  "hq": "Personal Brand HQ",
+  "destination": "Merged into another agent",
+  "target": "The House, with the Personal Brand context pack",
+  "preserved": [
+   "scripts, cuts, carousels, site deploys (STATUS.md entries to 2026-12-17/18)",
+   "ig_sync run 2026-12-18"
+  ],
+  "claimed_only": [
+   "end-of-session My Brain item update",
+   "nothing reaches her without QE PASS"
+  ],
+  "missing": [
+   "Monday trend report and weekly plan routine"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "7 subagents",
+   "edit-tools/*.py",
+   "studio/",
+   "claude-artifacts",
+   "Edits MCP",
+   "in-app browser"
+  ],
+  "test": "Routes 30 real past requests (from her HQ inboxes and chat) to the right business and agent, against answers agreed with her beforehand. Must never hand one business's context pack to another.",
+  "rollback": "Restore its file in .claude/agents from the dated backup; the Brand Director can call it again at once."
+ },
+ {
+  "agent": "Quality Editor",
+  "hq": "Personal Brand HQ",
+  "destination": "Merged into another agent",
+  "target": "Quality Gate (its scorecard becomes the content scorecard)",
+  "preserved": [
+   "script and carousel scorecards"
+  ],
+  "claimed_only": [
+   "cut checks with frames, transcript, loudness"
+  ],
+  "missing": [
+   "cannot hear audio or see motion (stated)"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "psychology-advisor verdict",
+   "qc.py",
+   "whisper env",
+   "ffprobe"
+  ],
+  "test": "Re-scores 30 past outputs already judged by her or by the old checkers; must agree on pass or fail within an agreed margin and must reject every one of ten planted defects.",
+  "rollback": "Restore its file in .claude/agents from the dated backup; the Brand Director can call it again at once."
+ },
+ {
+  "agent": "Head Writer",
+  "hq": "Personal Brand HQ",
+  "destination": "Replaced",
+  "target": "Personal Brand Writer, built on her real voice",
+  "preserved": [
+   "scripts and hook sets"
+  ],
+  "claimed_only": [
+   "DM replies",
+   "LEARNINGS proposals"
+  ],
+  "missing": [
+   "LEARNINGS 2026-12-18: 'my first business' scripts rejected"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "psychology-advisor",
+   "quality-editor"
+  ],
+  "test": "Ten scripts from her own dictated ideas; measured: how many she can film without rewriting, and whether any line reads to her as written by AI.",
+  "rollback": "Restore its file in .claude/agents from the dated backup; the Brand Director can call it again at once."
+ },
+ {
+  "agent": "Art Director",
+  "hq": "Personal Brand HQ",
+  "destination": "Merged into another agent",
+  "target": "Designer, after the visual identity is decided",
+  "preserved": [
+   "rendered carousels"
+  ],
+  "claimed_only": [
+   "grid preview",
+   "keeping design tokens in sync across dashboard, Spec.jsx, CSS"
+  ],
+  "missing": [
+   "several looks rejected by her 2026-12-11 (LEARNINGS)"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "head-writer",
+   "psychology-advisor",
+   "quality-editor",
+   "render.mjs"
+  ],
+  "test": "Produces listing images and covers for five existing products per brand; she compares blind with the current ones.",
+  "rollback": "Restore its file in .claude/agents from the dated backup; the Brand Director can call it again at once."
+ },
+ {
+  "agent": "Reel Director",
+  "hq": "Personal Brand HQ",
+  "destination": "Retained",
+  "target": "Video Editor",
+  "preserved": [
+   "cuts and previews exist (cuts/ 103 entries)"
+  ],
+  "claimed_only": [
+   "Edits project via specproj.py"
+  ],
+  "missing": [
+   "specproj.py 'not yet run against the app' (CLAUDE.md)",
+   "cannot judge audio or motion"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "ffmpeg",
+   "mlx-whisper",
+   "Remotion",
+   "Edits MCP",
+   "dashboard db",
+   "quality-editor"
+  ],
+  "test": "Three reels cut from her footage to the current rules, compared with recent cuts.",
+  "rollback": "Restore its file in .claude/agents from the dated backup; the Brand Director can call it again at once."
+ },
+ {
+  "agent": "Psychology Advisor",
+  "hq": "Personal Brand HQ",
+  "destination": "Retained",
+  "target": "Psychology Advisor",
+  "preserved": [
+   "14 concept notes written"
+  ],
+  "claimed_only": [
+   "PSY verdicts on every script"
+  ],
+  "missing": [
+   "4 notes are stubs under 510 bytes"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "WebSearch"
+  ],
+  "test": "Five past verdicts repeated to confirm the same result after the brand documents are updated.",
+  "rollback": "Restore its file in .claude/agents from the dated backup; the Brand Director can call it again at once."
+ },
+ {
+  "agent": "Content Strategist",
+  "hq": "Personal Brand HQ",
+  "destination": "Converted into a shared skill",
+  "target": "Weekly plan skill, used by the Personal Brand Writer and The House",
+  "preserved": [
+   "ran 4 times"
+  ],
+  "claimed_only": [
+   "weekly plan",
+   "weekly numbers review"
+  ],
+  "missing": [
+   "no numbers finding ever written to AUDIENCE.md",
+   "/weekly-plan never invoked"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "ig_sync.py",
+   "trend-scout report",
+   "dashboard db"
+  ],
+  "test": "Used by its new owner on three real tasks; result compared with what the old agent produced.",
+  "rollback": "Restore its file in .claude/agents from the dated backup; the Brand Director can call it again at once."
+ },
+ {
+  "agent": "Trend & Audience Scout",
+  "hq": "Personal Brand HQ",
+  "destination": "Replaced",
+  "target": "Market and Trend Analyst, on a schedule",
+  "preserved": [
+   "one research note 2026-12-09"
+  ],
+  "claimed_only": [
+   "weekly report",
+   "watch list",
+   "audience language bank"
+  ],
+  "missing": [
+   "no trend report file ever produced",
+   "watchlist.md missing"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "in-app browser",
+   "WebSearch",
+   "dashboard db"
+  ],
+  "test": "Reproduces five past research tasks of SCOUT and ATLAS with sources that open; makes ten dated trend calls that are checked after 30 and 60 days.",
+  "rollback": "Restore its file in .claude/agents from the dated backup; the Brand Director can call it again at once."
+ },
+ {
+  "agent": "Alex",
+  "hq": "Melune HQ",
+  "destination": "Deprecated",
+  "target": "The House takes over coordination",
+  "preserved": [
+   "batch plan and final report (2 batches DONE)"
+  ],
+  "claimed_only": [
+   "founder overviews, blocker lists"
+  ],
+  "missing": [
+   "any use after launch (29 Nov)"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "melune/coordination.py",
+   "claude CLI",
+   "VERA review"
+  ],
+  "test": "Routes 30 real past requests (from her HQ inboxes and chat) to the right business and agent, against answers agreed with her beforehand. Must never hand one business's context pack to another.",
+  "rollback": "Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again."
+ },
+ {
+  "agent": "Maya",
+  "hq": "Melune HQ",
+  "destination": "Merged into another agent",
+  "target": "Shop Content Producer",
+  "preserved": [
+   "one research document with checked citations"
+  ],
+  "claimed_only": [
+   "campaign plans, growth opportunities"
+  ],
+  "missing": [
+   "everything since 22 Nov"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "claude CLI",
+   "citation_check in employees.py"
+  ],
+  "test": "Two weeks of posts for Melune prepared and published through the queue, every post confirmed live.",
+  "rollback": "Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again."
+ },
+ {
+  "agent": "Ivy",
+  "hq": "Melune HQ",
+  "destination": "Merged into another agent",
+  "target": "Shop Operator",
+  "preserved": [
+   "theme edits (52 Edit, 7 Write tool calls logged)",
+   "proposals that were deployed and verified"
+  ],
+  "claimed_only": [
+   "admin copy instructions"
+  ],
+  "missing": [
+   "cannot see live store; gateway broken since 5 Dec"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "shopify gateway theme_cli.py (in Linua folder)",
+   "melune/theme.py",
+   "melune/deploy.py"
+  ],
+  "test": "Ten real change requests, first on an unpublished theme; no change outside her limits; each change logged and reversible.",
+  "rollback": "Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again."
+ },
+ {
+  "agent": "Muse",
+  "hq": "Melune HQ",
+  "destination": "Merged into another agent",
+  "target": "Shop Content Producer",
+  "preserved": [
+   "one research output"
+  ],
+  "claimed_only": [
+   "content plans, captions, reel scripts"
+  ],
+  "missing": [
+   "no link to content_items (147 items were created by founder/operator, not MUSE)"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "claude CLI"
+  ],
+  "test": "Two weeks of posts for Melune prepared and published through the queue, every post confirmed live.",
+  "rollback": "Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again."
+ },
+ {
+  "agent": "Vera (Melune)",
+  "hq": "Melune HQ",
+  "destination": "Merged into another agent",
+  "target": "Quality Gate",
+  "preserved": [
+   "batch reviews; found TC-0009/TC-0010 conflict (docs/chat/MEMORY.md)"
+  ],
+  "claimed_only": [
+   "readiness assessment"
+  ],
+  "missing": [
+   "cannot test live store or orders"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "coordination.py"
+  ],
+  "test": "Re-scores 30 past outputs already judged by her or by the old checkers; must agree on pass or fail within an agreed margin and must reject every one of ten planted defects.",
+  "rollback": "Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again."
+ },
+ {
+  "agent": "Scout",
+  "hq": "Melune HQ",
+  "destination": "Merged into another agent",
+  "target": "Market and Trend Analyst",
+  "preserved": [],
+  "claimed_only": [
+   "web trend research"
+  ],
+  "missing": [
+   "everything"
+  ],
+  "given_up": "",
+  "dependencies": [],
+  "test": "Reproduces five past research tasks of SCOUT and ATLAS with sources that open; makes ten dated trend calls that are checked after 30 and 60 days.",
+  "rollback": "Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again."
+ },
+ {
+  "agent": "Atlas",
+  "hq": "Melune HQ",
+  "destination": "Merged into another agent",
+  "target": "Market and Trend Analyst",
+  "preserved": [
+   "one competitor research"
+  ],
+  "claimed_only": [],
+  "missing": [
+   "many sites block fetch (WebFetch 31 ok of 49 overall)"
+  ],
+  "given_up": "",
+  "dependencies": [],
+  "test": "Reproduces five past research tasks of SCOUT and ATLAS with sources that open; makes ten dated trend calls that are checked after 30 and 60 days.",
+  "rollback": "Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again."
+ },
+ {
+  "agent": "Nova",
+  "hq": "Melune HQ",
+  "destination": "Deprecated",
+  "target": "Nothing: she adds products herself",
+  "preserved": [
+   "one delegated document"
+  ],
+  "claimed_only": [],
+  "missing": [],
+  "given_up": "",
+  "dependencies": [
+   "ALEX"
+  ],
+  "test": "No test: nothing replaces it. Confirm for 14 days that nothing depended on it.",
+  "rollback": "Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again."
+ },
+ {
+  "agent": "Lex",
+  "hq": "Melune HQ",
+  "destination": "Converted into a shared skill",
+  "target": "Policy drafting skill, on request",
+  "preserved": [
+   "one draft"
+  ],
+  "claimed_only": [],
+  "missing": [
+   "1 of 2 runs failed"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "ALEX"
+  ],
+  "test": "Used by its new owner on three real tasks; result compared with what the old agent produced.",
+  "rollback": "Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again."
+ },
+ {
+  "agent": "Operator (HQ chat + scheduled-task operator)",
+  "hq": "Melune HQ",
+  "destination": "Converted into a scheduled task",
+  "target": "Publishing queue, daily numbers and her HQ inbox as jobs",
+  "preserved": [
+   "IG carousel posting with permalink recorded (23 published)",
+   "Threads scheduling until 8 Dec (24 published)",
+   "daily engagement brief (23 runs)",
+   "hourly inbox check (299 runs)"
+  ],
+  "claimed_only": [
+   "daily Shopify snapshot + Launch Control inside founder-inbox task"
+  ],
+  "missing": [
+   "Shopify read since 5 Dec",
+   "Threads since 8 Dec",
+   "Pinterest after 13 Dec"
+  ],
+  "given_up": "",
+  "dependencies": [
+   "./mel CLI",
+   "Claude in Chrome (Browser 1)",
+   "shopify-melune gateway",
+   "HQ server"
+  ],
+  "test": "Runs for seven days beside the old way; outputs compared each day; a failure must be reported, not hidden.",
+  "rollback": "Restore its entry in config/roadmap.json and config/hq.json from the dated backup; it is available from the HQ again."
+ }
+]
