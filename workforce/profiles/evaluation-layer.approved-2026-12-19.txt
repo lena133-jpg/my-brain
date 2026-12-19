@@ -1,0 +1,25 @@
+EVALUATION LAYER (QUALITY GATE): PROFILE. Approved by the owner on 19 December 2026 as a design. Nothing is built or calibrated.
+
+What it is: a layer of checks, not an agent. Automatic checks (code), an independent judging run per evaluation card (sees only the card, the work and named references; cannot edit), the owner's verdicts as the measure.
+What it does: scores, returns work with the exact place and reason, reports exceptions.
+What it does not do: repair (the maker repairs), publish, decide business questions.
+Results: PASS / REPAIR locally / REDO / TO OWNER. At most two returns, then to the owner.
+First cards: colouring page and book (v0.2), reel script (v0.2), Etsy listing (v0.2).
+Trust rule: the owner stops seeing every piece of a kind when the card agrees with her verdicts at 90 percent with no missed hard fail. Exception: she always sees mockups and whole listings.
+New kind of work: trial mode; only technical checks run, she decides, her decisions become the standard.
+After a pass: Etsy and KDP = draft, she publishes. Personal profile = she publishes. Melune and LinuaCars = agents publish everything that passed.
+Remaining eleven cards are tuned during the review of the agent whose work they judge.
+
+REEL SCRIPT CARD v0.2 (owner input 19 Dec)
+Her verdict on past scripts: no emotion, not her, weak hooks, no reason for anyone to watch or follow.
+Return at once: not built on her own real thought, experience or opinion (source must be attached); no one-sentence answer to 'why would someone watch this to the end and what do they take away'; invented fact about her; unverified psychology claim; off position.
+Scored, in order: emotion; sounds like her (against her recordings); hook; one memorable idea.
+AI-sounding phrases: automatic scan, treated as a symptom.
+Five formats judged differently: talking head; talking head + b-roll; full b-roll with voice-over; b-roll only, easy chill (a few on-screen lines and a mood, not a script); her free thoughts (agent gives a prompt or outline only, then cuts her words).
+Process rule she approved: the Writer always starts from her raw material (dictated thought), in her words.
+References: 11 reels and 12 creators in Brand Studio collected; links from her chats pending (Mac session). Gaps: no saved example for 'b-roll only' and 'free thoughts'. Brand Studio's voice text predates the 17 Dec rebrand: references count for form, not topics.
+
+ETSY LISTING CARD v0.2 (owner input 19 Dec)
+Return at once: Etsy format rules (13 tags, tag max 20 characters, title max 140); listing promises something the file does not contain; another brand or character; images show something else than delivered.
+Added from her experience: proofreading of the description and comparison with the file (agents missed description errors); automatic check of how the first image crops and shows as an Etsy thumbnail.
+She always sees the mockups and the whole listing. Reference standard: Luma Maison's current listing look; other shops get the same image structure and a unified look in their own colours.
