@@ -48,3 +48,5 @@ MELUNE: WHAT THE RECORDS SHOW (read-only session on the Mac, 19 Dec; Threads/Pin
 - IDEA BANK requested: she has extremely many thoughts and ideas, wants them stored in one place where all agents work with them and help her sort them.
 - Art Director = LEA. Video Editor = DAN.
 - Idea bank: must live in the Brain as ONE clearly named place she can open easily and always knows where it is; she wants to be able to voice ideas from anywhere and have them all land there. Her words are stored exactly; agents add notes; nothing is deleted; agents' ideas are marked as theirs.
+- Writer = MIA. Psychology Advisor = EMIL.
+- Ideas room: 'Ideas' is not a room name; it must fit the house metaphor. A preview was built under the working name 'Garden' (artifact, sample data). She wants ideas to arrive also from sessions and from an ordinary Claude chat, and wants the Brain on her phone for exactly this.
