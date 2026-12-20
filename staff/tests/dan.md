@@ -8,4 +8,3 @@ Run each as a real task. Lena judges the result. The agent counts as tested when
 
 | Date | Task | Result | Lena's words | Accepted |
 |---|---|---|---|---|
-| 19 Dec 2026 | b-roll reel ~/Downloads/4F819C27…mp4: trailer of 21 flashes, typewriter hook, captions style 1, voice levelled | Delivered: 4K master, phone preview, contact sheet. Loudness -13.9 LUFS, TP -3.2 dBTP; captions 0 differences; found and fixed own 0.4 s sync bug | (waiting) | (waiting) |
