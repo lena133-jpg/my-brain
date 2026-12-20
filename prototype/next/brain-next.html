@@ -1,0 +1,147 @@
+<title>My Brain next</title>
+<meta name="claude:search" content="Preview of two planned My Brain screens: House at work, an overview of tasks the staff is running, questions waiting for the owner and finished results; and a Library document shown as a full structured page with contents. Preview only, with sample records.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Arimo:ital,wght@0,400..700;1,400..700&display=swap">
+<style>
+/* layout: a preview switcher on top; screen 1 is three lanes (waits for you / running / finished); screen 2 is a reading page with a contents rail */
+:root{color-scheme:light;--ink:#1B1210;--cocoa:#3A2620;--ivory:#FAF6F1;--paper:#F3ECE4;--blush:#F4D6D9;--rose:#E3A4AE;--burg:#6E1E2B;--brass:#8A6A38;--taupe:#7A6658;--hair:rgba(27,18,16,.14);
+ --dis:"Archivo","Arial Narrow",Arial,sans-serif;--txt:"Arimo",Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+body{background:var(--ivory);color:var(--ink);font:17px/1.6 var(--txt);margin:0}
+.w{max-width:1280px;margin:0 auto;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lab{font:600 11px/1 var(--dis);letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 34px}
+.sw button{font:700 14px/1 var(--dis);letter-spacing:.04em;padding:12px 18px;border-radius:99px;border:1px solid var(--hair);background:transparent;color:var(--ink);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.sw span{font-size:14px;color:var(--taupe);margin-left:6px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--burg);outline-offset:2px}
+h1{font:800 clamp(40px,6.4vw,84px)/.9 var(--dis);font-stretch:68%;text-transform:uppercase;margin:10px 0 12px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--burg)}
+.lead{max-width:62ch;color:var(--cocoa);margin:0 0 28px}
+/* lanes */
+.lanes{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;align-items:start}
+@media(max-width:980px){.lanes{grid-template-columns:1fr}}
+.lane>h2{font:800 26px/1 var(--dis);font-stretch:70%;text-transform:uppercase;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+.lane>h2 b{font:700 13px/1 var(--dis);color:var(--taupe);letter-spacing:.08em}
+.lane>p{font-size:14.5px;color:var(--taupe);margin:0 0 14px}
+.lane{display:flex;flex-direction:column;min-width:0}
+.cards{display:flex;flex-direction:column;gap:12px}
+.c{border:1px solid var(--hair);border-radius:20px;padding:18px 18px 16px;background:#fff8}
+.c.need{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.c .who{display:flex;align-items:center;gap:10px;font:600 11px/1 var(--dis);letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);margin-bottom:10px}
+.c.need .who{color:var(--rose)}
+.av{width:30px;height:30px;border-radius:50%;background:var(--blush);color:var(--burg);display:grid;place-items:center;font:800 12px/1 var(--dis);letter-spacing:0}
+.c h3{font:700 20px/1.2 var(--dis);font-stretch:84%;margin:0 0 6px;text-wrap:balance}
+.c p{margin:0 0 10px;font-size:15.5px;line-height:1.5}
+.c.need p{color:rgba(250,246,241,.84)}
+.q{border-top:1px solid rgba(250,246,241,.18);padding-top:12px;margin-top:12px}
+.q b{display:block;font-size:15.5px;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:600 14px/1.2 var(--txt);padding:9px 13px;border-radius:12px;border:1px solid rgba(250,246,241,.34);background:transparent;color:var(--ivory);cursor:pointer;text-align:left}
+.opts button[aria-pressed=true]{background:var(--blush);color:var(--ink);border-color:var(--blush)}
+.acts{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;font-size:14px}
+.btn{font:700 13.5px/1 var(--dis);letter-spacing:.03em;padding:11px 15px;border-radius:99px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.c.need .btn.go{background:var(--blush);color:var(--ink);border-color:var(--blush)}
+.acts a{color:inherit;text-underline-offset:3px}
+.bar{height:4px;border-radius:9px;background:var(--hair);overflow:hidden;margin:12px 0 2px}
+.bar i{display:block;height:100%;width:38%;background:var(--burg);border-radius:9px;animation:run 2.6s ease-in-out infinite}
+@keyframes run{0%{transform:translateX(-100%)}100%{transform:translateX(280%)}}
+.st{font:600 11px/1 var(--dis);letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
+.note{font-size:14px;color:var(--taupe);max-width:70ch;margin-top:26px}
+.say{font-size:13.5px;color:var(--taupe);margin-top:8px}.c.need .say{color:rgba(250,246,241,.6)}
+/* document */
+.doc{display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;align-items:start}
+@media(max-width:900px){.doc{grid-template-columns:1fr;gap:20px}}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 18px);font-size:14.5px}
+@media(max-width:900px){.toc{position:static;border:1px solid var(--hair);border-radius:16px;padding:14px 16px}}
+.toc ol{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc a{display:block;padding:7px 10px;border-radius:10px;color:var(--cocoa);text-decoration:none;line-height:1.3}
+.toc a:hover,.toc a.on{background:var(--paper);color:var(--ink)}
+.toc a.on{font-weight:700}
+.page{min-width:0;max-width:74ch}
+.page header{border-bottom:1px solid var(--hair);padding-bottom:22px;margin-bottom:8px}
+.page h1{font-size:clamp(34px,4.6vw,60px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--taupe)}
+.meta span b{color:var(--ink);font-weight:600}
+.sum{background:var(--paper);border-radius:18px;padding:20px 22px;margin:26px 0 6px;font-size:18.5px;line-height:1.55}
+.sum .lab{display:block;margin-bottom:8px}
+.page h2{font:800 30px/1 var(--dis);font-stretch:72%;text-transform:uppercase;margin:44px 0 12px;scroll-margin-top:20px;text-wrap:balance}
+.page h2 small{display:block;font:600 11px/1 var(--dis);letter-spacing:.2em;color:var(--brass);margin-bottom:8px}
+.page p{margin:0 0 14px}
+.page ol,.page ul{margin:0 0 14px;padding-left:22px}.page li{margin-bottom:8px}
+.kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;border-top:1px solid var(--hair);padding:12px 0;margin:0}
+.kv:last-of-type{border-bottom:1px solid var(--hair);margin-bottom:14px}
+@media(max-width:560px){.kv{grid-template-columns:1fr}}
+.kv dt{font:600 11.5px/1.5 var(--dis);letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.back{display:inline-flex;gap:8px;align-items:center;font:700 13.5px/1 var(--dis);color:var(--ink);text-decoration:none;border:1px solid var(--hair);border-radius:99px;padding:10px 14px;margin-bottom:22px;background:transparent;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<div class="w">
+ <span class="lab">My Brain · preview only · nothing here is in the house yet</span>
+ <div class="sw" role="group" aria-label="Preview screen"><button id="b1" aria-pressed="true">1 · House at work</button><button id="b2" aria-pressed="false">2 · A document as a page</button><span>Two planned screens. Choose one.</span></div>
+
+ <section id="s1">
+  <h1>House <em>at work</em></h1>
+  <p class="lead">One screen for everything the staff is doing. It is built from what Sofia writes into My Brain after each step, so it works without a live connection to the conversation. You answer a question here; Sofia reads the answer when she next works on the task.</p>
+  <div class="lanes">
+   <div class="lane"><h2>Waits for you <b id="n1"></b></h2><p>Only what really needs you. Answer here, or continue with Sofia.</p><div class="cards" id="l1"></div></div>
+   <div class="lane"><h2>Running <b id="n2"></b></h2><p>The staff is working. Nothing to do.</p><div class="cards" id="l2"></div></div>
+   <div class="lane"><h2>Finished <b id="n3"></b></h2><p>Results, kept in the Library.</p><div class="cards" id="l3"></div></div>
+  </div>
+  <p class="note">The cards are examples written from today’s real tasks so you can judge the screen; the questions and options are illustrations, not Sofia’s actual questions. “Continue with Sofia” copies one sentence you paste into Claude Code on the Mac.</p>
+ </section>
+
+ <section id="s2" hidden>
+  <button class="back" id="bk">← Library</button>
+  <div class="doc">
+   <nav class="toc" aria-label="Contents"><span class="lab">Contents</span><ol id="toc"></ol></nav>
+   <article class="page" id="page"></article>
+  </div>
+ </section>
+</div>
+<script type="application/json" id="docdata">{"title": "Step 0 status under your safeguards: what changed on the Mac, what waits for you", "body": "STEP 0 STATUS UNDER YOUR SAFEGUARDS. 19 December 2026.\n\nSUMMARY\nOne file on your Mac was changed, before your new safeguards arrived and inside your earlier approval: the instructions of the morning Etsy task. Everything else is prepared, backed up and waiting. Nothing more will be changed without your explicit yes.\n\nA. ETSY PUBLISHING STAYS WITH YOU\nChanged (one file): the scheduled task luma-etsy-publish-window. It now only saves approved listings as Etsy drafts, raises an action for you ('ready, publish') and stops. It is forbidden to publish, activate, renew or save changes on a live listing. Schedule and enabled state are unchanged; it was not run. This matches your safeguard: agents prepare and recommend, you publish.\nNot yet changed (needs your yes in that session, because its edit guard refused edits in the main project folder):\n1. Rule RL-04 in OS/data/rules.json still says ALEX publishes an approved listing in chat. This is the last live instruction that allows publishing by an agent.\n2. One line in NELA's operating principles still says 'or approved NELA to'.\nTwo choices inside the changed task for you to confirm: approved changes to LIVE listings are no longer applied by the task but come to you; and the listing's status is set to 'ready to publish' instead of 'published' until you publish.\nAlready correct, left alone: the platform rules, the autonomy matrix, the engine (it has no browser or account access), the listing skill, the publish checklist.\nVerified: task state identical before and after in the scheduler's listing; nothing published in the last 14 days. Not yet observed: the first unattended draft-only run.\nBackup: ~/My-Brain-Backups/2026-12-19-step0/A-etsy-publish/. Undo: copy SKILL.md back from there.\nLuma isolation: this was an approved Step 0 fix, not part of the structural migration. The two remaining edits also touch Luma's rules; I will not ask that session to make them until you say so.\n\nB. THE 15 INACTIVE TASKS\nDone and verified earlier. All 15 were already disabled; they were backed up and their configurations recorded. Nothing was switched.\n\nC. BACKUP OF MY BRAIN\nNothing in the task was changed. As you asked, the mechanism is now documented first (file BACKUP-MECHANISM.md in ~/My-Brain-Backups/2026-12-19-step0/C-backup-task/):\n- Current mechanism: task my-brain-export, daily at about 12:51 Mac time, runs in the Luma folder only while the Claude app is open, reads only the OLD database, writes one file per document to iCloud Drive 'Zaloha My Brain/\u003cdate>/', keeps 30 days, silent on success and on failure.\n- Intended behaviour: every day, unattended, a verified copy of BOTH databases, and a visible marker file when a run fails.\n- Failure cause, with evidence: not a bug in the export. The task has no stored permission, so its first command outside the project folder opened a permission prompt that nobody answered. Runs of 16, 17 and 18 December all ended at that prompt. There is no backup for those three days.\n- Recovery procedure: written step by step, with who does what (you decide and approve the write list; a watched Claude session copies, makes a safety export, writes and compares).\nRestore drill (no database written): today's export was rebuilt from the files and compared with both live databases field by field. Old: 87 of 87 documents present, 86 identical, 1 differs in one timestamp written nine minutes after the export. New: 182 of 182 identical. No missing or unreadable file.\nWhat the drill does not prove: an actual write into an empty database. Separate evidence for that step: on 18 December I wrote your 22 items and 12 blocks into the new database with the same write tool and the app ran on them. Still unproven: a full restore of all collections, and bringing back a deleted app page (the backup holds documents only; the new app's page source is in the repository).\nMade by hand today, additive only: an export of both databases in iCloud (2026-12-19), and a writer script export.py in the task folder, unused by the current task.\nWaiting for you, two things only you can give: (1) yes to install the prepared instructions (both databases, failure marker); (2) permission for the task to run unattended, on the task's page in the Claude app. Without (2) every run stalls again, with old or new instructions.\n\nD. TIME ZONES\nNothing was changed. No blanket change is proposed.\nCurrent configuration: your Mac's clock is on UTC+7 (Ho Chi Minh). The scheduler runs every task on the Mac's clock. Many task texts still say WITA (Bali, UTC+8), so their stated times and some date logic are one hour off.\nPer task:\n- No time zone mentioned, nothing to do: luma-hq-morning, luma-hq-weekly, luma-campaign-runner, luma-etsy-publish-window, linua-hq-daily-operations.\n- Already use the Mac's own clock correctly: my-brain-sync, my-brain-export, luma-hq-daily-check (note: enabled, but stops at once every day because its end date of 30 November has passed).\n- Serve your day, so the correct zone is wherever you are (the Mac's clock); proposed wording fix only, 'this Mac's local time' instead of WITA: linua-hq-ceo-replies, linua-worker-shift, linua-magnet-ideas, vera-organic-weekly-review, melune-hq-founder-inbox, melune-ig-engagement-brief.\n- Aim at the US audience, so the correct zone is New York, and the Mac time should follow from it: kairo-b2b-send (now sends about 19:15 New York instead of 18:15, close to the end of its window), kairo-b2b-inbox (now 20:00 New York instead of 19:00), vera-creator-outreach evening run (10:20 New York instead of 09:20, still morning), vera-pinterest-gift-pins (pins planned in Eastern time; the browser now shows UTC+7).\n- Store planned posting times, so the correct zone depends on your answer: melune-ig-daily-post, melune-schedule-week (its check expects the browser to show GMT+8 and now fails), linuacars-reel-batches (your phone calendar reads the literal word WITA; changing it needs a small code change too).\n- Also found, not tasks: Luma's content settings assume the Mac is on Bali time; the cloud My Brain engine runs on Bali time (06:00 to 22:00 Bali, which is 05:00 to 21:00 where you are).\nWhat I need from you:\n1. Are you at UTC+7 for a while, or back on Bali time soon? If soon, the simplest correct fix is to change almost nothing.\n2. Should posting times for Melune and Linua follow the audience (fixed US and European hours) rather than your location? I recommend yes: your travel should not move when posts go out.\n3. B2B emails: keep them an hour later in New York, or move the run an hour earlier on the Mac?\nBackup of all 21 task files: ~/My-Brain-Backups/2026-12-19-step0/D-timezone/, with the proposed wording changes as a diff (16 lines in 11 tasks), not applied.\n", "updated": "2026-12-19T12:00:00.000Z", "tags": ["workforce-audit", "review-pack"]}</script>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* ---------- screen 1 ---------- */
+const T=[
+ {lane:1,who:"Sofia",team:"with Alma, Kira, Mia",title:"Content plan to 3 January",last:"The plan has 16 posts. Two things only you can decide before I hand it to Mia.",qs:[{q:"How many animated reels in these two weeks?",o:["One a week","Two a week","Only the staff series"]},{q:"Income amounts on screen?",o:["Not for now","Yes, Etsy only"]}],say:"Sofia, pokračuj v content pláne do 3. 1."},
+ {lane:1,who:"Lea",team:"with Dan",title:"Four test characters for the staff",last:"Sofia, Mia, Dan and Kira are ready next to your own figure. Look and say which to keep.",qs:[{q:"Verdict on the four?",o:["Keep all four","Redo some","Different direction"]}],say:"Sofia, ukáž mi štyri skúšobné postavičky."},
+ {lane:2,who:"Dan",team:"video editor",title:"Income streams reel, variant 2",last:"Cutting the version with the shorter hook.",step:"step 3 of 5"},
+ {lane:2,who:"Kira",team:"growth",title:"How the animated reel test will be measured",last:"Proposing a start date and three measures for the one-month test.",step:"step 1 of 2"},
+ {lane:3,who:"Mia",team:"writer",title:"Income streams: hooks and script",last:"Three hooks and a 45 second script from your own words. You approved it and filmed.",doc:true,when:"today 10:52"},
+ {lane:3,who:"Sofia",team:"co-founder",title:"Staff look: what Lea, Kira and Alma think",last:"One page with each view and a recommendation.",doc:true,when:"today 13:40"}];
+const ini=n=>n.slice(0,2).toUpperCase();
+function card(t,i){const who=`<div class="who"><span class="av">${ini(t.who)}</span>${esc(t.who)} · ${esc(t.team)}</div>`;
+ if(t.lane===1)return `<article class="c need">${who}<h3>${esc(t.title)}</h3><p>${esc(t.last)}</p>${t.qs.map((q,j)=>`<div class="q"><b>${esc(q.q)}</b><div class="opts">${q.o.map(o=>`<button aria-pressed="false" data-q="${i}-${j}">${esc(o)}</button>`).join("")}</div></div>`).join("")}<div class="acts"><button class="btn go" data-send="${i}">Send my answers</button><button class="btn" data-copy="${esc(t.say)}">Continue with Sofia</button></div><div class="say" id="say${i}">Not sent yet.</div></article>`;
+ if(t.lane===2)return `<article class="c">${who}<h3>${esc(t.title)}</h3><p>${esc(t.last)}</p><div class="bar"><i></i></div><span class="st">${esc(t.step)}</span></article>`;
+ return `<article class="c">${who}<h3>${esc(t.title)}</h3><p>${esc(t.last)}</p><div class="acts"><button class="btn" data-doc>Open the result</button><span class="st">${esc(t.when)}</span></div></article>`}
+[1,2,3].forEach(l=>{const xs=T.map((t,i)=>[t,i]).filter(x=>x[0].lane===l);$("l"+l).innerHTML=xs.map(x=>card(x[0],x[1])).join("");$("n"+l).textContent=xs.length});
+document.addEventListener("click",e=>{const t=e.target;let b;
+ if((b=t.closest("[data-q]"))){document.querySelectorAll(`[data-q="${b.dataset.q}"]`).forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");return}
+ if((b=t.closest("[data-send]"))){const i=b.dataset.send,n=T[i].qs.length,got=T[i].qs.filter((q,j)=>document.querySelector(`[data-q="${i}-${j}"][aria-pressed=true]`)).length;$("say"+i).textContent=got<n?`Answer all ${n} questions first (${got} of ${n} chosen).`:"Saved in My Brain. Sofia reads it when she next works on this task. (Preview: nothing was really saved.)";return}
+ if((b=t.closest("[data-copy]"))){const s=b.dataset.copy,done=()=>{b.textContent="Copied: paste it to Sofia";setTimeout(()=>b.textContent="Continue with Sofia",2600)};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(s).then(done,()=>{b.textContent=s}):b.textContent=s;return}
+ if(t.closest("[data-doc]")){show(2);return}});
+/* ---------- screen 2: plain text becomes a structured page ---------- */
+const D=JSON.parse($("docdata").textContent);
+function build(){const lines=D.body.split("\n").map(l=>l.trim()).filter(Boolean),secs=[];let cur=null,intro=[];
+ const isHead=l=>l.length<90&&/[A-Z]/.test(l)&&l===l.toUpperCase()&&!/[.:]$/.test(l);
+ lines.forEach((l,i)=>{if(i===0)return;if(isHead(l)){const m=l.match(/^([A-Z0-9]{1,2})\.\s+(.*)$/);cur={k:m?m[1]:null,t:m?m[2]:l,rows:[]};secs.push(cur)}else(cur?cur.rows:intro).push(l)});
+ const cap=s=>s.charAt(0)+s.slice(1).toLowerCase();
+ const body=rows=>{let h="",ol=[];const flush=()=>{if(ol.length){h+="<ol>"+ol.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ol>";ol=[]}};
+  let ul=[];const fu=()=>{if(ul.length){h+="<ul>"+ul.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";ul=[]}};
+  rows.forEach(r=>{let m;if((m=r.match(/^\d+\.\s+(.*)$/))){fu();ol.push(m[1]);return}if((m=r.match(/^-\s+(.*)$/))){flush();ul.push(m[1]);return}flush();fu();
+   if((m=r.match(/^([A-Z][A-Za-z ()']{2,40}):\s+(.+)$/)))h+=`<dl class="kv"><dt>${esc(m[1])}</dt><dd>${esc(m[2])}</dd></dl>`;else h+="<p>"+esc(r)+"</p>"});flush();fu();return h};
+ const sum=secs.find(s=>/^SUMMARY$/i.test(t(s)));function t(s){return s.t}
+ const rest=secs.filter(s=>s!==sum),words=D.body.split(/\s+/).length;
+ $("page").innerHTML=`<header><span class="lab">Document · workforce</span><h1>${esc(D.title)}</h1><div class="meta"><span><b>Updated</b> ${esc(new Date(D.updated).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}))}</span><span><b>${Math.max(1,Math.round(words/220))} min</b> read</span><span><b>${rest.length}</b> sections</span><span>${D.tags.map(esc).join(" · ")}</span></div></header>
+  ${sum?`<div class="sum"><span class="lab">Summary</span>${sum.rows.map(esc).join(" ")}</div>`:""}${body(intro)}
+  ${rest.map((s,i)=>`<h2 id="sec${i}">${s.k?`<small>Part ${esc(s.k)}</small>`:""}${esc(cap(s.t))}</h2>${body(s.rows)}`).join("")}`;
+ $("toc").innerHTML=rest.map((s,i)=>`<li><a href="#sec${i}" data-i="${i}">${s.k?esc(s.k)+" · ":""}${esc(cap(s.t))}</a></li>`).join("");
+ const links=[...document.querySelectorAll("#toc a")];
+ if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove("on"));const a=links[+e.target.id.slice(3)];a&&a.classList.add("on")}})},{rootMargin:"0px 0px -70% 0px"});document.querySelectorAll(".page h2").forEach(h=>io.observe(h))}
+ $("toc").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();document.getElementById("sec"+a.dataset.i).scrollIntoView({behavior:"smooth",block:"start"})})}
+build();
+function show(n){$("s1").hidden=n!==1;$("s2").hidden=n!==2;$("b1").setAttribute("aria-pressed",n===1);$("b2").setAttribute("aria-pressed",n===2);window.scrollTo(0,0)}
+$("b1").onclick=()=>show(1);$("b2").onclick=()=>show(2);$("bk").onclick=()=>show(1);
+</script>
