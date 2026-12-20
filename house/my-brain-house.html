@@ -1455,6 +1455,12 @@ MB.chat={fmt,open,close,send,talk,openChat,context,history:()=>{st().view="histo
 .th-row time{font-size:12.5px;color:var(--mocha);font-variant-numeric:tabular-nums;white-space:nowrap}
 .th-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 14px}
 .th-off{border:1px dashed var(--taupe);border-radius:20px;padding:18px 20px;font-size:14px;color:var(--mocha);display:grid;gap:10px;justify-items:start}
+#th-ban{position:fixed;z-index:60;top:10px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;width:min(680px,calc(100vw - 24px));pointer-events:none}
+#th-ban:empty{display:none}@media(min-width:861px){#th-ban{top:auto;left:auto;right:20px;bottom:20px;transform:none;width:400px}}html.chatting #th-ban{display:none}
+#th-ban button{pointer-events:auto;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 16px;border-radius:16px;background:var(--burg);color:var(--ivory);box-shadow:0 10px 30px rgba(0,0,0,.28);font-size:15px;line-height:1.3}
+#th-ban button.quiet{background:var(--ink,#2a211c)}
+#th-ban button span{flex:1;min-width:0}#th-ban button small{display:block;opacity:.8;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#th-ban button em{font-style:normal;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:5px 12px;font-size:13px;white-space:nowrap}
 .th-cmp{margin-top:14px;padding-top:12px;border-top:1px solid var(--hair-d)}
 .th-cmp .lab{color:var(--brass);display:block;margin-bottom:6px}
 .th-cmp button{display:flex;justify-content:space-between;gap:12px;align-items:baseline;width:100%;padding:7px 0;font-size:13.5px;color:var(--ivory);text-align:left}
@@ -1560,7 +1566,14 @@ function section(){const ts=threads(),act=ts.filter(m=>["working","needs"].inclu
    <p class="k-note" style="margin:12px 0 0">${Store.mode==="live"?"A thread uses your own Claude usage. Nothing starts until you press Start.":`<span class="k-badge">sample</span> Sample mode: threads cannot start here.`}</p></section>`}
 function compact(){const ts=threads().filter(m=>stOf(m)[0]!=="archived").slice(0,4);if(!ts.length)return"";
   return `<div class="th-cmp"><span class="lab">Threads</span>${ts.map(m=>`<button data-th="open" data-id="${esc(m.id)}"><span>${esc(clip(m.title||"Thread",70))}</span>${pill(m)}</button>`).join("")}</div>`}
-function repaintAll(){document.querySelectorAll("[data-th-host]").forEach(h=>{h.innerHTML=h.dataset.thHost==="compact"?compact():section()});if(view)paintView()}
+let ban=null,banH="";const seen=new Set(),whoOf=m=>m.agent&&MB.staff&&MB.staff.get(m.agent)?MB.staff.get(m.agent).name:"Claude";
+/* a notice on every room: who is waiting for her, who has finished, who is working. One press opens the conversation. */
+function banner(){if(!ban){ban=document.createElement("div");ban.id="th-ban";document.body.appendChild(ban)}
+  const T={needs:"is waiting for your answer",review:"has finished, have a look",working:"is working on it"},ord={needs:0,review:1,working:2};
+  const ts=threads().map(m=>[m,stOf(m)[0]]).filter(([m,s])=>T[s]&&!seen.has(m.id+":"+s)).sort((a,b)=>ord[a[1]]-ord[b[1]]).slice(0,3);
+  const h=ts.map(([m,s])=>`<button class="${s==="working"?"quiet":""}" data-th="open" data-id="${esc(m.id)}"><span><b>${esc(clip(whoOf(m),40))}</b> ${T[s]}<small>${esc(clip((live[m.id]||{}).sum||m.title||"",140))}</small></span><em>Open</em></button>`).join("");
+  if(h!==banH){banH=h;ban.innerHTML=h}}
+function repaintAll(){banner();document.querySelectorAll("[data-th-host]").forEach(h=>{h.innerHTML=h.dataset.thHost==="compact"?compact():section()});if(view)paintView()}
 const needsYou=()=>threads().some(m=>stOf(m)[0]==="needs");
 
 /* ---- starting a thread ---- */
@@ -1619,7 +1632,7 @@ function body(m){const v=view,it=timeline(m),out=[];let steps=[];const flush=()=
   if(v.more)out.push(`<button class="th-more" data-th="earlier">${v.loading?"Loading":"Load earlier"}</button>`);
   it.forEach(x=>{if(x.k==="tool"){steps.push(x.line);return}flush();
     if(x.k==="me")out.push(`<div class="ch-m me ${x.pend?"pend":""}">${esc(x.text)}${x.pend?"<small>sending</small>":x.via?`<small>${esc(x.via)}</small>`:""}</div>`);
-    else if(x.k==="text")out.push(`<div class="ch-m hs"><span class="lab">Claude${x.at?" \u00b7 "+esc(whenOf(x.at)):""}</span><div class="ch-t">${fmt(x.text)}</div></div>`);
+    else if(x.k==="text")out.push(`<div class="ch-m hs"><span class="lab">${esc(clip(whoOf(m),40))}${x.at?" \u00b7 "+esc(whenOf(x.at)):""}</span><div class="ch-t">${fmt(x.text)}</div></div>`);
     else if(x.k==="end")out.push(`<div class="th-end ${x.bad?"bad":""}">${x.bad?"stopped with an error":"end of this turn"}${x.at?" \u00b7 "+esc(whenOf(x.at)):""}</div>`)});flush();
   const s=stOf(m)[0];if(s==="working"&&!v.loading)out.push(`<span class="ch-think"><i></i>Working</span>`);
   if(!v.loaded&&v.loading)out.push(`<span class="ch-think"><i></i>Reading the thread</span>`);
@@ -1643,7 +1656,7 @@ function build(){box=$("#thread");box.innerHTML=`<div class="ch-h grain"></div><
   const ta=box.querySelector("textarea"),f=box.querySelector("form"),grow=()=>{ta.style.height="40px";ta.style.height=Math.min(132,ta.scrollHeight)+"px"};
   f.addEventListener("submit",e=>{e.preventDefault();const v=ta.value.trim();if(!v||!view||view.sending)return;ta.value="";grow();reply(v)});
   ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();f.requestSubmit()}});ta.addEventListener("input",grow)}
-function openView(id){const m=Store.get("missions",id);if(!m||!m.session)return;if(!box||!box.firstChild)build();MB.closePeek();MB.chat&&MB.chat.close();
+function openView(id){const m=Store.get("missions",id);if(!m||!m.session)return;["needs","review","working"].forEach(s=>{if(s!=="needs")seen.add(id+":"+s)});if(!box||!box.firstChild)build();MB.closePeek();MB.chat&&MB.chat.close();
   view={id,ev:[],lastId:null,firstId:null,more:false,loading:false,loaded:false,err:null,pending:[],sending:false,sure:false,jump:true};
   {const tb=$("#tabbar");box.style.bottom=tb&&getComputedStyle(tb).display!=="none"?tb.offsetHeight+"px":""}
   box.classList.add("on");box.setAttribute("aria-hidden","false");document.documentElement.classList.add("chatting");paintView();lastView=Date.now();load("first");refresh([m])}
@@ -1675,9 +1688,10 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&view&&!$("#peekw").
 /* ---- polling: statuses every 20 s while a list is on screen, the open thread every 6 s while it works (30 s otherwise); nothing while the tab is hidden ---- */
 setInterval(async()=>{if(ticking||document.hidden||Store.mode!=="live"||mcp===null||(off&&off.hard))return;const now=Date.now();ticking=true;
   try{if(view&&!view.loading){const m=Store.get("missions",view.id),w=m&&stOf(m)[0]==="working";if(m&&now-lastView>=(w?6000:30000)){lastView=now;await load("new");if(view&&now-lastList>=6000)await refresh([m])}}
-    if(now-lastList>=20000&&document.querySelector("[data-th-host]")){const act=threads().filter(m=>!m.closed&&["working","needs","unknown"].includes(stOf(m)[0])).slice(0,8);if(act.length){lastList=now;await refresh(act)}}}
+    banner();if(now-lastList>=20000&&(document.querySelector("[data-th-host]")||threads().length)){const act=threads().filter(m=>!m.closed&&["working","needs","unknown"].includes(stOf(m)[0])).slice(0,8);if(act.length){lastList=now;await refresh(act)}}}
   catch(e){}ticking=false},2000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){lastList=0;lastView=0}});
+setInterval(()=>{try{banner()}catch(e){}},2000);
 
 /* only one sheet at a time: opening the conversation closes the thread */
 if(MB.chat){const o=MB.chat.open,sd=MB.chat.send;MB.chat.open=(...x)=>{if(view)closeView();return o(...x)};MB.chat.send=(...x)=>{if(view)closeView();return sd(...x)}}
@@ -3287,7 +3301,7 @@ function draw(){const A=all(),team=A.filter(a=>!a.builtin),gs=groups(),hqs=gs.fi
   h+=`<section class="sec"><div class="sh"><div><span class="lab">Everyone, by HQ</span><h2 class="dis">The <em>team</em></h2></div><p><button class="btn ink sm" data-sf="add">Add an agent</button></p></div>
     ${gs.map(g=>`<div class="sf-hq"><b>${esc(g.k)}</b><span>${g.a.length} ${g.a.length===1?"member":"members"}</span></div>${g.a.map((a,i)=>{const st=stateOf(a);return `<div class="sf-row ${a.status==="paused"?"paused":""}" data-in style="--i:${Math.min(i,8)+2}"><button class="sf-who" data-sf-open="${esc(a.id)}"><b>${esc(a.name)}</b><small>${esc(clip(a.role||"",150))}</small></button>
       <span class="sf-c h"><b>${esc(homeOf(a))}</b>${esc(a.model||(a.home==="page"?"model chosen by Claude":"model not recorded"))}${a.schedule?" \u00b7 "+esc(clip(a.schedule,40)):""}</span><span class="sf-c m"><b>${esc(lastOf(a))}</b>last activity</span>
-      <span class="sf-st"><i style="--c:${st[2]}"></i>${st[1]}</span><span class="sf-b"><button class="btn ink sm" data-sf-talk="${esc(a.id)}">${a.home==="mac"?"Give a task":"Talk"}</button><button class="btn line sm" data-sf-open="${esc(a.id)}">Open</button></span></div>`}).join("")}`).join("")}
+      <span class="sf-st"><i style="--c:${st[2]}"></i>${st[1]}</span><span class="sf-b">${(()=>{const t=threadsOf(a).filter(m=>!m.closed&&!m.archived)[0];return t?`<button class="btn ink sm" data-sf-th="${esc(t.id)}">Open conversation</button>`:""})()}<button class="btn ink sm" data-sf-talk="${esc(a.id)}">${a.home==="mac"?"Give a task":"Talk"}</button><button class="btn line sm" data-sf-open="${esc(a.id)}">Open</button></span></div>`}).join("")}`).join("")}
     ${team.length?"":`<div class="k-empty" style="margin-top:22px"><b>Your HQ agents are not listed yet</b><span>This is the place for everyone who works for you: each agent in each HQ, what it does, what it reads, who it hands work to and what you told it. Add them here, or let the house fill this in from an inventory of your HQ folders.</span><button class="btn ink sm" data-sf="add">Add an agent</button></div>`}
     ${(()=>{const n=S.all("agents",a=>/^Original teams/.test(String(a.hq||""))).length;return n?`<p style="margin:26px 0 0;font-size:13.5px;color:var(--mocha)">${ui().old?"Showing":"Hidden:"} ${n} members of the original teams. They keep running on your Mac until the new staff replaces them. <button data-sf-old style="font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--esp)">${ui().old?"Hide them":"Show them"}</button></p>`:""})()}</section>`;
   const flows=hqs.map(g=>({g,c:chains(g)})).filter(x=>x.c.length),rts=A.filter(a=>a.schedule);
