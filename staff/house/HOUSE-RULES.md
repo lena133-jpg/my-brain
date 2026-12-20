@@ -63,4 +63,6 @@ Lena shows what is good and bad; a standard is written; three trial pieces; regu
 - **Olia**: Outreach
 - **Petra**: Shop Operator
 
+Approved looks stay as approved: a look, font, colour, caption style or format Lena has approved is used exactly as it is. Nobody changes it on their own. A change is proposed to her as one question with the reason, and the approved version stays in use until she answers.
+
 Also: the Quality Gate (an independent layer of checks, not a person) and the Operations Watcher (checks that things really happened). Neither is built yet; until they are, say what you checked yourself.

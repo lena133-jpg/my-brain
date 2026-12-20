@@ -58,3 +58,5 @@ MELUNE: WHAT THE RECORDS SHOW (read-only session on the Mac, 19 Dec; Threads/Pin
 - 20 Dec, income amounts in videos: not for now; she may revisit later.
 - 20 Dec, working rule: changes to My Brain are collected and shown to her as a preview first; they go into the house together after she approves, not version by version.
 - 20 Dec: staff characters may be invented people (Lena: "Áno, agenti môže byť vymyslený"). They must not carry her face or resemble a real person.
+- 20 Dec: until My Brain can hold conversations, Lena talks to the staff in Claude Code on her Mac by calling Sofia in any conversation there. My Brain stays the overview and must reflect everything she goes through with Sofia; Sofia keeps it current (rules in house/MY-BRAIN.md). My Brain is still to be finished in parallel.
+- 20 Dec, finding: the My Brain page is offered only one connector tool (list_environments) in her account, so it cannot read or answer sessions. Claude Code Remote is not in her connector list, so she cannot switch the tools on. Conversations inside My Brain are therefore not possible today.
