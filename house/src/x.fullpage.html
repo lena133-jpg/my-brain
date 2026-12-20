@@ -1,0 +1,28 @@
+<style>
+/* Full pages instead of side panels: the preview, the chat and a thread each take the whole screen with one wide reading column. */
+#scrim{display:none}
+#peekw{left:0;width:100%;perspective:none}
+#peek{transform:none;transform-origin:center;transition:opacity .3s;border-left:0;box-shadow:none;padding:calc(34px + env(safe-area-inset-top,0px)) max(20px,calc((100vw - 900px)/2)) 120px;font-size:17px;line-height:1.6}
+#peek .x{position:fixed;right:max(18px,calc((100vw - 900px)/2));top:calc(22px + env(safe-area-inset-top,0px));width:48px;height:48px;background:var(--ivory);z-index:2}
+#peek h3{font-size:clamp(44px,6.4vw,84px);line-height:.92;margin:14px 70px 22px 0}
+#peek p{font-size:17px;line-height:1.6;margin:0 0 16px;max-width:70ch}
+#peek dl{grid-template-columns:minmax(120px,220px) 1fr;margin:26px 0}
+#peek dt,#peek dd{font-size:16px;padding:14px 0}
+#peek li{font-size:16px}
+#peek .lab{font-size:12px}
+#peek .acts .btn{height:46px;padding:0 22px;font-size:14.5px}
+#chat,#thread{left:0;width:100%;border-left:0;box-shadow:none;transform:none;opacity:0;transition:opacity .3s,visibility 0s .3s}
+#chat.on,#thread.on{opacity:1;transition:opacity .3s}
+#chat>*,#thread>*{padding-left:max(20px,calc((100vw - 920px)/2));padding-right:max(20px,calc((100vw - 920px)/2))}
+.ch-h{padding-top:calc(30px + env(safe-area-inset-top,0px));padding-bottom:26px}
+.ch-h h2{font-size:clamp(40px,5.6vw,72px)}
+.ch-h p{font-size:14.5px;max-width:60ch}
+.ch-h .ch-x{right:max(18px,calc((100vw - 920px)/2));width:46px;height:46px}
+.ch-h .ch-new{right:calc(max(18px,calc((100vw - 920px)/2)) + 56px);height:46px}
+.ch-h .ch-hist{right:calc(max(18px,calc((100vw - 920px)/2)) + 200px);height:46px}
+.ch-b{font-size:17px;line-height:1.6;gap:24px;padding-top:30px}
+.ch-m.me{font-size:17px;padding:14px 20px}
+.ch-f textarea{font-size:17px;min-height:52px}
+.ch-f form{padding:10px 10px 10px 24px}
+@media (max-width:640px){.ch-h .ch-hist{right:auto;left:20px;top:auto;bottom:10px;height:34px}#peek h3{margin-right:56px}}
+</style>

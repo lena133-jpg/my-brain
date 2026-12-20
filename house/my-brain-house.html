@@ -3224,7 +3224,7 @@ function builtins(){const e=S.engine?S.engine():{};return[
   {id:"house",name:"The House",role:"Answers you in real time from what is in My Brain, and writes into it when you ask.",kind:"assistant",home:"page",hq:"My Brain",model:null,skills:["answers about your day, businesses and money","scripts, plans and captions","adds tasks, blocks and notes"],tools:["add a task","schedule a task","add a calendar block","save a note","add a content piece","remember a fact","queue a job","open the thread form"],knowledge:["everything in My Brain","the memory facts","pinned and reference notes"],writes:["tasks, calendar, Library, memory"],handsTo:["engine"],reportsTo:null,schedule:"when you write to it",definition:null,brief:"",status:"active",source:"built-in",order:0,builtin:true},
   {id:"engine",name:"The Engine",role:"Works through queued jobs, writes the morning brief and tomorrow's plan, and keeps the HQ list in step.",kind:"engine",home:"cloud",hq:"My Brain",model:null,skills:["research and drafting jobs","morning brief","plan for tomorrow","mirror of the HQ list"],tools:["the My Brain database","web search"],knowledge:["everything in My Brain","the memory facts","the HQ waiting list"],writes:["Library (results, briefs, plans)","decisions when it needs your yes"],handsTo:[],reportsTo:null,schedule:"hourly, 6:00 to 22:00",definition:null,brief:"",status:"active",source:"built-in",order:1,builtin:true,lastTick:e&&e.lastTick||null,note:e&&e.note||null}]}
 function all(){const docs={};S.all("agents").forEach(a=>docs[a.id]=a);const out=builtins().map(b=>docs[b.id]?{...b,...docs[b.id],builtin:true,kind:b.kind,home:b.home,hq:b.hq}:b);
-  S.all("agents",a=>a.id!=="house"&&a.id!=="engine").sort((a,b)=>String(a.hq||"").localeCompare(String(b.hq||""))||(a.order||0)-(b.order||0)||String(a.name||"").localeCompare(String(b.name||""))).forEach(a=>out.push({...a,name:a.name||"Unnamed",skills:arr(a.skills),tools:arr(a.tools),knowledge:arr(a.knowledge),writes:arr(a.writes),handsTo:arr(a.handsTo)}));return out}
+  S.all("agents",a=>a.id!=="house"&&a.id!=="engine"&&(ui().old||!/^Original teams/.test(String(a.hq||"")))).sort((a,b)=>String(a.hq||"").localeCompare(String(b.hq||""))||(a.order||0)-(b.order||0)||String(a.name||"").localeCompare(String(b.name||""))).forEach(a=>out.push({...a,name:a.name||"Unnamed",skills:arr(a.skills),tools:arr(a.tools),knowledge:arr(a.knowledge),writes:arr(a.writes),handsTo:arr(a.handsTo)}));return out}
 const get=id=>all().find(a=>a.id===id)||null;
 const find=x=>{if(!x)return null;const q=String(x).trim().toLowerCase(),A=all();return A.find(a=>a.id===x)||A.find(a=>a.name.toLowerCase()===q)||A.find(a=>a.name.toLowerCase().replace(/^the /,"")===q.replace(/^the /,""))||(q.length>=3&&A.find(a=>a.name.toLowerCase().startsWith(q)))||null};
 const nameOf=x=>{const a=find(x);return a?a.name:String(x||"")};
@@ -3287,8 +3287,9 @@ function draw(){const A=all(),team=A.filter(a=>!a.builtin),gs=groups(),hqs=gs.fi
   h+=`<section class="sec"><div class="sh"><div><span class="lab">Everyone, by HQ</span><h2 class="dis">The <em>team</em></h2></div><p><button class="btn ink sm" data-sf="add">Add an agent</button></p></div>
     ${gs.map(g=>`<div class="sf-hq"><b>${esc(g.k)}</b><span>${g.a.length} ${g.a.length===1?"member":"members"}</span></div>${g.a.map((a,i)=>{const st=stateOf(a);return `<div class="sf-row ${a.status==="paused"?"paused":""}" data-in style="--i:${Math.min(i,8)+2}"><button class="sf-who" data-sf-open="${esc(a.id)}"><b>${esc(a.name)}</b><small>${esc(clip(a.role||"",150))}</small></button>
       <span class="sf-c h"><b>${esc(homeOf(a))}</b>${esc(a.model||(a.home==="page"?"model chosen by Claude":"model not recorded"))}${a.schedule?" \u00b7 "+esc(clip(a.schedule,40)):""}</span><span class="sf-c m"><b>${esc(lastOf(a))}</b>last activity</span>
-      <span class="sf-st"><i style="--c:${st[2]}"></i>${st[1]}</span><span class="sf-b"><button class="btn ink sm" data-sf-talk="${esc(a.id)}">Talk</button><button class="btn line sm" data-sf-open="${esc(a.id)}">Open</button></span></div>`}).join("")}`).join("")}
-    ${team.length?"":`<div class="k-empty" style="margin-top:22px"><b>Your HQ agents are not listed yet</b><span>This is the place for everyone who works for you: each agent in each HQ, what it does, what it reads, who it hands work to and what you told it. Add them here, or let the house fill this in from an inventory of your HQ folders.</span><button class="btn ink sm" data-sf="add">Add an agent</button></div>`}</section>`;
+      <span class="sf-st"><i style="--c:${st[2]}"></i>${st[1]}</span><span class="sf-b"><button class="btn ink sm" data-sf-talk="${esc(a.id)}">${a.home==="mac"?"Give a task":"Talk"}</button><button class="btn line sm" data-sf-open="${esc(a.id)}">Open</button></span></div>`}).join("")}`).join("")}
+    ${team.length?"":`<div class="k-empty" style="margin-top:22px"><b>Your HQ agents are not listed yet</b><span>This is the place for everyone who works for you: each agent in each HQ, what it does, what it reads, who it hands work to and what you told it. Add them here, or let the house fill this in from an inventory of your HQ folders.</span><button class="btn ink sm" data-sf="add">Add an agent</button></div>`}
+    ${(()=>{const n=S.all("agents",a=>/^Original teams/.test(String(a.hq||""))).length;return n?`<p style="margin:26px 0 0;font-size:13.5px;color:var(--mocha)">${ui().old?"Showing":"Hidden:"} ${n} members of the original teams. They keep running on your Mac until the new staff replaces them. <button data-sf-old style="font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--esp)">${ui().old?"Hide them":"Show them"}</button></p>`:""})()}</section>`;
   const flows=hqs.map(g=>({g,c:chains(g)})).filter(x=>x.c.length),rts=A.filter(a=>a.schedule);
   h+=`<section class="sec"><div class="sh"><div><span class="lab">From first step to your yes</span><h2 class="dis">How work <em>moves</em></h2></div><p>Read from the hand-offs each agent has. Change a hand-off in a profile and this changes with it.</p></div>
     <div class="sf-flow"><div>${flows.length?flows.map(x=>`<div class="sf-ch"><span class="lab">${esc(x.g.k)}</span>${x.c.map(p=>`<p>${p.map(id=>`<button data-sf-open="${esc(id)}">${esc(nameOf(id))}</button>`).join("<i>\u2192</i>")}<i>\u2192</i><em>you approve</em></p>`).join("")}</div>`).join(""):`<div class="k-empty"><b>No hand-offs recorded</b><span>When an agent's profile says who it hands work to, the chain shows here, ending with you.</span></div>`}</div>
@@ -3300,7 +3301,7 @@ function draw(){const A=all(),team=A.filter(a=>!a.builtin),gs=groups(),hqs=gs.fi
 function profile(id){const a=get(id);if(!a)return;const st=stateOf(a),ths=threadsOf(a).slice(0,5),chs=chatsOf(a).slice(0,3),notes=S.all("knowledge",k=>k.agent===a.id),tags=x=>x.length?`<div class="sf-tags">${x.map(t=>`<span>${esc(clip(t,70))}</span>`).join("")}</div>`:`<p>Not recorded.</p>`;
   const link=x=>{const t=find(x);return t?`<button class="sf-lk" data-sf-open="${esc(t.id)}">${esc(t.name)}</button>`:esc(String(x))};
   peekHTML(`<span class="lab">${esc(a.hq||"Staff")} \u00b7 ${esc(st[1])}</span><h3>${esc(a.name)}</h3><p>${esc(a.role||"No role written yet.")}</p>
-   <div class="acts"><button class="btn ink sm" data-sf-talk="${esc(a.id)}">Talk here</button>${a.home!=="page"&&a.id!=="engine"?`<button class="btn line sm" data-sf-thread="${esc(a.id)}">Start a thread with it</button>`:""}${a.id==="engine"?`<button class="btn line sm" data-sf="job">Give it a job</button>`:""}</div>
+   <div class="acts"><button class="btn ink sm" data-sf-talk="${esc(a.id)}">${a.home==="mac"?"Give "+esc(a.name)+" a task":"Talk here"}</button>${a.id==="engine"?`<button class="btn line sm" data-sf="job">Give it a job</button>`:""}</div>
    <p class="k-note" style="margin-top:10px">${a.home==="page"?"Talk here is the house itself.":"Talk here is Claude in this page with this agent's brief and notes, not its files. "+(a.id==="engine"?"The engine itself only works through jobs.":"A thread reaches the real agent where it runs"+(a.home==="mac"?"; the Mac has to be on.":"."))}</p>
    <span class="sf-sub">How it works</span><dl><dt>Kind</dt><dd>${esc({assistant:"Assistant, answers in real time",engine:"Engine, runs on a schedule",agent:"Agent, works with files and tools",routine:"Routine, runs by itself",skill:"Skill, used by other agents"}[a.kind]||a.kind||"Agent")}</dd><dt>Runs</dt><dd>${esc(homeOf(a))}</dd><dt>Model</dt><dd>${esc(a.model||(a.home==="page"?"chosen by Claude for this page":"not recorded"))}</dd><dt>Schedule</dt><dd>${esc(a.schedule||"when asked")}</dd>${a.definition?`<dt>Definition</dt><dd>${esc(a.definition)}</dd>`:""}<dt>Hands to</dt><dd>${a.handsTo.length?a.handsTo.map(link).join(", "):"nobody, the work comes to you"}</dd><dt>Reports to</dt><dd>${a.reportsTo?link(a.reportsTo):"you"}</dd><dt>Last activity</dt><dd>${esc(lastOf(a))}</dd>${a.id==="engine"&&a.note?`<dt>Last run</dt><dd>${esc(clip(a.note,200))}</dd>`:""}</dl>
    <span class="sf-sub">Skills</span>${tags(a.skills)}<span class="sf-sub">Tools</span>${tags(a.tools)}<span class="sf-sub">What it reads</span>${tags(a.knowledge)}<span class="sf-sub">Where it writes</span>${tags(a.writes)}
@@ -3324,11 +3325,12 @@ function edit(id){const a=id?get(id):null,isNew=!a,A=all(),envs=(MB.threads&&MB.
       const p={name:v.name.slice(0,80),role:v.role.slice(0,300),model:v.model||null,schedule:v.schedule||null,skills:lines(v.skills),tools:lines(v.tools),knowledge:lines(v.knowledge),writes:lines(v.writes),handsTo:hands,reportsTo:v.reportsTo||null};
       if(!a||!a.builtin){Object.assign(p,{kind:v.kind,home:v.home,hq:v.hq||"No HQ",business:v.business||null,definition:v.definition||null});if("env"in v){const e=envs.find(x=>x.environment_id===v.env);p.env=v.env||null;p.envName=e?(e.kind==="bridge"?"On your Mac: "+(String(e.name||"").split(":")[1]||e.name):"In the cloud: "+e.name):(v.home==="mac"?null:null)}}
       if(isNew){const n=S.add("agents",{...p,brief:"",status:"active",source:"owner",order:others.filter(x=>x.hq===p.hq).length+1});toast("Added to the staff.");setTimeout(()=>profile(n.id),250)}else{save(a.id,p);toast("Saved.");setTimeout(()=>profile(a.id),250)}}})}
-function talkTo(id){const a=get(id);if(!a)return;MB.closePeek();MB.chat.talk(a.id)}
-function threadWith(id){const a=get(id);if(!a||!MB.threads)return;MB.threads.form("Work as "+a.name+(a.definition?" ("+a.definition+")":"")+". ",{env:a.env||null,agent:a.id,biz:a.business||null})}
+function talkTo(id){const a=get(id);if(!a)return;MB.closePeek();if(a.home==="mac"&&MB.threads){threadWith(id);return}MB.chat.talk(a.id)}
+function threadWith(id){const a=get(id);if(!a||!MB.threads)return;MB.threads.form(a.source==="house-staff-v1"?"":"Work as "+a.name+(a.definition?" ("+a.definition+")":"")+". ",{env:a.env||null,agent:a.id,biz:a.business||null})}
 
 document.addEventListener("click",e=>{const t=e.target;let el;
   if((el=t.closest("[data-sf-open]"))){profile(el.dataset.sfOpen);return}
+  if(t.closest("[data-sf-old]")){ui().old=!ui().old;draw();return}
   if((el=t.closest("[data-sf-talk]"))){talkTo(el.dataset.sfTalk);return}
   if((el=t.closest("[data-sf-thread]"))){threadWith(el.dataset.sfThread);return}
   if((el=t.closest("[data-sf-edit]"))){edit(el.dataset.sfEdit);return}
@@ -3645,6 +3647,34 @@ ROOM.treasury={mount(el){root=el;draw();countUp();
     return false}};
 })();
 </script>
+<style>
+/* Full pages instead of side panels: the preview, the chat and a thread each take the whole screen with one wide reading column. */
+#scrim{display:none}
+#peekw{left:0;width:100%;perspective:none}
+#peek{transform:none;transform-origin:center;transition:opacity .3s;border-left:0;box-shadow:none;padding:calc(34px + env(safe-area-inset-top,0px)) max(20px,calc((100vw - 900px)/2)) 120px;font-size:17px;line-height:1.6}
+#peek .x{position:fixed;right:max(18px,calc((100vw - 900px)/2));top:calc(22px + env(safe-area-inset-top,0px));width:48px;height:48px;background:var(--ivory);z-index:2}
+#peek h3{font-size:clamp(44px,6.4vw,84px);line-height:.92;margin:14px 70px 22px 0}
+#peek p{font-size:17px;line-height:1.6;margin:0 0 16px;max-width:70ch}
+#peek dl{grid-template-columns:minmax(120px,220px) 1fr;margin:26px 0}
+#peek dt,#peek dd{font-size:16px;padding:14px 0}
+#peek li{font-size:16px}
+#peek .lab{font-size:12px}
+#peek .acts .btn{height:46px;padding:0 22px;font-size:14.5px}
+#chat,#thread{left:0;width:100%;border-left:0;box-shadow:none;transform:none;opacity:0;transition:opacity .3s,visibility 0s .3s}
+#chat.on,#thread.on{opacity:1;transition:opacity .3s}
+#chat>*,#thread>*{padding-left:max(20px,calc((100vw - 920px)/2));padding-right:max(20px,calc((100vw - 920px)/2))}
+.ch-h{padding-top:calc(30px + env(safe-area-inset-top,0px));padding-bottom:26px}
+.ch-h h2{font-size:clamp(40px,5.6vw,72px)}
+.ch-h p{font-size:14.5px;max-width:60ch}
+.ch-h .ch-x{right:max(18px,calc((100vw - 920px)/2));width:46px;height:46px}
+.ch-h .ch-new{right:calc(max(18px,calc((100vw - 920px)/2)) + 56px);height:46px}
+.ch-h .ch-hist{right:calc(max(18px,calc((100vw - 920px)/2)) + 200px);height:46px}
+.ch-b{font-size:17px;line-height:1.6;gap:24px;padding-top:30px}
+.ch-m.me{font-size:17px;padding:14px 20px}
+.ch-f textarea{font-size:17px;min-height:52px}
+.ch-f form{padding:10px 10px 10px 24px}
+@media (max-width:640px){.ch-h .ch-hist{right:auto;left:20px;top:auto;bottom:10px;height:34px}#peek h3{margin-right:56px}}
+</style>
 <style>
 /* ---------- connection check: one explicit tap that tests real-time Claude and agent threads in this view ---------- */
 #diagbar{display:none;max-width:1440px;margin:14px auto 0;padding:0 var(--gxr) 0 var(--gx)}
