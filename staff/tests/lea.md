@@ -8,3 +8,4 @@ Run each as a real task. Lena judges the result. The agent counts as tested when
 
 | Date | Task | Result | Lena's words | Accepted |
 |---|---|---|---|---|
+| 19 Dec 2026 | Review of Dan's six design questions on the b-roll reel | Six verdicts in studio/staff-test-2026-12-19/LOG.md; six look-sheet additions proposed, none written | (waiting) | (waiting) |
