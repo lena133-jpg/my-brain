@@ -1,0 +1,196 @@
+<title>Staff portraits</title>
+<meta name="claude:search" content="Three design directions for how the house staff could look inside My Brain and in an Instagram series: illustrated portraits, living abstract forms, and agents shown at work. Animated preview with four staff members and a phone mock of an episode opener.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Arimo:ital,wght@0,400..700;1,400..700&display=swap">
+<style>
+/* layout: one dark gallery wall; three rooms, each showing the same four people in a different treatment; a phone at the end */
+:root{color-scheme:dark;--ink:#1B1210;--cocoa:#3A2620;--choc:#34190D;--ivory:#FAF6F1;--blush:#F4D6D9;--rose:#E3A4AE;--burg:#6E1E2B;--brass:#B8935A;--taupe:#B9A596;--hair:rgba(250,246,241,.16);
+ --dis:"Archivo","Arial Narrow",Arial,sans-serif;--txt:"Arimo",Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--ivory);font:16px/1.55 var(--txt);margin:0}
+.w{max-width:1240px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lab{font:600 11px/1 var(--dis);letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+h1{font:800 clamp(44px,8vw,104px)/.88 var(--dis);font-stretch:68%;text-transform:uppercase;margin:14px 0 18px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--blush)}
+h2{font:800 clamp(30px,4.6vw,56px)/.92 var(--dis);font-stretch:68%;text-transform:uppercase;margin:10px 0 10px;text-wrap:balance}
+p{max-width:64ch;margin:0 0 12px;color:rgba(250,246,241,.82)}
+.sec{border-top:1px solid var(--hair);margin-top:56px;padding-top:28px}
+.head{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.head>div{min-width:0;flex:1 1 380px}
+.tag{display:inline-block;font:600 12px/1 var(--dis);letter-spacing:.08em;border:1px solid var(--hair);border-radius:99px;padding:7px 12px;color:var(--taupe);margin:0 6px 6px 0}
+.tag.yes{border-color:var(--rose);color:var(--blush)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}}
+.card{position:relative;border-radius:22px;overflow:hidden;background:var(--cocoa);aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.card .nm{position:relative;z-index:2;padding:16px 16px 15px;background:linear-gradient(transparent,rgba(27,18,16,.86) 46%)}
+.card .nm b{display:block;font:800 clamp(34px,4vw,52px)/.86 var(--dis);font-stretch:66%;text-transform:uppercase}
+.card .nm small{display:block;font:600 10.5px/1.3 var(--dis);letter-spacing:.18em;text-transform:uppercase;color:var(--rose);margin-top:8px}
+.card .nm q{display:block;quotes:none;font-size:13.5px;line-height:1.4;color:rgba(250,246,241,.86);margin-top:8px}
+.card .st{position:absolute;z-index:3;top:14px;left:14px;font:600 10px/1 var(--dis);letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:7px;color:var(--ivory)}
+.card .st i{width:7px;height:7px;border-radius:50%;background:var(--rose);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25;transform:scale(.7)}}
+.art{position:absolute;inset:0;z-index:0}
+.art svg{width:100%;height:100%;display:block}
+/* A portraits */
+.bust{transform-origin:50% 100%;animation:breathe 6s ease-in-out infinite}
+.card:nth-child(2) .bust{animation-duration:7.5s}.card:nth-child(3) .bust{animation-duration:5.2s}.card:nth-child(4) .bust{animation-duration:6.6s}
+@keyframes breathe{50%{transform:translateY(-3px) scale(1.012)}}
+.halo{animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(14px,-10px)}}
+/* B living forms */
+.aura{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+.aura i{position:absolute;left:50%;top:40%;width:78%;aspect-ratio:1;translate:-50% -50%;filter:blur(18px);background:radial-gradient(circle at 35% 35%,var(--c1),var(--c2) 55%,transparent 72%);border-radius:var(--r1);animation:morph var(--t) ease-in-out infinite alternate,spin calc(var(--t)*4) linear infinite;mix-blend-mode:screen}
+.aura i+i{width:56%;top:46%;left:58%;background:radial-gradient(circle at 60% 40%,var(--c3),transparent 68%);animation-duration:calc(var(--t)*1.6),calc(var(--t)*5);animation-direction:alternate-reverse,reverse;filter:blur(10px)}
+.aura u{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,transparent 30%,var(--bg) 78%)}
+@keyframes morph{to{border-radius:var(--r2);scale:var(--s)}}
+@keyframes spin{to{rotate:360deg}}
+/* C at work */
+.work{position:absolute;inset:0;background:var(--choc);padding:44px 16px 0}
+.work svg{width:100%;height:58%}
+.ln{stroke:rgba(250,246,241,.22);stroke-width:1.4;fill:none}
+.dot{fill:var(--blush)}
+.clip{fill:var(--cocoa);stroke:rgba(250,246,241,.2)}
+.typ{font:700 17px/1.25 var(--dis);font-stretch:80%;color:var(--blush);min-height:5.2em;padding-top:8px}
+.typ::after{content:"";display:inline-block;width:2px;height:1em;background:var(--ivory);margin-left:2px;vertical-align:-2px;animation:blink .9s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.typ small{display:block;font:600 10px/1 var(--dis);letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);margin-bottom:10px}
+.draw{stroke:var(--rose);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;animation:draw 5s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:420}60%,100%{stroke-dashoffset:0}}
+.end{fill:var(--blush);animation:endp 5s ease-in-out infinite}
+@keyframes endp{0%,55%{opacity:0}65%,100%{opacity:1}}
+.ph{animation:play 6s linear infinite}
+@keyframes play{from{transform:translateX(0)}to{transform:translateX(172px)}}
+.cut{stroke:var(--blush);stroke-width:2;animation:cut 6s linear infinite;opacity:0}
+.cut.b{animation-delay:1.6s}.cut.c{animation-delay:3.4s}
+@keyframes cut{0%,8%{opacity:0}12%,70%{opacity:1}100%{opacity:0}}
+/* phone */
+.duo>*{min-width:0}.duo{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:820px){.duo{grid-template-columns:1fr}}
+.phone{width:100%;max-width:340px;aspect-ratio:9/16;border-radius:38px;border:8px solid #0d0908;background:var(--choc);position:relative;overflow:hidden;margin:0 auto;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.phone .card{position:absolute;inset:0;border-radius:0;aspect-ratio:auto}
+.phone .ep{position:absolute;z-index:4;top:22px;left:20px;right:20px;display:flex;justify-content:space-between;font:600 10px/1 var(--dis);letter-spacing:.2em;text-transform:uppercase;color:var(--blush)}
+.phone .nm b{font-size:74px}
+.phone .mini{position:absolute;z-index:3;right:14px;top:50%;width:46%;background:rgba(27,18,16,.72);border:1px solid var(--hair);border-radius:16px;padding:10px 10px 4px;backdrop-filter:blur(6px)}
+.phone .mini svg{width:100%;height:auto;display:block}
+.phone .mini span{font:600 9px/1 var(--dis);letter-spacing:.16em;text-transform:uppercase;color:var(--taupe)}
+ol.q{padding-left:20px;margin:8px 0 0;max-width:64ch}ol.q li{margin-bottom:8px;color:rgba(250,246,241,.86)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:560px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:600 11px/1.2 var(--dis);letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
+.tw{overflow-x:auto}
+.note{font-size:13.5px;color:var(--taupe)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<div class="w">
+ <span class="lab">My Brain · staff · preview only, nothing is in the house yet</span>
+ <h1>How your staff <em>could look</em></h1>
+ <p>Three directions, each shown on the same four people so you can compare: Sofia, Mia, Dan and Kira. Everything moves. Names, roles and lines come from the profiles you approved; the drawings are sketches to choose a direction, not final art.</p>
+
+ <!-- A -->
+ <section class="sec">
+  <div class="head"><div><span class="lab">Direction A</span><h2>Portraits</h2>
+   <p>Each agent is a person: one illustrated portrait in a single house style, a name you can read from across the room, one line in their voice. Closest to “my real employees”.</p></div>
+   <div><span class="tag yes">feels like people</span><span class="tag yes">strong for a series</span><span class="tag">needs 18 final portraits</span></div></div>
+  <div class="grid" id="A"></div>
+  <p class="note" style="margin-top:14px">The figures here are faceless placeholders. Final portraits would be generated once, in one style, and you would choose each face. See the questions at the end.</p>
+ </section>
+
+ <!-- B -->
+ <section class="sec">
+  <div class="head"><div><span class="lab">Direction B</span><h2>Living forms</h2>
+   <p>No faces. Each agent is a moving shape whose colour, edge and tempo carry the personality: Sofia warm and quick, Mia soft and slow, Dan sharp and exact, Kira restless and rising.</p></div>
+   <div><span class="tag yes">never looks generated</span><span class="tag yes">ready without artwork</span><span class="tag">less “a person”</span></div></div>
+  <div class="grid" id="B"></div>
+ </section>
+
+ <!-- C -->
+ <section class="sec">
+  <div class="head"><div><span class="lab">Direction C</span><h2>At work</h2>
+   <p>You see what each one does, live: Sofia routing work, Mia typing a hook, Dan cutting a timeline, Kira’s curve drawing itself. In the real house these would show the agent’s actual current task.</p></div>
+   <div><span class="tag yes">explains the job in one second</span><span class="tag yes">best screen recording</span><span class="tag">no personality on its own</span></div></div>
+  <div class="grid" id="C"></div>
+ </section>
+
+ <!-- combined -->
+ <section class="sec">
+  <div class="head"><div><span class="lab">My recommendation</span><h2>A person, shown at work</h2></div></div>
+  <div class="duo">
+   <div class="phone" id="P"></div>
+   <div>
+    <p>Portrait for identity, the work scene for proof. On the Staff page each card is the portrait; open a person and the scene runs with their real task. For a reel, the profile page itself is the opener: you screen-record it for two seconds and the viewer already knows who this is and what they do.</p>
+    <p>The living form from direction B stays as the small status light: its tempo shows working, waiting for you, or idle.</p>
+    <div class="tw"><table>
+     <tr><th>Where</th><th>What you see</th></tr>
+     <tr><td>Staff page</td><td>18 portraits in teams, name and role, status as a moving light</td></tr>
+     <tr><td>One person’s page</td><td>Large portrait, their line, what they are doing now, last results, what they learned</td></tr>
+     <tr><td>Reel opener</td><td>The same page in 9:16, “Meet the staff · 03 of 18”, ready to record</td></tr>
+    </table></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec">
+  <div class="head"><div><span class="lab">Before I build it</span><h2>Four things only you can decide</h2></div></div>
+  <ol class="q">
+   <li><b>Direction:</b> A, B, C, or the combination above?</li>
+   <li><b>Faces:</b> illustrated (drawn, clearly not real people) or photographic (look like real employees)? Photographic faces of people who do not exist can read as misleading in a series about your real business; illustrated is the safer choice.</li>
+   <li><b>Who makes the portraits:</b> you in Midjourney from prompts Lea prepares, in one style, or I generate a first set for you to accept or replace?</li>
+   <li><b>Colour:</b> all eighteen inside your chocolate and pink signature, or one accent colour per team?</li>
+  </ol>
+  <p class="note" style="margin-top:16px">Sofia has been asked to collect Lea’s, Kira’s and Alma’s view on these directions and on the series. Their answer is not in this page yet.</p>
+ </section>
+</div>
+
+<script>
+const P=[
+ {n:"Sofia",r:"Co-founder · runs the house",q:"This should not have reached you. I handled it. Here is the one thing that really waits.",bg:"#6E1E2B",skin:"#E9C9B4",hair:"#2B1712",top:"#F4D6D9",h:"bob",
+  a:{c1:"#F4D6D9",c2:"#C24A5E",c3:"#B8935A",t:"5s",r1:"46% 54% 52% 48%",r2:"58% 42% 44% 56%",s:"1.08"}},
+ {n:"Mia",r:"Writer · your words, hook first",q:"I give your thought a shape. I do not invent what you should say.",bg:"#3A2620",skin:"#F0D5C2",hair:"#7A4A2E",top:"#FAF6F1",h:"long",
+  a:{c1:"#FAF6F1",c2:"#E3A4AE",c3:"#F4D6D9",t:"9s",r1:"50%",r2:"54% 46% 50% 50%",s:"1.04"}},
+ {n:"Dan",r:"Video editor · hooks and cuts",q:"The spoken hook is weak. Here are three that would hold.",bg:"#34190D",skin:"#D9A98C",hair:"#1B1210",top:"#B8935A",h:"short",
+  a:{c1:"#B8935A",c2:"#6E1E2B",c3:"#FAF6F1",t:"3.2s",r1:"18% 82% 22% 78%",r2:"30% 70% 14% 86%",s:"1.02"}},
+ {n:"Kira",r:"Growth · Instagram",q:"This reel lost half the people in second two. Start with them next time.",bg:"#B9A596",skin:"#C98F6E",hair:"#34190D",top:"#6E1E2B",h:"bun",
+  a:{c1:"#E3A4AE",c2:"#B8935A",c3:"#F4D6D9",t:"4s",r1:"62% 38% 30% 70%",r2:"36% 64% 66% 34%",s:"1.14"}}];
+const HAIR={
+ bob:c=>`<path d="M60 108C54 46 146 46 140 108L142 138C132 126 130 92 121 78 105 68 80 74 72 90 69 106 70 124 58 138Z" fill="${c}"/>`,
+ long:c=>`<path d="M72 92C80 70 122 68 130 92 126 74 112 64 100 64 86 64 76 74 72 92Z" fill="${c}"/>`,
+ short:c=>`<path d="M65 96C60 48 140 48 135 96 126 74 82 70 65 96Z" fill="${c}"/>`,
+ bun:c=>`<circle cx="100" cy="48" r="17" fill="${c}"/><path d="M65 98C60 52 140 52 135 98 124 76 82 72 65 98Z" fill="${c}"/>`};
+const bust=p=>`<svg viewBox="0 0 200 266" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="200" height="266" fill="${p.bg}"/>
+ <circle class="halo" cx="128" cy="92" r="78" fill="#FAF6F1" opacity=".09"/>
+ <g class="bust">${p.h==="long"?`<path d="M56 104C50 36 150 36 144 104L154 232H46Z" fill="${p.hair}"/>`:""}
+ <path d="M14 266C14 196 58 178 100 178S186 196 186 266Z" fill="${p.top}"/>
+ <path d="M86 138h28v44c-8 10-20 10-28 0Z" fill="${p.skin}"/><path d="M86 160c9 8 19 8 28 0v-6H86Z" fill="#000" opacity=".12"/>
+ <ellipse cx="100" cy="106" rx="34" ry="41" fill="${p.skin}"/>${HAIR[p.h](p.hair)}</g></svg>`;
+const name=p=>`<div class="nm"><b>${p.n}</b><small>${p.r}</small><q>${p.q}</q></div>`;
+const st=t=>`<span class="st"><i></i>${t}</span>`;
+const aura=p=>`<div class="aura" style="--bg:${p.n==="Kira"?"#3A2620":p.bg};--c1:${p.a.c1};--c2:${p.a.c2};--c3:${p.a.c3};--t:${p.a.t};--r1:${p.a.r1};--r2:${p.a.r2};--s:${p.a.s}"><i></i><i></i><u></u></div>`;
+const SC={
+ Sofia:`<svg viewBox="0 0 200 130" aria-hidden="true"><path id="r1" class="ln" d="M30 65C80 65 90 22 170 22"/><path id="r2" class="ln" d="M30 65H170"/><path id="r3" class="ln" d="M30 65C80 65 90 108 170 108"/>
+  <circle cx="30" cy="65" r="9" fill="#F4D6D9"/><g fill="#3A2620" stroke="rgba(250,246,241,.4)"><circle cx="170" cy="22" r="7"/><circle cx="170" cy="65" r="7"/><circle cx="170" cy="108" r="7"/></g>
+  <circle class="dot" r="3.4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle>
+  <circle class="dot" r="3.4"><animateMotion dur="2.6s" begin=".9s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></circle>
+  <circle class="dot" r="3.4"><animateMotion dur="2.6s" begin="1.7s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
+  <g font-family="Archivo,Arial" font-size="8" fill="#B9A596" letter-spacing="1"><text x="150" y="10">ALMA</text><text x="150" y="53">KIRA</text><text x="153" y="96">MIA</text></g></svg>`,
+ Mia:`<div class="typ"><small>Hook, draft 2</small><span data-type></span></div>`,
+ Dan:`<svg viewBox="0 0 200 130" aria-hidden="true"><g class="clip"><rect x="10" y="30" width="52" height="26" rx="4"/><rect x="66" y="30" width="34" height="26" rx="4"/><rect x="104" y="30" width="62" height="26" rx="4"/><rect x="170" y="30" width="20" height="26" rx="4"/></g>
+  <path class="ln" d="M10 82q6-14 12 0t12 0 12 0 12-10 12 10 12 0 12-16 12 16 12 0 12 0 12-8 12 8 12 0 12 0"/>
+  <line class="cut" x1="64" y1="24" x2="64" y2="62"/><line class="cut b" x1="102" y1="24" x2="102" y2="62"/><line class="cut c" x1="168" y1="24" x2="168" y2="62"/>
+  <g class="ph"><line x1="12" y1="16" x2="12" y2="100" stroke="#FAF6F1" stroke-width="1.6"/><path d="M7 12h10l-5 7Z" fill="#FAF6F1"/></g>
+  <text x="10" y="120" font-family="Archivo,Arial" font-size="8" fill="#B9A596" letter-spacing="1">21 CUTS · 0–4.6 S</text></svg>`,
+ Kira:`<svg viewBox="0 0 200 130" aria-hidden="true"><g class="ln"><path d="M10 110H190"/><path d="M10 75H190" opacity=".5"/><path d="M10 40H190" opacity=".5"/></g>
+  <path class="draw" d="M12 104C40 100 52 96 70 88S100 84 118 66 150 50 186 20"/><circle class="end" cx="186" cy="20" r="5"/>
+  <text x="10" y="124" font-family="Archivo,Arial" font-size="8" fill="#B9A596" letter-spacing="1">ONE EXPERIMENT AT A TIME</text></svg>`};
+const $=id=>document.getElementById(id);
+$("A").innerHTML=P.map(p=>`<article class="card"><div class="art">${bust(p)}</div>${st(p.n==="Sofia"?"with you":p.n==="Dan"?"editing":"ready")}${name(p)}</article>`).join("");
+$("B").innerHTML=P.map(p=>`<article class="card">${aura(p)}${st(p.n==="Dan"?"working":"ready")}${name(p)}</article>`).join("");
+$("C").innerHTML=P.map(p=>`<article class="card"><div class="work">${SC[p.n]}</div>${st("live")}${name(p)}</article>`).join("");
+const d=P[2];$("P").innerHTML=`<div class="ep"><span>Meet the staff</span><span>03 of 18</span></div><article class="card"><div class="art">${bust(d)}</div><div class="mini"><span>Now: your b-roll reel</span>${SC.Dan.replace(/id="/g,'id="p')}</div>${name(d)}</article>`;
+/* Mia types her hook */
+const lines=["if you want an online business and don't know where to start,","two of my income streams are so small you might laugh.","i opened my first etsy shop at 22."];
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll("[data-type]").forEach(el=>{if(still){el.textContent=lines[0];return}let i=0,k=0,dir=1;
+ setInterval(()=>{const t=lines[i];k+=dir;el.textContent=t.slice(0,k);if(k>=t.length+18)dir=-3;if(k<=0){dir=1;k=0;i=(i+1)%lines.length}},55)});
+</script>
